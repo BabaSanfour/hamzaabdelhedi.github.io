@@ -53,23 +53,7 @@ links:
   url: https://github.com/BabaSanfour/CNN-MEG-FaceProcessing
   description: Earlier engineering-graduation and CCN 2022 analysis scripts comparing
     face-processing CNNs with sensor-level MEG.
-figures:
-- src: /images/publications/task-optimized-design-960.webp
-  full_src: /images/publications/task-optimized-design-1280.webp
-  width: 960
-  height: 842
-  alt: "Study design comparing source-resolved MEG responses with seven CNN architectures trained on face identity, object categories, or object categories including faces, alongside untrained controls via time-resolved representational similarity analysis."
-  caption: "Face-familiarity study design: comparing source-resolved MEG with seven CNN architectures trained under matched objectives alongside untrained controls across time and layers (explains the experimental setup rather than empirical outcomes)."
-  credit: "Abdelhedi, Bakhtiari, and Jerbi (2026), bioRxiv"
-  source_url: "https://doi.org/10.64898/2026.09.08.750266"
-- src: /images/publications/fer-neural-alignment-design-960.webp
-  full_src: /images/publications/fer-neural-alignment-design-1600.webp
-  width: 960
-  height: 513
-  alt: "Six-panel study-design diagram showing 54 dynamic fear, happy, and neutral facial-expression videos (unoccluded, sunglasses, mask), EEG electrode regions across 13 time windows, 21 variants across six model families, RDMs, and layer-by-time Spearman RSA."
-  caption: "Dynamic facial-expression study design: 54 one-second expression videos (unoccluded, with sunglasses, or with a mask), scalp EEG across four regions, and 21 variants of six image, video, and video-language model families tested against permutation and stimulus controls."
-  credit: "Benslimane, Abdelhedi, Hadid, and Jerbi (2026), NeurIPS 2026"
-  source_url: "https://openreview.net/forum?id=jMlzffZ5UW"
+has_figures: true
 connections:
 - project: eeg-meg-foundation-models
   note: Both lines test what learned neural-network representations capture and which
@@ -87,10 +71,38 @@ Our [2026 bioRxiv preprint](https://doi.org/10.64898/2026.09.08.750266) suggests
 
 This work began during my 2021 engineering graduation project ([CNN-MEG-FaceProcessing](https://github.com/BabaSanfour/CNN-MEG-FaceProcessing), presented at Cognitive Computational Neuroscience [CCN] 2022) and expanded into my MSc thesis pipeline ([MFRS](https://github.com/BabaSanfour/MFRS), presented at Computational and Systems Neuroscience [COSYNE] 2024 and CCN 2024).
 
+<div class="research-figures research-figures--inline">
+{% include project-figure.html
+  src="/images/publications/task-optimized-design-960.webp"
+  full_src="/images/publications/task-optimized-design-1280.webp"
+  width="960"
+  height="842"
+  title="Face-familiarity study design"
+  alt="Study design comparing source-resolved MEG responses with seven CNN architectures trained on face identity, object categories, or object categories including faces, alongside untrained controls via time-resolved representational similarity analysis."
+  caption="Face-familiarity study design: comparing source-resolved MEG with seven CNN architectures trained under matched objectives alongside untrained controls across time and layers (explains the experimental setup rather than empirical outcomes)."
+  credit="Abdelhedi, Bakhtiari, and Jerbi (2026), bioRxiv"
+  source_url="https://doi.org/10.64898/2026.09.08.750266"
+%}
+</div>
+
 ## Dynamic facial expressions: NeurIPS 2026
 
 A second study, led by MSc student Maryem Benslimane with me as second author and research mentor, asked a related question during dynamic video perception: which stage of model training raises alignment with human electroencephalography (EEG) when people watch moving facial expressions? Accepted at the [NeurIPS 2026 Main Track](https://openreview.net/forum?id=jMlzffZ5UW), the study compared EEG from 25 participants viewing 54 one-second fearful, happy, and neutral videos (unoccluded, with sunglasses, or with a mask) against 21 variants across six image, video, and video-language model families (random, generically pretrained, face-recognition-trained, and emotion-fine-tuned).
 
 Every comparison was evaluated against matched untrained networks, a permutation null repeating layer and time-window selection, and low-level stimulus controls (identity, occlusion, pixels, optical flow, and motion energy). After those controls, effects converged at 187–250 ms over occipito-temporal electrodes: generic pretraining and video input raised EEG alignment, whereas face-identity training lowered alignment in several comparisons and emotion fine-tuning added little. Across 130 tested networks, higher emotion decodability did not predict stronger brain alignment.
+
+<div class="research-figures research-figures--inline">
+{% include project-figure.html
+  src="/images/publications/fer-neural-alignment-design-960.webp"
+  full_src="/images/publications/fer-neural-alignment-design-1600.webp"
+  width="960"
+  height="513"
+  title="Dynamic facial-expression study design"
+  alt="Six-panel study-design diagram showing 54 dynamic fear, happy, and neutral facial-expression videos (unoccluded, sunglasses, mask), EEG electrode regions across 13 time windows, 21 variants across six model families, RDMs, and layer-by-time Spearman RSA."
+  caption="Dynamic facial-expression study design: 54 one-second expression videos (unoccluded, with sunglasses, or with a mask), scalp EEG across four regions, and 21 variants of six image, video, and video-language model families tested against permutation and stimulus controls."
+  credit="Benslimane, Abdelhedi, Hadid, and Jerbi (2026), NeurIPS 2026"
+  source_url="https://openreview.net/forum?id=jMlzffZ5UW"
+%}
+</div>
 
 Across both studies, treating task accuracy and brain–model alignment as separate empirical questions, and testing every claim against untrained baselines and stimulus controls, helps distinguish learned neural correspondence from architecture or stimulus confounds.

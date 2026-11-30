@@ -1,0 +1,43 @@
+{% assign full_figure_url = include.full_src | default: include.src | relative_url %}
+<figure class="research-figure">
+  <a
+    class="research-figure__zoom"
+    href="{{ full_figure_url }}"
+    data-research-figure
+    data-figure-title="{{ include.title | default: page.short_title | default: page.title | escape }}"
+    data-figure-alt="{{ include.alt | escape }}"
+    data-figure-caption="{{ include.caption | escape }}"
+    data-figure-credit="{{ include.credit | escape }}{% if include.license %} · {{ include.license | escape }}{% endif %}"
+    data-figure-source="{{ include.source_url | escape }}"
+    aria-label="Enlarge figure: {{ include.credit | default: page.title | escape }}"
+  >
+    <img
+      src="{{ include.src | relative_url }}"
+      alt="{{ include.alt | escape }}"
+      {% if include.width %}width="{{ include.width }}"{% endif %}
+      {% if include.height %}height="{{ include.height }}"{% endif %}
+      loading="lazy"
+      decoding="async"
+    >
+  </a>
+  <figcaption>
+    <p>{{ include.caption }}</p>
+    <p class="research-figure__credit research-figure__actions">
+      {% if include.credit %}
+      <span>
+        {% if include.source_url %}<a href="{{ include.source_url }}">{{ include.credit }}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>{% else %}{{ include.credit }}{% endif %}{% if include.license %} · {{ include.license }}{% endif %}
+      </span>
+      {% endif %}
+      <a
+        class="research-figure__enlarge-link"
+        href="{{ full_figure_url }}"
+        data-research-figure
+        data-figure-title="{{ include.title | default: page.short_title | default: page.title | escape }}"
+        data-figure-alt="{{ include.alt | escape }}"
+        data-figure-caption="{{ include.caption | escape }}"
+        data-figure-credit="{{ include.credit | escape }}{% if include.license %} · {{ include.license | escape }}{% endif %}"
+        data-figure-source="{{ include.source_url | escape }}"
+      >Enlarge figure<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
+    </p>
+  </figcaption>
+</figure>

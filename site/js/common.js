@@ -1,9 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   'use strict';
 
-  /* =======================
-  // Accessible responsive menu
-  ======================= */
   var body = document.querySelector("body");
   var menuOpenButton = document.querySelector(".nav-button");
   var menuCloseButton = document.querySelector(".nav__icon-close");
@@ -36,8 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function focusableMenuItems() {
       return Array.from(menu.querySelectorAll(menuFocusableSelector)).filter(function (item) {
         if (!item.getClientRects().length) return false;
-        // Descendants of closed <details> can still report layout rectangles.
-        // Only its summary participates in the keyboard order while collapsed.
         for (var parent = item.parentElement; parent && parent !== menu; parent = parent.parentElement) {
           if (parent.tagName === "DETAILS" && !parent.open && !parent.querySelector("summary").contains(item)) return false;
         }
@@ -118,9 +113,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* =======================
-  // Scroll to top
-  ======================= */
   var btnScrollToTop = document.querySelector(".top");
   var topTarget = document.querySelector("#page-top");
 

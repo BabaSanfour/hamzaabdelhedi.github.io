@@ -8,7 +8,6 @@
 {% endif %}
 {% assign max_count = include.max_items | default: 3 %}
 {% if selected_publications.size > 0 %}
-<!-- begin featured-publications -->
 <section class="section home-section featured-publications{% if include.show_figures %} featured-publications--figures{% endif %}" id="featured-publications">
   <div class="container">
     <div class="section__info">
@@ -35,5 +34,4 @@
     </div>
   </div>
 </section>
-<!-- end featured-publications -->
 {% endif %}

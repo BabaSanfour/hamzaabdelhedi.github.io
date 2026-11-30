@@ -1,5 +1,3 @@
-/* One motion policy for page entry and shared interactions.
-   Content is visible without JavaScript; no scroll handler or hidden reveal state. */
 :root {
   --motion-fast: 180ms;
   --motion-entry: 400ms;
@@ -22,7 +20,6 @@ body :is(button, .c-button, .social__link, summary) {
     translate var(--motion-fast) var(--motion-ease);
 }
 
-/* Cards containing several links get surface feedback; their text stays still. */
 body :is(.research-card, .software-card, .c-publication-preview, .c-publication-card, .article__inner) {
   transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
 

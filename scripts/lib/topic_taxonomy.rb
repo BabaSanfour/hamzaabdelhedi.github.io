@@ -1,4 +1,3 @@
-# Shared by Jekyll and the standalone validation/tests. No Jekyll dependency.
 module WebsiteTopics
   class Registry
     attr_reader :terms, :aliases
@@ -65,7 +64,6 @@ module WebsiteTopics
       }
     end
 
-    # Include only terms with matching records, with parents before their children.
     def options(values)
       active = expand(values)
       walk = lambda do |parent|
@@ -87,8 +85,6 @@ module WebsiteTopics
         metadata[field] = self.metadata(values)
       end
       record['taxonomy'] = metadata unless metadata.empty?
-      # Display canonical publication names. Historical post tags stay untouched:
-      # their exact spellings are part of existing incoming URLs.
       record['keywords'] = metadata['keywords']['labels'] if metadata['keywords']
     rescue KeyError, RuntimeError => e
       raise "#{context}: #{e.message}"

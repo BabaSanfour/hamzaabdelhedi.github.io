@@ -1,6 +1,3 @@
-# Deploy Jekyll + Bookshop site to GitHub Pages
-# Docs: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
 name: Deploy to GitHub Pages
 
 on:
@@ -8,13 +5,9 @@ on:
     branches: [main]
   workflow_dispatch: # Allow manual trigger from Actions tab
 
-# Sets permissions of the GITHUB_TOKEN needed by the build job.
 permissions:
   contents: read
 
-# Allow only one concurrent deployment, skipping runs queued between the
-# run in-progress and latest queued. Do NOT cancel in-progress runs as
-# we want to allow these deployments to complete.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -34,7 +27,6 @@ jobs:
         env:
           BUNDLE_GEMFILE: site/Gemfile
 
-      # ── CV source and PDF ─────────────────────────────────────────
       - name: Checkout CV source
         uses: actions/checkout@v4
         with:
@@ -76,7 +68,6 @@ jobs:
       - name: Copy and verify CV artifacts
         run: bash scripts/sync-cv-pdf.sh _cv-src/main.pdf site
 
-      # ── Node.js (Bookshop) ────────────────────────────────────────
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -96,7 +87,6 @@ jobs:
       - name: Generate Bookshop live JavaScript
         run: npx bookshop-live -b ./component-library -o site/_cloudcannon/bookshop-live.js
 
-      # ── Ruby (Jekyll) ─────────────────────────────────────────────
       - name: Build Jekyll site
         run: bundle exec jekyll build --source site --trace
         env:
@@ -119,7 +109,6 @@ jobs:
           ruby scripts/validate-content-links.rb
           ruby scripts/validate-site-output.rb --cv-source _cv-src _site
 
-      # ── Upload & Deploy ────────────────────────────────────────────
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

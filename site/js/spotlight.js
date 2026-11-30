@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     spotlight.addEventListener('mouseenter', () => { hovered = true; syncRotation(); });
     spotlight.addEventListener('mouseleave', () => { hovered = false; syncRotation(); });
-    // Interaction keeps rotation paused for the remainder of this page visit.
     spotlight.addEventListener('focusin', pause);
     document.addEventListener('visibilitychange', syncRotation);
     motion.addEventListener('change', () => { if (motion.matches) pause(); });

@@ -27,7 +27,6 @@
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
-    // Native dialog supplies modal focus containment and Escape dismissal.
     dialog.addEventListener('close', () => {
       document.body.style.overflow = previousOverflow;
       content.replaceChildren();
@@ -53,15 +52,12 @@
     const results = page.querySelector('#publications-results');
     if (!searchInput || groups.length !== 3 || !keywordMatch) return;
 
-    // Fold accents on both sides; punctuation separates words, including hyphens.
     const normalizeSearch = value => value.normalize('NFKD').toLowerCase()
       .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const searchableText = new Map(wrappers.map(wrapper => [
       wrapper, normalizeSearch(wrapper.dataset.search || '')
     ]));
 
-    // Repeated parameters keep multi-select values unambiguous, including commas.
-    // Only known filter values are restored; unrelated parameters/hash survive edits.
     function readLocation() {
       const params = new URLSearchParams(window.location.search);
       searchInput.value = params.get('q') || '';
@@ -119,7 +115,6 @@
       syncLocation(selected, historyMode);
     }
 
-    // Keep one history step per search edit, rather than one per character.
     let editingSearch = false;
     searchInput.addEventListener('input', () => {
       applyFilters(editingSearch ? 'replace' : 'push');
@@ -147,7 +142,6 @@
       groups.forEach((group) => { if (group !== active) closeFilter(group); });
     }
     groups.forEach((group) => {
-      // Close siblings synchronously, rather than waiting for the queued toggle event.
       group.querySelector('summary').addEventListener('click', (event) => {
         event.preventDefault();
         const opening = !group.open;
@@ -195,7 +189,6 @@
         searchInput.value = '';
         groups.forEach((group) => group.querySelectorAll('input').forEach((input) => { input.checked = false; }));
         keywordMatch.value = 'any';
-        // The empty-state reset disappears after clearing; keep focus in view.
         if (noResults?.contains(button)) searchInput.focus();
         commitFilters();
       });
@@ -206,7 +199,6 @@
       applyFilters();
     }
     window.addEventListener('popstate', restoreFilters);
-    // Browsers may restore form values from their back/forward cache. URL wins.
     window.addEventListener('pageshow', restoreFilters);
     readLocation();
     applyFilters();
@@ -271,7 +263,6 @@
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-copy-bibtex]');
     if (!button) return;
-    // Cite is a real link without JS; modified clicks still open its destination.
     if (button.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     event.preventDefault();
     copyCitation(button);

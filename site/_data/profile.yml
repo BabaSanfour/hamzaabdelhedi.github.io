@@ -1,19 +1,15 @@
-# Shared profile identity. Factual career records live in education.yml and
-# experience.yml; public contact links live in links.yml.
 name: Hamza Abdelhedi
 pronouns: he/him
 pronouns_url: https://pronouns.org/he-him
 field: Biomedical Engineering
 current_position_id: phd-graduate-research-assistant
 home_clinical_position_id: saint-justine-research-collaborator
-# The first three are the primary doctoral affiliations shown in the Home hero.
 affiliation_ids:
   - udem
   - cocolab
   - mila
   - saint-justine
   - abundant-intelligences
-# Home-only presentation; canonical organization records remain shared.
 home_degree_affiliations:
   - label: Faculty of Medicine
     url: https://medecine.umontreal.ca/
@@ -28,8 +24,6 @@ origin: Sfax, Tunisia
 home_greeting: "Hi 👋, I’m Hamza"
 hero_eyebrow: Computational Neuroscience · M/EEG · Open Science
 research_statement: I study how the human brain transforms changing sensory evidence into decisions and actions.
-# Home introduces the whole research portfolio; research_statement stays the
-# precise doctoral question for existing contexts.
 home_research_statement: I use M/EEG and computational models to study brain dynamics, cognition, and representations in brains and AI.
 short_bio: I study neural dynamics, cognition, and representations in brains and AI, and develop computational methods for M/EEG.
 tagline: Building things at the intersection of bits 🤖, brains 🧠, and Open-Source 💻.

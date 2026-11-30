@@ -6,8 +6,6 @@ orcid: https://orcid.org/0000-0002-4638-640X
 cv_pdf: /assets/files/Hamza_Abdelhedi_CV.pdf
 cv_source: https://github.com/BabaSanfour/cv-latex
 
-# Social navigation stores display metadata and resolves each destination
-# through the canonical link key above.
 social:
   - key: github
     label: GitHub

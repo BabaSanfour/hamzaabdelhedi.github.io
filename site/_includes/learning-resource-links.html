@@ -8,7 +8,6 @@
 {% for material_link in include.resource.links %}
   {% assign material_url = material_link.url %}
   {% if material_url %}
-    {% comment %}Standalone resources own their URLs; connected resources resolve canonical links below.{% endcomment %}
   {% elsif material_parts[0] == 'publication' %}
     {% if material_link.key == 'read' %}{% assign material_url = material_source | publication_read_url %}{% else %}{% assign material_url = material_source[material_link.key] %}{% endif %}
   {% else %}

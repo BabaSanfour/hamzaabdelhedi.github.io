@@ -90,7 +90,11 @@ My doctoral thesis (synthesis exam passed in November 2026) organizes this work 
 
 I follow source-reconstructed brain activity across 360 cortical regions using individual magnetic resonance imaging (MRI) models. Rather than isolating a single sensor signal, I track band-limited rhythms, low-dimensional neural trajectories, inter-regional coupling, across-trial variability, spectral slope, and long-range temporal correlations. Time-resolved decoders test what is encoded before and after commitment, while behavioral models (comparing urgency gating against fixed-threshold diffusion, falling-threshold, and additive-urgency accounts) supply trial-by-trial regressors tested directly against brain activity.
 
-In Study 1 (32 adults, 275-sensor MEG, 16,324 trials), preliminary results presented at the Montreal AI and Neuroscience (MAIN) 2026 conference show that participants adapted to the cost of waiting. Decisions were about 10% faster in Fast than in Slow blocks (1,186 versus 1,314 ms in 28 of 32 participants) at similar accuracy (0.836 versus 0.839), and accuracy on misleading trials rose from 9% for the fastest decisions to 60% for the slowest. Out-of-sample fits favored urgency gating over a fixed threshold in 30 of 32 participants. In source-reconstructed MEG, a beta “urgency” component rose across all conditions, choice became decodable from 0.4 s before estimated commitment in sensorimotor and premotor cortex, and motor beta power at estimated commitment varied with decision time rather than reaching a single fixed level.
+In Study 1 (32 adults, 275-sensor MEG, 16,324 trials), preliminary results presented at the Montreal AI and Neuroscience (MAIN) 2026 conference show that participants adapted to the cost of waiting. Decisions were about 10% faster in Fast than in Slow blocks (1,186 versus 1,314 ms in 28 of 32 participants) at similar accuracy (0.836 versus 0.839), and accuracy on misleading trials rose from 9% for the fastest decisions to 60% for the slowest.
+
+Out-of-sample model fits favored urgency gating over a fixed-threshold diffusion account in 30 of 32 participants.
+
+In source-reconstructed MEG, a beta “urgency” component rose across all conditions, choice became decodable from 0.4 s before estimated commitment in sensorimotor and premotor cortex, and motor beta power at estimated commitment varied with decision time rather than reaching a single fixed level.
 
 ## Generalization and planned crossover study
 

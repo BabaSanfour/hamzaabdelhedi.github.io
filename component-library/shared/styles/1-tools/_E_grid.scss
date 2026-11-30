@@ -1,4 +1,3 @@
-/* Grid */
 $columns: 12;
 $container-base-width: $content-wide;
 $container-offset: $space-5;
@@ -37,7 +36,6 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
   flex: auto;
 }
 
-
 @for $i from 0 through $columns {
   .col-#{$i} {
     width: calc( #{$i} / #{$columns} * 100% );
@@ -56,10 +54,8 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
   }
 }
 
-
 @each $key, $val in $mq {
 
-  // DESKTOP
   @media(max-width: $desktop) {
 
     @for $i from 0 through $columns {
@@ -81,8 +77,6 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
     }
   }
 
-
-  // TABLET
   @media(max-width: $tablet) {
 
     @for $i from 0 through $columns {
@@ -104,7 +98,6 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
     }
   }
 
-  // MOBILE
   @media(max-width: $mobile) {
 
     @for $i from 0 through $columns {

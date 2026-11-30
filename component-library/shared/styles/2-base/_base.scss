@@ -110,7 +110,6 @@ blockquote {
   font-style: normal;
   border-left: 6px solid $primary-color;
 
-
   p {
     margin-bottom: 0;
   }
@@ -159,7 +158,7 @@ img,
     font-weight: normal;
     text-align: center;
     color: $heading-font-color;
-  
+
     a {
       border-bottom: 2px solid $border-color;
       transition: $global-transition;
@@ -169,7 +168,7 @@ img,
         border-color: transparent;
       }
     }
-  
+
   }
 
   @media only screen and (max-width: $mobile) {

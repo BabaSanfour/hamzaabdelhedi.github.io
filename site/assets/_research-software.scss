@@ -42,7 +42,6 @@
   text-underline-offset: 3px;
 }
 
-/* The three enduring directions precede their project examples. */
 .research-directions { margin-bottom: 48px; }
 .research-direction {
   display: flex;
@@ -236,7 +235,6 @@
   }
 }
 
-/* Connected research: questions, shared methods, and working resources. */
 .research-index__intro {
   display: grid;
   grid-template-columns: minmax(180px, 0.6fr) minmax(0, 1.4fr);
@@ -377,7 +375,6 @@
   .research-paper-list li { grid-template-columns: 1fr; gap: 6px; }
 }
 
-/* Research intersections: semantic HTML controls over a decorative set diagram. */
 .research-map {
   position: relative;
   min-width: 0;
@@ -452,7 +449,6 @@
   .research-map-detail { padding: 20px; }
 }
 
-/* Expanded directions and a compact, filterable list beneath the map. */
 .research-topic {
   padding: 44px 0;
   border-bottom: 1px solid var(--color-rule);

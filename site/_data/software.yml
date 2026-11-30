@@ -253,7 +253,6 @@
   role: Contributor
   one_liner: Python environments and job submission across compute clusters.
   contribution: Fixed Slurm job-array status parsing after submission, with regression tests.
-  # Hamza confirmed the merge and plans to continue contributing (23 October 2026).
   repo: https://github.com/mila-iqia/cluv
   featured: false
   contributions:

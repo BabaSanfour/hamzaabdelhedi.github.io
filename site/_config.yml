@@ -6,8 +6,6 @@ plugins:
   - jekyll-bookshop
   - jekyll-sitemap
 
-# Multiple bookshops can be used on one website,
-# or different production / staging locations.
 bookshop_locations:
   - ../component-library
 

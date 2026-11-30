@@ -25,6 +25,13 @@ layout: default
           {% endif %}
         </header>
 
+        {% if page.contribution_summary %}
+        <div class="research-project__contrib research-project__contrib--mobile">
+          <p class="research-project__context-label">My contribution</p>
+          <p>{{ page.contribution_summary }}</p>
+        </div>
+        {% endif %}
+
         {% assign page_ref = 'research:' | append: page.slug %}
         {% assign has_project_activity = false %}
         {% for edge in site.data.connections %}
@@ -44,49 +51,7 @@ layout: default
           {% if page.figures.size > 0 %}
           <div class="research-figures">
             {% for fig in page.figures %}
-            {% assign full_figure_url = fig.full_src | default: fig.src | relative_url %}
-            <figure class="research-figure">
-              <a
-                class="research-figure__zoom"
-                href="{{ full_figure_url }}"
-                data-research-figure
-                data-figure-title="{{ page.short_title | default: page.title | escape }}"
-                data-figure-alt="{{ fig.alt | escape }}"
-                data-figure-caption="{{ fig.caption | escape }}"
-                data-figure-credit="{{ fig.credit | escape }}{% if fig.license %} · {{ fig.license | escape }}{% endif %}"
-                data-figure-source="{{ fig.source_url | escape }}"
-                aria-label="Enlarge figure: {{ fig.credit | default: page.title | escape }}"
-              >
-                <img
-                  src="{{ fig.src | relative_url }}"
-                  alt="{{ fig.alt | escape }}"
-                  {% if fig.width %}width="{{ fig.width }}"{% endif %}
-                  {% if fig.height %}height="{{ fig.height }}"{% endif %}
-                  loading="lazy"
-                  decoding="async"
-                >
-              </a>
-              <figcaption>
-                <p>{{ fig.caption }}</p>
-                <p class="research-figure__credit research-figure__actions">
-                  {% if fig.credit %}
-                  <span>
-                    {% if fig.source_url %}<a href="{{ fig.source_url }}">{{ fig.credit }}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>{% else %}{{ fig.credit }}{% endif %}{% if fig.license %} · {{ fig.license }}{% endif %}
-                  </span>
-                  {% endif %}
-                  <a
-                    class="research-figure__enlarge-link"
-                    href="{{ full_figure_url }}"
-                    data-research-figure
-                    data-figure-title="{{ page.short_title | default: page.title | escape }}"
-                    data-figure-alt="{{ fig.alt | escape }}"
-                    data-figure-caption="{{ fig.caption | escape }}"
-                    data-figure-credit="{{ fig.credit | escape }}{% if fig.license %} · {{ fig.license | escape }}{% endif %}"
-                    data-figure-source="{{ fig.source_url | escape }}"
-                  >Enlarge figure<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
-                </p>
-              </figcaption>
-            </figure>
+            {% include project-figure.html src=fig.src full_src=fig.full_src width=fig.width height=fig.height alt=fig.alt caption=fig.caption credit=fig.credit source_url=fig.source_url license=fig.license %}
             {% endfor %}
           </div>
           {% endif %}
@@ -97,7 +62,7 @@ layout: default
         <h2 id="research-context-title">In this work</h2>
 
         {% if page.contribution_summary %}
-        <div class="research-project__contrib">
+        <div class="research-project__contrib research-project__contrib--desktop">
           <p class="research-project__context-label">My contribution</p>
           <p>{{ page.contribution_summary }}</p>
         </div>
@@ -262,7 +227,7 @@ layout: default
     </aside>
   </article>
 </div>
-{% if page.figures.size > 0 %}
+{% if page.figures.size > 0 or page.has_figures %}
 {% include research-figure-dialog.html %}
 <script src="{{ '/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% endif %}

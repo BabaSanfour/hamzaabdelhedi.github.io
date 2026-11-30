@@ -38,7 +38,6 @@
         const height = entry.querySelector('.award-entry__body').offsetHeight;
         columnBottom[side] = top + height + 24;
         previousTop = top;
-        // Preserve chronological reading order while sharing vertical space.
         cursor = top + Math.max(80, height * .6);
       });
     });
@@ -97,7 +96,6 @@
     const requested = url.searchParams.get('type');
     let type = types.has(requested) ? requested : 'all';
     const target = anchorTarget();
-    // Direct record/year links remain reachable even with a conflicting filter.
     if (target && type !== 'all') {
       const record = target.closest('[data-award-type]');
       const year = target.closest('.awards-year');
@@ -128,7 +126,6 @@
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(scheduleDraw);
     observer.observe(timeline);
-    // Lazy-loaded images and text reflow can change a card after initial layout.
     entries.forEach(entry => observer.observe(entry.querySelector('.award-entry__body')));
   }
   if (document.fonts) document.fonts.ready.then(scheduleDraw);

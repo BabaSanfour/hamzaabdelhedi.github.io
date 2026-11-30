@@ -1,4 +1,3 @@
-/* PCA trajectories from the tutorial's published Figure 3b preview. */
 (function () {
   'use strict';
   document.querySelectorAll('[data-pca-player]').forEach(function (player) {
@@ -58,7 +57,6 @@
     player.classList.add('is-enhanced');
     show(last);
     player.querySelector('.pca-player__controls').hidden = false;
-    // Play once on page load; keep the complete still figure for reduced motion.
     if (!reducedMotion.matches && !document.hidden) play();
   });
 }());

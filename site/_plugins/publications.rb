@@ -22,7 +22,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
   site.collections.fetch('publications').docs.each do |publication|
     destination = PublicationLinks.read_url(publication.data)
     raise Jekyll::Errors::FatalException, "Missing reading destination: #{publication.path}" unless destination
-    # Preserve incoming URLs as redirects, not duplicate publication pages.
     publication.data['external_url'] = destination
     publication.data['sitemap'] = false
     publication.data['noindex'] = true

@@ -1,4 +1,3 @@
-/* Progressive enhancement: seamless inline extend toggles + hash reveal + subtle entrances. */
 (() => {
   const page = document.querySelector('.about-page');
   if (!page) return;

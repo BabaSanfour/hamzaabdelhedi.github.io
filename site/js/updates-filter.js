@@ -167,7 +167,6 @@
       const parsed = Number.parseInt(pageParam || '1', 10);
       currentPage = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
     }
-    // An explicit record link should never land on a hidden result, and the URL should agree with the controls.
     let anchor;
     try { anchor = decodeURIComponent(location.hash.slice(1)); } catch (_) { anchor = ''; }
     const anchorIndex = anchor ? items.findIndex(item => item.id === anchor) : -1;

@@ -1,5 +1,4 @@
 #!/usr/bin/env ruby
-# Validate author-maintained references before building Jekyll.
 require 'yaml'
 require 'date'
 require 'pathname'

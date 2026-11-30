@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Build in a new directory so latexmk cannot reuse an older PDF.
 set -euo pipefail
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cv_source="$(cd "${1:-$repo_root/_cv-src}" && pwd)"

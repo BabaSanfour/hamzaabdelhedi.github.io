@@ -1,4 +1,3 @@
-/* Header */
 .c-header {
   height: auto;
   transition: $global-transition;
@@ -21,7 +20,6 @@
   }
 }
 
-/* Logo */
 .logo__link {
   font-family: $heading-font-family;
   font-size: 21px;
@@ -39,7 +37,6 @@
   max-height: 50px;
 }
 
-/* Nav */
 .main-nav {
   display: flex;
   align-items: center;

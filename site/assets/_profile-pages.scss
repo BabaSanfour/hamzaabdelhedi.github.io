@@ -172,7 +172,6 @@
   margin-bottom: 20px;
 }
 
-/* Contact keeps email prominent and the invitation at a comfortable reading width. */
 .contact-page {
   padding-top: 32px;
   padding-bottom: 0;
@@ -274,7 +273,6 @@
   }
 }
 
-/* About: unified two-column editorial essay (left) + complete academic dossier sidebar (right). */
 .about-page {
   padding-top: 28px;
   padding-bottom: 0;
@@ -312,7 +310,6 @@
     }
   }
 
-  // Both placements share one include; only one is displayed at each breakpoint.
   .about-profile-mobile { display: none; }
 
   .about-spread {

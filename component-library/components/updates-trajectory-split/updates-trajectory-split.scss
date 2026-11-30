@@ -69,12 +69,10 @@
             right: calc(100% + 16px);
             width: 320px;
             margin: 0;
-            // A hoverable bridge keeps the box open while the pointer crosses the gap.
             &::after { content: ""; position: absolute; top: 0; right: -17px; width: 17px; height: 100%; }
         }
     }
 
-    // Compact institution grouping, backed by canonical career records.
     &.split-layout.updates-trajectory--grouped-path {
         .row { grid-template-columns: 320px minmax(0, 1fr); grid-template-areas: "path updates"; }
         .trajectory-column { grid-area: path; }
@@ -150,7 +148,6 @@
 
     &.split-layout {
         .row {
-            // Grid children have no column padding, so do not inherit flex-grid gutters.
             margin: 0;
             display: grid !important;
             grid-template-columns: 380px 1fr;
@@ -206,7 +203,6 @@
         }
     }
 
-    // --- Right Side: Compact Updates ---
     .updates-column {
         display: flex;
         flex-direction: column;
@@ -218,7 +214,6 @@
 
     }
 
-    // --- Left Side: Trajectory Column ---
     .trajectory-column {
         height: fit-content;
     }

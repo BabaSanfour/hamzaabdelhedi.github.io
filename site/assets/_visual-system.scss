@@ -1,11 +1,3 @@
-/*
- * Site composition and integration styles
- *
- * This integration layer in main.scss gives the active site
- * surfaces one token-driven treatment while leaving collection data and
- * Bookshop interfaces unchanged.
- */
-
 body {
   min-width: 0;
   color: var(--color-text);
@@ -55,7 +47,6 @@ summary:focus-visible {
   transform: translateY(0);
 }
 
-/* Header and navigation */
 .c-header {
   position: relative;
   z-index: 20;
@@ -138,7 +129,6 @@ summary:focus-visible {
   }
 }
 
-/* Home hero */
 .c-hero {
   padding: var(--space-8) 0 var(--space-7);
 }
@@ -368,7 +358,6 @@ summary:focus-visible {
   border-radius: 50%;
 }
 
-/* Section rhythm and card families */
 .section {
   padding: var(--space-7) 0;
 }
@@ -470,7 +459,6 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-/* Publication family */
 .c-publication-card {
   border-color: var(--color-rule);
   border-radius: var(--radius-md);
@@ -516,9 +504,6 @@ summary:focus-visible {
   color: $link-color-hover;
 }
 
-
-
-/* Trajectory and updates */
 .updates-trajectory.split-layout .row {
   grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
   gap: var(--space-7);
@@ -563,7 +548,6 @@ summary:focus-visible {
   padding-bottom: var(--space-8);
 }
 
-/* Profile and research detail */
 .profile-page,
 .research-project {
   color: var(--color-text);
@@ -656,7 +640,6 @@ summary:focus-visible {
   padding: var(--space-7) var(--space-5) var(--space-5);
 }
 
-/* Mobile and tablet behavior */
 @media only screen and (max-width: $desktop) {
   .main-nav {
     padding: var(--space-8) var(--space-5) var(--space-5);

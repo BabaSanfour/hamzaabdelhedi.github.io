@@ -1,4 +1,3 @@
-/* News & updates: date-anchored ochre dispatch ledger, distinct from Publications and Awards. */
 .updates-page {
   padding-top: 32px;
   padding-bottom: 0;
@@ -401,7 +400,7 @@
 .news-brief__category { display: inline-flex; align-items: center; min-height: 28px; color: var(--color-primary); font-size: .75rem; }
 .news-brief a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 #latest-news { scroll-margin-top: 24px; }
-/* Keep relationship labels, but let them share a line with the destination. */
+
 .connected-content--compact .connected-links__kind { display: inline; margin-right: 6px; }
 .connected-content--compact .connected-links__kind::after { content: ':'; }
 .connected-content--compact .connected-links a { display: inline; min-height: 0; line-height: 1.8; padding: 4px 0; }

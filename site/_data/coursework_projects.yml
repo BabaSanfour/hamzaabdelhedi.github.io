@@ -1,5 +1,3 @@
-# Preserved coursework and study-project repositories shown in a closed disclosure
-# under Education on /about/ (separate from Teaching's curated learning resources).
 - group: Machine learning from scratch
   note: Implementations of classical models, optimizers, and evaluation methods.
   repos:

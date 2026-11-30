@@ -1,4 +1,3 @@
-/* Neuro-AI detail page aligned with DESIGN_GUIDE.md tokens, spacing scale and Community patterns. */
 .neuroai-community {
   h1 { margin-bottom: 12px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
   h2 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
@@ -34,7 +33,6 @@
   .neuroai-community__panel-copy > a:hover, .neuroai-community__panel-copy > a:focus-visible,
   .neuroai-community__teaching a:hover, .neuroai-community__teaching a:focus-visible { text-decoration: underline; }
 
-  /* Navy committee role spread matching Chapter 2 on /community/ */
   .neuroai-community__role { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; padding: 24px; border-left: 3px solid var(--color-secondary); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-secondary-surface), var(--color-surface) 75%); }
   .neuroai-community__role p:last-child { margin-bottom: 0; }
   .neuroai-community__role-context { align-self: center; }
@@ -55,10 +53,8 @@
   .neuroai-community__event-body > p:not(.neuroai-community__meta) { margin-bottom: 8px; }
   .neuroai-community__highlight { color: var(--color-muted); font-size: .875rem; line-height: 1.6; }
 
-  /* Single-photo events sit side-by-side */
   .neuroai-community__event--single-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px; align-items: center; }
 
-  /* Multi-photo galleries */
   .neuroai-community__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
   .neuroai-community__gallery--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .neuroai-community__gallery--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -66,7 +62,6 @@
   .neuroai-community__resources { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 4px 0 0; padding: 0; list-style: none; }
   .neuroai-community__resources li { margin: 0; }
 
-  /* Keep the three MAIN editions together, with CuttingEEG as a separate event. */
   .neuroai-community__events--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .neuroai-community__event--card { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-secondary); border-radius: var(--radius-md); background: var(--color-surface); }
   .neuroai-community__event--card:first-child { border-top: 3px solid var(--color-secondary); padding-top: 16px; }
@@ -76,11 +71,9 @@
   .neuroai-community__card-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 112px; border-radius: 4px; }
   .neuroai-community__event--card .neuroai-community__resources { margin-top: auto; }
 
-  /* CuttingEEG horizontal spread */
   .neuroai-community__garden { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; align-items: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
   .neuroai-community__teaching { margin: 24px 0 0; padding: 16px 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
 
-  /* Keep the careers photograph within its corresponding panel. */
   .neuroai-community__dialogue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: center; }
   .neuroai-community__panels > * + * { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-rule); }
   .neuroai-community__panels p { margin-bottom: 8px; }

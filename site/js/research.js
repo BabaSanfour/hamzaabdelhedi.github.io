@@ -1,4 +1,3 @@
-// Static research cards remain complete without this optional map.
 document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
   const controls = explorer.querySelector('.research-explorer__controls');
   const map = explorer.querySelector('.research-map');
@@ -154,7 +153,6 @@ document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
   else window.addEventListener('resize', drawConnections);
 });
 
-// Enlarged figure preview using a native dialog; without JS, links open the full-size asset directly.
 (() => {
   const dialog = document.querySelector('#research-figure-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;

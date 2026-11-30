@@ -1,4 +1,3 @@
-/* Reduce Home's section spacing by 25%, including the introductory gap. */
 .page-home .c-page {
   > .section { padding-block: calc(var(--space-7) * .75); }
   > .c-hero { padding-bottom: calc(var(--space-7) * .75); }
@@ -8,7 +7,6 @@
   }
 }
 
-/* Home's introduction uses the same type, link, and surface hierarchy as its sections. */
 .page-home .c-hero.c-hero--profile {
   .c-hero__header-card {
     border: 1px solid rgba($secondary-color, .16);
@@ -113,7 +111,6 @@
   }
 }
 
-/* Shared typography and spacing, with a distinct treatment for each section. */
 .home-section {
   .section__info {
     max-width: none;
@@ -245,7 +242,6 @@
   }
 }
 
-/* Match interaction cues without flattening the different section layouts. */
 .page-home {
   :is(.c-spotlight__title, .home-engagement h3, .news-brief__title) a:hover,
   :is(.c-spotlight__title, .home-engagement h3, .news-brief__title) a:focus-visible {

@@ -1,4 +1,3 @@
-# Explicit bidirectional relationships; labels describe the connection.
 - from: community:mne-sprint
   to: software:mne-python
   forward: Software
@@ -415,7 +414,6 @@
   to: teaching:future-imaginaries
   forward: Workshop series
   reverse: News
-# Award contexts confirmed by Hamza, 16 October 2026.
 - from: awards:unique-phd
   to: education:phd-biomedical-engineering
   forward: Doctoral studies
@@ -464,7 +462,6 @@
   to: research:face-familiarity
   forward: Related research
   reverse: Research internship support
-# DIRO scholarship MSc contexts confirmed by Hamza, 19 October 2026.
 - from: awards:computer-science-international
   to: education:msc-artificial-intelligence
   forward: MSc studies
@@ -489,7 +486,6 @@
   to: education:engineering-diploma-telecommunication
   forward: Engineering studies
   reverse: Scholarship
-# Smart Green roles and travel support confirmed by Hamza, 18 October 2026.
 - from: update:smart-green-island-2020
   to: community:smart-green-island-2020
   forward: Makeathon

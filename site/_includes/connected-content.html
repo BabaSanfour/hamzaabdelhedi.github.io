@@ -6,7 +6,6 @@
       {% include connection-link.html ref=edge.from label=edge.reverse %}
     {% endif %}
   {% endfor %}
-  {% comment %}Publication backlinks derive from existing canonical project/software references.{% endcomment %}
   {% assign context_parts = include.ref | split: ':' %}
   {% if context_parts[0] == 'publication' %}
     {% assign context_publication = site.publications | where: 'slug', context_parts[1] | first %}

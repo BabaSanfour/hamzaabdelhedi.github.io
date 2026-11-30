@@ -1,6 +1,3 @@
-# Shared vocabulary. Add a term here before using it in keywords/tags/methods.
-# parent means broader topic: selecting it includes descendants, never siblings.
-# Labels and aliases are case-insensitive; IDs are stable URL/filter values.
 groups:
   - AI & machine learning
   - Neuroimaging

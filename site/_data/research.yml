@@ -5,8 +5,6 @@ ordered_ids:
   - pediatric-clinical-eeg
   - eeg-meg-foundation-models
 
-# Enduring directions are shared by Home and Research. Projects can connect to
-# several directions; their dates and status stay in the project records.
 introduction: I study how large-scale human brain dynamics support cognition over time, using magnetoencephalography and electroencephalography (M/EEG), computational models, and artificial intelligence (AI). In my PhD, I investigate how distributed brain activity combines a changing evidence signal with growing urgency as a decision unfolds. Across my broader research program, I also compare artificial neural networks with human perceptual responses, evaluate EEG foundation models on routine pediatric clinical recordings, and develop open-source analysis tools with collaborators.
 home_introduction: My work connects questions about cognition and learning with methods for studying neural activity.
 
@@ -113,7 +111,6 @@ directions:
       - dynamic-decision-making
       - pediatric-clinical-eeg
 
-# Shared methods describe connections, not separate projects or exclusive categories.
 methods:
   - id: dynamics
     name: Neural dynamics

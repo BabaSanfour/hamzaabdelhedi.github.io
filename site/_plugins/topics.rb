@@ -10,7 +10,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
     when Array
       value.each_with_index { |child, i| visit.call(child, "#{path}[#{i}]") }
     when Hash
-      # Snapshot children before adding derived metadata; do not recurse into it.
       value.each.to_a.each { |key, child| visit.call(child, "#{path}.#{key}") }
       registry.enrich(value, path)
     end

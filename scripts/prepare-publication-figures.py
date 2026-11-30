@@ -1,10 +1,4 @@
-"""Resize verified publication figures without cropping or changing their content.
-
-Run with Python 3 + Pillow and a directory containing the downloaded/extracted
-sources listed in site/images/publications/README.md. Only available sources
-are processed, so each selection can be reproduced independently. Jekyll uses committed
-outputs and has no dependency on this script, Pillow, or remote sources.
-"""
+"""Resize verified publication figures without cropping or changing their content."""
 import argparse
 import hashlib
 from pathlib import Path

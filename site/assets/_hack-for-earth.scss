@@ -1,4 +1,3 @@
-/* Hack for Earth detail page aligned with DESIGN_GUIDE.md tokens, spacing scale, and Community / Neuro-AI patterns. */
 .hack-for-earth {
   h1 { margin-bottom: 8px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
   h2 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
@@ -14,7 +13,6 @@
   .hack-for-earth__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-warm-accent); flex-shrink: 0; }
   .hack-for-earth__meta { margin: 0 0 12px; color: var(--color-muted); font-size: .875rem; line-height: 1.55; }
 
-  /* Balanced opening spread with closing-group photograph */
   .hack-for-earth__opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: center; }
   .hack-for-earth__intro { min-width: 0; }
   .hack-for-earth__intro > p:last-of-type { margin-bottom: 0; }
@@ -27,7 +25,6 @@
   .hack-for-earth__resources li { margin: 0; }
   .hack-for-earth__resources a:hover, .hack-for-earth__resources a:focus-visible { text-decoration: underline; }
 
-  /* Full-frame photography matching Community and Neuro-AI captions */
   .hack-for-earth__photo { min-width: 0; margin: 0; }
   .hack-for-earth__photo a { display: block; border-radius: var(--radius-md); overflow: hidden; }
   .hack-for-earth__photo img { display: block; width: 100%; height: auto; }
@@ -35,7 +32,6 @@
   .hack-for-earth__photo-stamp { color: var(--color-secondary); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
   .hack-for-earth__photo-caption { color: var(--color-muted); font-size: .8125rem; }
 
-  /* Clear major section splits matching Neuro-AI (warm terracotta accent) */
   .hack-for-earth__section { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
   .hack-for-earth__opening + .hack-for-earth__section { margin-top: 24px; }
   .hack-for-earth__section-head { margin-bottom: 20px; }
@@ -43,17 +39,14 @@
   .hack-for-earth__section-head h2::before { content: ''; width: 4px; height: 1em; border-radius: 2px; background: var(--color-warm-accent); flex-shrink: 0; }
   .hack-for-earth__section-head p { margin: 0; color: var(--color-muted); }
 
-  /* Challenge prose paired with official event banner */
   .hack-for-earth__challenge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; align-items: center; }
   .hack-for-earth__copy { min-width: 0; }
   .hack-for-earth__copy p { margin: 0 0 12px; }
   .hack-for-earth__copy p:last-of-type { margin-bottom: 4px; }
 
-  /* Warm terracotta reflection spread matching Chapter 3 on /community/ */
   .hack-for-earth__reflection { padding: 24px; border-left: 3px solid var(--color-warm-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-warm-surface), var(--color-surface) 75%); }
   .hack-for-earth__reflection p { margin: 0 0 8px; }
 
-  /* 3x2 event photo gallery */
   .hack-for-earth__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 
   .hack-for-earth__footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-rule); }

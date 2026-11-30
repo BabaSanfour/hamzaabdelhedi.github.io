@@ -1,7 +1,3 @@
-/**
- * A very simple reset that sits on top of Normalize.css.
-*/
-
 body,
 h1, h2, h3, h4, h5, h6,
 p, blockquote, pre,
@@ -13,11 +9,6 @@ hr {
   padding: 0;
 }
 
-
-/**
- * Remove trailing margins from nested lists.
- */
-
 li > {
 
   ul,
@@ -26,11 +17,6 @@ li > {
   }
 
 }
-
-
-/**
- * Remove default table spacing.
- */
 
 table {
   border-collapse: collapse;
