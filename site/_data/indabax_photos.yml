@@ -1,0 +1,37 @@
+day:
+  - file: registration.jpg
+    width: 1944
+    height: 1296
+    alt: Volunteers at a registration table with a laptop and IndabaX tote bags, welcoming an arriving participant.
+    caption: Registration desk at SUP’COM
+  - file: auditorium-talk.jpg
+    width: 1024
+    height: 768
+    alt: A speaker presenting to a full auditorium during IndabaX Tunisia 2019.
+    caption: Research talks in the auditorium
+  - file: poster-discussion.jpg
+    width: 1944
+    height: 1296
+    alt: Hamza reviewing a research poster in the SUP’COM hall during IndabaX Tunisia 2019.
+    caption: Reviewing research posters at SUP’COM
+  - file: practical-workshop.jpg
+    width: 2304
+    height: 1728
+    alt: Workshop leaders at the front of a lecture room, with participants working on laptops.
+    caption: Afternoon practical workshops
+team:
+  - file: with-the-event-banner.jpg
+    width: 1944
+    height: 1296
+    alt: Hamza and core co-organizer Firas Baba in red IndabaX Tunisia T-shirts beside the event banner.
+    caption: With Firas Baba, core co-organizer, beside the IndabaX banner
+  - file: with-a-teammate.jpg
+    width: 1944
+    height: 1296
+    alt: Hamza and former IEEE SUP’COM chair Amal Nammouchi wearing red IndabaX Tunisia T-shirts and organizer badges.
+    caption: With Amal Nammouchi, former IEEE SUP’COM chair
+  - file: event-moment.jpg
+    width: 1944
+    height: 1296
+    alt: An organizer wearing glasses and a red IndabaX T-shirt, smiling with both arms raised.
+    caption: Between sessions on event day

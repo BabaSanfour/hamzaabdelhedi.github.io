@@ -1,0 +1,50 @@
+{% assign presentation_record = include.record %}
+{% assign presentation_ref = include.kind | append: ':' | append: presentation_record.id %}
+{% capture presentation_context %}{% include connected-content.html ref=presentation_ref compact=true %}{% endcapture %}
+{% assign presentation_context = presentation_context | strip %}
+{% assign primary_labels = 'Slides (PDF)|Slides (PPTX)|Poster|Poster PDF|Code|Lightning talk|Watch panel' | split: '|' %}
+{% capture primary_resources %}
+  {% for resource in presentation_record.links %}{% if primary_labels contains resource.label %}
+  <li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
+  {% endif %}{% endfor %}
+{% endcapture %}
+{% assign primary_resources = primary_resources | strip %}
+{% capture secondary_resources %}
+  {% for resource in presentation_record.links %}{% unless primary_labels contains resource.label %}
+  <li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
+  {% endunless %}{% endfor %}
+{% endcapture %}
+{% assign secondary_resources = secondary_resources | strip %}
+<li class="presentation-entry{% if presentation_record.status %} presentation-entry--planned{% endif %}" id="{{ presentation_record.id | escape }}" tabindex="-1">
+  <div class="presentation-entry__body">
+    <h3>{{ presentation_record.title | escape }}</h3>
+    <div class="presentation-entry__meta">
+    <span class="presentation-entry__date">{{ presentation_record.date_label | escape }}</span>
+    {% if presentation_record.location %}<span aria-hidden="true"> · </span><span>{{ presentation_record.location | escape }}</span>{% endif %}
+    {% if presentation_record.format or presentation_record.presentation_group == 'panels' or presentation_record.status %}
+    <span aria-hidden="true"> · </span><span class="presentation-entry__format">{% if presentation_record.status %}{{ presentation_record.status | escape }}{% elsif presentation_record.format %}{{ presentation_record.format | escape }}{% else %}{{ presentation_record.role | escape }}{% endif %}</span>
+    {% endif %}
+    <span aria-hidden="true"> · </span><span>{{ presentation_record.organization | escape }}</span>
+    {% if presentation_record.distinction %}<span aria-hidden="true"> · </span><span class="presentation-entry__award">{{ presentation_record.distinction | escape }}</span>{% endif %}
+    </div>
+    {% if primary_resources != '' %}<ul class="presentation-entry__links" aria-label="Materials for {{ presentation_record.title | escape }}">{{ primary_resources }}</ul>{% endif %}
+    {% if presentation_record.summary or presentation_record.details or presentation_record.image or secondary_resources != '' or presentation_context != '' %}
+    <details class="presentation-entry__details" name="presentation-details">
+      <summary>Details<span class="presentation-entry__sr-only"> &amp; context: {{ presentation_record.title | escape }}</span></summary>
+      <div>
+        {% if presentation_record.summary %}<p class="presentation-entry__summary">{{ presentation_record.summary | escape }}</p>{% endif %}
+        {% if presentation_record.details %}<ul class="presentation-entry__notes">{% for detail in presentation_record.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if presentation_record.image %}
+        <figure class="presentation-entry__figure">
+          {% assign image_crop = presentation_record.image.crop %}
+          <a {% if image_crop %}class="presentation-entry__photo--cropped" style="--crop-ratio: {{ image_crop.width }} / {{ image_crop.height }}; --crop-width: {{ presentation_record.image.width | times: 100.0 | divided_by: image_crop.width }}%; --crop-x: -{{ image_crop.x | times: 100.0 | divided_by: image_crop.width }}%; --crop-y: -{{ image_crop.y | times: 100.0 | divided_by: image_crop.height }}%;" {% endif %}href="{{ presentation_record.image.src | relative_url }}" aria-label="View full image: {{ presentation_record.image.alt | escape }}"><img src="{{ presentation_record.image.src | relative_url }}" alt="{{ presentation_record.image.alt | escape }}" width="{{ presentation_record.image.width }}" height="{{ presentation_record.image.height }}" loading="lazy" decoding="async"></a>
+          <figcaption>{{ presentation_record.image.caption | escape }}</figcaption>
+        </figure>
+        {% endif %}
+        {% if secondary_resources != '' %}<ul class="presentation-entry__links" aria-label="Additional resources for {{ presentation_record.title | escape }}">{{ secondary_resources }}</ul>{% endif %}
+        {{ presentation_context }}
+      </div>
+    </details>
+    {% endif %}
+  </div>
+</li>

@@ -30,7 +30,7 @@
 {% assign hero_pronouns_url = profile.pronouns_url | default: hero_pronouns_url %}
 {% assign hero_email = site.data.links.email | default: hero_email %}
 {% assign current_education = site.data.education | where: "current", true | first %}
-{% assign hero_degree = current_education.degree | replace_first: "PhD in", "PhD student in" %}
+{% assign hero_degree = current_education.degree | replace_first: "PhD in", "PhD candidate in" %}
 {% assign hero_supervisor = current_education.summary | split: "Supervisor: " | last | split: ". Research" | first %}
 {% assign hero_supervisor_url = current_education.supervisor_url %}
 {% assign clinical_position = site.data.experience | where: "id", profile.home_clinical_position_id | first %}

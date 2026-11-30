@@ -1,0 +1,115 @@
+/* Neuro-AI detail page aligned with DESIGN_GUIDE.md tokens, spacing scale and Community patterns. */
+.neuroai-community {
+  h1 { margin-bottom: 12px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
+  h2 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
+  h3 { margin: 0 0 4px; font-size: 1.0625rem; line-height: 1.4; }
+  p { line-height: 1.65; text-wrap: pretty; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  section[id], li[id] { scroll-margin-top: 24px; }
+  li[id]:target, section[id]:target { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+  .neuroai-community__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .neuroai-community__back:hover, .neuroai-community__back:focus-visible { text-decoration: underline; }
+  .neuroai-community__stamp { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--color-muted); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .neuroai-community__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-secondary); flex-shrink: 0; }
+  .neuroai-community__tag { margin: 0 0 8px; color: var(--color-primary); font-size: .8125rem; font-weight: 600; }
+
+  .neuroai-community__opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; align-items: center; }
+  .neuroai-community__intro { min-width: 0; }
+  .neuroai-community__intro > p:last-of-type { margin-bottom: 0; }
+
+  .neuroai-community__photo { min-width: 0; margin: 0; }
+  .neuroai-community__photo a { display: block; border-radius: var(--radius-md); overflow: hidden; }
+  .neuroai-community__photo img { display: block; width: 100%; height: auto; }
+  .neuroai-community__photo figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; line-height: 1.5; }
+  .neuroai-community__photo-stamp { color: var(--color-secondary); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .neuroai-community__photo-caption { color: var(--color-muted); font-size: .8125rem; }
+
+  .neuroai-community__jump { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 8px 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+  .neuroai-community__jump a, .neuroai-community__resources a, .neuroai-community__panels section > a, .neuroai-community__panel-copy > a, .neuroai-community__teaching a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .neuroai-community__jump a { color: var(--color-text); border-bottom: 2px solid transparent; }
+  .neuroai-community__jump a:hover, .neuroai-community__jump a:focus-visible { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+  .neuroai-community__resources a:hover, .neuroai-community__resources a:focus-visible,
+  .neuroai-community__panels section > a:hover, .neuroai-community__panels section > a:focus-visible,
+  .neuroai-community__panel-copy > a:hover, .neuroai-community__panel-copy > a:focus-visible,
+  .neuroai-community__teaching a:hover, .neuroai-community__teaching a:focus-visible { text-decoration: underline; }
+
+  /* Navy committee role spread matching Chapter 2 on /community/ */
+  .neuroai-community__role { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; padding: 24px; border-left: 3px solid var(--color-secondary); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-secondary-surface), var(--color-surface) 75%); }
+  .neuroai-community__role p:last-child { margin-bottom: 0; }
+  .neuroai-community__role-context { align-self: center; }
+  .neuroai-community__meta { margin: 0 0 12px; color: var(--color-muted); font-size: .8125rem; line-height: 1.55; }
+
+  .neuroai-community__section { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
+  .neuroai-community__opening + .neuroai-community__section { margin-top: 24px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
+  .neuroai-community__section-head { margin-bottom: 20px; }
+  .neuroai-community__section-head h2 { display: inline-flex; align-items: center; gap: 10px; }
+  .neuroai-community__section-head h2::before { content: ''; width: 4px; height: 1em; border-radius: 2px; background: var(--color-secondary); flex-shrink: 0; }
+  .neuroai-community__section-head p { margin: 0; color: var(--color-muted); }
+
+  .neuroai-community__events { margin: 0; padding: 0; list-style: none; }
+  .neuroai-community__events--spaced { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
+  .neuroai-community__event { padding: 16px 0; border-top: 1px solid var(--color-rule); }
+  .neuroai-community__event:first-child { border-top: 0; padding-top: 0; }
+  .neuroai-community__event:last-child { padding-bottom: 0; }
+  .neuroai-community__event-body > p:not(.neuroai-community__meta) { margin-bottom: 8px; }
+  .neuroai-community__highlight { color: var(--color-muted); font-size: .875rem; line-height: 1.6; }
+
+  /* Single-photo events sit side-by-side */
+  .neuroai-community__event--single-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px; align-items: center; }
+
+  /* Multi-photo galleries */
+  .neuroai-community__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+  .neuroai-community__gallery--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .neuroai-community__gallery--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  .neuroai-community__resources { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .neuroai-community__resources li { margin: 0; }
+
+  /* Keep the three MAIN editions together, with CuttingEEG as a separate event. */
+  .neuroai-community__events--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .neuroai-community__event--card { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-secondary); border-radius: var(--radius-md); background: var(--color-surface); }
+  .neuroai-community__event--card:first-child { border-top: 3px solid var(--color-secondary); padding-top: 16px; }
+  .neuroai-community__event--card:last-child { padding-bottom: 16px; }
+  .neuroai-community__event--card .neuroai-community__event-body { display: flex; flex-direction: column; height: 100%; }
+  .neuroai-community__card-art { display: flex; align-items: center; justify-content: center; height: 128px; margin-bottom: 12px; padding: 8px; border-radius: var(--radius-sm); background: var(--color-bg); }
+  .neuroai-community__card-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 112px; border-radius: 4px; }
+  .neuroai-community__event--card .neuroai-community__resources { margin-top: auto; }
+
+  /* CuttingEEG horizontal spread */
+  .neuroai-community__garden { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px; align-items: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
+  .neuroai-community__teaching { margin: 24px 0 0; padding: 16px 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
+
+  /* Keep the careers photograph within its corresponding panel. */
+  .neuroai-community__dialogue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: center; }
+  .neuroai-community__panels > * + * { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-rule); }
+  .neuroai-community__panels p { margin-bottom: 8px; }
+
+  .neuroai-community__footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
+  .neuroai-community__footer > p { color: var(--color-muted); font-size: .8125rem; }
+}
+
+@media (max-width: 1024px) {
+  .neuroai-community {
+    h2 { font-size: 1.5rem; }
+    .neuroai-community__gallery--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+
+@media (max-width: 900px) {
+  .neuroai-community {
+    .neuroai-community__opening, .neuroai-community__role, .neuroai-community__event--single-photo, .neuroai-community__garden, .neuroai-community__dialogue { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .neuroai-community__gallery--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+
+@media (max-width: 600px) {
+  .neuroai-community {
+    .neuroai-community__events--grid { grid-template-columns: minmax(0, 1fr); }
+    .neuroai-community__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .neuroai-community__gallery--3 > :first-child { grid-column: 1 / -1; }
+    .neuroai-community__role { margin-top: 24px; }
+    .neuroai-community__role, .neuroai-community__teaching { padding: 16px; }
+    .neuroai-community__section { margin-top: 24px; padding-top: 16px; }
+  }
+}

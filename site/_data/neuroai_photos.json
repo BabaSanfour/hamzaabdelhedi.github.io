@@ -1,0 +1,100 @@
+{
+  "uss-2023-organizing": [
+    {
+      "src": "/images/uss-2023/poster-session.jpg",
+      "width": 1000,
+      "height": 679,
+      "alt": "Attendees discussing research posters in a bright hall at USS 2023.",
+      "caption": "Poster session",
+      "selection_number": "01",
+      "source": "https://unique-students.github.io/2023/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2023/poster-1.jpg"
+    },
+    {
+      "src": "/images/uss-2023/poster-discussions.jpg",
+      "width": 1000,
+      "height": 667,
+      "alt": "Students gathered around research posters at USS 2023.",
+      "caption": "Poster discussions",
+      "selection_number": "02",
+      "source": "https://unique-students.github.io/2023/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2023/poster-2.jpg"
+    },
+    {
+      "src": "/images/uss-2023/coffee-break.jpg",
+      "width": 1000,
+      "height": 667,
+      "alt": "Attendees talking over refreshments during a USS 2023 coffee break.",
+      "caption": "Coffee break",
+      "selection_number": "03",
+      "source": "https://unique-students.github.io/2023/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2023/break.jpg"
+    },
+    {
+      "src": "/images/uss-2023/anti-conference-discussion.jpg",
+      "width": 1000,
+      "height": 667,
+      "alt": "Two seated panelists, one speaking into a microphone, during the USS 2023 anti-conference discussion.",
+      "caption": "Anti-conference discussion",
+      "selection_number": "04",
+      "source": "https://unique-students.github.io/2023/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2023/panel.jpg"
+    }
+  ],
+  "uss-2024-organizing": [
+    {
+      "src": "/images/uss-2024/research-talk.jpg",
+      "width": 1000,
+      "height": 750,
+      "alt": "Audience watching a research presentation at USS 2024.",
+      "caption": "Research talk",
+      "selection_number": "05",
+      "source": "https://unique-students.github.io/2024/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2024/1.jpg"
+    },
+    {
+      "src": "/images/uss-2024/neurotechnology-demonstration.jpg",
+      "width": 1000,
+      "height": 750,
+      "alt": "A neurotechnology demonstration with a seated participant wearing a headset and a presenter explaining the projected signals.",
+      "caption": "Neurotechnology demonstration",
+      "selection_number": "07",
+      "source": "https://unique-students.github.io/2024/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2024/3.jpg"
+    },
+    {
+      "src": "/images/uss-2024/poster-session.jpg",
+      "width": 1000,
+      "height": 750,
+      "alt": "Attendees discussing a research poster at USS 2024.",
+      "caption": "Poster session",
+      "selection_number": "08",
+      "source": "https://unique-students.github.io/2024/gallery.html",
+      "full_url": "https://unique-students.github.io/assets/img/USS2024/4.png"
+    }
+  ],
+  "unique-retreat-2023-organizing": [
+    {
+      "src": "/images/unique-retreat-2023/invited-talk.jpg",
+      "width": 800,
+      "height": 505,
+      "alt": "Hamza presenting his research at the UNIQUE scientific retreat in October 2023.",
+      "place": "Mont-Tremblant · Oct 2023",
+      "caption": "Presenting my research at the retreat",
+      "selection_number": "10",
+      "source": "https://www.linkedin.com/posts/hamza-abdelhedi_scientificresearch-neuralnetworks-facerecognition-activity-7125119224963829761-nh5L"
+    }
+  ],
+  "unique-fellows-2023": [
+    {
+      "src": "/images/unique-fellows-2023/research-talk.jpg",
+      "width": 800,
+      "height": 600,
+      "alt": "Hamza presenting his research at the UNIQUE Fellows gathering at Mila in November 2023.",
+      "place": "Montréal · Nov 2023",
+      "caption": "Presenting my research at Mila",
+      "selection_number": "11",
+      "source": "https://www.linkedin.com/posts/hamza-abdelhedi_thrilled-to-once-again-share-the-latest-findings-activity-7141441804096196609-xBAb"
+    }
+  ]
+}

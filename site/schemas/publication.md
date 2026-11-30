@@ -4,6 +4,8 @@
 id:
 slug:
 title:
+# Optional language of the title only, when different from the English page (e.g. fr).
+title_lang:
 authors:
 year:
 venue:
@@ -14,15 +16,21 @@ date_precision: year
 type:
 status:
 featured:
-keywords:
+# Stable IDs from site/_data/topics.yml (e.g. [meg, convolutional-neural-networks]).
+# Parents are included automatically in filtering; use the most specific supported topics.
+keywords: []
 abstract:
 summary:
 doi:
+# Optional primary reading destination; use the latest version, not a general index.
+# Otherwise: published DOI, then paper/arXiv/preprint/DOI/PDF, in that order.
+read_url:
 paper_url:
-# Use this to keep an earlier preprint linked when the canonical record is updated to its final publication.
+# Retain earlier versions as source metadata; only the primary reading link is displayed.
 preprint_url:
 pdf_link:
 code_url:
+tutorial_url:
 data_url:
 project_url:
 arxiv_url:
@@ -32,8 +40,8 @@ bibtex:
 thumbnail:
 banner:
 image_alt:
-# Optional verified scientific figure, shown on the detail page and, when enabled,
-# as a full-frame preview on Home and in the compact publication index.
+# Optional verified scientific figure, shown as a full-frame thumbnail on Home
+# and the publication index, opening an enlarged preview with caption and credits.
 # Index search and filters use only the publication's text metadata.
 # See README Visual styles for required provenance and responsive media fields.
 figure:

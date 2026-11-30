@@ -13,82 +13,78 @@ layout: default
             <h1 class="column-title page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='publication' %}</span><span>{{ page.title }}</span></h1>
             <p class="column-description">Peer-reviewed work, preprints, and academic contributions.</p>
           </div>
-          <div class="publications-controls__search" data-publication-controls hidden>
-            <label for="pub-search">Search publications</label>
-            <input type="search" id="pub-search" placeholder="Title, author, venue, keyword" autocomplete="off">
-          </div>
         </header>
 
         {% if site.publications.size > 0 %}
-        {% assign all_keywords = "" | split: "," %}
-        {% assign keyword_keys = "" | split: "," %}
         {% assign all_years = "" %}
         {% assign all_types = "" %}
         {% for pub in site.publications %}
         {% assign all_years = all_years | append: pub.year | append: "," %}
         {% assign all_types = all_types | append: pub.type | append: "," %}
-        {% for keyword in pub.keywords %}
-        {% assign keyword_key = keyword | downcase %}
-        {% unless keyword_keys contains keyword_key %}
-        {% assign keyword_keys = keyword_keys | push: keyword_key %}
-        {% assign all_keywords = all_keywords | push: keyword %}
-        {% endunless %}
         {% endfor %}
-        {% endfor %}
-        {% assign unique_keywords = all_keywords | sort_natural %}
         {% assign unique_years = all_years | split: "," | uniq | sort | reverse %}
         {% assign unique_types = all_types | split: "," | uniq | sort %}
 
         <section class="publications-controls" aria-label="Publication filters" data-publication-controls hidden>
-          <p class="publications-controls__hint">Choose multiple options in each filter.</p>
-          <div class="publications-controls__fields">
-            <details class="publication-filter" data-filter-group="type">
-              <summary>Types <span data-filter-summary>All</span></summary>
+          <div class="publications-controls__primary">
+            <div class="publications-controls__search">
+              <label class="screen-reader-text" for="pub-search">Search publications</label>
+              <input type="search" id="pub-search" placeholder="Search publications" name="q" autocomplete="off">
+            </div>
+
+            <details class="publication-filter" name="publication-filters" data-filter-group="type">
+              <summary>Type <span data-filter-summary>All</span></summary>
               <div class="publication-filter__panel">
                 <fieldset>
                   <legend class="screen-reader-text">Types</legend>
                   {% for type in unique_types %}{% if type != "" %}
-                  <label class="publication-filter__option"><input type="checkbox" value="{{ type | downcase | escape }}"> <span>{% case type %}{% when 'journal' %}Journal articles{% when 'conference-proceedings' %}Conference proceedings{% when 'conference-paper' %}Conference papers{% when 'conference-abstract' %}Conference abstracts{% when 'preprint' %}Preprints{% when 'thesis' %}Theses{% else %}{{ type | escape }}{% endcase %}</span></label>
+                  <label class="publication-filter__option"><input type="checkbox" name="type" value="{{ type | downcase | escape }}"> <span>{% case type %}{% when 'journal' %}Journal articles{% when 'conference-proceedings' %}Conference proceedings{% when 'conference-paper' %}Conference papers{% when 'conference-abstract' %}Conference abstracts{% when 'preprint' %}Preprints{% when 'thesis' %}Theses{% else %}{{ type | escape }}{% endcase %}</span></label>
                   {% endif %}{% endfor %}
                 </fieldset>
                 <button type="button" class="publication-filter__clear" data-clear-filter>Clear types</button>
               </div>
             </details>
-            <details class="publication-filter" data-filter-group="year">
-              <summary>Years <span data-filter-summary>All</span></summary>
+            <details class="publication-filter" name="publication-filters" data-filter-group="year">
+              <summary>Year <span data-filter-summary>All</span></summary>
               <div class="publication-filter__panel">
                 <fieldset>
                   <legend class="screen-reader-text">Years</legend>
                   {% for year in unique_years %}{% if year != "" %}
-                  <label class="publication-filter__option"><input type="checkbox" value="{{ year | downcase | escape }}"> <span>{{ year | escape }}</span></label>
+                  <label class="publication-filter__option"><input type="checkbox" name="year" value="{{ year | downcase | escape }}"> <span>{{ year | escape }}</span></label>
                   {% endif %}{% endfor %}
                 </fieldset>
                 <button type="button" class="publication-filter__clear" data-clear-filter>Clear years</button>
               </div>
             </details>
-            <details class="publication-filter" data-filter-group="keyword">
+            <details class="publication-filter" name="publication-filters" data-filter-group="keyword">
               <summary>Keywords <span data-filter-summary>All</span></summary>
               <div class="publication-filter__panel">
                 <label class="publication-filter__match" for="pub-keyword-match">Match keywords
-                  <select id="pub-keyword-match"><option value="any">Any selected keyword</option><option value="all">All selected keywords</option></select>
+                  <select id="pub-keyword-match" name="match"><option value="any">Any</option><option value="all">All</option></select>
                 </label>
+                <p class="publication-filter__hint">Broader topics include their subtopics.</p>
                 <fieldset>
                   <legend class="screen-reader-text">Keywords</legend>
-                  {% for keyword in unique_keywords %}{% if keyword != "" %}
-                  <label class="publication-filter__option"><input type="checkbox" value="{{ keyword | downcase | escape }}"> <span>{{ keyword | escape }}</span></label>
-                  {% endif %}{% endfor %}
+                  {% assign topic_group = '' %}
+                  {% for topic in site.data.publication_topic_options %}
+                  {% if topic.group != topic_group %}<p class="publication-filter__category">{{ topic.group | escape }}</p>{% assign topic_group = topic.group %}{% endif %}
+                  <label class="publication-filter__option publication-filter__option--topic" style="--topic-depth: {{ topic.depth }}"><input type="checkbox" name="keyword" value="{{ topic.id | escape }}"> <span>{{ topic.label | escape }}{% if topic.parent %}<span class="screen-reader-text">; within {{ topic.parent | topic_label | escape }}</span>{% endif %}</span></label>
+                  {% endfor %}
                 </fieldset>
                 <button type="button" class="publication-filter__clear" data-clear-filter>Clear keywords</button>
               </div>
             </details>
+            <button type="button" class="publications-button publications-reset js-publications-reset" aria-label="Reset all publication filters">Reset</button>
           </div>
           <div class="publications-controls__actions">
-            <button type="button" class="publications-button publications-reset js-publications-reset">Reset filters</button>
-            <p class="publications-results" id="publications-results" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div class="publications-controls__status">
+              <p class="publications-results" id="publications-results" role="status" aria-live="polite" aria-atomic="true"></p>
+              <span class="publications-order">Newest first</span>
+            </div>
           </div>
         </section>
 
-        <p class="publications-order">Newest first; year-only dates last within each year.</p>
+        <script type="application/json" id="publication-topic-aliases">{{ site.data.topic_aliases | jsonify | replace: '</', '<\/' }}</script>
         <div class="publications-list">
           {% assign grouped = site.publications | group_by: "year" | sort: "name" | reverse %}
           {% for year_group in grouped %}
@@ -100,9 +96,9 @@ layout: default
               {% assign year_only_items = year_group.items | where_exp: "pub", "pub.date_precision == 'year'" | sort: "title" %}
               {% assign sorted_items = dated_items | concat: year_only_items %}
               {% for pub in sorted_items %}
-              {% assign publication_keywords = pub.keywords | join: "," %}
+              {% assign publication_keywords = pub.taxonomy.keywords.search %}
               {% assign publication_search = pub.title | append: " " | append: pub.authors | append: " " | append: pub.venue | append: " " | append: pub.type | append: " " | append: pub.status | append: " " | append: publication_keywords %}
-              <div class="publication-wrapper" data-type="{{ pub.type | downcase | escape }}" data-year="{{ pub.year | escape }}" data-keywords="{{ publication_keywords | downcase | escape }}" data-search="{{ publication_search | downcase | escape }}">
+              <div class="publication-wrapper" data-type="{{ pub.type | downcase | escape }}" data-year="{{ pub.year | escape }}" data-keywords="{{ pub.taxonomy.keywords.filter_ids | join: "," | escape }}" data-search="{{ publication_search | downcase | escape }}">
                 {% bookshop publication-card project=pub layout="list" show_figure=true %}
               </div>
               {% endfor %}

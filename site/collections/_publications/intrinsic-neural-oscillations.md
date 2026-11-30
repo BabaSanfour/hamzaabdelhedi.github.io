@@ -7,7 +7,7 @@ date: 2026-09-18
 year: 2026
 type: "journal"
 doi: "10.1016/j.isci.2026.117377"
-keywords: ["MEG", "Encoding strategies", "Resting-state", "Verbal memory"]
+keywords: ["meg","encoding-strategies","resting-state","verbal-memory"]
 id: "intrinsic-neural-oscillations"
 status: "published"
 featured: false

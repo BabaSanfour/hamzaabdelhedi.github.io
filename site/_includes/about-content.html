@@ -1,146 +1,322 @@
 {% assign profile = site.data.profile %}
 {% assign profile_image = profile.portrait | default: "/images/main/01.jpg" %}
-{% assign current_education = site.data.education | where: "current", true | first %}
-{% assign current_degree = current_education.degree | replace_first: "PhD in", "PhD student in" %}
-{% assign current_university = site.affiliations | where: "organization_id", current_education.institution_id | first %}
-{% assign engineering_education = site.data.education | where: "id", "engineering-diploma-telecommunication" | first %}
-{% assign engineering_school = site.affiliations | where: "organization_id", engineering_education.institution_id | first %}
-{% assign msc_education = site.data.education | where: "id", "msc-artificial-intelligence" | first %}
-{% assign clinical_position = site.data.experience | where: "id", profile.home_clinical_position_id | first %}
-{% assign clinical_organization = site.affiliations | where: "organization_id", clinical_position.institution_id | first %}
-{% assign clinical_organization_label = profile.hero_affiliation_labels[clinical_position.institution_id] | default: clinical_organization.name %}
-{% assign research_affiliation_ids = profile.affiliation_ids | slice: 1, 2 %}
-{% capture research_affiliations -%}
-  {%- assign affiliation_separator = "" -%}
-  {%- for affiliation_id in research_affiliation_ids -%}
-    {%- assign affiliation = site.affiliations | where: "organization_id", affiliation_id | first -%}
-    {%- assign affiliation_label = profile.hero_affiliation_labels[affiliation_id] | default: affiliation.name -%}
-    {%- if affiliation_label -%}{{ affiliation_separator }}{{ affiliation_label }}{%- assign affiliation_separator = " and " -%}{%- endif -%}
-  {%- endfor -%}
-{%- endcapture %}
-{% assign timeline_records = site.data.experience | concat: site.data.education | sort: "start_year" | reverse %}
 {% assign media_interview = site.data.spotlight | where: "type", "media" | first %}
 {% assign origin_city = profile.origin | split: "," | first %}
 {% assign location_city = profile.location | split: "," | first %}
+{% assign cv_built = site.data.cv_manifest.built_at %}
+{% assign all_education = site.data.education %}
+{% assign all_experience = site.data.experience %}
+
+{% assign phd_edu = all_education | where: "id", "phd-biomedical-engineering" | first %}
+{% assign phd_ra = all_experience | where: "id", "phd-graduate-research-assistant" | first %}
+{% assign sj_role = all_experience | where: "id", "saint-justine-research-collaborator" | first %}
+{% assign abint_role = all_experience | where: "id", "abundant-intelligences-research-contributor" | first %}
+{% assign msc_edu = all_education | where: "id", "msc-artificial-intelligence" | first %}
+{% assign eng_edu = all_education | where: "id", "engineering-diploma-telecommunication" | first %}
+{% assign prepa_edu = all_education | where: "id", "preparatory-studies-math-physics" | first %}
+{% assign pilote_edu = all_education | where: "id", "baccalaureate-mathematics" | first %}
+{% assign additional_roles = all_experience | where: "featured", false %}
+{% assign ieee_branch = site.data.community | where: "id", "ieee-supcom" | first %}
+{% assign insat_interview = ieee_branch.links | where: "label", "Interview with INSAT Press" | first %}
 
 <div class="container profile-page about-page">
-  <header class="profile-page__intro">
-    <img class="profile-page__portrait" src="{{ profile_image | relative_url }}" alt="{{ profile.portrait_alt | default: profile.name | escape }}" width="1280" height="1285" decoding="async">
-    <div class="profile-page__intro-copy">
-      <p class="profile-page__eyebrow">{{ origin_city }} <span aria-hidden="true">→</span> {{ location_city }}</p>
-      <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span><span>About {{ profile.name }}</span></h1>
-      <p class="profile-page__lead">I am a {{ current_degree }} at {{ current_university.name }}, working with {{ research_affiliations | strip }}. My path here began in {{ origin_city }}, Tunisia, and continues in {{ location_city }}.</p>
-      <p>I began with mathematics and physics, then completed an {{ engineering_education.degree }} at {{ engineering_school.name }}. During my engineering research internship, I explored how human brains and artificial neural networks represent faces. That bridge between engineering and neuroscience brought me to an {{ msc_education.degree }} and, eventually, the questions I study now.</p>
-    </div>
-  </header>
+  <div class="about-layout">
+    <div class="about-main">
+      <header class="about-spread__story">
+        <p class="about-spread__eyebrow"><span class="about-spread__dot" aria-hidden="true"></span><span>{{ origin_city }}, Tunisia → Tunis → {{ location_city }}</span></p>
+        <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span><span>About {{ profile.name }}</span></h1>
 
-  <nav class="about-page__navigation" aria-label="On this page">
-    <a href="#about-neuroai">Why Neuro-AI? <span aria-hidden="true">↓</span></a>
-    <a href="#about-values">Values <span aria-hidden="true">↓</span></a>
-    <a href="#about-community">Community <span aria-hidden="true">↓</span></a>
-    <a href="#about-recognition">Awards &amp; training <span aria-hidden="true">↓</span></a>
-    <a href="#about-failures">Rejections &amp; failures <span aria-hidden="true">↓</span></a>
-    <a href="#about-land">Land acknowledgment <span aria-hidden="true">↓</span></a>
-    <a href="#about-trajectory">Full journey <span aria-hidden="true">↓</span></a>
-  </nav>
-
-  <div class="profile-page__content">
-    <section class="about-page__section about-page__section--neuroai" aria-labelledby="about-neuroai">
-      <h2 class="section-title--marked" id="about-neuroai" tabindex="-1"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span><span>Why Neuro-AI?</span></h2>
-      <div class="about-page__section-body">
-      <p>What drew me in was the chance to use computational tools to ask questions about the brain, and to let what we learn about brains challenge how we think about artificial systems. In my earlier <a href="{{ '/project/face-familiarity.html' | relative_url }}">face-familiarity research</a>, I studied how neural representations change over time as we recognize familiar and unfamiliar faces.</p>
-      <p>My research connects <a href="{{ '/research/#neural-dynamics' | relative_url }}">neural dynamics and cognition</a>, <a href="{{ '/research/#brains-and-ai' | relative_url }}">representations in brains and AI</a>, and <a href="{{ '/research/#meeg-methods' | relative_url }}">computational methods for M/EEG</a>. Magnetoencephalography and electroencephalography let me study how brain activity unfolds over time, while computational models help me investigate how it supports behavior and what it represents.</p>
-      <p>Within these directions, my PhD asks how changing sensory evidence becomes a decision and an action. In collaborative work at {{ clinical_organization_label }}, I study pediatric clinical EEG questions about ADHD and epilepsy, comparing signal features with learned representations.</p>
-      <p>I build and contribute to <a href="{{ '/software/' | relative_url }}">open-source neuroscience software</a> because a method becomes more useful when others can inspect it, adapt it, and build on it. Sharing tools and sharing knowledge are both part of how I want to do research.</p>
-      </div>
-    </section>
-
-    <section class="about-page__section about-page__section--values" aria-labelledby="about-values">
-      <h2 id="about-values" tabindex="-1">Values and responsibility</h2>
-      <div class="about-page__section-body">
-      <p>I am deeply committed to contributing to society by focusing on <strong>ethics</strong>, <strong>equity</strong>, <strong>diversity</strong>, and <strong>inclusion</strong> in science. I raise awareness about the <strong>socio-environmental risks</strong> and potential dangers of the scientific tools we develop.</p>
-      <p>A fan of <strong>open &amp; accessible science</strong>, I want to build shareable tools that lower research barriers and help foster fairness and equity within the scientific community.</p>
-      <p>I try to stand with people who are marginalized, minoritized, underrepresented, or excluded in science and society, and to help make scientific spaces and resources more accessible.</p>
-      <blockquote class="profile-page__quote"><p>Making the world a better place is our collective responsibility to each other and to the planet.</p></blockquote>
-      </div>
-    </section>
-
-    <section class="about-page__section about-page__section--community" aria-labelledby="about-community">
-      <h2 class="section-title--marked" id="about-community" tabindex="-1"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='community' %}</span><span>Teaching, mentoring, and community</span></h2>
-      <div class="about-page__section-body">
-      <p>I firmly believe that science belongs to everyone. I enjoy sharing knowledge through teaching and mentoring, from cognitive-neuroscience courses at {{ current_university.name }} and Indigenous Pathfinders in AI to graduate and undergraduate research projects. At the <a href="{{ '/updates/main2024.html' | relative_url }}">MAIN 2024 educational sessions</a>, I led a hands-on tutorial on representational similarity analysis with MEG data; the <a href="https://github.com/BabaSanfour/main-edu-courses-rsa">tutorial materials</a> are available to reuse.</p>
-      <p>As a founding member of TuNA, Tunisians in Neuroscience and AI, I help connect people across the fields that shaped my own path. With Abundant Intelligences, I have contributed to research and taught hands-on AI sessions in the Future Imaginaries workshop series. I have also helped organize discussions about the societal impacts and responsible use of AI.</p>
-      <p>Explore my <a href="{{ '/community/' | relative_url }}">community and service roles</a>, from student leadership in Tunisia to scientific gatherings in Montréal, and my <a href="{{ '/teaching/' | relative_url }}">teaching and research mentoring</a>.</p>
-      {% if media_interview %}
-      <aside class="about-page__interview" aria-label="Interview with Abundant Intelligences">
-        {% if media_interview.image %}<img src="{{ media_interview.image | relative_url }}" alt="Abundant Intelligences graphic" width="96" height="96" loading="lazy" decoding="async">{% endif %}
-        <div>
-          <p class="about-page__interview-label">{{ media_interview.label }} · {{ media_interview.meta }}</p>
-          <h3><a href="{{ media_interview.url }}">{{ media_interview.title }}</a></h3>
-          <p>A conversation about my route into neuroscience, open-source tools, and working with people across disciplines.</p>
+        <div class="about-spread__prose about-spread__prose--lead">
+          <p class="about-spread__lead">I came to computational neuroscience through mathematics, physics, and telecommunications engineering in Tunisia, before moving to Montréal for graduate studies.</p>
         </div>
-      </aside>
-      {% endif %}
-      </div>
-    </section>
+        <section class="about-card about-profile-mobile" aria-label="Profile and contact">
+          {% include about-profile.html %}
+        </section>
+        <div class="about-spread__prose">
+          <p>In Sfax, I spent four years at Farhat Hached Pioneer High School (Lycée Pilote) and two years in mathematics and physics preparatory classes at IPEIS, before studying telecommunications engineering at SUP’COM in Ariana, where I focused on signal processing, imaging, and machine learning.</p>
+          <p>In 2021, I completed my engineering graduation project remotely with Prof. Karim Jerbi’s lab at Université de Montréal during the COVID-19 pandemic, comparing how human MEG activity and artificial neural networks represent faces over time. I then moved to Montréal for an MSc in AI at CoCoLab, SNAILab, and Mila, and continued into a PhD in Biomedical Engineering.</p>
+          <p>In my PhD, I study how changing sensory evidence leads to decisions in human MEG and EEG using neural dynamics and computational models. In collaborative work at CHU Sainte-Justine, I also analyze pediatric EEG in ADHD and epilepsy, comparing interpretable electrophysiological features with EEG foundation-model representations.</p>
+        </div>
 
-    <section class="about-page__section" aria-labelledby="about-recognition">
-      <h2 class="section-title--marked" id="about-recognition" tabindex="-1"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span><span>Selected awards &amp; training</span></h2>
-      <div class="about-page__section-body">
-        <ul class="about-page__recognition">
-          {% assign recognition_highlights = site.data.recognition | where: 'featured', true %}
-          {% for record in recognition_highlights %}
-          <li>
-            <p class="profile-page__date">{{ record.date_label | escape }}</p>
-            <h3><a href="{{ '/awards/#' | append: record.id | relative_url }}">{{ record.title | escape }}</a></h3>
-            <p>{{ record.summary | escape }}</p>
-          </li>
-          {% endfor %}
+        <ul class="about-spread__links" aria-label="Explore other sections">
+          <li><a href="{{ '/research/' | relative_url }}">Research <span aria-hidden="true">→</span></a></li>
+          <li><a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a></li>
+          <li><a href="{{ '/awards/' | relative_url }}">Awards <span aria-hidden="true">→</span></a></li>
         </ul>
-        <p><a href="{{ '/awards/' | relative_url }}">Explore all awards and scholarships</a>.</p>
-      </div>
-    </section>
+      </header>
 
-    <section class="about-page__section about-page__section--failures" aria-labelledby="about-failures">
-      <h2 id="about-failures" tabindex="-1">Rejections and Failures</h2>
-      <div class="about-page__section-body">
-      <p>Failures and rejections are often seen as a negative aspect of life. However, I see them as an essential part of the learning process—they are the stepping stones that forge resilience.</p>
-      </div>
-    </section>
+      <section class="about-main__section about-practice" aria-labelledby="about-practice">
+        <h2 id="about-practice" tabindex="-1">Open science, teaching &amp; community</h2>
+        <div class="about-practice__list">
+          <div class="about-practice__item">
+            <h3>Open-source neuroscience &amp; reproducibility</h3>
+            <p>I build tools that other labs can inspect, adapt, and reuse. I develop <a href="{{ '/software/#mne-denoise' | relative_url }}">MNE-Denoise</a> and contribute to <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a>, sharing analysis code and notebooks publicly wherever possible.</p>
+            <p><a class="about-practice__action" href="{{ '/software/' | relative_url }}">Explore software &amp; contributions <span aria-hidden="true">→</span></a></p>
+          </div>
 
-    <section class="about-page__section about-page__section--land" aria-labelledby="about-land">
-      <h2 id="about-land" tabindex="-1">Land acknowledgment</h2>
-      <div class="about-page__section-body">
-      <details class="profile-page__disclosure" open>
-        <summary>My acknowledgment of Tiohtià:ke / Montréal</summary>
-        <div class="profile-page__disclosure-content">
-          <p>Tiohtià:ke/Montréal is on unceded Indigenous lands. I recognize the Kanien'kehá:ka Nation as the custodians of the lands and waters on which I live and work. During the years I have lived in Montréal, I have come to embrace it as my home and am learning about the rich history of the land and the peoples who have lived here for thousands of years. I extend my deep gratitude to them, celebrate the beauty and diversity of this land, and reaffirm my commitment to truth and reconciliation.</p>
+          <div class="about-practice__item">
+            <h3>Teaching &amp; mentoring</h3>
+            <p>As a teaching assistant, I teach cognitive neuroscience and EEG analysis at Université de Montréal and mentor student research projects. Alongside fellow instructors and mentors, I teach programming and machine learning through <a href="{{ '/teaching/#pathfinders' | relative_url }}">Indigenous Pathfinders in AI</a> and co-lead <a href="{{ '/teaching/#future-imaginaries' | relative_url }}">Future Imaginaries workshops</a>.</p>
+            <p><a class="about-practice__action" href="{{ '/teaching/' | relative_url }}">Teaching, mentoring &amp; materials <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="about-practice__item">
+            <h3>Community organizing &amp; service</h3>
+            <p>I helped rebuild the <a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch</a> with fellow members in Tunisia, then helped organize Québec Neuro-AI events through the <a href="{{ '/community/#unique-committee' | relative_url }}">UNIQUE Student Affairs Committee</a>. I also contribute to Indigenous-led AI research with Abundant Intelligences.</p>
+            <p>My service includes <a href="{{ '/community/#peer-review' | relative_url }}">peer review</a> for the <em>Journal of Neural Engineering</em> and COSYNE, and application reviews and prospective-student Q&amp;A sessions at Mila.</p>
+            <p><a class="about-practice__action" href="{{ '/community/' | relative_url }}">Community activities &amp; service <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="about-practice__item">
+            <h3>Societal impacts of AI</h3>
+            <p>At Mila, I previously co-organized the <a href="{{ '/community/#against-military-ai' | relative_url }}">Against Military AI Reading Group</a> and a <a href="{{ '/community/#military-ai-workshop' | relative_url }}">workshop on the harms and risks of AI in the military</a>, examining the socio-environmental and governance risks of AI systems.</p>
+          </div>
         </div>
-      </details>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="about-page__journey" aria-labelledby="about-trajectory">
-      <h2 class="section-title--marked" id="about-trajectory" tabindex="-1"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span><span>Education and research roles</span></h2>
-      <p>The records below include degrees, employment, and collaborations; some took place during the same period. For a formal account, <a href="{{ site.data.links.cv_pdf | relative_url }}">see my CV</a>.</p>
-      <ol class="profile-page__trajectory">
-        {% for record in timeline_records %}
-        {% assign organization = site.affiliations | where: "organization_id", record.institution_id | first %}
-        {% assign journey_logo = organization.image %}
-        {% if record.institution_id == 'abundant-intelligences' %}{% assign journey_logo = journey_logo | default: media_interview.image %}{% endif %}
-        <li class="profile-page__trajectory-item" data-record-id="{{ record.id | escape }}">
-          <span class="profile-page__date">{% bookshop_include date-range record=record %}</span>
-          <div class="about-page__role">
-            {% if journey_logo %}<span class="about-page__logo{% if record.institution_id == 'udem' or record.institution_id == 'mila' or record.institution_id == 'saint-justine' %} about-page__logo--dark{% endif %}"><img src="{{ journey_logo | relative_url }}" alt="" width="44" height="44" loading="lazy" decoding="async"></span>{% endif %}
-            <div class="about-page__role-copy">
-            <h3>{{ record.title | default: record.degree }}</h3>
-            {% if organization.name %}<p class="profile-page__organization">{{ organization.name }}</p>{% endif %}
-            {% if record.summary %}<p>{{ record.summary }}</p>{% endif %}
+    <aside class="about-card" aria-label="Profile, research roles, and education">
+      <div class="about-card__profile">
+        {% include about-profile.html %}
+      </div>
+      <div class="about-card__details">
+        <section class="about-card__section" aria-labelledby="about-trajectory">
+          <h2 class="about-card__label" id="about-trajectory" tabindex="-1">Research roles &amp; collaborations</h2>
+          <ol class="about-card__diplomas">
+            {% assign org = site.affiliations | where: "organization_id", phd_ra.institution_id | first %}
+            <li id="{{ phd_ra.id | escape }}" data-record-id="{{ phd_ra.id | escape }}">
+              <span class="about-card__year">2022–</span>
+              <div>
+                <p class="about-card__degree">{{ phd_ra.title | escape }}</p>
+                <p class="about-card__school">{{ phd_ra.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ phd_ra.summary | escape }}</p>
+              </div>
+            </li>
+
+            {% assign org = site.affiliations | where: "organization_id", sj_role.institution_id | first %}
+            <li id="{{ sj_role.id | escape }}" data-record-id="{{ sj_role.id | escape }}">
+              <span class="about-card__year">2025–</span>
+              <div>
+                <p class="about-card__degree">{{ sj_role.title | escape }}</p>
+                <p class="about-card__school">{{ org.name | escape }}</p>
+                <p class="about-card__note">{{ sj_role.summary | escape }}</p>
+              </div>
+            </li>
+
+            {% assign org = site.affiliations | where: "organization_id", abint_role.institution_id | first %}
+            <li id="{{ abint_role.id | escape }}" data-record-id="{{ abint_role.id | escape }}">
+              <span class="about-card__year">2024–</span>
+              <div>
+                <p class="about-card__degree">{{ abint_role.title | escape }}</p>
+                <p class="about-card__school">{{ org.name | escape }}</p>
+                <p class="about-card__note">{{ abint_role.summary | escape }}</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="about-extend__panel" id="about-roles-more" data-about-extend-panel>
+            <ol class="about-card__diplomas about-card__diplomas--continuation">
+              {% for role in additional_roles %}
+              {% assign org = site.affiliations | where: "organization_id", role.institution_id | first %}
+              {% assign end_str = role.end_year | append: "" %}
+              <li id="{{ role.id | escape }}" data-record-id="{{ role.id | escape }}">
+                <span class="about-card__year">{{ role.start_year }}{% if role.end_year and role.end_year != role.start_year %}–{{ end_str | slice: 2, 2 }}{% endif %}</span>
+                <div>
+                  <p class="about-card__degree">{{ role.title | escape }}</p>
+                  <p class="about-card__school">{{ role.institution_name | default: org.name | escape }}</p>
+                  <p class="about-card__note">{{ role.summary | escape }}</p>
+                </div>
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+          <button
+            class="about-extend__toggle"
+            type="button"
+            hidden
+            aria-expanded="false"
+            aria-controls="about-roles-more"
+            data-about-extend-toggle
+            data-more-label="More roles &amp; internships"
+            data-more-meta="· {{ additional_roles.size }}"
+            data-less-label="Show less"
+          >
+            <span class="about-extend__label">More roles &amp; internships</span>
+            <span class="about-extend__meta">· {{ additional_roles.size }}</span>
+            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+          </button>
+        </section>
+
+        <section class="about-card__section" aria-labelledby="about-education">
+          <h2 class="about-card__label" id="about-education" tabindex="-1">Education &amp; diplomas</h2>
+          <ol class="about-card__diplomas">
+            {% assign org = site.affiliations | where: "organization_id", phd_edu.institution_id | first %}
+            <li id="{{ phd_edu.id | escape }}" data-record-id="{{ phd_edu.id | escape }}">
+              <span class="about-card__year">2024–</span>
+              <div>
+                <p class="about-card__degree">{{ phd_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ org.name | escape }}</p>
+                <p class="about-card__note">{{ phd_edu.summary | escape }}</p>
+              </div>
+            </li>
+            {% assign org = site.affiliations | where: "organization_id", msc_edu.institution_id | first %}
+            <li id="{{ msc_edu.id | escape }}" data-record-id="{{ msc_edu.id | escape }}">
+              <span class="about-card__year">2022–24</span>
+              <div>
+                <p class="about-card__degree">{{ msc_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ org.name | escape }}</p>
+                <p class="about-card__note">{{ msc_edu.summary | escape }}</p>
+              </div>
+            </li>
+            {% assign org = site.affiliations | where: "organization_id", eng_edu.institution_id | first %}
+            <li id="{{ eng_edu.id | escape }}" data-record-id="{{ eng_edu.id | escape }}">
+              <span class="about-card__year">2018–21</span>
+              <div>
+                <p class="about-card__degree">{{ eng_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ org.name | escape }} (SUP’COM)</p>
+                <p class="about-card__note">University of Carthage · Ariana, Tunisia.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="about-extend__panel" id="about-education-more" data-about-extend-panel>
+            <ol class="about-card__diplomas about-card__diplomas--continuation">
+              <li id="{{ prepa_edu.id | escape }}" data-record-id="{{ prepa_edu.id | escape }}">
+                <span class="about-card__year">2016–18</span>
+                <div>
+                  <p class="about-card__degree">{{ prepa_edu.degree | escape }}</p>
+                  <p class="about-card__school">{{ prepa_edu.institution_name | escape }}</p>
+                  <p class="about-card__note">{{ prepa_edu.summary | escape }}</p>
+                </div>
+              </li>
+              <li id="{{ pilote_edu.id | escape }}" data-record-id="{{ pilote_edu.id | escape }}">
+                <span class="about-card__year">2012–16</span>
+                <div>
+                  <p class="about-card__degree">{{ pilote_edu.degree | escape }}</p>
+                  <p class="about-card__school">{{ pilote_edu.institution_name | escape }}</p>
+                  <p class="about-card__note">{{ pilote_edu.summary | escape }}</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <button
+            class="about-extend__toggle"
+            type="button"
+            hidden
+            aria-expanded="false"
+            aria-controls="about-education-more"
+            data-about-extend-toggle
+            data-more-label="More education"
+            data-more-meta="· 2"
+            data-less-label="Show less"
+          >
+            <span class="about-extend__label">More education</span>
+            <span class="about-extend__meta">· 2</span>
+            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+          </button>
+        </section>
+
+        {% if site.data.coursework_projects.size > 0 %}
+        <section class="about-card__section about-card__section--compact" aria-label="Coursework and study projects">
+          <div class="about-extend__panel" id="about-coursework-more" data-about-extend-panel>
+            <div class="about-coursework-inline">
+              <h2 class="about-card__label" id="about-coursework" tabindex="-1">Coursework &amp; study projects · 13 repos</h2>
+              <p class="about-coursework__intro">Study implementations and exploratory code from coursework and training (separate from maintained tools and teaching resources).</p>
+              <ul class="about-coursework__list">
+                {% for group in site.data.coursework_projects %}
+                <li>
+                  <div class="about-coursework__group">
+                    <strong>{{ group.group | escape }}</strong>
+                    <p>{{ group.note | escape }}</p>
+                  </div>
+                  <ul class="about-coursework__repos">
+                    {% for repo in group.repos %}
+                    <li><a href="{{ repo.url }}">{{ repo.label | escape }} <span aria-hidden="true">↗</span></a></li>
+                    {% endfor %}
+                  </ul>
+                </li>
+                {% endfor %}
+              </ul>
             </div>
           </div>
-        </li>
-        {% endfor %}
-      </ol>
+          <button
+            class="about-extend__toggle about-extend__toggle--standalone"
+            type="button"
+            hidden
+            aria-expanded="false"
+            aria-controls="about-coursework-more"
+            data-about-extend-toggle
+            data-more-label="Coursework &amp; study projects"
+            data-more-meta="· 13 repos"
+            data-less-label="Hide coursework"
+          >
+            <span class="about-extend__label">Coursework &amp; study projects</span>
+            <span class="about-extend__meta">· 13 repos</span>
+            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+          </button>
+        </section>
+        {% endif %}
+
+        <section class="about-card__section about-bio" aria-labelledby="about-bio">
+          <div class="about-bio__head">
+            <h2 class="about-card__label" id="about-bio" tabindex="-1">Short bio · for talks &amp; events</h2>
+            <button class="about-bio__copy" type="button" hidden data-about-copy-bio>Copy bio</button>
+          </div>
+          <p class="about-bio__text" id="about-bio-text">Hamza Abdelhedi is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational &amp; Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi. He holds an engineering diploma in telecommunications from SUP’COM in Tunisia and an MSc in Computer Science (AI) from Université de Montréal. His research combines human M/EEG, neural dynamics, and computational modeling to study dynamic decision-making. In collaboration with clinicians at CHU Sainte-Justine, he also analyzes pediatric clinical EEG in ADHD and epilepsy using electrophysiological features and EEG foundation models. He contributes to open-source neuroscience through several tools, including the <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a> ecosystem. He also serves as a teaching assistant in cognitive neuroscience, teaches machine-learning workshops in outreach programs, and collaborates on Indigenous-led AI research with Abundant Intelligences.</p>
+          <p class="about-bio__status" role="status" aria-live="polite" data-about-copy-status></p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <div class="about-lower">
+    <section class="about-lower__col" aria-labelledby="about-land">
+      <div class="about-land">
+        <p class="about-land__kicker">Tiohtià:ke / Montréal</p>
+        <h2 id="about-land" tabindex="-1">Land acknowledgment</h2>
+        <p>Tiohtià:ke / Montréal is on unceded Indigenous lands. I recognize the Kanien’kehá:ka Nation as the custodians of the lands and waters on which I live and work. During the years I have lived in Montréal, I have come to embrace it as my home and am learning about the rich history of the land and the peoples who have lived here for thousands of years. I extend my deep gratitude to them, celebrate the beauty and diversity of this land, and reaffirm my commitment to truth and reconciliation.</p>
+        <div class="about-land__links">
+          <a href="{{ '/community/#indigenous-communities' | relative_url }}">Working with Indigenous communities <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-lower__col about-interviews" aria-labelledby="about-interviews">
+      <h2 id="about-interviews" tabindex="-1">Interviews &amp; conversations</h2>
+      <div class="about-interviews__list">
+        {% if media_interview %}
+        <article class="about-page__interview">
+          {% if media_interview.image %}<img src="{{ media_interview.image | relative_url }}" alt="Abundant Intelligences artwork" width="535" height="575" loading="lazy" decoding="async">{% endif %}
+          <div>
+            <p class="about-page__interview-label">Abundant Intelligences · Jan 2026</p>
+            <h3><a href="{{ media_interview.url }}">{{ media_interview.title }} <span aria-hidden="true">↗</span></a></h3>
+            <p>On moving from engineering into neuroscience, clinical EEG, and building open-source M/EEG tools.</p>
+          </div>
+        </article>
+        {% endif %}
+        {% if insat_interview %}
+        <article class="about-page__interview about-page__interview--compact">
+          <div>
+            <p class="about-page__interview-label">Data Overflow · INSAT Press · Jan 2021</p>
+            <h3><a href="{{ insat_interview.url }}">Interview on student leadership &amp; Smart Green Tunisia <span aria-hidden="true">↗</span></a></h3>
+            <p>An earlier conversation about chairing IEEE SUP’COM and co-organizing technical events in Tunisia.</p>
+          </div>
+        </article>
+        {% endif %}
+      </div>
     </section>
   </div>
+
+  <section class="about-failures about-failures--wide" aria-labelledby="about-failures">
+    <h2 id="about-failures" tabindex="-1">Rejections &amp; setbacks</h2>
+    <div class="about-failures__card">
+      <p>Academic websites usually list only accepted papers, grants, and finished projects. Rejected applications, revised papers, and plans that did not work out are just as much a part of research.</p>
+      <p class="about-failures__sub">I plan to add specific notes and lessons here over time.</p>
+    </div>
+  </section>
+
+  <aside class="about-closing" aria-label="Contact invitation">
+    <p>Interested in M/EEG methods, open-source neuroscience tools, or collaborating on research or workshops?</p>
+    <a href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a>
+  </aside>
 </div>

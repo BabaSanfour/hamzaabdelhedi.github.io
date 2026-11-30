@@ -43,11 +43,23 @@
   to: publication:ccn-2024-face-dynamics
   forward: Conference paper
   reverse: Presentation
+- from: presentations:ccn-2022
+  to: publication:ccn-2022-face-representations
+  forward: Conference paper
+  reverse: Poster
 - from: presentations:cosyne-2024
   to: research:face-familiarity
   forward: Related research
   reverse: Presentation
+- from: presentations:cns-2024
+  to: research:face-familiarity
+  forward: Related research
+  reverse: Presentation
 - from: presentations:main-2022
+  to: research:face-familiarity
+  forward: Related research
+  reverse: Presentation
+- from: presentations:ohbm-2023
   to: research:face-familiarity
   forward: Related research
   reverse: Presentation
@@ -115,6 +127,14 @@
   to: teaching:main-rsa
   forward: Workshop
   reverse: News
+- from: update:main-2025
+  to: community:main-2025-organizing
+  forward: Organizing
+  reverse: News
+- from: community:main-2024-organizing
+  to: teaching:main-rsa
+  forward: Educational workshop
+  reverse: Conference organizing
 - from: update:naisys-2024
   to: presentations:naisys-2024
   forward: Poster
@@ -135,25 +155,97 @@
   to: teaching:psy2007
   forward: Course
   reverse: News
-- from: update:ta-2025
-  to: teaching:psy2008
-  forward: Course
-  reverse: News
 - from: update:cosyne-2024
   to: presentations:cosyne-2024
   forward: Poster
+  reverse: News
+- from: update:cosyne-2024
+  to: awards:cosyne-travel
+  forward: COSYNE grant
+  reverse: News
+- from: update:cosyne-2024
+  to: awards:unique-travel
+  forward: UNIQUE grant
+  reverse: News
+- from: update:esp-merit-2024
+  to: awards:computer-science-merit
+  forward: Scholarship
+  reverse: News
+- from: update:rbiq-cns-2024
+  to: awards:rbiq-travel
+  forward: Travel support
+  reverse: News
+- from: update:cerebrum-msc-2023
+  to: awards:cerebrum
+  forward: Scholarship
+  reverse: News
+- from: update:unique-msc-2023
+  to: awards:unique-msc
+  forward: Scholarship
+  reverse: News
+- from: update:diro-scholarship-2023
+  to: awards:computer-science-international
+  forward: Scholarship
+  reverse: News
+- from: update:main-poster-2022
+  to: awards:main-poster
+  forward: Award
+  reverse: News
+- from: update:mitacs-globalink-2021
+  to: awards:mitacs
+  forward: Research support
+  reverse: News
+- from: update:ieee-ambassador-2021
+  to: awards:ieee-ambassador
+  forward: Recognition
+  reverse: News
+- from: update:supcom-challenge-2020
+  to: awards:supcom-challenge
+  forward: Award
+  reverse: News
+- from: update:smart-green-island-2020
+  to: awards:green-island-travel
+  forward: Travel support
+  reverse: News
+- from: update:supcom-merit-2018
+  to: awards:ministry-supcom
+  forward: Scholarship
   reverse: News
 - from: update:cosyne-2024
   to: research:face-familiarity
   forward: Related research
   reverse: News
 - from: update:unique-gathering
-  to: community:unique-committee
-  forward: Community service
+  to: community:unique-fellows-2023
+  forward: Organizing
   reverse: News
+- from: update:unique-gathering
+  to: presentations:unique-fellows-2023
+  forward: Research talk
+  reverse: News
+- from: community:unique-fellows-2023
+  to: presentations:unique-fellows-2023
+  forward: Research talk
+  reverse: Event organizing
+- from: presentations:unique-fellows-2023
+  to: research:face-familiarity
+  forward: Related research
+  reverse: Presentation
 - from: update:unique-retreat
-  to: community:unique-committee
-  forward: Community service
+  to: community:unique-retreat-2023-organizing
+  forward: Organizing
+  reverse: News
+- from: community:unique-retreat-2023-organizing
+  to: presentations:unique-retreat-2023
+  forward: Invited talk
+  reverse: Event organizing
+- from: update:unique-retreat
+  to: presentations:unique-retreat-2023
+  forward: Invited talk
+  reverse: News
+- from: update:neuroai-2023
+  to: presentations:neuroai-2023
+  forward: Poster
   reverse: News
 - from: update:scaling-2023
   to: presentations:scaling-2023
@@ -179,6 +271,14 @@
   to: research:face-familiarity
   forward: Related methods
   reverse: Teaching these methods
+- from: teaching:coding-101
+  to: community:ieee-supcom
+  forward: IEEE involvement
+  reverse: Coding 101 outreach
+- from: community:coding-101
+  to: teaching:coding-101
+  forward: Outreach details
+  reverse: Community activity
 - from: presentations:mne-denoise-talk
   to: community:mne-sprint
   forward: Event
@@ -195,7 +295,434 @@
   to: presentations:cosyne-2024
   forward: Supported attendance
   reverse: Travel support
+- from: awards:rbiq-travel
+  to: presentations:cns-2024
+  forward: CNS poster
+  reverse: Travel support
 - from: teaching:cocolab-crash-course
   to: software:mne-python
   forward: Tool taught in the course
   reverse: Learn with this course
+- from: update:psy2008-2026
+  to: teaching:psy2008
+  forward: Course
+  reverse: News
+- from: update:psy2007-2026
+  to: teaching:psy2007
+  forward: Course
+  reverse: News
+- from: update:psy2008-2025
+  to: teaching:psy2008
+  forward: Course
+  reverse: News
+- from: update:psy2008-2024
+  to: teaching:psy2008
+  forward: Course
+  reverse: News
+- from: update:pathfinders-2026
+  to: teaching:pathfinders
+  forward: Summer school
+  reverse: News
+- from: update:pathfinders-2024
+  to: teaching:pathfinders
+  forward: Summer school
+  reverse: News
+- from: update:arabs-neuroscience-2024
+  to: teaching:arabs-neuroscience
+  forward: Summer school
+  reverse: News
+- from: update:future-imaginaries-hawaii-2026
+  to: teaching:future-imaginaries
+  forward: Workshop series
+  reverse: News
+- from: update:main-2026
+  to: community:main-2026-africa-panel
+  forward: Panel
+  reverse: News
+- from: update:main-2026
+  to: presentations:main-2026
+  forward: Poster
+  reverse: News
+- from: presentations:main-2026
+  to: research:dynamic-decision-making
+  forward: PhD project
+  reverse: Poster
+- from: update:unique-fellows-2026
+  to: presentations:unique-fellows-2026
+  forward: Talk & slides
+  reverse: News
+- from: update:unique-fellows-2026
+  to: awards:unique-fellows-2026-award
+  forward: Best Presentation Award
+  reverse: News
+- from: awards:unique-fellows-2026-award
+  to: presentations:unique-fellows-2026
+  forward: Talk & slides
+  reverse: Best Presentation Award
+- from: awards:unique-fellows-2026-award
+  to: research:dynamic-decision-making
+  forward: PhD project
+  reverse: Award
+- from: presentations:unique-fellows-2026
+  to: research:dynamic-decision-making
+  forward: PhD project
+  reverse: Talk
+- from: update:neurips-2026-fer-alignment
+  to: publication:fer-neural-alignment-neurips-2026
+  forward: Paper
+  reverse: News
+- from: update:neurips-2026-fer-alignment
+  to: research:face-familiarity
+  forward: Related research
+  reverse: News
+- from: update:neurips-2026-fer-alignment
+  to: mentoring:maryem-benslimane
+  forward: Mentoring
+  reverse: News
+- from: mentoring:maryem-benslimane
+  to: publication:fer-neural-alignment-neurips-2026
+  forward: NeurIPS 2026 paper
+  reverse: Mentoring
+- from: mentoring:maryem-benslimane
+  to: research:face-familiarity
+  forward: Related research
+  reverse: Research mentoring
+- from: update:syrine-uss-2026-award
+  to: mentoring:syrine-mattousi
+  forward: Mentoring
+  reverse: News
+- from: update:syrine-uss-2026-award
+  to: research:pediatric-clinical-eeg
+  forward: Clinical EEG research
+  reverse: News
+- from: update:phd-candidate-2026
+  to: education:phd-biomedical-engineering
+  forward: PhD studies
+  reverse: News
+- from: update:phd-candidate-2026
+  to: research:dynamic-decision-making
+  forward: PhD project
+  reverse: News
+- from: update:future-imaginaries-tkaronto-2026
+  to: teaching:future-imaginaries
+  forward: Workshop series
+  reverse: News
+- from: update:future-imaginaries-haudenosaunee-2026
+  to: teaching:future-imaginaries
+  forward: Workshop series
+  reverse: News
+- from: update:future-imaginaries-niitsitapi-2026
+  to: teaching:future-imaginaries
+  forward: Workshop series
+  reverse: News
+# Award contexts confirmed by Hamza, 16 October 2026.
+- from: awards:unique-phd
+  to: education:phd-biomedical-engineering
+  forward: Doctoral studies
+  reverse: Scholarship
+- from: awards:unique-phd
+  to: research:dynamic-decision-making
+  forward: PhD project
+  reverse: PhD support
+- from: awards:medicine-merit
+  to: education:phd-biomedical-engineering
+  forward: Doctoral studies
+  reverse: Scholarship
+- from: awards:computer-science-merit
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: Scholarship
+- from: awards:computer-science-merit
+  to: research:face-familiarity
+  forward: MSc research
+  reverse: MSc support
+- from: awards:circa
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: Scholarship
+- from: awards:circa
+  to: research:face-familiarity
+  forward: MSc research
+  reverse: MSc support
+- from: awards:cerebrum
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: Scholarship
+- from: awards:cerebrum
+  to: research:face-familiarity
+  forward: MSc research
+  reverse: MSc support
+- from: awards:unique-msc
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: Scholarship
+- from: awards:unique-msc
+  to: research:face-familiarity
+  forward: MSc research
+  reverse: MSc support
+- from: awards:mitacs
+  to: research:face-familiarity
+  forward: Related research
+  reverse: Research internship support
+# DIRO scholarship MSc contexts confirmed by Hamza, 19 October 2026.
+- from: awards:computer-science-international
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: Scholarship
+- from: awards:computer-science-international
+  to: research:face-familiarity
+  forward: MSc research
+  reverse: MSc support
+- from: awards:ieee-ambassador
+  to: community:entrepreneurship-summit
+  forward: Community work
+  reverse: Ambassador recognition
+- from: update:insat-press-interview-2021
+  to: community:hack-for-earth
+  forward: Hack for Earth
+  reverse: Interview
+- from: update:insat-press-interview-2021
+  to: community:iot-meets-ai
+  forward: IoT meets AI
+  reverse: Interview
+- from: awards:ministry-supcom
+  to: education:engineering-diploma-telecommunication
+  forward: Engineering studies
+  reverse: Scholarship
+# Smart Green roles and travel support confirmed by Hamza, 18 October 2026.
+- from: update:smart-green-island-2020
+  to: community:smart-green-island-2020
+  forward: Makeathon
+  reverse: News
+- from: awards:green-island-travel
+  to: community:smart-green-island-2020
+  forward: Gran Canaria
+  reverse: Travel support
+- from: community:smart-green-island-2020
+  to: community:smart-green-tunisia
+  forward: Earlier organizing
+  reverse: Later participation
+- from: update:acnei-2026
+  to: presentations:acnei-2026
+  forward: Lecture & slides
+  reverse: News
+- from: update:tsyp-2021
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:engineering-graduation-2021
+  to: education:engineering-diploma-telecommunication
+  forward: Engineering studies
+  reverse: News
+- from: update:insat-press-interview-2021
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:insat-press-interview-2021
+  to: community:smart-green-tunisia
+  forward: Makeathon organizing
+  reverse: News
+- from: update:ieee-day-2020
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:ieee-chair-term-2020
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:rightscon-2019
+  to: community:rightscon
+  forward: Volunteering
+  reverse: News
+- from: update:indabax-2019
+  to: community:indabax
+  forward: Event organizing
+  reverse: News
+- from: update:hult-prize-supcom-2019
+  to: community:hult-prize-supcom
+  forward: Campus competition
+  reverse: News
+- from: update:coding-101-2018
+  to: teaching:coding-101
+  forward: Workshop
+  reverse: News
+- from: update:tsyp-2018
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:aiai-talk-series-2026
+  to: community:aiai-talk-series
+  forward: Talk series
+  reverse: News
+- from: update:mila-student-qa-2026
+  to: community:mila-student-outreach
+  forward: Student outreach
+  reverse: News
+- from: update:military-ai-workshop-2024
+  to: community:military-ai-workshop
+  forward: Workshop
+  reverse: News
+- from: update:signals-to-trajectories-2026
+  to: publication:signals-to-trajectories
+  forward: Preprint
+  reverse: News
+- from: update:intrinsic-neural-oscillations-2026
+  to: publication:intrinsic-neural-oscillations
+  forward: Journal paper
+  reverse: News
+- from: update:face-familiarity-2026
+  to: publication:face-familiarity-preprint
+  forward: Preprint
+  reverse: News
+- from: update:meg-foundation-roadmap-2026
+  to: publication:meg-foundation-roadmap
+  forward: Preprint
+  reverse: News
+- from: update:pnpl-competition-2026
+  to: publication:pnpl-competition-2026
+  forward: Preprint
+  reverse: News
+- from: update:pnpl-reflections-2026
+  to: publication:pnpl-competition-reflections
+  forward: Paper
+  reverse: News
+- from: update:coord2region-2025
+  to: software:coord2region
+  forward: Software
+  reverse: News
+- from: update:coord2region-2025
+  to: publication:coord2region
+  forward: Preprint
+  reverse: News
+- from: update:aict-brain-changes-2025
+  to: publication:aict-brain-changes
+  forward: Preprint
+  reverse: News
+- from: update:meg-ann-review-2025
+  to: publication:meg-ann-review
+  forward: Review paper
+  reverse: News
+- from: update:pnpl-competition-2025
+  to: publication:pnpl-competition-2025
+  forward: Paper
+  reverse: News
+- from: update:predicting-cognitive-decline-2025
+  to: publication:predicting-cognitive-decline
+  forward: Preprint
+  reverse: News
+- from: update:msc-thesis-2025
+  to: publication:reconnaissance-faciale-ai-humains
+  forward: Thesis
+  reverse: News
+- from: update:ccn-2024
+  to: publication:ccn-2024-face-dynamics
+  forward: Conference paper
+  reverse: News
+- from: update:ccn-2024
+  to: presentations:ccn-2024
+  forward: Poster
+  reverse: News
+- from: update:uss-2024
+  to: community:uss-2024-organizing
+  forward: Organizing
+  reverse: News
+- from: update:uss-2024
+  to: community:unique-dei-panel
+  forward: Panel
+  reverse: News
+- from: update:circa-2024
+  to: presentations:circa-2024
+  forward: Lightning talk
+  reverse: News
+- from: update:rbiq-cns-2024
+  to: presentations:cns-2024
+  forward: Poster
+  reverse: News
+- from: update:data-imbalance-2023
+  to: publication:class-imbalance-brain-decoding
+  forward: Journal paper
+  reverse: News
+- from: update:ohbm-2023
+  to: presentations:ohbm-2023
+  forward: Poster
+  reverse: News
+- from: update:neuroai-hacknight-2023
+  to: community:neuroai-hacknight-2023
+  forward: Hacknight
+  reverse: News
+- from: update:uss-2023
+  to: community:uss-2023-organizing
+  forward: Organizing
+  reverse: News
+- from: update:main-poster-2022
+  to: presentations:main-2022
+  forward: Poster & lightning talk
+  reverse: News
+- from: update:main-2022-community
+  to: community:main-2022-organizing
+  forward: Organizing
+  reverse: News
+- from: update:main-2022-community
+  to: community:main-careers-panel
+  forward: Panel
+  reverse: News
+- from: update:msc-start-2022
+  to: education:msc-artificial-intelligence
+  forward: MSc studies
+  reverse: News
+- from: update:msc-start-2022
+  to: community:unique-committee
+  forward: UNIQUE SAC
+  reverse: News
+- from: update:ccn-2022
+  to: publication:ccn-2022-face-representations
+  forward: Conference paper
+  reverse: News
+- from: update:ccn-2022
+  to: presentations:ccn-2022
+  forward: Poster
+  reverse: News
+- from: update:uss-2022
+  to: presentations:uss-2022
+  forward: Poster
+  reverse: News
+- from: update:entrepreneurship-summit-2020
+  to: community:entrepreneurship-summit
+  forward: Program
+  reverse: News
+- from: update:umojahack-2020
+  to: community:umojahack
+  forward: Event
+  reverse: News
+- from: update:iot-meets-ai-2020
+  to: community:iot-meets-ai
+  forward: Event
+  reverse: News
+- from: update:hack-for-earth-2019
+  to: community:hack-for-earth
+  forward: Hackathon
+  reverse: News
+- from: update:smart-green-tunisia-2019
+  to: community:smart-green-tunisia
+  forward: Makeathon
+  reverse: News
+- from: update:supcom-council-2019
+  to: community:supcom-council
+  forward: Council
+  reverse: News
+- from: update:against-military-ai-2024
+  to: community:against-military-ai
+  forward: Reading group
+  reverse: News
+- from: update:ieee-chair-start-2019
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News
+- from: update:supcom-start-2018
+  to: education:engineering-diploma-telecommunication
+  forward: Engineering studies
+  reverse: News
+- from: update:supcom-start-2018
+  to: community:ieee-supcom
+  forward: Student branch
+  reverse: News

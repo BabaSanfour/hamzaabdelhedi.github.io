@@ -1,0 +1,217 @@
+/* Photo-first editorial spreads aligned with shared tokens, open washes, unboxed chapter photography and framed opening prints. */
+.community-page {
+  padding-bottom: 0;
+  h1 { margin-bottom: 8px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
+  h2 { font-size: 1.75rem; line-height: 1.3; }
+  h3 { font-size: 1.375rem; line-height: 1.35; }
+  h4, h5 { margin: 0 0 4px; font-size: 1.0625rem; line-height: 1.4; overflow-wrap: anywhere; }
+  p { line-height: 1.65; text-wrap: pretty; }
+  h3 a, h4 a, h5 a { color: var(--color-text); text-decoration: none; }
+  h3 a:hover, h3 a:focus-visible, h4 a:hover, h4 a:focus-visible, h5 a:hover, h5 a:focus-visible { color: var(--color-primary); text-decoration: underline; }
+  a:focus-visible, summary:focus-visible, [tabindex='-1']:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  [id] { scroll-margin-top: 24px; }
+  .community-page__meta { margin-bottom: 12px; color: var(--color-muted); font-size: .8125rem; line-height: 1.6; }
+  .community-page__action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .community-page__action:hover, .community-page__action:focus-visible { text-decoration: underline; }
+  .community-tag { margin: 0 0 8px; color: var(--color-primary); font-size: .8125rem; font-weight: 600; line-height: 1.45; }
+
+  /* Opening spread: marked heading, Teaching-aligned chapter bar and 3-photo contact sheet */
+  .community-hero__head { max-width: var(--content-reading); }
+  .community-hero__lead { margin: 0 0 16px; color: var(--color-muted); font-size: 1rem; line-height: 1.65; }
+
+  .community-route { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 0; border-bottom: 1px solid var(--color-rule); }
+  .community-route__chapters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .community-route__stop { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; min-height: 44px; padding: 4px 0; border-bottom: 2px solid transparent; color: var(--color-text); font-size: .875rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+  .community-route__stop:hover, .community-route__stop:focus-visible { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+  .community-route__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+  .community-route__stop--research .community-route__dot { background: var(--color-secondary); }
+  .community-route__stop--roots .community-route__dot { background: var(--color-warm-accent); }
+  .community-route__stamp { grid-column: 2; color: var(--color-muted); font-size: .8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .community-route__shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+  .community-route__shortcuts a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 0; border-bottom: 2px solid transparent; color: var(--color-primary); font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .community-route__shortcuts a:hover, .community-route__shortcuts a:focus-visible { border-bottom-color: var(--color-primary); }
+
+  /* Opening 3-photo contact sheet: framed prints proportioned to 4:3, 4:3 and 3:2 without cropping */
+  .community-contact-sheet { display: grid; grid-template-columns: 1fr 1fr 1.125fr; gap: 24px; align-items: start; margin-top: 24px; }
+
+  /* Unboxed chapter photographs (matching Teaching, IEEE and Neuro-AI) with two-line Place · Date captions */
+  .community-story-photo { min-width: 0; margin: 0; }
+  .community-story-photo__frame { display: block; border-radius: var(--radius-md); overflow: hidden; }
+  .community-story-photo img { display: block; width: 100%; height: auto; }
+  .community-story-photo figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; line-height: 1.5; }
+  .community-story-photo__stamp { color: var(--color-secondary); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .community-story-photo__caption { color: var(--color-muted); font-size: .8125rem; }
+
+  /* Framed postcard prints reserved for the opening contact sheet */
+  .community-story-photo--print { padding: 8px 8px 12px; border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: var(--color-surface); }
+  .community-story-photo--print .community-story-photo__frame { border-radius: var(--radius-sm); }
+  .community-story-photo--print figcaption { margin-top: 10px; }
+  .community-story-photo--teal { border-top: 3px solid var(--color-accent); }
+  .community-story-photo--navy { border-top: 3px solid var(--color-secondary); }
+  .community-story-photo--warm { border-top: 3px solid var(--color-warm-accent); }
+  .community-story-photo--print:hover { border-color: var(--color-control-border); }
+  .community-story-photo--teal:hover { border-top-color: var(--color-accent); }
+  .community-story-photo--navy:hover { border-top-color: var(--color-secondary); }
+  .community-story-photo--warm:hover { border-top-color: var(--color-warm-accent); }
+  .community-story-photo--embedded { margin-bottom: 0; }
+  .community-story-photo--embedded .community-story-photo__frame { border-radius: var(--radius-sm); }
+
+  /* Chronological eras — horizontal mastheads matching IEEE and Neuro-AI section rhythm */
+  .community-era { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
+  .community-era__header { margin-bottom: 20px; }
+  .community-era__stamp { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--color-muted); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .community-era__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+  .community-era--research .community-era__dot { background: var(--color-secondary); }
+  .community-era--roots .community-era__dot { background: var(--color-warm-accent); }
+  .community-era__header h2 { margin: 0; }
+
+  .community-subsection { margin-top: 32px; }
+  .community-era__header + .community-subsection { margin-top: 0; }
+  .community-subsection__header { max-width: var(--content-reading); margin-bottom: 16px; }
+  .community-subsection__header h3 { margin-bottom: 8px; }
+  .community-subsection__header p { margin: 0; color: var(--color-muted); }
+
+  /* Open left-edged gradient washes (matching Teaching, IEEE and Neuro-AI without 4-sided boxes) */
+  .community-wash { min-width: 0; padding: 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
+
+  /* Selective framed multi-entry highlight panels */
+  .community-note-sheet { min-width: 0; padding: 24px; border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: var(--color-surface); }
+  .community-note-sheet--teal { border-top: 3px solid var(--color-accent); background: linear-gradient(135deg, var(--color-accent-surface), var(--color-surface) 70%); }
+  .community-note-sheet--navy { border-top: 3px solid var(--color-secondary); background: linear-gradient(135deg, var(--color-secondary-surface), var(--color-surface) 70%); }
+  .community-note-sheet--cream { border-top: 3px solid var(--color-ochre-accent); background: linear-gradient(135deg, var(--color-cream-surface), var(--color-surface) 75%); }
+  .community-note-sheet--warm { border-top: 3px solid var(--color-warm-accent); background: linear-gradient(135deg, var(--color-warm-surface), var(--color-surface) 70%); }
+  .community-note-sheet > h4 { margin-bottom: 16px; font-size: 1.125rem; }
+
+  /* Chapter 1: Indigenous collaboration & service (symmetric 50/50 grid axis) */
+  .community-indigenous { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+  .community-indigenous .community-wash { display: flex; flex-direction: column; }
+  .community-indigenous .community-wash .community-links-row { margin-top: auto; padding-top: 8px; }
+  .community-indigenous h4 { margin-bottom: 8px; font-size: 1.125rem; }
+  .community-indigenous p { margin-bottom: 12px; }
+  .community-indigenous p:last-child { margin-bottom: 0; }
+  .community-indigenous__teaching { min-width: 0; padding-top: 4px; }
+  .community-indigenous__teaching > article + article { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-rule); }
+  .community-links-row { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+  .community-service-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .community-civic-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+  .community-peer-strip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: baseline;
+    gap: 8px 32px;
+    margin-top: 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-rule);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--color-surface);
+    scroll-margin-top: 32px;
+  }
+  .community-peer-strip__head h4 { margin: 0 0 2px; font-size: 1rem; }
+  .community-peer-strip__head .community-page__meta { margin: 0; }
+  .community-peer-strip > p { margin: 0; font-size: 0.94rem; }
+  .community-service-column { min-width: 0; padding-top: 4px; }
+  .community-service-column > h4 { margin-bottom: 16px; font-size: 1.125rem; }
+  .community-service-spread .community-service-column .community-entry,
+  .community-civic-spread .community-service-column .community-entry { padding: 12px 0; }
+  .community-service-spread .community-service-column .community-entry:first-child,
+  .community-civic-spread .community-service-column .community-entry:first-child { padding-top: 0; }
+  .community-service-spread .community-service-column .community-entry:last-child,
+  .community-civic-spread .community-service-column .community-entry:last-child { padding-bottom: 0; }
+  .community-outreach-lead { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+  /* Chapter lead photo-and-text spreads (Neuro-AI & IEEE SUP'COM — consistent 360px photo column) */
+  .community-spread { display: grid; align-items: center; gap: 32px; min-width: 0; }
+  .community-spread--photo-left { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+  .community-spread--photo-right { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+  .community-spread__copy { min-width: 0; }
+  .community-spread__copy h3 { margin-bottom: 8px; font-size: 1.5rem; }
+
+  /* Chapter 2 highlights & matching full-width UNIQUE ledger */
+  .community-highlights-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+  .community-ledger { margin-top: 24px; padding: 24px; border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: var(--color-surface); }
+  .community-ledger > h4 { margin-bottom: 12px; font-size: 1.125rem; color: var(--color-text); }
+
+  /* Equal-weight editorial event rows (Hack for Earth, Smart Green, IndabaX — consistent 320px photo column) */
+  .community-event-list { margin-top: 0; }
+  .community-event-row { display: grid; align-items: center; gap: 32px; min-width: 0; padding: 20px 0; border-top: 1px solid var(--color-rule); }
+  .community-event-row:first-child { padding-top: 0; border-top: 0; }
+  .community-event-row:last-child { padding-bottom: 0; }
+  .community-event-row--photo-left { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+  .community-event-row--photo-right { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+  .community-event-row__copy { min-width: 0; }
+  .community-event-row__copy h4 { margin-bottom: 8px; font-size: 1.25rem; }
+  .community-continuation { margin: 12px 0; padding: 4px 0 4px 12px; border-left: 2px solid var(--color-accent); font-size: .9375rem; }
+  .community-continuation__tag { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; background: var(--color-accent-surface); color: var(--color-secondary); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; vertical-align: baseline; }
+
+  /* Technology & entrepreneurship symmetric split */
+  .community-technology { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); align-items: start; }
+  .community-technology__intro { min-width: 0; }
+  .community-technology h4 { margin-bottom: 8px; font-size: 1.25rem; }
+
+  /* Compact record entries and site-aligned disclosures */
+  .community-entries { list-style: none; margin: 0; padding: 0; }
+  .community-entries.community-entries--follow { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--color-rule); }
+  .community-entry { min-width: 0; margin: 0; padding: 16px 0; border-top: 1px solid var(--color-rule); }
+  .community-entry:first-child { border-top: 0; padding-top: 0; }
+  .community-entry:last-child { padding-bottom: 0; }
+  .community-entry > p:last-child { margin-bottom: 0; }
+  .community-entry > p:not(.community-page__meta) { font-size: .9375rem; }
+  .community-entry .community-page__meta { margin-bottom: 8px; }
+  .community-entry__details summary { width: fit-content; max-width: 100%; min-height: 44px; padding: 8px 0; color: var(--color-primary); font-size: .875rem; font-weight: 600; cursor: pointer; }
+  .community-entry__details summary:hover, .community-entry__details summary:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  .community-entry__details > div { margin-top: 4px; padding: 8px 0 4px 12px; border-left: 2px solid var(--color-rule); font-size: .875rem; line-height: 1.65; }
+  .community-entry__details ul { margin: 0; padding-left: 20px; }
+  .community-entry__details li { margin-bottom: 4px; }
+  .community-entry__details .community-entry__links { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; list-style: none; }
+  .community-entry__links a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+  .community-entries--index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .community-entries--index .community-entry { padding: 12px 0; border-top: 1px solid var(--color-rule); }
+
+  /* Canonical open invitation matching Software, Teaching and Design Guide */
+  .community-invitation { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 32px; padding: 24px; border-left: 3px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(110deg, var(--color-accent-surface), var(--color-surface)); }
+  .community-invitation h2 { margin-bottom: 8px; font-size: 1.375rem; }
+  .community-invitation p { margin: 0; color: var(--color-muted); }
+  .community-invitation > a { flex-shrink: 0; }
+
+  .community-entry:target, .community-spread:target, .community-event-row:target, .community-continuation:target { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: var(--radius-sm); }
+}
+
+@media (max-width: 1024px) {
+  .community-page h2 { font-size: 1.5rem; }
+  .community-page .community-spread__copy h3 { font-size: 1.375rem; }
+}
+
+@media (max-width: 900px) {
+  .community-page {
+    .community-contact-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .community-contact-sheet > :first-child { grid-column: 1 / -1; }
+    .community-indigenous, .community-service-spread, .community-civic-spread, .community-peer-strip, .community-highlights-pair, .community-spread, .community-event-row, .community-technology { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .community-peer-strip { gap: 8px; }
+    .community-spread--photo-left .community-spread__copy,
+    .community-event-row--photo-left .community-event-row__copy { order: -1; }
+    .community-invitation { align-items: start; flex-direction: column; gap: 12px; }
+  }
+}
+
+@media (max-width: 600px) {
+  .community-page {
+    /* Keep the recent photo prominent and pair earlier moments to shorten the opening. */
+    .community-contact-sheet { gap: 12px; }
+    .community-route { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .community-route__chapters { flex-direction: column; align-items: flex-start; gap: 0; width: 100%; }
+    .community-route__stop { min-height: 44px; padding: 8px 0; }
+    .community-route__shortcuts { width: 100%; padding-top: 4px; border-top: 1px solid var(--color-rule); }
+    .community-route__shortcuts a { min-height: 44px; }
+    .community-era { margin-top: 24px; padding-top: 16px; }
+    .community-subsection { margin-top: 24px; }
+    .community-wash, .community-note-sheet, .community-ledger, .community-invitation { padding: 16px; }
+    .community-outreach-lead { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .community-entries--index { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+@media (pointer: coarse) {
+  .community-page .community-entry__links a { min-height: 44px; }
+}

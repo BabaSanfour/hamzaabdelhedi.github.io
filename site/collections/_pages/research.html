@@ -5,85 +5,175 @@ layout: default
 ---
 
 <div class="research-index" data-research-explorer>
-  <header class="research-index__heading research-index__intro">
-    <div>
-      <p class="research-index__eyebrow">M/EEG · Computational neuroscience · AI</p>
+  <header class="research-index__intro">
+    <div class="research-index__title-col">
+      <p class="research-index__eyebrow"><span class="research-index__dot" aria-hidden="true"></span><span>M/EEG · Computational neuroscience · AI</span></p>
       <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span><span>Research</span></h1>
+      <p class="research-index__lead">{{ site.data.research.introduction }}</p>
+      <nav class="research-route-bar" aria-label="Jump to section">
+        <div class="research-route-bar__dirs">
+          {% for direction in site.data.research.directions %}
+          <a class="research-route-bar__link research-route-bar__link--{{ direction.accent | default: 'teal' }}" href="#{{ direction.id }}">
+            <span class="research-route-bar__num" aria-hidden="true">0{{ forloop.index }}</span>
+            <span>{{ direction.short_title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        <div class="research-route-bar__jumps">
+          <a class="research-route-bar__link research-route-bar__link--utility" href="#research-explorer">Methods map<span class="research-arrow" aria-hidden="true">&nbsp;↓</span></a>
+          <a class="research-route-bar__link research-route-bar__link--utility" href="#research-projects">5 projects<span class="research-arrow" aria-hidden="true">&nbsp;↓</span></a>
+        </div>
+      </nav>
     </div>
-    <div>
-      <p>{{ site.data.research.introduction }}</p>
-      <a class="research-card__link" href="#research-explorer">Explore the connections <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
 
-  <nav class="research-contents" aria-label="Research directions">
-    {% for direction in site.data.research.directions %}
-    <a href="#{{ direction.id }}"><span class="research-contents__number" aria-hidden="true">0{{ forloop.index }}</span><span>{{ direction.title }}</span><span aria-hidden="true">↓</span></a>
-    {% endfor %}
-  </nav>
+    <aside class="research-glance" aria-label="Research at a glance">
+      <p class="research-glance__kicker">Current focus</p>
+      <ul class="research-glance__list">
+        {% for item in site.data.research.glance %}
+        <li>
+          <p class="research-glance__label">{{ item.label }}</p>
+          <a class="research-glance__title" href="{{ item.url | relative_url }}">{{ item.title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+          <p class="research-glance__detail">{{ item.detail }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </header>
 
   <div class="research-directions" id="research-directions">
     {% for direction in site.data.research.directions %}
-    <section class="research-topic" id="{{ direction.id }}" aria-labelledby="{{ direction.id }}-title">
+    <section class="research-topic research-topic--{{ direction.accent | default: 'teal' }}" id="{{ direction.id }}" aria-labelledby="{{ direction.id }}-title">
       <header class="research-topic__heading">
         <span class="research-topic__number" aria-hidden="true">0{{ forloop.index }}</span>
         <h2 id="{{ direction.id }}-title">{{ direction.title }}</h2>
       </header>
       <div class="research-topic__body">
         <div class="research-topic__narrative">
-          <p>{{ direction.summary | newline_to_br }}</p>
-          <h3>Questions I explore</h3>
-          <ul class="research-topic__questions">
-            {% for question in direction.questions %}<li>{{ question }}</li>{% endfor %}
-          </ul>
-          <h3>How I approach them</h3>
+          <p class="research-topic__summary">{{ direction.summary | newline_to_br }}</p>
           <p>{{ direction.approach }}</p>
+          <div class="research-topic__questions-wrap">
+            <h3>Core questions</h3>
+            <ul class="research-topic__questions">
+              {% for question in direction.questions %}<li>{{ question }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div class="research-topic__projects-row">
+            <span class="research-topic__projects-label">Projects</span>
+            <ul class="research-topic__projects-list">
+              {% for project_id in direction.project_ids %}
+                {% assign proj = site.projects | where: 'slug', project_id | first %}
+                {% if proj %}
+                <li><a class="research-dir-pill research-dir-pill--{{ direction.accent | default: 'teal' }}" href="{{ '/project/' | append: proj.slug | append: '.html' | relative_url }}">{{ proj.short_title }} <span class="research-arrow" aria-hidden="true">→</span></a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
         </div>
-        <aside class="research-topic__reading" aria-labelledby="{{ direction.id }}-reading">
-          <h3 id="{{ direction.id }}-reading">Selected work</h3>
-          <ul>
-            {% for publication_id in direction.publication_ids %}
-              {% assign pub = site.publications | where: 'slug', publication_id | first %}
-              {% if pub %}
-              {% assign pub_url = pub.url %}
-              {% assign ending = pub_url | slice: -5, 5 %}
-              {% unless ending == '.html' %}{% assign pub_url = pub_url | append: '.html' %}{% endunless %}
-              <li>
-                <p class="research-topic__publication-meta">{{ pub.year }} · {% if pub.status == 'published' %}{{ pub.venue }}{% else %}{{ pub.status | replace: '-', ' ' | capitalize }}{% endif %}</p>
-                <a href="{{ pub_url | relative_url }}">{{ pub.title }} <span aria-hidden="true">→</span></a>
-              </li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </aside>
+
+        {% if direction.figure %}
+        {% assign full_figure_url = direction.figure.full_src | default: direction.figure.src | relative_url %}
+        <div class="research-topic__visual-col">
+          <figure class="research-topic__figure">
+            <a
+              class="research-figure__zoom"
+              href="{{ full_figure_url }}"
+              data-research-figure
+              data-figure-title="{{ direction.title | escape }}"
+              data-figure-alt="{{ direction.figure.alt | escape }}"
+              data-figure-caption="{{ direction.figure.caption | escape }}"
+              data-figure-credit="{{ direction.figure.credit | escape }}"
+              data-figure-source="{{ direction.figure.source_url | escape }}"
+              aria-label="Enlarge figure: {{ direction.title | escape }}"
+            >
+              <img
+                src="{{ direction.figure.src | relative_url }}"
+                alt="{{ direction.figure.alt | escape }}"
+                width="{{ direction.figure.width }}"
+                height="{{ direction.figure.height }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>
+              <span>{{ direction.figure.caption }}</span>
+              <span class="research-figure__actions">
+                <a href="{{ direction.figure.source_url }}">{{ direction.figure.credit }}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>
+                <a
+                  class="research-figure__enlarge-link"
+                  href="{{ full_figure_url }}"
+                  data-research-figure
+                  data-figure-title="{{ direction.title | escape }}"
+                  data-figure-alt="{{ direction.figure.alt | escape }}"
+                  data-figure-caption="{{ direction.figure.caption | escape }}"
+                  data-figure-credit="{{ direction.figure.credit | escape }}"
+                  data-figure-source="{{ direction.figure.source_url | escape }}"
+                >Enlarge figure<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+        {% endif %}
       </div>
+
+      <aside class="research-topic__papers" aria-labelledby="{{ direction.id }}-reading">
+        <h3 id="{{ direction.id }}-reading">Key papers</h3>
+        <ul>
+          {% for publication_id in direction.publication_ids %}
+            {% assign pub = site.publications | where: 'slug', publication_id | first %}
+            {% if pub %}
+            {% assign pub_url = pub | publication_read_url %}
+            <li>
+              <span class="research-topic__pub-meta">{{ pub.year }} · {% if pub.status == 'published' or pub.status == 'accepted' %}{{ pub.venue }}{% else %}Preprint · {{ pub.venue }}{% endif %}</span>
+              <a href="{{ pub_url | relative_url }}">{{ pub.title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </aside>
     </section>
     {% endfor %}
   </div>
 
   <section class="research-explorer" id="research-explorer" aria-labelledby="research-explorer-title">
     <div class="research-explorer__heading">
-      <h2 class="section-title--marked" id="research-explorer-title"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span><span>Where the directions meet</span></h2>
-      <p>Select a project or a shared method to explore the overlaps and filter the projects below.</p>
+      <div class="research-explorer__title-row">
+        <h2 id="research-explorer-title">Where the directions meet</h2>
+        <div class="research-explorer__legend" aria-label="Map key">
+          <span><span class="research-map__dot" aria-hidden="true"></span> Project</span>
+          <span><span class="research-map__ring" aria-hidden="true"></span> Shared method</span>
+        </div>
+      </div>
+      <p>Select a shared method or project to trace connections and filter the project list below. The overlapping regions group shared methods conceptually rather than showing measured similarities.</p>
     </div>
-    <p class="research-explorer__fallback" data-map-fallback>Neural dynamics, learned representations, and prediction connect these projects. Each project below links to its research directions.</p>
+
+    <p class="research-explorer__fallback" data-map-fallback>Neural dynamics, learned representations, and prediction &amp; evaluation connect these five projects. Each project below links directly to its research directions.</p>
+
     <div class="research-explorer__controls research-map-controls" hidden>
-      <div class="research-map-layout">
-        <div class="research-map" role="group" aria-label="Projects and their shared methods">
+      <div class="research-map-workspace">
+        <div class="research-map-bar" aria-label="Active filter">
+          <p class="research-explorer__count" role="status" aria-live="polite" aria-atomic="true" data-research-count></p>
+          <button type="button" class="research-map-bar__reset" data-method="all" aria-pressed="true" aria-controls="research-map-detail research-projects">All connections <span aria-hidden="true">↺</span></button>
+        </div>
+
+        <div class="research-map" role="group" aria-label="Conceptual map of projects and shared methods">
           <svg class="research-map__fields" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <ellipse class="research-map__field research-map__field--dynamics" data-field="dynamics" cx="330" cy="340" rx="310" ry="320" />
-            <ellipse class="research-map__field research-map__field--representations" data-field="representations" cx="670" cy="340" rx="310" ry="320" />
-            <ellipse class="research-map__field research-map__field--prediction" data-field="prediction" cx="500" cy="620" rx="310" ry="320" />
+            <ellipse class="research-map__field research-map__field--dynamics" data-field="dynamics" cx="355" cy="365" rx="300" ry="305" />
+            <ellipse class="research-map__field research-map__field--representations" data-field="representations" cx="645" cy="365" rx="300" ry="305" />
+            <ellipse class="research-map__field research-map__field--prediction" data-field="prediction" cx="500" cy="615" rx="300" ry="305" />
             <g data-map-edges></g>
           </svg>
           {% for method in site.data.research.methods %}
-          <button type="button" class="research-map__method" data-method="{{ method.id }}" aria-pressed="false" aria-controls="research-map-detail research-projects">{{ method.name }}</button>
+          <button type="button" class="research-map__method" data-method="{{ method.id }}" aria-pressed="false" aria-controls="research-map-detail research-projects">
+            <span class="research-map__ring" aria-hidden="true"></span>
+            <span>{{ method.name }}</span>
+          </button>
           {% endfor %}
           {% for project_id in site.data.research.ordered_ids %}
             {% assign project = site.projects | where: 'slug', project_id | first %}
             {% if project %}
-            <button type="button" class="research-map__question" data-project="{{ project.slug }}" data-project-methods="{{ project.method_ids | join: ' ' }}" aria-pressed="false" aria-controls="research-map-detail research-projects" aria-label="Explore {{ project.short_title | escape }}">
+            <button type="button" class="research-map__question" data-project="{{ project.slug }}" data-project-methods="{{ project.method_ids | join: ' ' }}" aria-pressed="false" aria-controls="research-map-detail research-projects" aria-label="Explore project: {{ project.short_title | escape }}">
               <span class="research-map__dot" aria-hidden="true"></span>
+              <span>
               {% case project.slug %}
                 {% when 'dynamic-decision-making' %}Decisions
                 {% when 'face-familiarity' %}Perception
@@ -91,32 +181,31 @@ layout: default
                 {% when 'pediatric-clinical-eeg' %}Clinical EEG
                 {% when 'eeg-meg-foundation-models' %}Brain-signal models
               {% endcase %}
+              </span>
             </button>
             {% endif %}
           {% endfor %}
         </div>
+
         <div class="research-map-detail" id="research-map-detail">
           <div data-map-panel="all">
-            <p class="research-map-detail__eyebrow">A shared toolbox</p>
+            <p class="research-map-detail__eyebrow">Conceptual map</p>
             <h3>One question, several ways in</h3>
-            <p>M/EEG and computational models connect the three research directions through shared approaches to neural activity.</p>
-            <p>For example, clinical EEG brings together brain dynamics, learned representations, and prediction.</p>
-            <div class="research-map-detail__hint">
-              <p><span class="research-map__dot" aria-hidden="true"></span> Select a project to explore its work.</p>
-              <p><span class="research-map__ring" aria-hidden="true"></span> Select a method to follow its connections.</p>
-            </div>
+            <p>M/EEG and computational models connect the three directions through shared methods. Each region groups projects that share an analytical lens.</p>
+            <p>For example, pediatric clinical EEG sits at the center because it combines neural dynamics, learned representations, and prediction &amp; evaluation.</p>
+            <p class="research-map-detail__tip">Click any node to filter, or press <kbd>Esc</kbd> to reset.</p>
           </div>
           {% for method in site.data.research.methods %}
           <div data-map-panel="method-{{ method.id }}" hidden>
             <p class="research-map-detail__eyebrow">Shared method</p>
             <h3>{{ method.name }}</h3>
             <p>{{ method.description }}</p>
-            <p class="research-map-detail__label">Connected research</p>
+            <p class="research-map-detail__label">Connected projects</p>
             <ul class="research-map-detail__links">
               {% for project_id in site.data.research.ordered_ids %}
                 {% assign project = site.projects | where: 'slug', project_id | first %}
                 {% if project.method_ids contains method.id %}
-                <li><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title }} <span aria-hidden="true">→</span></a></li>
+                <li><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></li>
                 {% endif %}
               {% endfor %}
             </ul>
@@ -127,14 +216,19 @@ layout: default
             {% assign project_url = '/project/' | append: project.slug | append: '.html' | relative_url %}
             {% if project %}
             <div data-map-panel="project-{{ project.slug }}" hidden>
-              <p class="research-map-detail__eyebrow">Research question</p>
+              <p class="research-map-detail__eyebrow">Project · {{ project.status }}</p>
               <h3>{{ project.question }}</h3>
-              <p class="research-map-detail__label">How I approach it</p>
-              <p>{{ project.methods | join: ' · ' }}</p>
-              <a class="research-map-detail__read" href="{{ project_url }}">Explore {{ project.short_title }} <span aria-hidden="true">→</span></a>
-              {% if project.publication_ids.size > 0 %}
-              <a class="research-map-detail__papers" href="{{ project_url }}#research-papers">{{ project.publication_ids.size }} related {% if project.publication_ids.size == 1 %}paper{% else %}papers{% endif %} <span aria-hidden="true">↗</span></a>
+              {% if project.contribution_line %}
+              <p class="research-map-detail__contribution">{{ project.contribution_line }}</p>
               {% endif %}
+              <p class="research-map-detail__label">Methods used</p>
+              <p>{{ project.taxonomy.methods.labels | join: ' · ' }}</p>
+              <div class="research-map-detail__actions">
+                <a class="research-map-detail__read" href="{{ project_url }}">Read {{ project.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+                {% if project.publication_ids.size > 0 %}
+                <a class="research-map-detail__papers" href="{{ project_url }}#research-papers">{{ project.publication_ids.size }} related {% if project.publication_ids.size == 1 %}paper{% else %}papers{% endif %}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>
+                {% endif %}
+              </div>
               {% if project.related_software.size > 0 %}
               <p class="research-map-detail__label">Tools in this work</p>
               <ul class="research-map-detail__tools">
@@ -149,33 +243,38 @@ layout: default
           {% endfor %}
         </div>
       </div>
-      <div class="research-map-footer">
-        <button type="button" data-method="all" aria-pressed="true" aria-controls="research-map-detail research-projects">All connections <span aria-hidden="true">↺</span></button>
-        <p class="research-explorer__count" role="status" aria-live="polite" aria-atomic="true" data-research-count></p>
-        <a href="#research-projects">Read the projects <span aria-hidden="true">↓</span></a>
-      </div>
     </div>
   </section>
 
   <section class="research-connections-index" aria-labelledby="research-projects-title">
-    <div class="research-resources__heading">
-      <h2 id="research-projects-title">Projects &amp; collaborations</h2>
-      <p>Current studies and earlier work, connected to the directions above.</p>
+    <div class="research-connections-index__head">
+      <div>
+        <h2 id="research-projects-title">Projects &amp; collaborations</h2>
+        <p>Five active and completed lines of work, showing the guiding question, my contribution, and the directions each study spans.</p>
+      </div>
+      <div class="research-projects-filter-note" hidden data-projects-filter-note>
+        <span data-projects-filter-label></span>
+        <button type="button" class="research-projects-filter-note__reset" data-method="all" aria-controls="research-map-detail research-projects">Show all 5 <span aria-hidden="true">↺</span></button>
+      </div>
     </div>
+
     <ul class="research-work-list" id="research-projects">
       {% for project_id in site.data.research.ordered_ids %}
         {% assign project = site.projects | where: 'slug', project_id | first %}
         {% if project %}
         <li class="research-work-list__item" data-research-project="{{ project.slug }}" data-research-methods="{{ project.method_ids | join: ' ' }}">
-          <div>
+          <div class="research-work-list__main">
             <p class="research-work-list__status">{{ project.status }}</p>
-            <h3><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title }} <span aria-hidden="true">→</span></a></h3>
-            <p>{{ project.question }}</p>
+            <h3><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title }} <span class="research-arrow" aria-hidden="true">→</span></a></h3>
+            <p class="research-work-list__question">{{ project.question }}</p>
+            {% if project.contribution_line %}
+            <p class="research-work-list__contribution">{{ project.contribution_line }}</p>
+            {% endif %}
           </div>
           <ul class="research-work-list__directions" aria-label="Connected research directions">
             {% for direction in site.data.research.directions %}
               {% if direction.project_ids contains project.slug %}
-              <li><a href="#{{ direction.id }}" aria-label="{{ direction.title | escape }}"><span aria-hidden="true">0{{ forloop.index }}</span> {{ direction.short_title }}</a></li>
+              <li><a class="research-dir-pill research-dir-pill--{{ direction.accent | default: 'teal' }}" href="#{{ direction.id }}" aria-label="{{ direction.title | escape }}"><span aria-hidden="true">0{{ forloop.index }}</span> {{ direction.short_title }}</a></li>
               {% endif %}
             {% endfor %}
           </ul>
@@ -183,25 +282,19 @@ layout: default
         {% endif %}
       {% endfor %}
     </ul>
-    <a class="research-card__link" href="{{ '/publications/' | relative_url }}">Full publication list <span aria-hidden="true">→</span></a>
+
+    <div class="research-index__footer-links">
+      <a class="research-card__link" href="{{ '/publications/' | relative_url }}">Browse full publication list <span class="research-arrow" aria-hidden="true">→</span></a>
+      <a class="research-card__link" href="{{ '/software/' | relative_url }}">Software &amp; open-source contributions <span class="research-arrow" aria-hidden="true">→</span></a>
+      <a class="research-card__link" href="{{ '/presentations/' | relative_url }}">Talks &amp; posters <span class="research-arrow" aria-hidden="true">→</span></a>
+      <a class="research-card__link" href="{{ '/teaching/' | relative_url }}#mentoring">Research mentoring <span class="research-arrow" aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-  <section class="research-index__software" id="research-software" aria-labelledby="research-software-title">
-    <div>
-      <p class="research-index__eyebrow">From analysis to shared tools</p>
-      <h2 class="section-title--marked" id="research-software-title"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='software' %}</span><span>Software &amp; resources</span></h2>
-    </div>
-    <div>
-      <p>I turn analysis methods into reusable software and teaching resources, so others can inspect, adapt, and build on the work.</p>
-      <a class="research-card__link" href="{{ '/software/' | relative_url }}">Explore the software and my contributions <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-  <nav class="activity-navigation" aria-label="Research presentations and mentoring">
-    <p class="activity-navigation__label">Sharing the work</p>
-    <div>
-      <a href="{{ '/presentations/' | relative_url }}">Talks &amp; posters <span aria-hidden="true">→</span></a>
-      <a href="{{ '/teaching/' | relative_url }}#mentoring">Research mentoring <span aria-hidden="true">→</span></a>
-    </div>
-  </nav>
+  <aside class="research-closing" aria-label="Contact invitation">
+    <p>Interested in dynamic decision-making, clinical EEG, brain–AI comparisons, or open-source M/EEG tools?</p>
+    <a href="{{ '/contact/' | relative_url }}">Get in touch <span class="research-arrow" aria-hidden="true">→</span></a>
+  </aside>
 </div>
-<script src="{{ '/js/research.js' | relative_url }}" defer></script>
+{% include research-figure-dialog.html %}
+<script src="{{ '/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

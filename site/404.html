@@ -1,0 +1,22 @@
+---
+title: Page not found
+description: This page could not be found. Return to Hamza Abdelhedi’s homepage, browse research and publications, or get in touch.
+layout: default
+permalink: /404.html
+noindex: true
+sitemap: false
+---
+
+<div class="container recovery-page">
+  <section class="recovery-page__panel" aria-labelledby="recovery-title">
+    <p class="recovery-page__code">404</p>
+    <h1 id="recovery-title">Page not found</h1>
+    <p class="recovery-page__message">This address doesn’t lead to a page. The page may have moved, or the link may be incorrect.</p>
+    <a class="c-button c-button--primary c-button--small" href="{{ '/' | relative_url }}">Back to Home <span aria-hidden="true">→</span></a>
+    <nav class="recovery-page__links" aria-label="Other places to go">
+      <a href="{{ '/research/' | relative_url }}">Research <span aria-hidden="true">→</span></a>
+      <a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
+      <a href="{{ '/contact/' | relative_url }}">Contact <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
+</div>

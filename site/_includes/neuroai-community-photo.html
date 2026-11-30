@@ -1,0 +1,10 @@
+<figure class="neuroai-community__photo">
+  <a href="{% if include.photo.full_url %}{{ include.photo.full_url | escape }}{% else %}{{ include.photo.src | relative_url }}{% endif %}" aria-label="View full image: {{ include.photo.alt | escape }}">
+    <img src="{{ include.photo.src | relative_url }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" alt="{{ include.photo.alt | escape }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  </a>
+  <figcaption>
+    {% assign photo_stamp = include.place | default: include.photo.place %}
+    {% if photo_stamp %}<span class="neuroai-community__photo-stamp">{{ photo_stamp | escape }}</span>{% endif %}
+    <span class="neuroai-community__photo-caption">{{ include.caption | default: include.photo.caption | escape }}</span>
+  </figcaption>
+</figure>

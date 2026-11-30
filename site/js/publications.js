@@ -1,6 +1,40 @@
 (function () {
   'use strict';
 
+  function initPublicationPreviews() {
+    const dialog = document.querySelector('#publication-figure-preview');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const content = dialog.querySelector('[data-publication-preview-content]');
+    let opener;
+    let previousOverflow;
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('[data-publication-figure]');
+      if (!link || event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const template = document.getElementById(`publication-figure-template-${link.dataset.publicationFigure}`);
+      if (!template?.content) return;
+      event.preventDefault();
+      opener = link;
+      content.replaceChildren(template.content.cloneNode(true));
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+    dialog.querySelector('[data-close-publication-preview]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    // Native dialog supplies modal focus containment and Escape dismissal.
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = previousOverflow;
+      content.replaceChildren();
+      opener?.focus({ preventScroll: true });
+    });
+  }
+
   function initPublicationFilters() {
     const page = document.querySelector('.publications-page');
     if (!page) return;
@@ -8,26 +42,67 @@
     const searchInput = page.querySelector('#pub-search');
     const groups = Array.from(page.querySelectorAll('[data-filter-group]'));
     const keywordMatch = page.querySelector('#pub-keyword-match');
+    const aliases = JSON.parse(page.querySelector('#publication-topic-aliases')?.textContent || '{}');
+    const topicId = (value) => {
+      const key = value.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+      return Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : value;
+    };
     const wrappers = Array.from(page.querySelectorAll('.publication-wrapper'));
     const yearGroups = Array.from(page.querySelectorAll('.publication-year-group'));
     const noResults = page.querySelector('#no-results');
     const results = page.querySelector('#publications-results');
     if (!searchInput || groups.length !== 3 || !keywordMatch) return;
 
-    function applyFilters() {
-      const search = searchInput.value.toLowerCase().trim();
+    // Fold accents on both sides; punctuation separates words, including hyphens.
+    const normalizeSearch = value => value.normalize('NFKD').toLowerCase()
+      .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const searchableText = new Map(wrappers.map(wrapper => [
+      wrapper, normalizeSearch(wrapper.dataset.search || '')
+    ]));
+
+    // Repeated parameters keep multi-select values unambiguous, including commas.
+    // Only known filter values are restored; unrelated parameters/hash survive edits.
+    function readLocation() {
+      const params = new URLSearchParams(window.location.search);
+      searchInput.value = params.get('q') || '';
+      groups.forEach((group) => {
+        const key = group.dataset.filterGroup;
+        const values = params.getAll(key).map(value => key === 'keyword' ? topicId(value) : value);
+        group.querySelectorAll('input').forEach((input) => {
+          input.checked = values.includes(input.value);
+        });
+      });
+      keywordMatch.value = params.get('match') === 'all' ? 'all' : 'any';
+    }
+
+    function syncLocation(selected, mode) {
+      const url = new URL(window.location.href);
+      ['q', 'type', 'year', 'keyword', 'match'].forEach((key) => url.searchParams.delete(key));
+      if (searchInput.value.trim()) url.searchParams.set('q', searchInput.value.trim());
+      groups.forEach((group) => {
+        const key = group.dataset.filterGroup;
+        selected[key].forEach((value) => url.searchParams.append(key, value));
+      });
+      if (keywordMatch.value === 'all') url.searchParams.set('match', 'all');
+      if (url.href !== window.location.href) {
+        window.history[mode === 'push' ? 'pushState' : 'replaceState'](window.history.state, '', url);
+      }
+    }
+
+    function applyFilters(historyMode = 'replace') {
+      const searchTerms = normalizeSearch(searchInput.value).split(/\s+/).filter(Boolean);
       const selected = {};
       groups.forEach((group) => {
         const checked = Array.from(group.querySelectorAll('input:checked'));
         selected[group.dataset.filterGroup] = checked.map((input) => input.value);
-        group.querySelector('[data-filter-summary]').textContent = checked.length > 1
+        group.querySelector('[data-filter-summary]').textContent = checked.length && (checked.length > 1 || group.dataset.filterGroup !== 'year')
           ? `${checked.length} selected`
           : checked[0]?.nextElementSibling.textContent.trim() || 'All';
       });
       let visibleCount = 0;
       wrappers.forEach((wrapper) => {
         const keywords = (wrapper.dataset.keywords || '').split(',').filter(Boolean);
-        const matches = (!search || (wrapper.dataset.search || '').includes(search))
+        const matches = searchTerms.every(term => searchableText.get(wrapper).includes(term))
           && (!selected.type.length || selected.type.includes(wrapper.dataset.type))
           && (!selected.year.length || selected.year.includes(wrapper.dataset.year))
           && (!selected.keyword.length || (keywordMatch.value === 'all'
@@ -41,21 +116,79 @@
       });
       if (noResults) noResults.hidden = visibleCount !== 0;
       if (results) results.textContent = `${visibleCount} of ${wrappers.length} publications shown`;
+      syncLocation(selected, historyMode);
     }
 
-    searchInput.addEventListener('input', applyFilters);
+    // Keep one history step per search edit, rather than one per character.
+    let editingSearch = false;
+    searchInput.addEventListener('input', () => {
+      applyFilters(editingSearch ? 'replace' : 'push');
+      editingSearch = true;
+    });
+    searchInput.addEventListener('blur', () => { editingSearch = false; });
+    function commitFilters() {
+      editingSearch = false;
+      applyFilters('push');
+    }
+    const dismissTimers = new Map();
+    let keyboardInteraction = false;
+    function cancelDismiss(group) {
+      window.clearTimeout(dismissTimers.get(group));
+      dismissTimers.delete(group);
+    }
+    function closeFilter(group, restoreFocus = false) {
+      cancelDismiss(group);
+      if (restoreFocus && group.contains(document.activeElement)) {
+        group.querySelector('summary').focus({ preventScroll: true });
+      }
+      group.open = false;
+    }
+    function closeOthers(active) {
+      groups.forEach((group) => { if (group !== active) closeFilter(group); });
+    }
     groups.forEach((group) => {
-      group.addEventListener('change', applyFilters);
+      // Close siblings synchronously, rather than waiting for the queued toggle event.
+      group.querySelector('summary').addEventListener('click', (event) => {
+        event.preventDefault();
+        const opening = !group.open;
+        closeOthers(group);
+        cancelDismiss(group);
+        group.open = opening;
+      });
+      group.addEventListener('pointerdown', () => { keyboardInteraction = false; });
+      group.addEventListener('pointerenter', () => cancelDismiss(group));
+      group.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || keyboardInteraction) return;
+        cancelDismiss(group);
+        dismissTimers.set(group, window.setTimeout(() => {
+          if (!keyboardInteraction) closeFilter(group, true);
+        }, 250));
+      });
+      group.addEventListener('toggle', () => {
+        if (group.open) closeOthers(group);
+        else cancelDismiss(group);
+      });
+      group.addEventListener('change', commitFilters);
       group.querySelector('[data-clear-filter]').addEventListener('click', () => {
         group.querySelectorAll('input').forEach((input) => { input.checked = false; });
-        applyFilters();
+        commitFilters();
       });
       group.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          group.open = false;
+        keyboardInteraction = true;
+        cancelDismiss(group);
+        if (event.key === 'Escape' && group.tagName === 'DETAILS' && group.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeFilter(group);
           group.querySelector('summary').focus();
         }
       });
+    });
+    document.addEventListener('click', (event) => {
+      groups.forEach((group) => { if (!group.contains(event.target)) closeFilter(group); });
+    });
+    document.addEventListener('focusin', (event) => {
+      groups.forEach((group) => { if (!group.contains(event.target)) closeFilter(group); });
     });
     page.querySelectorAll('.js-publications-reset').forEach((button) => {
       button.addEventListener('click', () => {
@@ -64,9 +197,18 @@
         keywordMatch.value = 'any';
         // The empty-state reset disappears after clearing; keep focus in view.
         if (noResults?.contains(button)) searchInput.focus();
-        applyFilters();
+        commitFilters();
       });
     });
+    function restoreFilters() {
+      editingSearch = false;
+      readLocation();
+      applyFilters();
+    }
+    window.addEventListener('popstate', restoreFilters);
+    // Browsers may restore form values from their back/forward cache. URL wins.
+    window.addEventListener('pageshow', restoreFilters);
+    readLocation();
     applyFilters();
     page.querySelectorAll('[data-publication-controls]').forEach((control) => { control.hidden = false; });
   }
@@ -128,10 +270,15 @@
 
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-copy-bibtex]');
-    if (button) copyCitation(button);
+    if (!button) return;
+    // Cite is a real link without JS; modified clicks still open its destination.
+    if (button.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    copyCitation(button);
   });
 
   function initPublications() {
+    initPublicationPreviews();
     initPublicationFilters();
     document.querySelectorAll('[data-copy-bibtex]').forEach((button) => { button.hidden = false; });
   }

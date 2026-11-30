@@ -5,43 +5,39 @@ description: Scholarships, research awards, distinctions, and travel support rec
 layout: default
 ---
 
+{% assign award_years = site.data.recognition | group_by: 'year' | sort: 'name' | reverse %}
 <div class="activity-page awards-page">
-  <header class="activity-page__heading">
-    <p class="activity-page__eyebrow">Recognition &amp; support</p>
+  <header class="awards-heading">
     <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span><span>Awards &amp; scholarships</span></h1>
-    <p class="activity-page__lead">The scholarships, awards, and travel support that have accompanied my path through research and community work.</p>
+    <p class="awards-heading__lead">Support and recognition for my studies, research, and community work.</p>
   </header>
-  <nav class="activity-page__jump" aria-label="On this page">
-    <a href="#scholarships">Scholarships &amp; fellowships <span aria-hidden="true">↓</span></a>
-    <a href="#distinctions">Awards &amp; distinctions <span aria-hidden="true">↓</span></a>
-    <a href="#travel">Travel grants <span aria-hidden="true">↓</span></a>
-  </nav>
-  <section class="activity-section" aria-labelledby="scholarships">
-    <div class="activity-section__heading">
-      <h2 id="scholarships" tabindex="-1">Scholarships &amp; fellowships</h2>
+  <div class="awards-controls" data-awards-controls hidden>
+    <div class="awards-filters" role="group" aria-label="Filter recognition by type">
+      <button type="button" data-award-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-award-filter="scholarships" aria-pressed="false">Scholarships &amp; fellowships</button>
+      <button type="button" data-award-filter="distinctions" aria-pressed="false">Awards &amp; distinctions</button>
+      <button type="button" data-award-filter="travel" aria-pressed="false">Travel support</button>
     </div>
-    <ul class="activity-list">
-      {% assign scholarships = site.data.recognition | where: 'group', 'scholarships' %}
-      {% for record in scholarships %}{% include activity-record.html record=record kind="awards" %}{% endfor %}
-    </ul>
-  </section>
-  <section class="activity-section" aria-labelledby="distinctions">
-    <div class="activity-section__heading">
-      <h2 id="distinctions" tabindex="-1">Awards &amp; distinctions</h2>
-    </div>
-    <ul class="activity-list">
-      {% assign distinctions = site.data.recognition | where: 'group', 'distinctions' %}
-      {% for record in distinctions %}{% include activity-record.html record=record kind="awards" %}{% endfor %}
-    </ul>
-  </section>
-  <section class="activity-section" aria-labelledby="travel">
-    <div class="activity-section__heading">
-      <h2 id="travel" tabindex="-1">Travel grants</h2>
-    </div>
-    <ul class="activity-list">
-      {% assign grants = site.data.recognition | where: 'group', 'travel' %}
-      {% for record in grants %}{% include activity-record.html record=record kind="awards" %}{% endfor %}
-    </ul>
-  </section>
-  {% include activity-navigation.html %}
+    <p class="awards-results" data-awards-results role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="awards-timeline" data-awards-timeline>
+    <svg class="awards-road" aria-hidden="true" focusable="false"><path class="awards-road__wash"/><path class="awards-road__line"/></svg>
+    {% assign award_position = 0 %}
+    {% for year in award_years %}
+    <section class="awards-year" aria-labelledby="awards-{{ year.name }}">
+      <h2 id="awards-{{ year.name }}" tabindex="-1" data-road-stop>{{ year.name }}</h2>
+      <ul class="awards-year__records">
+        {% assign dated_awards = year.items | where_exp: 'record', 'record.sort_date != nil' | sort: 'sort_date' | reverse %}
+        {% assign year_only_awards = year.items | where_exp: 'record', 'record.sort_date == nil' %}
+        {% assign ordered_awards = dated_awards | concat: year_only_awards %}
+        {% for record in ordered_awards %}
+          {% assign award_side = award_position | modulo: 2 %}
+          {% include award-entry.html record=record side=award_side %}
+          {% assign award_position = award_position | plus: 1 %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
 </div>
+<script src="{{ '/js/awards.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

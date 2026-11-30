@@ -11,7 +11,7 @@ status: "published"
 featured: false
 doi: "10.32470/CCN.2022.1320-0"
 paper_url: "https://2022.ccneuro.org/view_paper9ea6.html?PaperNum=1320"
-keywords: ["Face recognition", "MEG", "CNNs", "Neural representations"]
+keywords: ["face-recognition","meg","convolutional-neural-networks","neural-representations"]
 figure:
   preview_src: /images/publications/ccn-2022-face-representations-preview.webp
   src: "/images/publications/ccn-2022-face-representations-576.webp"

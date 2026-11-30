@@ -10,7 +10,7 @@ type: "preprint"
 status: "preprint"
 featured: false
 arxiv_url: "https://arxiv.org/abs/2609.03231"
-keywords: ["MEG", "Speech decoding", "Brain-computer interfaces", "Cross-subject generalisation"]
+keywords: ["meg","speech-decoding","brain-computer-interfaces","cross-subject-generalisation"]
 figure:
   preview_src: /images/publications/pnpl-2026-splits-preview.webp
   src: "/images/publications/pnpl-2026-splits-960.webp"

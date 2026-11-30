@@ -16,19 +16,6 @@ collections_config:
     disable_add: false
     disable_add_folder: false
     disable_file_actions: false
-  posts:
-    path: collections/_posts
-    output: true
-    icon:
-    create:
-      path: >-
-        [relative_base_path]/{date|year}-{date|month}-{date|day}-{title|slugify}.[ext]
-    disable_add: false
-    disable_add_folder: false
-    disable_file_actions: false
-    schemas:
-      default:
-        path: site/schemas/post.md
   pages:
     path: collections/_pages
     output: true
@@ -98,15 +85,6 @@ collections_config:
     schemas:
       default:
         path: site/schemas/affiliation.md
-  drafts:
-    path: collections/_drafts
-    output: true
-    icon:
-    create:
-      publish_to: posts
-    disable_add: false
-    disable_add_folder: false
-    disable_file_actions: false
   publications:
     path: collections/_publications
     output: true
@@ -170,10 +148,6 @@ collection_groups:
       - projects
       - publications
       - affiliations
-  - heading: Blogging
-    collections:
-      - posts
-      - drafts
   - heading: Settings
     collections:
       - data

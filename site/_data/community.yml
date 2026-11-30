@@ -1,34 +1,92 @@
-- id: tuna
+- id: aiai-talk-series
   group: scientific
-  title: TuNA — Tunisians in Neuroscience and AI
-  home_summary: Connecting Tunisians working in neuroscience, AI, and related fields.
-  role: Founding member
-  date_label: February 2025–present
-  location: Montréal, Canada
-  summary: Connecting Tunisians working across neuroscience, artificial intelligence, cognitive science, and related
-    fields.
+  title: AIAI Lab Talk Series
+  role: Co-organizer
+  date_label: October 2026–present
+  organization: Abundant Intelligences AI Lab · Mila
+  location: Montréal, Canada & online
+  summary: Co-organizing with Hugo Berard, as part of our AIAI Lab duties, a hybrid talk series at Mila and online on multilingual, low-resource, and community-centered AI.
+  details:
+  - 'Co-organized with Hugo Berard at Mila in Montréal and online as part of the Abundant Intelligences AI Lab.'
+  - 'Speakers include David Adelani (AfriqueLLM, October 2026) and Eva Portelance (Learning biases and strategies, November 2026), with upcoming sessions on low-resource and Indigenous language technologies.'
   links:
-  - label: Community website
-    url: https://www.tuna-community.org/
+  - label: AIAI Lab page
+    url: https://abundant-intelligences.net/aiai-lab/
+  - label: Talk 1 announcement
+    url: https://www.instagram.com/p/Dehbuc8D7w4/
+  - label: Talk 2 announcement
+    url: https://www.instagram.com/p/DgN5h7hIDeE/
+- id: main-2026-africa-panel
+  group: scientific
+  presentation_group: panels
+  title: 'Neuro-AI in Africa: Challenges and Opportunities'
+  role: Co-chair & moderator
+  date_label: 30 October 2026
+  organization: Montreal AI & Neuroscience Conference (MAIN 2026)
+  location: HEC Montréal, Montréal, Canada
+  summary: Co-chaired and moderated a MAIN 2026 panel on Neuro-AI research, training, and collaboration across Africa.
+  details:
+  - 'Co-chaired and moderated with Karim Jerbi (Day 2 · 08:30–09:15 ET).'
+  - 'Panelists: Alex Gideon, Anita Esi Eshun, Roy Eyono, Abdel Njupoun, Tom George, Oumayma Gharbi, and Emily Coffey.'
+  image:
+    src: /images/main-2026/africa-panel.jpg
+    alt: Hamza Abdelhedi moderating the Neuro-AI in Africa panel from the podium at MAIN 2026 beneath the title screen, with five seated panelists on stage and one panelist joining on screen.
+    width: 2016
+    height: 1134
+    caption: Neuro-AI in Africa panel at MAIN 2026, HEC Montréal.
+  links:
+  - label: Conference program
+    url: https://www.main2026.org/program
+  - label: Panel photo
+    url: /images/main-2026/africa-panel.jpg
 - id: mila-student-outreach
   group: scientific
   title: Mila student outreach & application review
   home_summary: Reviewing applications and answering prospective students’ questions in Q&A sessions.
   role: Volunteer
   date_label: 2024–present
-  organization: Mila — Quebec AI Institute
+  organization: Mila – Quebec AI Institute
   # Role dates confirmed by Hamza: application reviewing since 2024; Q&A since 2026.
-  summary: Support prospective students and the application process at Mila through two volunteer roles.
+  summary: Review applications to Mila and join Q&A sessions for prospective students.
   details:
   - 'Since 2024: review applications to Mila.'
   - 'Since 2026: take part in Q&A sessions for students interested in joining Mila.'
+  links:
+  - label: Student Q&A acknowledgment
+    url: https://www.linkedin.com/posts/cristina-eickhoff_tomorrow-at-1200-pm-et-were-hosting-our-activity-7503845014691786752-eFdE
+- id: peer-review
+  group: scientific
+  title: Journal of Neural Engineering & COSYNE
+  role: Reviewer
+  date_label: Ongoing
+  summary: Peer reviewer for manuscripts submitted to the Journal of Neural Engineering and abstracts for COSYNE.
 - id: mne-sprint
   group: scientific
   title: MNE-Python Maintainers Conference and Sprint
   role: Invited participant
   date_label: August 2026
   location: Meta Paris Office, Paris, France
-  summary: Maintainer discussions and a development sprint for MNE-Python and the broader MNE ecosystem.
+  summary: Joined maintainer discussions and a development sprint for MNE-Python.
+  links:
+  - label: MNE release & sprint post
+    url: https://www.linkedin.com/posts/mne-tools_%F0%9D%97%A0%F0%9D%97%A1%F0%9D%97%98-%F0%9D%9F%AD%F0%9D%9F%AD%F0%9D%9F%AF-%F0%9D%97%B6%F0%9D%98%80-%F0%9D%97%BC%F0%9D%98%82%F0%9D%98%81-available-now-activity-7504233959594106881-chWB
+- id: main-2025-organizing
+  detail_url: /community/neuroai/#main-2025-organizing
+  group: scientific
+  title: Montreal AI & Neuroscience Conference (MAIN 2025)
+  role: Volunteer
+  date_label: 12–13 December 2025
+  location: Montréal, Canada
+  summary: Volunteered with on-site logistics and conference support at HEC Montréal.
+  highlight: Keynotes included Andreas Tolias on brain foundation models and SueYeon Chung on representation geometry, alongside talks by Siva Reddy, Ida Momennejad, and Lune Bellec.
+  artwork:
+    src: /images/main/main-2025-artwork.jpg
+    alt: Official MAIN 2025 conference artwork showing a humanoid robot examining a red poppy in a meadow at sunset.
+    width: 640
+    height: 426
+  links:
+  - label: Organizing team
+    url: https://www.main2025.org/about
 - id: against-military-ai
   group: scientific
   title: Against Military AI Reading Group
@@ -37,9 +95,8 @@
   date_label: March 2024–December 2025
   organization: Mila
   location: Montréal, Canada
-  summary: Co-organized biweekly discussions at Mila and online about the military uses and misuse of AI,
-    bringing readings and invited perspectives into a space for collective learning, respectful disagreement,
-    and mutual support.
+  summary: Co-organized biweekly reading and discussion sessions at Mila and online on the military uses of AI,
+    bringing together researchers and invited speakers.
   details:
   - 'Topics included autonomous weapons, surveillance, human rights, deepfakes, and the political responsibilities of researchers.'
   - 'Presented reading recaps on deepfakes in warfare and The myth of apolitical science, followed by group discussion.'
@@ -50,12 +107,11 @@
   group: scientific
   title: Harms and Risks of AI in the Military Workshop
   role: Co-organizer
-  date_label: December 2–3, 2024
+  date_label: 2–3 December 2024
   organization: Mila
   location: Montréal, Canada
-  summary: Co-organized a two-day workshop at Mila connecting AI researchers with experts in governance,
-    humanitarian disarmament, and military affairs to discuss human rights, global security, and collective
-    responses to the militarization of AI.
+  summary: Co-organized a two-day workshop at Mila bringing together AI researchers and experts in governance,
+    disarmament, and military affairs to examine the risks of military AI.
   details:
   - 'Talks and panels covered autonomous weapons, arms races, regulation, and the responsibilities of AI researchers.'
   links:
@@ -68,47 +124,251 @@
   - label: Website source on GitHub
     url: https://github.com/BabaSanfour/harms-risks-military-ai.github.io
 - id: unique-committee
+  detail_url: /community/neuroai/#unique-committee
   group: scientific
-  title: UNIQUE Scientific Committee
-  home_summary: Represented students and helped organize conferences, symposia, and research gatherings.
-  role: Student representative
+  title: UNIQUE Student Affairs Committee
+  home_summary: Served as Scientific Committee liaison and helped organize conferences, symposia, and research gatherings.
+  role: Scientific Committee liaison
   date_label: September 2022–August 2024
   location: Montréal, Canada
-  summary: Represented student interests and helped organize MAIN, the UNIQUE Student Symposium, Fellows Get-Together,
-    Scientific Retreat, and related activities.
+  summary: Served as Scientific Committee liaison and helped organize SAC gatherings and other UNIQUE events,
+    including conferences, symposia, and scientific retreats.
+  details:
+  - 'Liaison to the Scientific Committee within the UNIQUE Student Affairs Committee in 2022–2023 and 2023–2024.'
+  - 'Helped organize SAC events throughout my September 2022–August 2024 term, alongside selected events organized by the wider UNIQUE center.'
+  links:
+  - label: Student Affairs Committee website
+    url: https://unique-students.github.io/
+  - label: Committee archive
+    url: https://www.unique.quebec/students
+- id: main-2024-organizing
+  detail_url: /community/neuroai/#main-2024-organizing
+  group: scientific
+  title: Montreal AI & Neuroscience Conference (MAIN 2024)
+  role: Logistics team
+  date_label: 22–24 October 2024
+  location: Montréal, Canada
+  summary: Helped run the conference on the student logistics team at Université de Montréal.
+  highlight: Keynotes featured Terrence Sejnowski, Doina Precup, Eva Dyer, Luiz Pessoa, Carlos Ponce, and Laura Driscoll, plus a panel with Yoshua Bengio and Paul Cisek.
+  artwork:
+    src: /images/main/main-2024-artwork.jpg
+    alt: Official MAIN 2024 conference artwork depicting a robot eating a Montréal bagel with the city skyline behind it.
+    width: 640
+    height: 356
+  links:
+  - label: Organizing team
+    url: https://www.main2024.org/about
+- id: uss-2024-organizing
+  detail_url: /community/neuroai/#uss-2024-organizing
+  group: scientific
+  title: UNIQUE Student Symposium 2024
+  role: Co-organizer · Scientific Committee liaison
+  date_label: 8–10 May 2024
+  location: CERVO Brain Research Centre, Québec City, Canada
+  summary: Helped organize the three-day student symposium at the CERVO Brain Research Centre.
+  highlight: Speakers included Flavie Lavoie-Cardinal, Patrick Desrosiers, Sébastien Tremblay, and Catherine Duclos across cellular AI, complexity, medicine, and consciousness.
+  links:
+  - label: Team
+    url: https://unique-students.github.io/2024/team
+  - label: Program
+    url: https://unique-students.github.io/2024/schedule.html
+  - label: Panel I moderated
+    url: /presentations/#unique-dei-panel
 - id: unique-dei-panel
   group: scientific
-  title: DEI and Ethics in Neuro-AI Panel
+  presentation_group: panels
+  title: Ethics and EDI in Neuro-AI
   role: Moderator
-  date_label: May 2024
+  date_label: 9 May 2024
   organization: UNIQUE Student Symposium
   location: Québec City, Canada
+  details:
+  - 'Panelists: Lama Saouma, Nazanin Mohammadi, Colin Bredenberg, and Dane Malenfant.'
+  links:
+  - label: Program
+    url: https://unique-students.github.io/2024/schedule.html
+- id: unique-gathering-spring-2024
+  detail_url: /community/neuroai/#unique-gathering-spring-2024
+  group: scientific
+  title: UNIQUE Trainee Get-Together (Spring 2024)
+  role: Co-organizer
+  date_label: 28 March 2024
+  organization: UNIQUE Student Affairs Committee
+  location: Mila Agora, Montréal, Canada
+  summary: Helped organize an afternoon of student talks and networking at Mila.
+  links:
+  - label: Event & program
+    url: https://unique-students.github.io/2024/get-together-spring
+- id: unique-celebration-2023
+  detail_url: /community/neuroai/#unique-celebration-2023
+  group: scientific
+  title: Celebrating Neuro-AI
+  role: Volunteer
+  date_label: 29 November 2023
+  organization: Centre UNIQUE
+  location: Campus MIL, Montréal, Canada
+  summary: Volunteered at the year-end gathering with talks, a panel, and networking.
+  links:
+  - label: Event & program
+    url: https://www.unique.quebec/program-celebration
+- id: unique-fellows-2023
+  detail_url: /community/neuroai/#unique-fellows-2023
+  group: scientific
+  title: UNIQUE Fellows Get-Together 2023
+  role: Co-organizer
+  date_label: 22 November 2023
+  organization: UNIQUE Student Affairs Committee
+  location: Mila, Montréal, Canada
+  summary: Helped organize a gathering for UNIQUE-funded students to share their research.
+  links:
+  - label: Event & program
+    url: https://unique-students.github.io/2023/get-together
+- id: unique-retreat-2023-organizing
+  detail_url: /community/neuroai/#unique-retreat-2023-organizing
+  group: scientific
+  title: UNIQUE Scientific Retreat 2023
+  role: Co-organizer
+  date_label: 20–21 October 2023
+  organization: Centre UNIQUE
+  location: Mont-Tremblant, Canada
+  summary: Helped organize the scientific retreat bringing together UNIQUE researchers and students.
+  links:
+  - label: Event archive
+    url: https://www.unique.quebec/activities
 - id: cuttingeeg
+  detail_url: /community/neuroai/#cuttingeeg
   group: scientific
   title: CuttingEEG Montreal Garden
-  role: Organizer
+  role: Organizing committee member
   date_label: October 2023
   location: Montréal, Canada
-  summary: Helped organize a three-day gathering of researchers and practitioners working with EEG and MEG.
+  summary: Helped organize a three-day Montréal gathering for EEG and MEG researchers at CRIUGM.
+  highlight: Keynotes by Catherine Duclos, Helen J. Huang, and Suzanne Dikker anchored sessions on brain criticality, mobile EEG (Portiloop, Goofi-pipe), and hyperscanning (HyPyP).
+  image:
+    src: /images/cuttingeeg-2023/organizing-committee.jpg
+    alt: CuttingGardens Montréal organizing committee graphic, including Hamza Abdelhedi.
+    width: 800
+    height: 499
+    caption: Montréal Garden organizing committee.
+  links:
+  - label: Event, program & organizing team
+    url: https://cuttinggardens2023.org/gardens/montreal/
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_cuttinggardens-montreal-garden-thrilled-activity-7122220140527501313-RSmO
+- id: neuroai-hacknight-2023
+  detail_url: /community/neuroai/#neuroai-hacknight-2023
+  group: scientific
+  title: NeuroAI Creative Hacknight
+  role: Organizing support
+  date_label: 23 July 2023
+  location: Montréal, Canada
+  summary: Helped run an evening of brain-signal experiments, generative AI, and live art.
+  links:
+  - label: Event website
+    url: https://neuro-ai-creative-hacknight.github.io/intro.html
+  - label: Program
+    url: https://neuro-ai-creative-hacknight.github.io/program.html
+- id: uss-2023-organizing
+  detail_url: /community/neuroai/#uss-2023-organizing
+  group: scientific
+  title: UNIQUE Student Symposium 2023
+  role: Co-organizer · Scientific Committee liaison
+  date_label: 5–6 June 2023
+  location: Montréal, Canada
+  summary: 'Helped organize the two-day “From Brains to Machines and Back” symposium at Campus MIL.'
+  highlight: Speakers included Doina Precup, Guillaume Dumas, Marco Bonizzato, and Shahab Bakhtiari alongside workshops on open science and industry–academia careers.
+  image:
+    src: /images/uss-2023/welcome-session.jpg
+    alt: Speakers at the front of an auditorium with USS 2023 welcome slides and attendees seated in the foreground.
+    width: 800
+    height: 599
+    caption: Welcome session at USS 2023.
+  links:
+  - label: Team
+    url: https://unique-students.github.io/2023/team
+  - label: Program
+    url: https://unique-students.github.io/2023/schedule.html
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_neuroscience-ai-research-activity-7073988404429877248-ou-l
+- id: hbhl-unique-2023
+  detail_url: /community/neuroai/#hbhl-unique-2023
+  group: scientific
+  title: HBHL–UNIQUE Get-Together 2023
+  role: Co-organizer
+  date_label: 27 April 2023
+  organization: HBHL & UNIQUE
+  location: CRIUGM, Montréal, Canada
+  summary: Helped organize this joint HBHL and UNIQUE gathering of talks and networking.
+  links:
+  - label: Event & program
+    url: https://unique-students.github.io/2023/hbhl-unique
+- id: main-2022-organizing
+  detail_url: /community/neuroai/#main-2022-organizing
+  group: scientific
+  title: Montreal AI & Neuroscience Conference (MAIN 2022)
+  role: Volunteer · logistics team
+  date_label: 12–13 December 2022
+  location: Montréal, Canada
+  summary: Volunteered on student logistics and supported organizing through the UNIQUE Student Affairs Committee.
+  highlight: Keynotes featured Ev Fedorenko, Kafui Dzirasa, and Michael Graziano, alongside talks by Yoshua Bengio, Anne Churchland, Claudia Clopath, and Bertrand Thirion.
+  artwork:
+    src: /images/main/main-2022-artwork.jpg
+    alt: Official MAIN 2022 conference artwork depicting stylized robotic and neural figures.
+    width: 600
+    height: 600
+  links:
+  - label: Organizing team
+    url: https://www.main2022.org/about
+  - label: Panel I moderated
+    url: /presentations/#main-careers-panel
 - id: main-careers-panel
   group: scientific
-  title: Career Perspectives in Neuro-AI Panel
+  presentation_group: panels
+  title: Career Perspectives in Neuro-AI
   role: Moderator
-  date_label: December 2022
+  date_label: 12 December 2022
   organization: Montreal AI & Neuroscience Conference (MAIN)
   location: Montréal, Canada
+  summary: Prepared and moderated a panel helping students explore career paths in neuroscience and AI.
+  details:
+  - 'Panelists: Shahab Bakhtiari (Université de Montréal & Mila), Julie Boyle (CNeuromod, CRIUGM), Angela Tam (Perceiv AI), and Flavie Lavoie-Cardinal (Université Laval).'
+  image:
+    src: /images/main-2022/careers-panel.jpg
+    alt: Career Perspectives in Neuro-AI panel at MAIN 2022, with a moderator and four seated panelists.
+    width: 800
+    height: 600
+    caption: Career Perspectives in Neuro-AI, MAIN 2022.
+  links:
+  - label: Watch panel
+    url: https://www.youtube.com/watch?v=aIGmN8sRMBs
+  - label: Panel photo
+    url: /images/main-2022/careers-panel.jpg
+  - label: Program
+    url: https://www.main2022.org/schedule
+  - label: Speakers & panelists
+    url: https://www.main2022.org/speakers
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_main2022-bestposter-activity-7024452130849583104--V7H
 - id: ieee-supcom
   group: leadership
   title: IEEE SUP’COM Student Branch
+  detail_url: /community/ieee-supcom/
   home_summary: Led student initiatives and mentored subsequent committees.
-  role: Chair & mentor
+  role: Member, chair & mentor
   date_label: September 2018–December 2023
   location: Ariana, Tunisia
   details:
   - 'Chair, June 2019–May 2020: led committee meetings, general assemblies, events, workshops, and student projects.
-    The branch ranked third nationally and received two IEEE Region 8 awards during this period.'
+    The branch received two international IEEE awards during this period.'
   - 'Mentor, June 2020–December 2023: advised successive executive committees on strategic planning and projects.'
   - 'Member, September 2018–May 2019: supported activities including IEEEXtreme and Coding 101.'
+  links:
+  - label: Student branch website
+    url: https://supcom.ieee.tn/
+  - label: Chair-term recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_today-my-journey-as-supcom-sb-chair-has-finally-activity-6673270562489454592-mHtt
+  - label: Interview with INSAT Press
+    url: https://insatpress.tn/2021/01/18/do-interviews-4-hamza-abdelhedi/
 - id: supcom-council
   group: leadership
   title: SUP’COM Scientific Council
@@ -119,43 +379,170 @@
     of Communication of Tunis.
 - id: entrepreneurship-summit
   group: outreach
-  title: Tunisia Entrepreneurship Summit
-  role: Event manager
+  title: Tunisia Entrepreneurship Summit (FinTech)
+  detail_url: /community/technology-entrepreneurship/#entrepreneurship-summit
+  role: Event manager & IEEE Region 8 Entrepreneurship Ambassador
   date_label: November 2020
-  location: Tunis, Tunisia
-  summary: A month-long program within the IEEE Region 8 Entrepreneurship Initiative, combining keynotes, workshops,
-    and a final competition. The initiative received the IEEE Region 8 Best Entrepreneurship Initiative Award.
-- id: smart-green-tunisia
+  location: Online · Tunisia
+  summary: Organized a month-long entrepreneurship program with the IEEE SUP’COM, FST, and ENSTAB student
+    branches, helping teams develop financial-technology ideas through technical workshops, soft-skills
+    training, and mentoring.
+  details:
+  - 'Announced as an IEEE Region 8 Entrepreneurship Initiative ambassador on 13 September 2020.'
+  - 'The program culminated in an online pitching competition on 28 November 2020, following weeks of mentoring.'
+  - 'IEEE Region 8 recognized the summit among its best Entrepreneurship Initiative events of 2020 and named its ambassadors in an announcement on 27 February 2021.'
+  links:
+  - label: Event & program
+    url: https://www.facebook.com/events/1074706182966918/
+  - label: IEEE event record
+    url: https://events.vtools.ieee.org/m/247650
+  - label: Ambassador selection
+    url: https://www.facebook.com/IEEER8Entrepreneurship/posts/pfbid036wyUMfeGVyvujqHJ4xHiwhQY8UBj1Fz3Nx3tFjtRGUHFoHEi4vqqpw1h6ELfo4xJl
+  - label: Summit archive
+    url: https://www.facebook.com/tunisia.entrepreneurship.summit
+- id: smart-green-island-2020
   group: outreach
-  title: Smart Green TUNISIA Makeathon
-  role: Organizer
-  date_label: September 2020
-  location: Tunis, Tunisia
-  summary: A live makeathon bringing together 120 participants to develop, build, and pitch software and hardware
-    projects.
+  title: Smart Green Island Makeathon
+  detail_url: /community/smart-green-makeathons/#gran-canaria
+  short_title: Gran Canaria makeathon
+  role: Participant
+  date_label: 4–7 March 2020
+  organization: ITQ GmbH · 5th edition
+  location: Gran Canaria, Spain
+  summary: Participated in the international makeathon with travel support from ITQ GmbH, following my
+    core organizing role at Smart Green Tunisia. The four-day event brought together students and
+    industry partners to develop working prototypes for smart and sustainable technologies.
+  image:
+    src: /images/smart-green/gran-canaria-2020.jpg
+    alt: Group photograph outside the Palacio de Congresos Gran Canaria at the 2020 Smart Green Island Makeathon.
+    width: 785
+    height: 285
+    caption: Smart Green Island Makeathon, Gran Canaria, March 2020. Photo published by ITQ GmbH.
+    source_url: https://www.itq.de/2020/03/17/5-smart-green-island-makeathon-erfolgreich-verlaufen/
+  links:
+  - label: Event
+    url: https://www.facebook.com/events/716020505573922/
+  - label: ITQ report
+    url: https://www.itq.de/2020/03/17/5-smart-green-island-makeathon-erfolgreich-verlaufen/
+- id: umojahack
+  group: outreach
+  title: UmojaHack Africa · SUP’COM
+  detail_url: /community/technology-entrepreneurship/#umojahack
+  role: Organizer · IEEE SUP’COM chair
+  date_label: 21 March 2020
+  location: Online · SUP’COM, Tunisia
+  summary: Helped organize SUP’COM’s participation in Zindi’s online inter-university AI
+    hackathon, with IEEE SUP’COM and Alliance4AI SUP’COM connecting students to
+    machine-learning challenges alongside university teams across Africa.
+  links:
+  - label: IEEE event record
+    url: https://events.vtools.ieee.org/m/227671
+  - label: Branch announcement
+    url: https://www.facebook.com/IEEE.SupCom.SB/posts/pfbid02RuBQyZdG3qZy8qbs55MAq4S8gw3dzcQPkbQWb5CBCrbVgdrX2WTYeDKzkbAYK2dSl
+- id: iot-meets-ai
+  group: outreach
+  title: IoT meets AI
+  detail_url: /community/technology-entrepreneurship/#iot-meets-ai
+  role: Organizer · IEEE SUP’COM chair
+  date_label: 28 February–1 March 2020
+  location: SUP’COM · Ariana, Tunisia
+  summary: Helped organize an international winter school and hackathon combining connected devices
+    and artificial intelligence, with academic and industry sessions, practical workshops, and team projects.
+  links:
+  - label: IEEE event record
+    url: https://events.vtools.ieee.org/m/224891
+  - label: Event retrospective
+    url: https://www.facebook.com/media/set/?vanity=IEEE.SupCom.SB&set=a.2924329247625732
+  - label: Photo album · Part II
+    url: https://www.facebook.com/media/set/?set=a.2924363460955644&type=3
+  - label: Interview with INSAT Press
+    url: https://insatpress.tn/2021/01/18/do-interviews-4-hamza-abdelhedi/
 - id: hack-for-earth
   group: outreach
   title: Hack for Earth
+  detail_url: /community/hack-for-earth/
   role: Event manager
-  date_label: November 2019
+  date_label: 30 November 2019
   location: Ariana, Tunisia
   summary: A one-day hackathon with Zindi, focused on technology-based solutions to environmental challenges.
+  links:
+  - label: IEEE event record
+    url: https://events.vtools.ieee.org/m/213130
+  - label: Event retrospective
+    url: https://www.facebook.com/media/set/?vanity=IEEE.SupCom.SB&set=a.2809115759147082
+- id: smart-green-tunisia
+  group: outreach
+  title: Smart Green Tunisia Makeathon
+  detail_url: /community/smart-green-makeathons/#tunisia
+  short_title: Tunisia makeathon
+  role: Core organizer
+  date_label: 21–24 September 2019
+  organization: ITQ GmbH · TPM · local organizing committee
+  location: Tunis, Tunisia
+  summary: Helped organize the first Smart Green Tunisia Makeathon, held alongside the Afric’Up summit.
+    The event brought together 120 participants from 10 countries to build and pitch prototypes addressing
+    challenges in sustainability, robotics, IoT, and other technologies.
+  image:
+    src: /images/smart-green/tunisia-2019.jpg
+    alt: Group photograph outside the Laico Hotel in Tunis with Smart Green Tunisia Makeathon participants, organizers, and players from the Tunisia national football team in red kits.
+    width: 1600
+    height: 600
+    caption: Smart Green Tunisia Makeathon group photo with the Tunisia national football team, September 2019. Photo published by ITQ GmbH.
+    source_url: https://www.itq.de/smart-green-tunisia-makeathon/
+  links:
+  - label: ITQ overview
+    url: https://www.itq.de/smart-green-tunisia-makeathon/
+  - label: IEEE event record
+    url: https://events.vtools.ieee.org/m/204482
+  - label: Interview with INSAT Press
+    url: https://insatpress.tn/2021/01/18/do-interviews-4-hamza-abdelhedi/
+  - label: Event archive
+    url: https://www.facebook.com/SGTMakeathon
 - id: rightscon
   group: outreach
   title: RightsCon Tunis
   role: Volunteer
-  date_label: June 2019
+  date_label: 11–14 June 2019
   location: Tunis, Tunisia
   summary: Supported logistics and attendee coordination at the international conference on human rights in the
     digital age.
+  links:
+  - label: Official event guide
+    url: https://www.rightscon.org/your-ultimate-guide-to-rightscon-tunis/
+  - label: Outcomes report
+    url: https://www.rightscon.org/cms/assets/uploads/2019/08/RC19-Tunis-outcomes-report.pdf
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_rightscon-tunis-2019-was-an-amazing-experience-activity-6545733305998819328-183w
 - id: indabax
   group: outreach
-  title: Deep Learning IndabaX Tunis
-  role: Organizer
-  date_label: April 2019
+  title: Deep Learning IndabaX Tunisia
+  detail_url: /community/indabax-tunisia/
+  role: Organizing committee member
+  date_label: 13 April 2019
   location: Ariana, Tunisia
   summary: Helped organize the first local Deep Learning IndabaX edition in Tunisia, featuring AI research talks
     and technical workshops.
+  links:
+  - label: 2019 organizer report
+    url: https://instadeep.com/2019/04/first-edition-of-indabax-tunis-launches-to-great-success/
+  - label: IndabaX website
+    url: https://indabaxtunisia.com/
+  - label: Event announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_the-first-edition-of-indabax-tunisia-will-activity-6515196938323791872-j2ea
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_ieeesupcomsb-instadeep-supcom-activity-6523986711117078528-EPTl
+- id: hult-prize-supcom
+  group: outreach
+  title: Hult Prize at SUP’COM
+  role: Competitor
+  date_label: 2019 edition
+  location: Ariana, Tunisia
+  summary: Participated in the campus round of the Hult Prize social-entrepreneurship competition at SUP’COM.
+  links:
+  - label: Hult Prize website
+    url: https://www.hultprize.org/
+  - label: Participation announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_hultprize-activity-6487400429893222400-bYc9
 - id: pacte
   group: outreach
   title: PACTE Project
@@ -167,7 +554,6 @@
   group: outreach
   title: Coding 101
   role: Volunteer
-  date_label: October 2018
+  date_label: 17, 18 & 24 November 2018
   location: Ariana, Tunisia
-  summary: A three-day Scratch programming event for primary-school students, with a focus on encouraging girls
-    in STEM.
+  summary: Introductory coding workshops in local schools with IEEE SUP’COM, with a focus on girls in STEM.

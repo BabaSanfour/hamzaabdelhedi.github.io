@@ -1,0 +1,82 @@
+- id: pca-trajectories
+  title: PCA & neural trajectories
+  format: Paper companion · Worked tutorial
+  summary: Follow EEG and MEG activity through a low-dimensional state space, with notebooks on neural trajectories, nonlinear projections, and decoding.
+  source: publication:signals-to-trajectories
+  links:
+    - {key: tutorial_url, label: Start the tutorial}
+    - {key: code_url, label: Code & notebooks}
+    - {key: read, label: Read the paper}
+  teaching_ids: []
+
+- id: cocolab-crash-course
+  title: CoCoLab crash course
+  format: Lab onboarding · Modular course
+  summary: A modular introduction to programming, M/EEG, machine learning, and source estimation for new lab members, including best practices for using Alliance Canada’s computing resources.
+  source: teaching:cocolab-crash-course
+  links:
+    - {key: Explore the course, label: Browse the course}
+  teaching_ids: []
+
+- id: meeg-foundation-models
+  title: Foundation models for M/EEG
+  format: Hands-on notebooks · Slides
+  summary: Compare classical EEG decoding with pretrained foundation models on motor-imagery data, including fine-tuning.
+  source: teaching:brainhack-2026
+  links:
+    - {key: Code & notebooks, label: Open the notebooks}
+    - {key: Slides (PDF), label: Slides (PDF)}
+  teaching_ids: [brainhack-2026]
+
+- id: rsa-meg
+  title: Representational similarity analysis
+  format: MEG tutorial · Analysis code
+  summary: Work through MEG data and code to compare representations with representational similarity analysis.
+  source: teaching:main-rsa
+  links:
+    - {key: Tutorial materials, label: Open the tutorial}
+    - {key: Workshop recap, label: Workshop recap}
+  teaching_ids: [main-rsa]
+
+- id: pathfinders-starter-kit
+  link_label: Starter kit
+  title: Programming & machine learning
+  context_label: Pathfinders
+  format: Pathfinders · Lecture slides & starter kit
+  summary: Learn programming, supervised learning, model evaluation, and AI system design through lectures and a practical starter kit.
+  source: teaching:pathfinders
+  links:
+    - {key: Starter kit, label: Open the starter kit}
+  teaching_ids: [pathfinders]
+
+- id: future-imaginaries-notebooks
+  link_label: Notebooks
+  title: AI & language models
+  context_label: Future Imaginaries
+  format: Future Imaginaries · Lecture slides & notebooks
+  summary: Explore how AI systems learn and how language models work, with slides and notebooks on transformers, retrieval, evaluation, and adaptation.
+  source: teaching:future-imaginaries
+  links:
+    - {key: Workshop notebooks, label: Browse the notebooks}
+  teaching_ids: [future-imaginaries]
+
+- id: psy2007-materials
+  link_label: PSY2007D
+  title: Python & EEG analysis
+  format: PSY2007D · French
+  summary: Guided notebooks on Python and MNE, followed by EEG preprocessing, feature extraction, and decoding.
+  source: teaching:psy2007
+  links:
+    - {key: Course notebooks, label: Browse the course}
+  teaching_ids: [psy2007]
+
+- id: psy2008-practicals
+  link_label: PSY2008
+  title: Cognitive neuroscience practicals
+  format: PSY2008 · French
+  summary: Four practicals covering M/EEG data, preprocessing, oscillations and evoked responses, and classification.
+  attribution: Adapted from earlier PSY2008 materials for Karim Jerbi’s course.
+  source: teaching:psy2008
+  links:
+    - {key: Practical materials, label: Browse the practicals}
+  teaching_ids: [psy2008]

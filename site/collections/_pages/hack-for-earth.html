@@ -1,0 +1,90 @@
+---
+title: Hack for Earth
+permalink: /community/hack-for-earth/
+description: Organizing Hack for Earth at SUP’COM in November 2019, a 12-hour environmental machine-learning hackathon hosted on Zindi.
+layout: default
+nav_parent: /community/
+image: /images/hack-for-earth/closing-group.jpg
+image_alt: Participants gathered at the close of Hack for Earth at SUP’COM in November 2019.
+---
+
+{% assign earth = site.data.community | where: 'id', 'hack-for-earth' | first %}
+{% assign earth_record = earth.links | where: 'label', 'IEEE event record' | first %}
+{% assign earth_album = earth.links | where: 'label', 'Event retrospective' | first %}
+{% assign earth_lead = site.data.hack_for_earth_photos | first %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign interview = ieee.links | where: 'label', 'Interview with INSAT Press' | first %}
+
+<article class="activity-page hack-for-earth">
+  <a class="hack-for-earth__back" href="{{ '/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a>
+
+  <header class="hack-for-earth__opening">
+    <div class="hack-for-earth__intro">
+      <p class="hack-for-earth__stamp"><span class="hack-for-earth__dot" aria-hidden="true"></span>{{ earth.date_label }} · {{ earth.location }}</p>
+      <h1>Hack for Earth</h1>
+      <p class="hack-for-earth__meta">{{ earth.role }} · IEEE SUP’COM Student Branch</p>
+      <p>I organized Hack for Earth, a 12-hour environmental machine-learning hackathon at SUP’COM bringing together IEEE SUP’COM, Zindi Ambassadors in Tunis, and the Edgeryders community.</p>
+      <p>Participants worked with mentors on a Zindi sea-turtle conservation challenge, applying data science to a real environmental question through a shared team effort.</p>
+      <nav class="hack-for-earth__jump" aria-label="On this page">
+        <a href="#hack-for-earth">The challenge <span aria-hidden="true">↓</span></a>
+        <a href="#looking-back">Looking back <span aria-hidden="true">↓</span></a>
+        <a href="#photos">Event photos <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include hack-for-earth-photo.html photo=earth_lead lead=true place='Ariana · Nov 2019' %}
+  </header>
+
+  <section class="hack-for-earth__section" id="hack-for-earth" aria-labelledby="earth-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-title">The challenge</h2>
+    </header>
+    <div class="hack-for-earth__challenge">
+      <div class="hack-for-earth__copy">
+        <p>Hosted on Zindi, the challenge used sea-turtle nesting data to predict when turtles would come ashore to support conservation work. Instead of working on a standard classroom dataset, students and professionals collaborated on a concrete ecological problem with guidance from data-science mentors.</p>
+        <p>My role was organizing the event and coordinating the logistics that brought organizers, mentors, and teams into the same room; the modeling work and technical mentoring were collective efforts.</p>
+        <ul class="hack-for-earth__resources" aria-label="Hack for Earth records">
+          <li><a href="{{ earth_record.url }}">IEEE event record <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ earth_album.url }}">Event album <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="hack-for-earth__photo">
+        <a href="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" aria-label="View full poster: Official Hack for Earth banner announcing the 12-hour AI challenge at SUP’COM on 30 November 2019."><img src="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" width="960" height="505" alt="Official Hack for Earth poster announcing a 12-hour Artificial Intelligence for the good of Earth challenge at SUP’COM on November 30, with Edgeryders, Zindi, IEEE SUP’COM, World Bank Group, and OCI Lab logos." loading="lazy" decoding="async"></a>
+        <figcaption><span class="hack-for-earth__photo-stamp">Official event poster</span><span class="hack-for-earth__photo-caption">12-hour environmental AI challenge at SUP’COM</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="looking-back" aria-labelledby="earth-reflection-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-reflection-title">Looking back</h2>
+    </header>
+    <div class="hack-for-earth__reflection">
+      <p>Putting applied machine learning and an environmental question in the same room showed how much more engaging technical work becomes when people learn together around a shared, real-world problem. That focus on practical, collaborative, and socially grounded AI has stayed a throughline in my work since.</p>
+      <ul class="hack-for-earth__resources" aria-label="Related links">
+        <li><a href="{{ '/research/' | relative_url }}">See my research <span aria-hidden="true">→</span></a></li>
+        <li><a href="{{ interview.url }}">Read my INSAT Press interview <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="photos" aria-labelledby="photos-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="photos-title">Event photos</h2>
+      <p>Moments from the opening session, team workspaces, and prize presentation at SUP’COM.</p>
+    </header>
+    <div class="hack-for-earth__gallery">
+      {% for photo in site.data.hack_for_earth_photos offset:1 %}
+        {% include hack-for-earth-photo.html photo=photo %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer class="hack-for-earth__footer">
+    <p>Photographs published by <a href="{{ earth_album.url }}">IEEE SUP’COM Student Branch</a>. Original event poster published in the <a href="{{ earth_record.url }}">IEEE event record</a>.</p>
+    <ul class="hack-for-earth__resources" aria-label="Continue exploring">
+      <li><a href="{{ '/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a></li>
+      <li><a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/community/technology-entrepreneurship/' | relative_url }}">IoT, African AI &amp; FinTech <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

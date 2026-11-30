@@ -17,9 +17,9 @@
                 <span>{{ presentation.date_label | escape }}</span>
               </div>
               {% for resource in presentation.links %}
-                {% if resource.label == 'Slides (PDF)' or resource.label == 'Poster' %}
+                {% if resource.label == 'Slides (PDF)' or resource.label == 'Slides (PPTX)' or resource.label == 'Poster' %}
                 {% assign resource_url = resource.url %}{% unless resource_url contains '://' %}{% assign resource_url = resource_url | relative_url %}{% endunless %}
-                <a class="home-engagement__resource" href="{{ resource_url | escape }}">{% if resource.label == 'Poster' %}View poster{% else %}Slides (PDF){% endif %} <span aria-hidden="true">↗</span></a>
+                <a class="home-engagement__resource" href="{{ resource_url | escape }}">{% if resource.label == 'Poster' %}View poster{% else %}{{ resource.label | escape }}{% endif %} <span aria-hidden="true">↗</span></a>
                 {% endif %}
               {% endfor %}
             </div>

@@ -1,8 +1,72 @@
-/* Optional entrances: content is always visible, including without JavaScript. */
+/* Progressive enhancement: seamless inline extend toggles + hash reveal + subtle entrances. */
 (() => {
   const page = document.querySelector('.about-page');
+  if (!page) return;
+
+  const setExpanded = (button, panel, expanded) => {
+    panel.hidden = !expanded;
+    button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    const label = button.querySelector('.about-extend__label');
+    const meta = button.querySelector('.about-extend__meta');
+    if (label) {
+      label.textContent = expanded ? (button.dataset.lessLabel || 'Show less') : (button.dataset.moreLabel || 'Show more');
+    }
+    if (meta) {
+      meta.hidden = expanded;
+    }
+  };
+
+  const pairs = [];
+  page.querySelectorAll('[data-about-extend-toggle]').forEach(button => {
+    const panelId = button.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    button.hidden = false;
+    setExpanded(button, panel, false);
+    button.addEventListener('click', () => {
+      setExpanded(button, panel, panel.hidden);
+    });
+    pairs.push({ button, panel });
+  });
+
+  const revealHashTarget = () => {
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target || !page.contains(target)) return;
+    const pair = pairs.find(({ panel }) => panel.contains(target));
+    if (pair && pair.panel.hidden) {
+      setExpanded(pair.button, pair.panel, true);
+      target.scrollIntoView();
+    }
+  };
+  revealHashTarget();
+  window.addEventListener('hashchange', revealHashTarget);
+
+  const copyBtn = page.querySelector('[data-about-copy-bio]');
+  const bioEl = document.getElementById('about-bio-text');
+  const statusEl = page.querySelector('[data-about-copy-status]');
+  if (copyBtn && bioEl && navigator.clipboard && navigator.clipboard.writeText) {
+    copyBtn.hidden = false;
+    let timer = null;
+    copyBtn.addEventListener('click', () => {
+      const text = bioEl.textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        if (statusEl) statusEl.textContent = 'Short bio copied to clipboard.';
+        copyBtn.textContent = 'Copied';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          copyBtn.textContent = 'Copy bio';
+          if (statusEl) statusEl.textContent = '';
+        }, 2400);
+      }).catch(() => {
+        if (statusEl) statusEl.textContent = 'Select and copy the bio text above.';
+      });
+    });
+  }
+
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  if (!page || !motion.matches || !('IntersectionObserver' in window)) return;
+  if (!motion.matches || !('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -12,7 +76,7 @@
     });
   }, { threshold: 0.08 });
 
-  page.querySelectorAll('.profile-page__content > section').forEach(section => observer.observe(section));
+  page.querySelectorAll('.about-main__section, .about-card').forEach(section => observer.observe(section));
   motion.addEventListener('change', event => {
     if (!event.matches) observer.disconnect();
   });

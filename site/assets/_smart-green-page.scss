@@ -1,0 +1,94 @@
+/* Smart Green Makeathons detail page aligned with DESIGN_GUIDE.md tokens, spacing scale, and Community / Neuro-AI / Hack for Earth / IndabaX patterns. */
+.smart-green-page {
+  h1 { margin-bottom: 8px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
+  h2 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
+  h3 { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.4; }
+  p { line-height: 1.65; text-wrap: pretty; }
+  a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 24px; }
+  section[id]:target { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+  .smart-green-page__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .smart-green-page__back:hover, .smart-green-page__back:focus-visible { text-decoration: underline; }
+  .smart-green-page__stamp { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--color-muted); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .smart-green-page__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-warm-accent); flex-shrink: 0; }
+  .smart-green-page__meta { margin: 0 0 12px; color: var(--color-muted); font-size: .875rem; line-height: 1.55; }
+
+  /* Balanced opening spread */
+  .smart-green-page__opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: center; }
+  .smart-green-page__intro { min-width: 0; }
+  .smart-green-page__intro > p:last-of-type { margin-bottom: 0; }
+
+  .smart-green-page__jump { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 8px 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+  .smart-green-page__jump a, .smart-green-page__resources a, .smart-green-page__support > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .smart-green-page__jump a { color: var(--color-text); border-bottom: 2px solid transparent; }
+  .smart-green-page__jump a:hover, .smart-green-page__jump a:focus-visible { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+  .smart-green-page__resources { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .smart-green-page__resources li { margin: 0; }
+  .smart-green-page__resources a:hover, .smart-green-page__resources a:focus-visible,
+  .smart-green-page__support > a:hover, .smart-green-page__support > a:focus-visible { text-decoration: underline; }
+
+  /* Full-frame photography matching Community, Neuro-AI, Hack for Earth, and IndabaX */
+  .smart-green-page__photo { min-width: 0; margin: 0; }
+  .smart-green-page__photo a { display: block; border-radius: var(--radius-md); overflow: hidden; }
+  .smart-green-page__photo img { display: block; width: 100%; height: auto; }
+  .smart-green-page__photo figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; line-height: 1.5; }
+  .smart-green-page__photo-stamp { color: var(--color-secondary); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .smart-green-page__photo-caption { color: var(--color-muted); font-size: .8125rem; }
+  .smart-green-page__panorama { margin-top: 20px; }
+
+  /* Clear major section splits (warm terracotta accent) */
+  .smart-green-page__section { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
+  .smart-green-page__opening + .smart-green-page__section { margin-top: 24px; }
+  .smart-green-page__section-head { margin-bottom: 20px; }
+  .smart-green-page__section-head h2 { display: inline-flex; align-items: center; gap: 10px; }
+  .smart-green-page__section-head h2::before { content: ''; width: 4px; height: 1em; border-radius: 2px; background: var(--color-warm-accent); flex-shrink: 0; }
+  .smart-green-page__section-head p { margin: 0; color: var(--color-muted); }
+
+  .smart-green-page__copy { min-width: 0; }
+  .smart-green-page__copy p { margin: 0 0 12px; }
+  .smart-green-page__copy p:last-of-type { margin-bottom: 4px; }
+
+  /* 3-step structure cards */
+  .smart-green-page__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0 0 24px; list-style: none; counter-reset: making-step; }
+  .smart-green-page__steps li { counter-increment: making-step; padding: 16px; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-ochre-accent); border-radius: var(--radius-md); background: linear-gradient(140deg, var(--color-cream-surface), var(--color-surface) 75%); }
+  .smart-green-page__steps h3::before { content: counter(making-step) ". "; color: var(--color-primary); }
+  .smart-green-page__steps p { margin: 0; font-size: .9375rem; }
+
+  /* Gran Canaria spread + travel grant callout */
+  .smart-green-page__edition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: center; }
+  .smart-green-page__support { margin-top: 12px; padding: 12px 16px; border-left: 3px solid var(--color-ochre-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(110deg, var(--color-cream-surface), var(--color-surface) 75%); }
+  .smart-green-page__support p { margin: 0; font-size: .9375rem; }
+
+  /* Uniform 3-up galleries */
+  .smart-green-page__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 24px; }
+
+  /* Teal reflection wash */
+  .smart-green-page__reflection { padding: 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
+  .smart-green-page__reflection p { margin: 0 0 12px; }
+  .smart-green-page__reflection p:last-of-type { margin-bottom: 4px; }
+
+  .smart-green-page__footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
+  .smart-green-page__footer > p { margin-bottom: 8px; color: var(--color-muted); font-size: .8125rem; }
+}
+
+@media (max-width: 1024px) {
+  .smart-green-page h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 900px) {
+  .smart-green-page {
+    .smart-green-page__opening, .smart-green-page__edition { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .smart-green-page__steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .smart-green-page__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .smart-green-page__gallery > :first-child { grid-column: 1 / -1; }
+  }
+}
+
+@media (max-width: 600px) {
+  .smart-green-page {
+    .smart-green-page__section { margin-top: 32px; padding-top: 20px; }
+    .smart-green-page__reflection { padding: 16px; }
+    .smart-green-page__gallery { gap: 12px; }
+  }
+}

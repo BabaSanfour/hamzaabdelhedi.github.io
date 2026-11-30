@@ -3,24 +3,23 @@
 {% if software.publication_id %}
   {% assign related_publication = site.publications | where: "slug", software.publication_id | first %}
 {% endif %}
-{% assign publication_url = related_publication.url %}
-{% if related_publication %}
-  {% assign publication_url_ending = publication_url | slice: -5, 5 %}
-  {% unless publication_url_ending == ".html" %}
-    {% assign publication_url = publication_url | append: ".html" %}
-  {% endunless %}
-{% endif %}
+{% assign publication_url = related_publication | publication_read_url %}
 
 <article class="software-card{% if include.compact %} software-card--compact{% endif %}"{% unless include.compact %} id="{{ software.id }}"{% endunless %}>
   <div class="software-card__heading">
     <h{{ include.heading_level | default: 3 }} class="software-card__title">{% if include.compact %}<a href="{{ '/software/' | relative_url }}#{{ software.id }}">{{ software.name }} <span aria-hidden="true">→</span></a>{% else %}{{ software.name }}{% endif %}</h{{ include.heading_level | default: 3 }}>
     {% assign supported_motifs = 'denoise,pipeline,atlas' | split: ',' %}
-    {% if supported_motifs contains software.motif %}
+    {% if supported_motifs contains software.motif and include.compact != true %}
     <div class="software-card__visual" aria-hidden="true">{% bookshop_include visual-icon name=software.motif %}</div>
     {% endif %}
   </div>
-  {% if include.compact %}<p class="software-card__role">{{ software.role }}</p>{% endif %}
-  <p class="software-card__purpose">{{ software.one_liner }}</p>
+  <p class="software-card__purpose">{% if include.compact %}{{ software.catalog_purpose | default: software.one_liner | escape }}{% else %}{{ software.one_liner | escape }}{% endif %}</p>
+  {% if include.compact %}
+  <ul class="software-card__links" aria-label="{{ software.name | escape }} resources">
+    {% if software.docs %}<li><a href="{{ software.docs | escape }}" aria-label="Documentation for {{ software.name | escape }}">Documentation</a></li>{% endif %}
+    {% if software.repo %}<li><a href="{{ software.repo | escape }}" aria-label="Code for {{ software.name | escape }}">Code</a></li>{% endif %}
+  </ul>
+  {% endif %}
   {% if software.audience and include.compact != true %}
   <p class="software-card__purpose">{{ software.audience }}</p>
   {% endif %}

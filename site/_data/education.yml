@@ -6,7 +6,7 @@
   current: true
   degree: PhD in Biomedical Engineering
   supervisor_url: https://psy.umontreal.ca/en/repertoire-departement/professeurs/professeur/in/in18916/sg/Karim%20Jerbi/
-  summary: "Supervisor: Prof. Karim Jerbi. Research affiliations: CoCo Lab and Mila."
+  summary: "Supervisor: Prof. Karim Jerbi."
   featured: true
 
 - id: msc-artificial-intelligence
@@ -16,8 +16,8 @@
   end_year: 2024
   end_date: 2024-08
   current: false
-  degree: "MSc in Computer Science — Artificial Intelligence"
-  summary: "Supervisor: Prof. Karim Jerbi; co-supervisor: Prof. Shahab Bakhtiari. Research affiliations: CoCo Lab and Mila."
+  degree: "MSc in Computer Science · Artificial Intelligence"
+  summary: "Supervisor: Prof. Karim Jerbi; co-supervisor: Prof. Shahab Bakhtiari."
   featured: true
 
 - id: engineering-diploma-telecommunication
@@ -27,6 +27,30 @@
   end_year: 2021
   end_date: 2021-10
   current: false
-  degree: "Engineering Diploma in Telecommunications — Smart Imaging Applications"
-  summary: "University of Carthage — Higher School of Communication of Tunis (SUP'COM)."
+  degree: "Engineering Diploma in Telecommunications · Smart Imaging Applications"
+  summary: "University of Carthage · Higher School of Communication of Tunis (SUP’COM)."
   featured: true
+
+- id: preparatory-studies-math-physics
+  institution_name: "Sfax Preparatory Institute for Engineering Studies (IPEIS) · University of Sfax"
+  location: "Sfax, Tunisia"
+  start_year: 2016
+  start_date: 2016-09
+  end_year: 2018
+  end_date: 2018-06
+  current: false
+  degree: "Preparatory Studies in Mathematics and Physics"
+  summary: "National engineering schools’ entrance exam rank: 150/1,500 (top 10%)."
+  featured: false
+
+- id: baccalaureate-mathematics
+  institution_name: "Farhat Hached Pioneer High School (Lycée Pilote de Sfax)"
+  location: "Sfax, Tunisia"
+  start_year: 2012
+  start_date: 2012-09
+  end_year: 2016
+  end_date: 2016-06
+  current: false
+  degree: "Baccalaureate in Mathematics"
+  summary: "Selective national Pioneer High School track."
+  featured: false

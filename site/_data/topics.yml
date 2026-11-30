@@ -1,0 +1,105 @@
+# Shared vocabulary. Add a term here before using it in keywords/tags/methods.
+# parent means broader topic: selecting it includes descendants, never siblings.
+# Labels and aliases are case-insensitive; IDs are stable URL/filter values.
+groups:
+  - AI & machine learning
+  - Neuroimaging
+  - Brain & cognition
+  - Analysis methods
+  - Study types & resources
+  - Community & activities
+  - Training
+  - Organizations & events
+terms:
+  - {id: artificial-intelligence, label: Artificial intelligence, short_label: AI, aliases: [AI], group: AI & machine learning}
+  - {id: machine-learning, label: Machine learning, aliases: [ML], parent: artificial-intelligence}
+  - {id: artificial-neural-networks, label: Artificial neural networks, short_label: ANNs, aliases: [ANN, ANNs, Artificial neural network], parent: machine-learning}
+  - {id: convolutional-neural-networks, label: Convolutional neural networks, short_label: CNNs, aliases: [CNN, CNNs, Convolutional neural network], parent: artificial-neural-networks}
+  - {id: transformers, label: Transformers, aliases: [Transformer, Transformer networks], parent: artificial-neural-networks}
+  - {id: large-language-models, label: Large language models, short_label: LLMs, aliases: [LLM, LLMs], parent: artificial-neural-networks}
+  - {id: foundation-models, label: Foundation models, aliases: [Foundation model], parent: machine-learning}
+  - {id: foundation-model-representations, label: Foundation-model representations, parent: foundation-models}
+  - {id: task-optimized-neural-networks, label: Task-optimized neural networks, parent: artificial-neural-networks}
+  - {id: representation-learning, label: Representation learning, parent: machine-learning}
+  - {id: pretraining, label: Pretraining, aliases: [Pre-training], parent: machine-learning}
+  - {id: evaluation, label: Model evaluation, parent: machine-learning}
+  - {id: benchmarking, label: Benchmarking, aliases: [Benchmark, Benchmarks], parent: evaluation}
+  - {id: class-imbalance, label: Class imbalance, parent: evaluation}
+  - {id: cross-dataset-evaluation, label: Cross-dataset evaluation, parent: evaluation}
+  - {id: cross-subject-generalisation, label: Cross-subject generalisation, aliases: [Cross-subject generalization], parent: evaluation}
+  - {id: dimensionality-reduction, label: Dimensionality reduction, group: Analysis methods}
+  - {id: pca, label: Principal component analysis, short_label: PCA, aliases: [PCA], parent: dimensionality-reduction}
+  - {id: ica, label: Independent component analysis, short_label: ICA, aliases: [ICA], group: Analysis methods}
+  - {id: brain-decoding, label: Brain decoding, group: Analysis methods}
+  - {id: speech-decoding, label: Speech decoding, parent: brain-decoding}
+  - {id: time-resolved-decoding, label: Time-resolved decoding, parent: brain-decoding}
+  - {id: rsa, label: Representational similarity analysis, short_label: RSA, aliases: [RSA], group: Analysis methods}
+  - {id: behavioral-models, label: Behavioral models, aliases: [Behavioural models], group: Analysis methods}
+  - {id: signal-descriptors, label: Signal descriptors, group: Analysis methods}
+  - {id: spectral-analysis, label: Spectral analysis, parent: signal-descriptors}
+  - {id: aperiodic-activity, label: Aperiodic activity, parent: spectral-analysis}
+  - {id: oscillatory-coupling, label: Oscillatory coupling, parent: spectral-analysis}
+  - {id: complexity-entropy, label: Complexity and entropy, parent: signal-descriptors}
+  - {id: spectral-complexity-measures, label: Spectral and complexity measures, parent: signal-descriptors}
+  - {id: denoising, label: Denoising, group: Analysis methods}
+  - {id: source-reconstruction, label: Source reconstruction, group: Analysis methods}
+  - {id: analysis-pipelines, label: Analysis pipelines, group: Analysis methods}
+  - {id: reproducible-analysis, label: Reproducible analysis, group: Analysis methods}
+  - {id: neuroimaging, label: Neuroimaging, group: Neuroimaging}
+  - {id: neurophysiology, label: Neurophysiology, group: Brain & cognition}
+  - {id: meeg, label: M/EEG, aliases: [MEEG, EEG and MEG, MEG and EEG], parent: neuroimaging}
+  - {id: eeg, label: EEG, aliases: [Electroencephalography], parent: meeg}
+  - {id: high-density-eeg, label: High-density EEG, parent: eeg}
+  - {id: clinical-eeg, label: Clinical EEG, parent: eeg}
+  - {id: meg, label: MEG, aliases: [Magnetoencephalography], parent: meeg}
+  - {id: resting-state-meg, label: Resting-state MEG, parent: meg}
+  - {id: fmri, label: fMRI, aliases: [Functional magnetic resonance imaging], parent: neuroimaging}
+  - {id: brain-atlases, label: Brain atlases, aliases: [Atlases, Atlas], parent: neuroimaging}
+  - {id: neuroscience, label: Neuroscience, group: Brain & cognition}
+  - {id: visual-recognition, label: Visual recognition, group: Brain & cognition}
+  - {id: face-recognition, label: Face recognition, parent: visual-recognition}
+  - {id: face-familiarity, label: Face familiarity, aliases: [Familiarity], group: Brain & cognition}
+  - {id: neural-representations, label: Neural representations, group: Brain & cognition}
+  - {id: neural-trajectories, label: Neural trajectories, group: Brain & cognition}
+  - {id: brain-computer-interfaces, label: Brain-computer interfaces, short_label: BCIs, aliases: [BCI, BCIs], group: Brain & cognition}
+  - {id: brain-states, label: Brain states, group: Brain & cognition}
+  - {id: resting-state, label: Resting state, aliases: [Resting-state], parent: brain-states}
+  - {id: cognitive-trance, label: Cognitive trance, aliases: [AICT, Auto-induced cognitive trance], parent: brain-states}
+  - {id: verbal-memory, label: Verbal memory, group: Brain & cognition}
+  - {id: encoding-strategies, label: Encoding strategies, group: Brain & cognition}
+  - {id: parkinsons-disease, label: "Parkinson’s disease", aliases: ["Parkinson's disease"], group: Brain & cognition}
+  - {id: dementia, label: Dementia, group: Brain & cognition}
+  - {id: cognitive-decline, label: Cognitive decline, group: Brain & cognition}
+  - {id: clinical-markers, label: Clinical markers, group: Brain & cognition}
+  - {id: research, label: Research, group: Community & activities}
+  - {id: methods, label: Methods, group: Community & activities}
+  - {id: review, label: Review, group: Study types & resources}
+  - {id: competition, label: Competition, group: Study types & resources}
+  - {id: software, label: Software, group: Study types & resources}
+  - {id: open-source, label: Open source, aliases: [Open-source], group: Study types & resources}
+  - {id: community, label: Community, group: Community & activities}
+  - {id: volunteering, label: Volunteering, parent: community}
+  - {id: teaching, label: Teaching, group: Community & activities}
+  - {id: teaching-assistant, label: Teaching assistant, short_label: TA, aliases: [TA], parent: teaching}
+  - {id: tutorial, label: Tutorial, parent: teaching}
+  - {id: workshop, label: Workshop, group: Community & activities}
+  - {id: conference, label: Conference, aliases: [Conf], group: Community & activities}
+  - {id: talks, label: Talks, aliases: [Talk], group: Community & activities}
+  - {id: poster, label: Poster, group: Community & activities}
+  - {id: awards, label: Awards, aliases: [Award], group: Community & activities}
+  - {id: scholarship, label: Scholarship, parent: awards}
+  - {id: milestones, label: Milestones, group: Community & activities}
+  - {id: lab, label: Lab, group: Community & activities}
+  - {id: policy-ethics, label: Policy/Ethics, group: Community & activities}
+  - {id: msc, label: MSc, aliases: [M.Sc, M.Sc.], group: Training}
+  - {id: phd, label: PhD, aliases: [Ph.D, Ph.D.], group: Training}
+  - {id: biomedical-engineering, label: Biomedical engineering, aliases: [Biomed. Eng.], group: Training}
+  - {id: circa, label: CIRCA, group: Organizations & events}
+  - {id: unique, label: UNIQUE, group: Organizations & events}
+  - {id: udem, label: Université de Montréal, short_label: UdeM, aliases: [UdeM], group: Organizations & events}
+  - {id: faculty-medicine, label: Faculty of Medicine, group: Organizations & events}
+  - {id: mila, label: Mila, group: Organizations & events}
+  - {id: amai, label: AMAI RG, group: Organizations & events}
+  - {id: cosyne, label: CoSyNe, group: Organizations & events}
+  - {id: naisys, label: NAISys, group: Organizations & events}
+  - {id: main, label: MAIN, group: Organizations & events}

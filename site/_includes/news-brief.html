@@ -12,7 +12,7 @@
 {% endcase %}
 <article class="news-brief">
   <div class="news-brief__meta">
-    <time class="news-brief__date" datetime="{% if brief.date_precision == 'month' %}{{ brief.date | date: '%Y-%m' }}{% else %}{{ brief.date | date: '%Y-%m-%d' }}{% endif %}">{% if brief.date_precision == 'month' %}{{ brief.date | date: '%b %Y' }}{% else %}{{ brief.date | date: '%d %b %Y' }}{% endif %}</time>
+    <time class="news-brief__date" datetime="{% if brief.date_precision == 'year' %}{{ brief.date | date: '%Y' }}{% elsif brief.date_precision == 'month' %}{{ brief.date | date: '%Y-%m' }}{% else %}{{ brief.date | date: '%Y-%m-%d' }}{% endif %}">{% if brief.date_precision == 'year' %}{{ brief.date | date: '%Y' }}{% elsif brief.date_precision == 'month' %}{{ brief.date | date: '%b %Y' }}{% else %}{{ brief.date | date: '%d %b %Y' }}{% endif %}</time>
     <span aria-hidden="true">·</span>
     <a class="news-brief__category" href="{{ '/updates/' | relative_url }}?category={{ brief.category | url_encode }}">{% if include.show_icon %}{% bookshop_include visual-icon name=news_icon %}{% endif %}{{ brief.category | escape }}</a>
   </div>

@@ -7,10 +7,11 @@ year: 2025
 date_precision: year
 type: "conference-paper"
 arxiv_url: "https://arxiv.org/abs/2506.10165"
-keywords: ["Research", "Methods", "Open-source", "Community"]
+keywords: ["meg","speech-decoding","brain-computer-interfaces","competition","benchmarking"]
 id: "pnpl-competition-2025"
 status: "published"
 featured: false
+read_url: "https://arxiv.org/abs/2506.10165"
 paper_url: "https://neural-processing-lab.github.io/2025-libribrain-competition/editions/2025/publications/"
 figure:
   preview_src: /images/publications/pnpl-2025-overview-preview.webp

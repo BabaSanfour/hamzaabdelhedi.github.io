@@ -122,6 +122,60 @@ $c: ".c-publication-card";
     margin-bottom: 2px;
   }
 
+  &__author-disclosure {
+    margin: 0 0 2px;
+
+    summary {
+      width: fit-content;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+
+      &:focus-visible {
+        outline: 3px solid var(--color-focus);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      &:hover .c-publication-card__author-toggle {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+
+    .c-publication-card__author-collapse { display: none; }
+
+    &[open] {
+      .c-publication-card__authors--preview,
+      .c-publication-card__author-expand { display: none; }
+      .c-publication-card__author-collapse { display: inline; }
+      .c-publication-card__author-toggle { margin-left: 0; }
+      .c-publication-card__author-toggle::before { transform: rotate(90deg); }
+    }
+  }
+
+  &__author-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 28px;
+    margin-left: 8px;
+    color: $primary-color;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 5px solid currentColor;
+    }
+  }
+
   &__venue {
     color: rgba($text-color, 0.78);
     font-style: italic;

@@ -1,0 +1,104 @@
+/* Technology & entrepreneurship detail page aligned with DESIGN_GUIDE.md tokens, spacing scale, and unified Community subpage grammar. */
+.technology-events-page {
+  h1 { margin-bottom: 8px; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.25; }
+  h2 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
+  h3 { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.4; }
+  p { line-height: 1.65; text-wrap: pretty; }
+  a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 24px; }
+  section[id]:target { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+  .technology-events-page__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .technology-events-page__back:hover, .technology-events-page__back:focus-visible { text-decoration: underline; }
+  .technology-events-page__stamp { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--color-muted); font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .technology-events-page__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-warm-accent); flex-shrink: 0; }
+  .technology-events-page__meta { margin: 0 0 12px; color: var(--color-muted); font-size: .875rem; line-height: 1.55; }
+
+  /* Balanced opening spread */
+  .technology-events-page__opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; align-items: center; }
+  .technology-events-page__intro { min-width: 0; }
+  .technology-events-page__intro > p:last-of-type { margin-bottom: 0; }
+
+  .technology-events-page__jump { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 8px 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+  .technology-events-page__jump a, .technology-events-page__resources a, .technology-events-page__recognition-copy > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .technology-events-page__jump a { color: var(--color-text); border-bottom: 2px solid transparent; }
+  .technology-events-page__jump a:hover, .technology-events-page__jump a:focus-visible { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+  .technology-events-page__resources { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .technology-events-page__resources li { margin: 0; }
+  .technology-events-page__resources a:hover, .technology-events-page__resources a:focus-visible,
+  .technology-events-page__recognition-copy > a:hover, .technology-events-page__recognition-copy > a:focus-visible { text-decoration: underline; }
+
+  /* Full-frame photography and artwork */
+  .technology-events-page__photo { min-width: 0; margin: 0; }
+  .technology-events-page__photo a { display: block; border-radius: var(--radius-md); overflow: hidden; }
+  .technology-events-page__photo--framed a { border: 1px solid var(--color-rule); background: #fff; }
+  .technology-events-page__photo img { display: block; width: 100%; height: auto; }
+  .technology-events-page__photo figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; line-height: 1.5; }
+  .technology-events-page__photo-stamp { color: var(--color-secondary); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .technology-events-page__photo-caption { color: var(--color-muted); font-size: .8125rem; }
+
+  /* Clear major section splits (warm terracotta accent) */
+  .technology-events-page__section { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--color-rule); }
+  .technology-events-page__opening + .technology-events-page__section { margin-top: 24px; }
+  .technology-events-page__section-head { margin-bottom: 20px; }
+  .technology-events-page__section-head h2 { display: inline-flex; align-items: center; gap: 10px; }
+  .technology-events-page__section-head h2::before { content: ''; width: 4px; height: 1em; border-radius: 2px; background: var(--color-warm-accent); flex-shrink: 0; }
+  .technology-events-page__section-head p { margin: 0; color: var(--color-muted); }
+
+  .technology-events-page__split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .technology-events-page__split--poster { grid-template-columns: minmax(0, 1fr) minmax(0, 220px); align-items: start; }
+  .technology-events-page__split--artwork { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); }
+  .technology-events-page__copy { min-width: 0; }
+  .technology-events-page__copy p { margin: 0 0 12px; }
+  .technology-events-page__copy p:last-of-type { margin-bottom: 4px; }
+
+  /* IoT program summary card */
+  .technology-events-page__program { padding: 20px 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
+  .technology-events-page__program h3 { margin-bottom: 12px; }
+  .technology-events-page__program dl { margin: 0; }
+  .technology-events-page__program dl > div + div { margin-top: 12px; }
+  .technology-events-page__program dt { font-size: .9375rem; font-weight: 600; }
+  .technology-events-page__program dd { margin: 2px 0 0; font-size: .9375rem; line-height: 1.6; }
+
+  /* Symmetric 2x2 IoT gallery (row 1: 3:2, row 2: 16:9) */
+  .technology-events-page__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin-top: 24px; }
+
+  /* IEEE Region 8 recognition callout */
+  .technology-events-page__recognition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 24px; align-items: center; margin-top: 24px; padding: 20px 24px; border-left: 3px solid var(--color-ochre-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(110deg, var(--color-cream-surface), var(--color-surface) 75%); }
+  .technology-events-page__recognition-copy { min-width: 0; }
+  .technology-events-page__recognition-copy p { margin: 0 0 8px; font-size: .9375rem; }
+
+  /* Teal reflection wash */
+  .technology-events-page__reflection { padding: 24px; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: linear-gradient(120deg, var(--color-accent-surface), var(--color-surface) 75%); }
+  .technology-events-page__reflection p { margin: 0 0 12px; }
+  .technology-events-page__reflection p:last-of-type { margin-bottom: 4px; }
+
+  .technology-events-page__footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-rule); }
+  .technology-events-page__footer > p { margin-bottom: 8px; color: var(--color-muted); font-size: .8125rem; }
+}
+
+@media (max-width: 1024px) {
+  .technology-events-page h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 900px) {
+  .technology-events-page {
+    .technology-events-page__opening,
+    .technology-events-page__split,
+    .technology-events-page__split--poster,
+    .technology-events-page__split--artwork { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .technology-events-page__split--poster .technology-events-page__photo { max-width: 300px; }
+  }
+}
+
+@media (max-width: 600px) {
+  .technology-events-page {
+    .technology-events-page__section { margin-top: 32px; padding-top: 20px; }
+    .technology-events-page__program,
+    .technology-events-page__recognition,
+    .technology-events-page__reflection { padding: 16px; }
+    .technology-events-page__recognition { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .technology-events-page__recognition .technology-events-page__photo { max-width: 240px; }
+    .technology-events-page__gallery { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+}

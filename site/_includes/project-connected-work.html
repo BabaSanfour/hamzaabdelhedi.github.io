@@ -1,0 +1,160 @@
+{% assign connected_pres = '|' %}
+{% assign connected_mentoring = '|' %}
+{% assign connected_teaching = '|' %}
+{% assign connected_awards = '|' %}
+{% assign connected_updates = '|' %}
+
+{% for edge in site.data.connections %}
+  {% assign target_ref = nil %}
+  {% if edge.from == include.ref %}
+    {% assign target_ref = edge.to %}
+  {% elsif edge.to == include.ref %}
+    {% assign target_ref = edge.from %}
+  {% endif %}
+  {% if target_ref %}
+    {% assign ref_parts = target_ref | split: ':' %}
+    {% case ref_parts[0] %}
+      {% when 'presentations' %}
+        {% assign connected_pres = connected_pres | append: ref_parts[1] | append: '|' %}
+      {% when 'mentoring' %}
+        {% assign connected_mentoring = connected_mentoring | append: ref_parts[1] | append: '|' %}
+      {% when 'teaching' %}
+        {% assign connected_teaching = connected_teaching | append: ref_parts[1] | append: '|' %}
+      {% when 'awards' %}
+        {% assign connected_awards = connected_awards | append: ref_parts[1] | append: '|' %}
+      {% when 'update' %}
+        {% assign connected_updates = connected_updates | append: ref_parts[1] | append: '|' %}
+    {% endcase %}
+  {% endif %}
+{% endfor %}
+
+{% capture pres_items %}
+{% for rec in site.data.presentations %}
+  {% assign token = '|' | append: rec.id | append: '|' %}
+  {% if connected_pres contains token %}
+  {% assign venue = rec.home_organization | default: rec.organization %}
+  <li>
+    <a href="{{ '/presentations/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">{{ venue | escape }}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}{% if rec.distinction %} · <strong class="research-activity__badge">{{ rec.distinction | escape }}</strong>{% endif %}</p>
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign pres_items = pres_items | strip %}
+
+{% capture mentor_items %}
+{% for rec in site.data.mentoring %}
+  {% assign token = '|' | append: rec.id | append: '|' %}
+  {% if connected_mentoring contains token %}
+  {% assign role_text = rec.stage_label | default: rec.role %}
+  <li>
+    <a href="{{ '/teaching/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">Mentoring{% if role_text %} · {{ role_text | escape }}{% endif %}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}</p>
+  </li>
+  {% endif %}
+{% endfor %}
+{% for rec in site.data.teaching %}
+  {% assign token = '|' | append: rec.id | append: '|' %}
+  {% if connected_teaching contains token %}
+  <li>
+    <a href="{{ '/teaching/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">Workshop{% if rec.organization %} · {{ rec.organization | escape }}{% endif %}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}</p>
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign mentor_items = mentor_items | strip %}
+
+{% capture award_items %}
+{% for rec in site.data.recognition %}
+  {% assign token = '|' | append: rec.id | append: '|' %}
+  {% if connected_awards contains token %}
+  <li>
+    <a href="{{ '/awards/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>{% if rec.year %}<span class="research-activity__year">{{ rec.year }}</span>{% endif %}
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign award_items = award_items | strip %}
+
+{% capture update_items %}
+{% for rec in site.data.updates %}
+  {% assign token = '|' | append: rec.id | append: '|' %}
+  {% if connected_updates contains token %}
+  {% assign u_title = rec.home_title | default: rec.title %}
+  <li>
+    <a href="{{ '/updates/#' | append: rec.id | relative_url }}">{{ u_title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    {% if rec.date %}<p class="research-activity__meta">{% if rec.date_precision == 'year' %}{{ rec.date | date: '%Y' }}{% else %}{{ rec.date | date: '%b %Y' }}{% endif %}</p>{% endif %}
+  </li>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign update_items = update_items | strip %}
+
+{% assign has_other = false %}
+{% if mentor_items != '' or award_items != '' or update_items != '' %}{% assign has_other = true %}{% endif %}
+
+{% if pres_items != '' or has_other %}
+<section class="research-resources research-activity" aria-labelledby="research-activity">
+  <div class="research-resources__heading">
+    <h2 id="research-activity" tabindex="-1">Related activity</h2>
+    <p>Talks, posters, mentoring, funding, and updates linked to this work.</p>
+  </div>
+
+  {% if pres_items != '' and has_other %}
+  <div class="research-activity__split">
+    <div class="research-activity__group">
+      <h3>Talks &amp; posters</h3>
+      <ul class="research-activity__list">{{ pres_items }}</ul>
+    </div>
+    <div class="research-activity__stack">
+      {% if mentor_items != '' %}
+      <div class="research-activity__group">
+        <h3>Mentoring &amp; teaching</h3>
+        <ul class="research-activity__list">{{ mentor_items }}</ul>
+      </div>
+      {% endif %}
+      {% if award_items != '' %}
+      <div class="research-activity__group">
+        <h3>Awards &amp; funding</h3>
+        <ul class="research-activity__chips">{{ award_items }}</ul>
+      </div>
+      {% endif %}
+      {% if update_items != '' %}
+      <div class="research-activity__group">
+        <h3>Updates</h3>
+        <ul class="research-activity__list">{{ update_items }}</ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="research-activity__columns">
+    {% if pres_items != '' %}
+    <div class="research-activity__group">
+      <h3>Talks &amp; posters</h3>
+      <ul class="research-activity__list">{{ pres_items }}</ul>
+    </div>
+    {% endif %}
+    {% if mentor_items != '' %}
+    <div class="research-activity__group">
+      <h3>Mentoring &amp; teaching</h3>
+      <ul class="research-activity__list">{{ mentor_items }}</ul>
+    </div>
+    {% endif %}
+    {% if award_items != '' %}
+    <div class="research-activity__group">
+      <h3>Awards &amp; funding</h3>
+      <ul class="research-activity__chips">{{ award_items }}</ul>
+    </div>
+    {% endif %}
+    {% if update_items != '' %}
+    <div class="research-activity__group">
+      <h3>Updates</h3>
+      <ul class="research-activity__list">{{ update_items }}</ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}

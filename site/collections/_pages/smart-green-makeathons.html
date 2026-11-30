@@ -1,0 +1,131 @@
+---
+title: Smart Green Makeathons
+permalink: /community/smart-green-makeathons/
+description: From co-organizing Smart Green Tunisia in September 2019 to participating in the Smart Green Island Makeathon in Gran Canaria in March 2020, supported by ITQ GmbH.
+layout: default
+nav_parent: /community/
+image: /images/smart-green/tunisia-2019.jpg
+image_alt: Group photograph outside the Laico Hotel in Tunis with Smart Green Tunisia Makeathon participants, organizers, and players from the Tunisia national football team in red kits.
+---
+
+{% assign tunisia = site.data.community | where: 'id', 'smart-green-tunisia' | first %}
+{% assign island = site.data.community | where: 'id', 'smart-green-island-2020' | first %}
+{% assign grant = site.data.recognition | where: 'id', 'green-island-travel' | first %}
+{% assign tunisia_report = tunisia.links | where: 'label', 'ITQ overview' | first %}
+{% assign island_report = island.links | where: 'label', 'ITQ report' | first %}
+{% assign interview = tunisia.links | where: 'label', 'Interview with INSAT Press' | first %}
+{% assign tunisia_making_photos = site.data.smart_green_photos | where: 'section', 'tunisia-making' %}
+{% assign tunisia_personal_photos = site.data.smart_green_photos | where: 'section', 'tunisia-personal' %}
+{% assign island_photos = site.data.smart_green_photos | where: 'section', 'gran-canaria' %}
+{% assign island_group_photo = island_photos[0] %}
+{% assign island_stage_photo = island_photos[1] %}
+
+<article class="activity-page smart-green-page">
+  <a class="smart-green-page__back" href="{{ '/community/#smart-green-tunisia' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a>
+
+  <header class="smart-green-page__opening">
+    <div class="smart-green-page__intro">
+      <p class="smart-green-page__stamp"><span class="smart-green-page__dot" aria-hidden="true"></span>2019–2020 · Tunis &amp; Gran Canaria</p>
+      <h1>Smart Green Makeathons</h1>
+      <p class="smart-green-page__meta">{{ tunisia.role }} (Tunisia) · {{ island.role }} (Gran Canaria)</p>
+      <p>I helped organize the first Smart Green Tunisia Makeathon in September 2019 alongside ITQ GmbH, TPM, and the local organizing team, bringing 120 participants from 10 countries together around sustainability prototypes.</p>
+      <p>Following that organizing work, I joined the fifth Smart Green Island Makeathon in Gran Canaria in March 2020 as a participant with travel support from ITQ GmbH.</p>
+      <nav class="smart-green-page__jump" aria-label="On this page">
+        <a href="#tunisia">Tunisia (2019) <span aria-hidden="true">↓</span></a>
+        <a href="#making">How it worked <span aria-hidden="true">↓</span></a>
+        <a href="#gran-canaria">Gran Canaria (2020) <span aria-hidden="true">↓</span></a>
+        <a href="#reflection">Looking back <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include smart-green-photo.html photo=island_group_photo lead=true place='Gran Canaria · Mar 2020' caption='Smart Green Island’s fifth edition' %}
+  </header>
+
+  <section class="smart-green-page__section" id="tunisia" aria-labelledby="tunisia-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="tunisia-title">Smart Green Tunisia Makeathon</h2>
+      <p>{{ tunisia.role }} · {{ tunisia.date_label }} · Laico Hotel, Tunis (with Afric’Up)</p>
+    </header>
+    <div class="smart-green-page__copy">
+      <p>Over four days, 120 participants from 10 countries, including 80 students, developed 11 team projects spanning robotics, connected devices, farming, mobility, and sustainable energy. Working alongside ITQ GmbH, TPM, and the local committee, we brought people from different disciplines together to turn ideas into working hardware and software prototypes.</p>
+      <ul class="smart-green-page__resources" aria-label="Tunisia makeathon links">
+        <li><a href="{{ tunisia_report.url }}">Read ITQ’s Tunisia report <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://events.vtools.ieee.org/m/204482">IEEE event record <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <figure class="smart-green-page__photo smart-green-page__panorama">
+      <a href="{{ tunisia.image.src | relative_url }}" aria-label="View full photograph: Smart Green Tunisia Makeathon group photograph with the Tunisia national football team at the Laico Hotel."><img src="{{ tunisia.image.src | relative_url }}" width="{{ tunisia.image.width }}" height="{{ tunisia.image.height }}" alt="{{ tunisia.image.alt | escape }}" loading="lazy" decoding="async"></a>
+      <figcaption><span class="smart-green-page__photo-stamp">Tunis · Sep 2019</span><span class="smart-green-page__photo-caption">Smart Green Tunisia participants and crew with the Tunisia national football team, who were staying at the same hotel</span></figcaption>
+    </figure>
+    <div class="smart-green-page__gallery" aria-label="Around the Tunisia makeathon">
+      {% for photo in tunisia_personal_photos %}
+        {% include smart-green-photo.html photo=photo %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="making" aria-labelledby="making-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="making-title">From a challenge to a working prototype</h2>
+      <p>How we structured the four-day Tunisia edition around choosing, making, and presenting.</p>
+    </header>
+    <ol class="smart-green-page__steps" role="list">
+      <li><h3>Choose a challenge</h3><p>We introduced the sustainability project tracks, and teams picked the problem they wanted to tackle.</p></li>
+      <li><h3>Build over four days</h3><p>The organizing team provided hardware and equipment so participants could develop and test working systems together.</p></li>
+      <li><h3>Present the prototype</h3><p>Teams pitched to a jury and demonstrated their prototypes to founders, investors, and industry partners.</p></li>
+    </ol>
+    <div class="smart-green-page__gallery" aria-label="Prototyping in Tunisia">
+      {% for photo in tunisia_making_photos %}
+        {% include smart-green-photo.html photo=photo %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="gran-canaria" aria-labelledby="island-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="island-title">Smart Green Island in Gran Canaria</h2>
+      <p>{{ island.role }} · {{ island.date_label }} · 5th edition, Gran Canaria, Spain</p>
+    </header>
+    <div class="smart-green-page__edition">
+      <div class="smart-green-page__copy">
+        <p>The fifth Smart Green Island Makeathon brought together 255 participants, including 175 students from 35 universities across 20 countries, who built 18 projects over four days.</p>
+        <p>The <a href="https://www.itq.de/en/2020/02/20/innovative-minds-secure-the-future-of-the-company/">industry challenges</a> covered plastic detection, waste sorting, wildfire detection, and vertical farming, alongside open tracks where teams pitched their own ideas to a jury and public audience.</p>
+        <ul class="smart-green-page__resources" aria-label="Gran Canaria makeathon links">
+          <li><a href="{{ island_report.url }}">Read ITQ’s 2020 report <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.itq.de/wp-content/uploads/2020/03/SMART_GREEN_ISLAND_MAKEATHON_2020_Summary.pdf">Event summary (PDF) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <aside class="smart-green-page__support" aria-label="Travel support">
+          <p><strong>{{ grant.organization }} travel support · {{ grant.amount }}.</strong> Supported my participation in Gran Canaria following my organizing work in Tunisia.</p>
+          <a href="{{ '/awards/#green-island-travel' | relative_url }}">View the travel grant <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+      {% include smart-green-photo.html photo=island_stage_photo place='Gran Canaria · Mar 2020' %}
+    </div>
+    <div class="smart-green-page__gallery" aria-label="Photographs from Gran Canaria">
+      {% for photo in island_photos offset:2 %}
+        {% include smart-green-photo.html photo=photo %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="reflection" aria-labelledby="reflection-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="reflection-title">Looking back</h2>
+    </header>
+    <div class="smart-green-page__reflection">
+      <p>Organizing in Tunis and then joining the international edition in Gran Canaria gave me both sides of a multi-day hardware and software build: coordinating tasks, equipment, and timelines under pressure, and working alongside teammates with complementary skills.</p>
+      <ul class="smart-green-page__resources" aria-label="Related links">
+        <li><a href="{{ interview.url }}">Read my INSAT Press interview <span aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="smart-green-page__footer">
+    <p>Tunisia event photographs published by <a href="{{ tunisia_report.url }}">ITQ GmbH</a>; personal photographs from my Tunisia makeathon collection. Gran Canaria photographs published by <a href="https://www.facebook.com/SGTMakeathon/posts/pfbid0wGxqo27Gjs8myrcFWyQSB5TvEEgkpyecmy2wDSVVgG9mKDLciqpdL6dN9Z4imWAMl">Smart Green Tunisia</a>.</p>
+    <ul class="smart-green-page__resources" aria-label="Continue exploring">
+      <li><a href="{{ '/community/#smart-green-tunisia' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a></li>
+      <li><a href="{{ '/community/indabax-tunisia/' | relative_url }}">IndabaX Tunisia <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/community/technology-entrepreneurship/' | relative_url }}">IoT, African AI &amp; FinTech <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

@@ -86,6 +86,13 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      - name: Validate shared topics and filter behavior
+        run: |
+          ruby scripts/validate-topics.rb
+          ruby scripts/test-topic-taxonomy.rb
+          node --test scripts/test-publication-filters.cjs
+          node --test scripts/test-news-topics.cjs
+
       - name: Generate Bookshop live JavaScript
         run: npx bookshop-live -b ./component-library -o site/_cloudcannon/bookshop-live.js
 

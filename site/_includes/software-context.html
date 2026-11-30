@@ -1,0 +1,40 @@
+{% assign context_tool = include.software %}
+{% assign research_count = 0 %}
+{% capture research_links %}
+  {% for project in site.projects %}
+    {% if project.related_software contains context_tool.id %}
+      {% if research_count < 2 %}
+        <li><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title | escape }}</a></li>
+        {% assign research_count = research_count | plus: 1 %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% capture activity_links %}
+  {% assign software_ref = 'software:' | append: context_tool.id %}
+  {% for edge in site.data.connections %}
+    {% if edge.from == software_ref %}
+      {% include connection-link.html ref=edge.to label=edge.forward %}
+    {% elsif edge.to == software_ref %}
+      {% include connection-link.html ref=edge.from label=edge.reverse %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign research_links = research_links | strip %}
+{% assign activity_links = activity_links | strip %}
+{% if research_links != '' or activity_links != '' %}
+<details class="software-related">
+  <summary>Research &amp; updates<span class="screen-reader-text">: {{ context_tool.name | escape }}</span></summary>
+  <div class="software-context">
+  {% if research_links != '' %}
+  <div class="software-context__research">
+    <span class="software-context__label">Research</span>
+    <ul role="list">{{ research_links }}</ul>
+  </div>
+  {% endif %}
+  {% if activity_links != '' %}
+  <ul class="connected-links" role="list" aria-label="Talks and updates for {{ context_tool.name | escape }}">{{ activity_links }}</ul>
+  {% endif %}
+  </div>
+</details>
+{% endif %}

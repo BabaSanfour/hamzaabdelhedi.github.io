@@ -1,108 +1,322 @@
 # CV-backed records; Faculty of Medicine amount corrected to C$25,000/year by owner, 2026-10-05.
+- id: unique-fellows-2026-award
+  group: distinctions
+  title: Best Presentation Award · UNIQUE Fellows Get-Together
+  year: 2026
+  date_label: '25 November 2026'
+  sort_date: '2026-11-25'
+  organization: Centre UNIQUE
+  amount: C$200
+  summary: Awarded Best Presentation at the 2026 UNIQUE Fellows Get-Together for my five-minute talk on tracking human decisions across the brain before and after commitment with MEG.
+  image:
+    src: /images/unique-fellows-2026/best-presentation-award.jpg
+    alt: Centre UNIQUE Best Presentation Award certificate naming Hamza Abdelhedi for The UNIQUE Fellows Get-Together Best Presentation, 200 CAD, dated November 25, 2026.
+    width: 1200
+    height: 927
+    caption: Best Presentation Award certificate, Centre UNIQUE, 25 November 2026.
+  links:
+  - label: Certificate (PDF)
+    url: /assets/files/awards/unique-fellows-2026-best-presentation-award.pdf
 - id: imbizo
-  group: scholarships
+  group: travel
+  additional_groups: [scholarships]
+  type_label: Travel support + scholarship
   featured: true
-  title: Simons Computational Neuroscience Imbizo — Full Scholarship
+  title: Imbizo Scholarship
   home_title: Simons Computational Neuroscience Imbizo
   # Principal sponsors: https://www.linkedin.com/company/isicnimbizo
   home_support: School supported by Simons Foundation & IBRO
-  date_label: '2026'
+  year: 2026
+  # Date evidence: https://imbizo.africa/archive/2026/
+  date_label: "Program: 12 January–1 February 2026"
+  sort_date: "2026-01-12"
+  home_date_label: '2026'
+  news_label: News
   organization: Simons Computational Neuroscience Imbizo
-  amount: Full funding
-  summary: Selected scholar for intensive computational neuroscience training in Cape Town, South Africa.
+  amount: Full fee waiver + travel grants
+  amount_detail: €1,550 course fee · accommodation, meals, activities, and local transport
+  summary: Supported three weeks of computational neuroscience training in Cape Town,
+    with lectures, tutorials, and a research project. Program funding considers merit and financial need.
+  links:
+    - label: Imbizo 2026
+      url: https://www.imbizo.africa/archive/2026
+    - label: 2026 call
+      url: https://groups.google.com/g/systems-neuroscience/c/ljStMHgamV0
+    - label: Funding
+      url: https://www.imbizo.africa/faq/
 - id: unique-phd
   group: scholarships
   featured: true
-  title: UNIQUE Excellence Scholarship, PhD level
-  date_label: '2025'
+  title: UNIQUE PhD Excellence Scholarship
+  year: 2025
+  # Date evidence: site/_data/updates.yml: unique-phd; announcement month, not a funding start
+  date_label: "2025–2026 competition"
+  sort_date: "2025-03"
+  home_date_label: '2025'
+  news_label: News
   organization: Centre UNIQUE
   amount: C$15,000
-  summary: Competitive merit-based research scholarship.
+  amount_detail: One-year award · non-renewable
+  summary: Supported my PhD on decision-making in brains and AI. Selection considers
+    project quality, fit with UNIQUE’s themes, neuroscience–AI links, and the applicant’s record.
+  links:
+    - label: Awardees
+      url: https://www.unique.quebec/2025-unique-excellence-scholarships
+    - label: Criteria
+      url: https://drive.google.com/file/d/1tsOrF6Kjqa2ldmbz5BpaE4LpRqZ2tpZR/view
 - id: medicine-merit
   group: scholarships
   featured: true
-  title: Merit Scholarship, AI Research Fund
-  date_label: 2024–2027
+  title: AI Research Merit Scholarship
+  year: 2024
+  # Started 1 September 2024, confirmed by Hamza; announced 24 September.
+  date_label: "2024–2027 · started 1 September 2024"
+  sort_date: "2024-09-01"
+  home_date_label: 2024–2027
+  news_label: News
   organization: Faculty of Medicine, Université de Montréal
   amount: C$25,000/year
-  summary: Support for my AI research at Université de Montréal.
+  summary: Three years of doctoral support through the AI Research Fund. Selection
+    considers publications, project quality, academic record, and research experience.
+  links:
+    - label: Program
+      url: https://medecine.umontreal.ca/bourses/bourse-de-merite-aux-cycles-superieurs/
+    - label: 2024 rules
+      url: https://site6.meddev.umontreal.ca/wp-content/uploads/sites/5/2023/05/ReglementBoursesMeriteFacMed_2024.pdf#page=3
+    - label: My post
+      url: https://www.linkedin.com/posts/hamza-abdelhedi_honored-to-be-awarded-the-faculty-of-medicine-activity-7244443325750026240-dr8y
 - id: computer-science-merit
   group: scholarships
-  title: Computer Science Merit Scholarship for Excellent Students
-  date_label: '2024'
-  organization: Université de Montréal
+  title: ESP MSc Merit Scholarship
+  year: 2024
+  # LinkedIn announcement published 1 April 2024; receipt month not established.
+  date_label: 'Announced April 2024'
+  sort_date: '2024-04-01'
+  organization: Études supérieures et postdoctorales, Université de Montréal
   amount: C$3,000
+  summary: Merit award linked to the Fall 2023 and Winter 2024 master’s completion scholarship
+    (BFEM) competitions, supporting the final stage of my MSc.
+  links:
+  - label: ESP funding
+    url: https://esp.umontreal.ca/english/scholarships-and-funding/graduate-scholarships/
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_as-my-masters-program-draws-to-a-close-activity-7180593946312486912-ljSZ
 - id: circa
   group: scholarships
-  title: CIRCA Master’s Scholarship
-  date_label: '2023'
+  title: CIRCA MSc Excellence Scholarship
+  year: 2023
+  # Received September 2023, confirmed by Hamza; LinkedIn announcement published 20 September.
+  date_label: "September 2023"
+  sort_date: "2023-09"
   organization: CIRCA
   amount: C$8,000
-  summary: Competitive research scholarship.
+  summary: One of three MSc recipients in 2023, supporting my research on face recognition
+    in brains and neural networks using MEG and CNNs. The program supports interdisciplinary
+    research in brain science and learning.
+  links:
+  - label: Awardees
+    url: https://circa.openum.ca/projets-finances/etudiants/
+  - label: Program
+    url: https://circa.openum.ca/financement/opportunites-etudiants/soutien-financier-pour-etudiants-et-spd/
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_scholarship-neuroscience-airesearch-activity-7110261345140264960-dpXn
 - id: cerebrum
   group: scholarships
-  title: Cerebrum Scholarship
-  date_label: '2023'
-  organization: Cerebrum
+  title: CerebrUM MSc Scholarship
+  year: 2023
+  # Received March 2023, confirmed by Hamza; LinkedIn announcement followed on 14 August.
+  date_label: 'March 2023'
+  sort_date: '2023-03'
+  organization: CerebrUM, Université de Montréal
   amount: C$5,000
-  summary: Competitive research scholarship.
+  summary: Supported my MSc research comparing human and artificial neural representations of faces,
+    combining MEG recordings and convolutional neural networks.
+  links:
+  - label: CerebrUM
+    url: https://www.lecerebrum.ca/en/home/
+  - label: My post
+    url: https://lnkd.in/p/g9-ANxgh
 - id: unique-msc
   group: scholarships
-  title: UNIQUE Excellence Scholarship, MSc level
-  date_label: '2023'
+  title: UNIQUE MSc Excellence Scholarship
+  year: 2023
+  # Date evidence: https://www.unique.quebec/2023-unique-excellence-scholarships
+  date_label: "2023–2024 competition"
   organization: Centre UNIQUE
   amount: C$10,000
-  summary: Competitive merit-based research scholarship.
+  amount_detail: One-year award · non-renewable
+  summary: One of five MSc recipients in the 2023–2024 competition, supporting my research on face
+    recognition in brains and neural networks using MEG and CNNs. Selection considers scientific quality,
+    alignment with UNIQUE’s research themes, links between neuroscience and AI, and the applicant’s record.
+  links:
+  - label: Awardees
+    url: https://www.unique.quebec/2023-unique-excellence-scholarships
+  - label: Criteria
+    url: https://drive.google.com/file/d/1V6imBypnVBgZzkImevkIbSuVCLmHhOpo/view
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_scholarshiprecipient-researchexcellence-activity-7080183153755090944-nV6N
 - id: computer-science-international
   group: scholarships
-  title: Computer Science International Student Scholarship
+  title: International Student Scholarship
+  year: 2023
   date_label: '2023'
-  organization: Université de Montréal
+  organization: DIRO, Université de Montréal
   amount: C$3,000
+  summary: Financial support for my computer science studies.
+  links:
+  - label: DIRO funding
+    url: https://diro.umontreal.ca/fr/ressources-services/soutien-financier/
 - id: mitacs
   group: scholarships
   title: Globalink Research Award
+  year: 2021
   date_label: '2021'
   organization: Mitacs
   amount: C$6,000
+  summary: Supported my research internship on face representations in brains and neural networks.
 - id: main-poster
   group: distinctions
-  title: Best Poster Award — Montreal AI & Neuroscience Conference
-  date_label: '2022'
+  title: Best Poster Award · MAIN
+  year: 2022
+  # December conference confirmed by Hamza's LinkedIn recap, published 26 January 2023.
+  date_label: "December 2022"
+  sort_date: "2022-12"
   organization: Institut intelligence et données
   amount: C$200
+  summary: Recognized at Montreal AI & Neuroscience for my MSc research comparing face representations
+    in human brain activity and artificial neural networks, across time and frequency bands.
+  image:
+    src: /images/main-2022/poster-award.jpg
+    alt: MAIN 2022 award recipients holding certificates beside two panda mascots.
+    width: 800
+    height: 607
+    caption: MAIN 2022 award ceremony, Montréal.
+  links:
+  - label: Award photo
+    url: /images/main-2022/poster-award.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_main2022-bestposter-activity-7024452130849583104--V7H
+  - label: MAIN 2022
+    url: https://www.main2022.org/abstracts
 - id: ieee-ambassador
   group: distinctions
-  title: Best Ambassador, Entrepreneurship Initiative
-  date_label: '2020'
+  title: Entrepreneurship Ambassador Recognition
+  year: 2021
+  date_label: 'Announced: 27 February 2021'
+  sort_date: '2021-02-27'
   organization: IEEE Region 8
+  summary: Recognized for organizing the Tunisia Entrepreneurship Summit, among IEEE Region 8’s best
+    entrepreneurship events of 2020. The month-long FinTech program combined workshops, mentoring, and team pitches.
+  image:
+    src: /images/ieee-entrepreneurship/ambassador-recognition.jpg
+    alt: IEEE Region 8 graphic naming Hamza Abdelhedi among the ambassadors of its best entrepreneurship events of 2020.
+    width: 1080
+    height: 1080
+    caption: Official IEEE Region 8 recognition graphic, published 27 February 2021.
+  links:
+  - label: IEEE post
+    url: https://www.facebook.com/IEEER8Entrepreneurship/posts/pfbid0scSVRPkkHqU4mssmdA27uXJcfnra4YuVoxped1seZYfwReLCCtHJYv8rg6v9pR5Al
+  - label: Graphic
+    url: https://www.facebook.com/photo/?fbid=2915860095362684&set=pcb.2915860402029320
 - id: supcom-challenge
   group: distinctions
   title: Third Prize, SUP’COM Entrepreneurial Challenge
-  date_label: '2020'
+  year: 2020
+  # Ministry photo post and the team's cheque date: 18 July 2020.
+  date_label: 18 July 2020
+  sort_date: "2020-07-18"
   organization: SUP’COM
   amount: TND 2,500
+  amount_detail: TND 2,000 prize + TND 500 additional support from STB
+  summary: Our team placed third with AGRISITTER, a proposal combining warehouse sensors and a mobile app to help protect stored produce from spoilage.
+  image:
+    src: /images/agrisitter/team-award.jpg
+    alt: The six AGRISITTER teammates holding their third-prize check at the SUP’COM challenge.
+    width: 800
+    height: 600
+    caption: The AGRISITTER team at the award ceremony.
+  links:
+    - label: Discover AGRISITTER
+      url: /awards/supcom-challenge/
+    - label: My recap
+      url: https://www.linkedin.com/posts/hamza-abdelhedi_iot-innovation-challenge-activity-6696473785186430976-V4UA
 - id: cosyne-travel
   group: travel
-  title: New Attendee Travel Award
-  date_label: '2024'
+  title: COSYNE New Attendee Grant
+  year: 2024
+  # Official conference dates, not grant-payment dates.
+  date_label: "Conference: 29 February–5 March 2024"
+  sort_date: "2024-02-29"
   organization: COSYNE
   amount: US$1,000
+  summary: Supported my first COSYNE meeting in Lisbon and Cascais, where I presented my MSc research
+    comparing face representations in MEG recordings and neural networks. The New Attendees program
+    helps scientists attend for the first time and exchange ideas with the community.
+  links:
+  - label: Awardees
+    url: https://www.cosyne.org/s/Cosyne2024_program_book.pdf#page=16
+  - label: Current criteria
+    url: https://www.cosyne.org/travel-grants
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_attending-the-computational-and-systems-activity-7172954483876950016-C-ja
 - id: unique-travel
   group: travel
-  title: Conference Travel Grant
-  date_label: '2024'
+  title: UNIQUE Travel Grant
+  year: 2024
+  # Official conference dates, not grant-payment dates.
+  date_label: "Conference: 29 February–5 March 2024"
+  sort_date: "2024-02-29"
   organization: Centre UNIQUE
   amount: C$1,000
+  summary: Supported my COSYNE 2024 poster. Selection considers proposal quality,
+    conference relevance, and connections between neuroscience and AI.
+  links:
+  - label: Criteria
+    url: https://drive.google.com/file/d/1Rkx5NV8GIwzwEG8XGPAGCa5pVX_NsEaf/view
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_attending-the-computational-and-systems-activity-7172954483876950016-C-ja
 - id: rbiq-travel
   group: travel
-  title: Conference Travel Grant
-  date_label: '2024'
+  title: RBIQ Conference Travel Grant
+  year: 2024
+  # Official CNS dates; conference timing does not establish the grant-payment date.
+  date_label: 'Conference: 13–16 April 2024'
+  sort_date: '2024-04-13'
   organization: Réseau de Bio-Imagerie du Québec (RBIQ)
   amount: C$500
+  summary: Supported my poster on face recognition in brains and neural networks at CNS 2024,
+    the Cognitive Neuroscience Society annual meeting in Toronto.
+  links:
+  - label: RBIQ
+    url: https://frq.gouv.qc.ca/en/cluster/reseau-de-bio-imagerie-du-quebec-rbiq-en/
+  - label: CNS 2024
+    url: https://www.cogneurosociety.org/cns-2024-blog/
+  - label: My post
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_had-the-honour-to-attend-the-cognitive-activity-7188279599552712704-DHIX
 - id: green-island-travel
   group: travel
-  title: Smart Green Island Makeathon Travel Grant
-  date_label: '2020'
-  organization: Smart Green Island
+  title: Smart Green Island Travel Grant
+  short_title: ITQ travel grant
+  year: 2020
+  # Date evidence: https://www.itq.de/2020/03/17/5-smart-green-island-makeathon-erfolgreich-verlaufen/; event dates
+  date_label: "Makeathon: 4–7 March 2020"
+  sort_date: "2020-03-04"
+  organization: ITQ GmbH
   amount: €500
+  summary: Travel support to participate in the 2020 Smart Green Island Makeathon in Gran Canaria,
+    following my work as a core organizer of Smart Green Tunisia in 2019.
+# Scholarship, ministry, currency, rates and months confirmed by Hamza, 16 October 2026.
+- id: ministry-supcom
+  group: scholarships
+  title: National Merit Scholarship
+  year: 2018
+  date_label: September 2018–October 2021
+  sort_date: "2018-09"
+  organization: Ministry of Higher Education and Scientific Research, Tunisia · through SUP’COM
+  amount: TND 120/month in year 1; TND 160/month in years 2–3
+  summary: Awarded on the basis of my ranking in the national engineering-school entrance examination and enrollment at SUP’COM.
+  links:
+  - label: Scholarship details
+    url: https://www.supcom.tn/pages/admission_premiere
+  - label: Concours rules
+    url: https://concours-ingenieurs.rnu.tn/

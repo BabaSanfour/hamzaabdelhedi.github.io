@@ -1,0 +1,17 @@
+<div class="about-card__top">
+  <figure class="about-card__portrait">
+    <img src="{{ profile_image | relative_url }}" alt="{{ profile.portrait_alt | default: profile.name | escape }}" width="1280" height="1285" decoding="async">
+  </figure>
+  <dl class="about-card__facts">
+    <div><dt>Role</dt><dd>PhD candidate</dd></div>
+    <div><dt>Based in</dt><dd>{{ location_city }}, QC</dd></div>
+    <div><dt>From</dt><dd>{{ profile.origin }}</dd></div>
+    <div><dt>Focus</dt><dd>M/EEG · Decision dynamics · Brains &amp; AI · Clinical neuroscience · Open tools</dd></div>
+    <div><dt>Pronouns</dt><dd><a href="{{ profile.pronouns_url }}">{{ profile.pronouns }}</a></dd></div>
+  </dl>
+</div>
+
+  <div class="about-card__actions">
+    <a class="about-card__btn about-card__btn--primary" href="{{ site.data.links.cv_pdf | relative_url }}">Download CV (PDF){% if cv_built %} <span>· {{ cv_built | date: '%b %Y' }}</span>{% endif %}</a>
+    <a class="about-card__btn" href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a>
+  </div>

@@ -1,0 +1,27 @@
+{% assign tool = include.software %}
+{% assign tool_publication = nil %}
+{% if tool.publication_id %}{% assign tool_publication = site.publications | where: 'slug', tool.publication_id | first %}{% endif %}
+<article class="software-entry software-entry--{{ tool.id | escape }}{% if include.compact %} software-entry--compact{% endif %}" id="{{ tool.id | escape }}" tabindex="-1" aria-labelledby="{{ tool.id | escape }}-title">
+  <header class="software-entry__identity">
+    <h3 id="{{ tool.id | escape }}-title"><a href="{{ tool.docs | escape }}">{{ tool.name | escape }}</a></h3>
+  </header>
+  <div class="software-entry__body">
+  <p class="software-entry__purpose">{{ tool.catalog_purpose | escape }}</p>
+  <div class="software-entry__resources">
+  <ul class="software-entry__actions" role="list" aria-label="{{ tool.name | escape }} resources">
+    <li><a href="{{ tool.docs | escape }}" aria-label="Read documentation for {{ tool.name | escape }}">{% if include.compact %}Docs{% else %}Read documentation{% endif %} <span aria-hidden="true">↗</span></a></li>
+    <li><a href="{{ tool.repo | escape }}" aria-label="Code for {{ tool.name | escape }}">Code</a></li>
+    {% if tool.start_url %}<li><a href="{{ tool.start_url | escape }}" aria-label="{{ tool.start_label | escape }} — {{ tool.name | escape }}">{{ tool.start_label | escape }}</a></li>{% endif %}
+    {% if tool_publication %}<li><a href="{{ tool_publication | publication_read_url | relative_url | escape }}" aria-label="Read paper about {{ tool.name | escape }}">Read paper</a></li>{% endif %}
+  </ul>
+  {% include software-context.html software=tool %}
+  </div>
+  {% if tool.capabilities %}
+  <ul class="software-capabilities" role="list" aria-label="{{ tool.name | escape }} {{ tool.capabilities_label | default: 'capabilities' | escape }}">
+    {% for capability in tool.capabilities %}
+    <li>{{ capability.label | default: capability | escape }}{% if capability.method_examples %}<span class="software-capabilities__methods">{{ capability.method_examples | escape }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  </div>
+</article>

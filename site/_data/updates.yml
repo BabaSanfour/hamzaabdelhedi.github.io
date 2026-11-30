@@ -1,258 +1,949 @@
-# News metadata lives here; full stories reference these stable IDs.
-# Dates with month precision are sorted on the first of the month but displayed without a day.
+# News & updates archive (canonical chronological dispatch log).
+# Month/year precision uses the first day only for sorting; display only the verified precision.
+
+# === 2026 ===
+- id: unique-fellows-2026
+  date: 2026-11-25
+  title: Best Presentation Award at the UNIQUE Fellows Get-Together
+  home_title: Best Presentation Award · UNIQUE Fellows Get-Together
+  description: Awarded Best Presentation (C$200) for my five-minute MEG talk on tracking human decisions across the brain before and after commitment.
+  category: Awards
+  tags: [Awards, Talks, Research, UNIQUE]
+  resources_from: presentations:unique-fellows-2026
+
+- id: future-imaginaries-hawaii-2026
+  date: 2026-11-20
+  title: Introductory AI workshop with the Ka Hawaiʻi Pae ʻĀina Pod
+  home_title: Introductory AI workshop in Hawaiʻi (Future Imaginaries)
+  description: Co-delivered with Ceyda Yolgörmez and Hugo Berard for the Ka Hawaiʻi Pae ʻĀina Pod, covering AI applications, system design, foundation models, and alignment.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: phd-candidate-2026
+  date: 2026-11-12
+  title: Advanced to PhD candidacy in Biomedical Engineering
+  home_title: Advanced to PhD candidacy in Biomedical Engineering
+  description: Passed my oral comprehensive exam (examen de synthèse) in Biomedical Engineering at Université de Montréal.
+  category: Milestones
+  tags: [Milestones, Research, UdeM]
+
+- id: neurips-2026-fer-alignment
+  date: 2026-11-08
+  date_precision: month
+  title: Paper accepted at NeurIPS 2026 with Maryem Benslimane
+  home_title: NeurIPS 2026 paper with Maryem Benslimane
+  description: Our study “Training Vision Models to Recognize Faces and Emotions Does Not Consistently Improve Neural Alignment,” led by mentee Maryem Benslimane, was accepted to the Main Track.
+  category: Research
+  tags: [Research, M/EEG, Methods]
+  links:
+  - label: OpenReview
+    url: https://openreview.net/forum?id=jMlzffZ5UW
+  - label: Code
+    url: https://github.com/thecocolab/FER-timeresolved-rsa
+
+- id: main-2026
+  date: 2026-10-30
+  title: Moderated the Neuro-AI in Africa panel and presented a poster at MAIN 2026
+  home_title: Panel & poster at MAIN 2026
+  description: 'Co-chaired “Neuro-AI in Africa: Challenges and Opportunities” with Karim Jerbi and presented my MEG poster on neural trajectories of decision-making.'
+  category: Talks
+  tags: [Talks, Community, Research]
+  resources_from: community:main-2026-africa-panel
+
+- id: aiai-talk-series-2026
+  date: 2026-10-19
+  title: Launched the AIAI Lab Talk Series at Mila
+  home_title: Launched the AIAI Lab Talk Series at Mila
+  description: Co-organized with Hugo Berard as part of our AIAI Lab duties at Mila and online, opening with David Adelani on AfriqueLLM and African language models.
+  category: Community
+  tags: [Community, Talks]
+  resources_from: community:aiai-talk-series
+
 - id: brainhack-2026
   date: 2026-10-02
-  title: Teaching foundation models for M/EEG at Brainhack Montréal
-  home_title: Teaching M/EEG foundation models at Brainhack Montréal
-  description: A hands-on workshop comparing classical EEG decoding with frozen and fine-tuned pretrained representations.
+  title: Foundation models for M/EEG workshop at Brainhack Montréal
+  home_title: M/EEG foundation models workshop at Brainhack Montréal
+  description: Taught a hands-on workshop comparing classical EEG decoding against frozen and fine-tuned pretrained foundation models on motor-imagery data.
   category: Teaching
-  tags:
-  - Teaching
-  - Methods
+  tags: [Teaching, Methods]
   resources_from: teaching:brainhack-2026
+
+- id: signals-to-trajectories-2026
+  date: 2026-09-26
+  title: Preprint on low-dimensional neural trajectories in human EEG and MEG
+  home_title: Preprint · From Signals to Trajectories
+  description: Shared “From Signals to Trajectories,” a ten-step PCA primer and interactive EEG tutorial for studying population-level dynamics in human electrophysiology.
+  category: Research
+  tags: [Research, Methods, M/EEG]
+  links:
+  - label: arXiv
+    url: https://arxiv.org/abs/2609.32315
+  - label: Tutorial
+    url: https://thecocolab.github.io/pca-neural-trajectories-eeg-meg/
+
+- id: intrinsic-neural-oscillations-2026
+  date: 2026-09-18
+  title: Paper in iScience on resting-state MEG oscillations and verbal learning
+  home_title: iScience paper on resting-state MEG and verbal learning
+  description: Published our study showing that resting-state neural oscillations predict individual differences in verbal learning and semantic encoding strategies.
+  category: Research
+  tags: [Research, M/EEG]
+  links:
+  - label: Read paper
+    url: https://doi.org/10.1016/j.isci.2026.117377
+
+- id: mila-student-qa-2026
+  date: 2026-09-11
+  title: Mila prospective student Q&A session
+  description: Answered prospective applicants’ questions about graduate admissions, research life, and navigating Mila during the fall student outreach session.
+  category: Community
+  tags: [Community]
+  resources_from: community:mila-student-outreach
+
+- id: face-familiarity-2026
+  date: 2026-09-09
+  title: First-author preprint on face familiarity in brains and neural networks
+  description: Posted our bioRxiv preprint showing how face-specialized and broader visual training regimes align with distinct temporal stages of MEG face-familiarity processing.
+  category: Research
+  tags: [Research, M/EEG, Methods]
+  links:
+  - label: bioRxiv
+    url: https://doi.org/10.64898/2026.09.08.750266
+
+- id: meg-foundation-roadmap-2026
+  date: 2026-09-03
+  title: Preprint · A Roadmap for MEG Foundation Models
+  description: Co-authored a roadmap comparing MEG-native pretraining, EEG transfer, cross-modal learning, and evaluation priorities for reusable MEG foundation models.
+  category: Research
+  tags: [Research, Methods, M/EEG]
+  links:
+  - label: arXiv
+    url: https://arxiv.org/abs/2609.04461
+
+- id: pnpl-competition-2026
+  date: 2026-09-03
+  title: Preprint · The 2026 PNPL Competition on LibriBrain100
+  description: Co-authored the competition paper introducing word classification and cross-subject generalization benchmarks in the 100-participant LibriBrain100 MEG dataset.
+  category: Research
+  tags: [Research, M/EEG]
+  links:
+  - label: arXiv
+    url: https://arxiv.org/abs/2609.03231
+
+- id: psy2008-2026
+  date: 2026-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2008 · Fall 2026
+  description: Supporting Methods in Cognitive Neuroscience I at Université de Montréal through recap sessions, student Q&A, and assignment evaluation.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
+- id: psy2007-2026
+  date: 2026-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2007D · Fall 2026
+  description: Teaching Python programming and computational EEG analysis in the brain connectivity and oscillations laboratory at Université de Montréal.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
 - id: mne-sprint-2026
   date: 2026-08-01
   date_precision: month
-  title: MNE-Denoise at the MNE-Python sprint
+  title: Presented MNE-Denoise at the MNE-Python sprint in Paris
   home_title: Presenting MNE-Denoise at the MNE-Python sprint
-  description: Presented MNE-Denoise and joined maintainer discussions and a development sprint in Paris.
+  description: Presented MNE-Denoise’s denoising methods and joined MNE maintainers for a week-long development sprint at the Meta Paris office.
   category: Software
-  tags:
-  - Software
-  - Talks
-  - Community
-- date: 2026-01-15
-  title: Simons Computational Neuroscience Imbizo 2026
-  home_title: Attending the Simons Computational Neuroscience Imbizo
-  description: Participated in the Imbizo summer school with full scholarship support.
-  tags:
-  - Research
-  - Methods
-  id: imbizo-2026
-  category: Research
+  tags: [Software, Talks, Community]
+  resources_from: community:mne-sprint
+
+- id: future-imaginaries-tkaronto-2026
+  date: 2026-06-17
+  title: Introductory AI workshop with the Tkaronto Pod
+  description: Co-delivered with Ceyda Yolgörmez and Hugo Berard at OCAD University, introducing AI concepts with hands-on CNN and language-model activities.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: pathfinders-2026
+  date: 2026-06-01
+  date_precision: month
+  title: Instructor at Indigenous Pathfinders in AI · Summer 2026
+  description: Taught programming, supervised learning, model evaluation, and AI system design at Mila’s summer program for First Nations, Inuit, and Métis participants.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: acnei-2026
+  date: 2026-05-19
+  title: Invited lecture at the ACNEI Introductory School
+  description: Delivered a lecture on artificial and biological neural systems for the African Computational Neuroscience Education Initiative (ACNEI).
+  category: Talks
+  tags: [Talks, Teaching]
   links:
-  - label: Summer school website
-    url: https://imbizo.africa/
-- date: 2025-12-13
-  title: MAIN 2025 — organizing support
-  home_title: Helping organize MAIN 2025
-  description: Helped with organizing MAIN 2025 (logistics / on-site support).
-  tags:
-  - Community
-  - Lab
-  id: main-2025
+  - label: Slides (PDF)
+    url: /assets/files/presentations/acnei-artificial-biological-neural-systems-2026.pdf
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_last-night-ended-at-6-am-montreal-time-but-activity-7462588803803877377-z725
+
+- id: syrine-uss-2026-award
+  date: 2026-05-13
+  title: Mentee Syrine Mattousi wins a Best Poster Award at USS 2026
+  home_title: Syrine Mattousi wins USS 2026 Best Poster Award
+  description: Mentee Syrine Mattousi received a Millénium Québecor Best Poster Award at the 2026 UNIQUE Student Symposium for benchmarking ML methods on childhood epilepsy EEG.
+  category: Teaching
+  tags: [Teaching, Awards, UNIQUE, M/EEG]
+
+- id: future-imaginaries-haudenosaunee-2026
+  date: 2026-04-03
+  title: Language-modeling workshop with the Haudenosaunee Pod
+  description: Co-led with Ceyda Yolgörmez at Western University, covering language-modeling concepts and a technical working session on large language models.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: future-imaginaries-niitsitapi-2026
+  date: 2026-03-19
+  title: Introductory AI workshop with the Niitsitapi Pod
+  description: Co-led with Ceyda Yolgörmez at the University of Lethbridge, opening the 2026 Future Imaginaries workshop series with hands-on AI activities.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: abundant-intelligences-lab-2026
+  date: 2026-03-01
+  date_precision: month
+  title: Joined Abundant Intelligences AI Lab part-time
+  description: Started a part-time role with the Abundant Intelligences AI Lab as a research contributor and workshop facilitator.
+  category: Milestones
+  tags: [Milestones, Research, Community]
+  links:
+  - label: AIAI Lab page
+    url: https://abundant-intelligences.net/aiai-lab/
+
+- id: imbizo-2026
+  date: 2026-01-15
+  title: Attended the Simons Computational Neuroscience Imbizo
+  home_title: Attending the Simons Computational Neuroscience Imbizo
+  description: Completed three weeks of computational neuroscience lectures, tutorials, and research in Cape Town, supported by a full fee waiver and travel grants.
+  category: Research
+  tags: [Research, Methods, Awards]
+  links:
+  - label: Imbizo 2026
+    url: https://www.imbizo.africa/archive/2026
+
+- id: abundant-intelligences-interview-2026
+  date: 2026-01-01
+  date_precision: month
+  title: Featured interview with Abundant Intelligences
+  description: Spoke with Abundant Intelligences in “Five Minutes With Hamza Abdelhedi” about my path into Neuro-AI, clinical EEG research, and open-source tools.
   category: Community
+  tags: [Community, Research]
+  links:
+  - label: Read the interview
+    url: https://abundant-intelligences.net/blogs/five-minutes-with-abundant-intelligences-tech-pod-member-hamza-abdelhedi/
+
+- id: pnpl-reflections-2026
+  date: 2026-01-01
+  date_precision: year
+  title: Retrospective paper on the 2025 PNPL speech-BCI competition
+  description: Co-authored lessons learned from benchmarking non-invasive MEG speech detection and phoneme decoding in Proceedings of Machine Learning Research (PMLR).
+  category: Research
+  tags: [Research, M/EEG]
+  links:
+  - label: Competition publications
+    url: https://neural-processing-lab.github.io/2025-libribrain-competition/editions/2025/publications/
+
+# === 2025 ===
+- id: coord2region-2025
+  date: 2025-12-20
+  title: Released Coord2Region Python package and preprint
+  description: Published Coord2Region, an open-source Python tool and CLI mapping 3D brain coordinates to multi-atlas anatomical labels and neuroimaging literature.
+  category: Software
+  tags: [Software, Research, Methods]
+  links:
+  - label: arXiv
+    url: https://arxiv.org/abs/2512.18165
+  - label: Code
+    url: https://github.com/BabaSanfour/Coord2Region
+  - label: Docs
+    url: https://coord2region.readthedocs.io/en/latest/
+
+- id: main-2025
+  date: 2025-12-13
+  title: Volunteered at MAIN 2025
+  home_title: Volunteering at MAIN 2025
+  description: Supported on-site logistics and session coordination for the 2025 Montreal AI & Neuroscience conference.
+  category: Community
+  tags: [Community]
   links:
   - label: Conference website
     url: https://www.main2025.org/
-- date: 2025-10-09
-  title: Abundant Intelligences — AGM3
+
+- id: abundant-agm-2025
+  date: 2025-10-09
+  title: Abundant Intelligences · Third Annual General Meeting (AGM3)
   home_title: Joining Abundant Intelligences’ annual meeting
-  description: Participated in Abundant Intelligences’ AGM3 / Annual General Meeting.
-  tags:
-  - Community
-  - Policy/Ethics
-  id: abundant-agm-2025
+  description: Participated in Abundant Intelligences’ third annual general meeting alongside Indigenous-led AI research hubs and collaborators.
   category: Community
+  tags: [Community, Policy/Ethics]
   links:
   - label: Event context
     url: https://abundant-intelligences.net/blogs/a-dictionary-of-blackfoot-metaphysics-2025/
-- date: 2025-09-01
-  title: Teaching PSY2007 and PSY2008
-  description: Supported another fall term of cognitive neuroscience teaching in PSY2007 and PSY2008.
-  tags:
-  - Teaching
-  image: /images/orgs/udem.webp
-  id: ta-2025
-  category: Teaching
+
+- id: aict-brain-changes-2025
+  date: 2025-09-23
+  title: Preprint on EEG complexity during auto-induced cognitive trance
+  description: Co-authored an arXiv study examining aperiodic, Lempel–Ziv complexity, and entropic EEG dynamics in non-ordinary states of consciousness.
+  category: Research
+  tags: [Research, M/EEG]
   links:
-  - label: Course catalogue
-    url: https://admission.umontreal.ca/cours-et-horaires/cours/psy-2007/
-- date: 2025-08-21
-  title: MSc AI — graduation
-  description: Graduation ceremony for my MSc in AI.
-  tags:
-  - Community
-  id: msc-graduation
+  - label: arXiv
+    url: https://doi.org/10.48550/arXiv.2509.19254
+
+- id: ta-2025
+  date: 2025-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2007D · Fall 2025
+  description: Taught Python and computational EEG analysis tutorials in the fall brain connectivity and oscillations laboratory at Université de Montréal.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
+- id: psy2008-2025
+  date: 2025-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2008 · Fall 2025
+  description: Supported Methods in Cognitive Neuroscience I at Université de Montréal through recap sessions and course assignments.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
+- id: msc-graduation
+  date: 2025-08-21
+  title: MSc in Computer Science (AI) graduation
+  description: Attended the convocation ceremony at Université de Montréal for my master’s degree in Computer Science (Artificial Intelligence).
   category: Milestones
+  tags: [Milestones, UdeM]
   links:
   - label: Graduation ceremony
     url: https://collation.umontreal.ca/la-ceremonie/souvenirs-des-collations/2025/
-- date: 2025-06-15
-  title: Instructor — Indigenous Pathfinders in AI
-  description: Taught as an instructor/mentor in the Indigenous Pathfinders in AI summer program at Mila.
-  tags:
-  - Teaching
-  - Community
-  id: pathfinders-2025
-  category: Teaching
-  links:
-  - label: Program website
-    url: https://mila.quebec/en/ai4humanity/ai-governance-policy-and-inclusion/indigenous-pathfinders-in-ai
-- date: 2025-03-01
-  title: UNIQUE Excellence Scholarship (PhD)
-  description: Received the UNIQUE Excellence Scholarship at the PhD level.
-  tags:
-  - Awards
-  - Research
-  id: unique-phd
-  category: Awards
-  links:
-  - label: Scholarship program
-    url: https://www.unique.quebec/unique-excellence-scholarships
-- date: 2025-01-01
-  date_precision: month
-  title: Research Collaborator — CHU Sainte-Justine
-  description: Started collaborating with CHU Sainte-Justine on ADHD and epilepsy research.
-  tags:
-  - Lab
-  - Research
-  id: sainte-justine
+
+- id: meg-ann-review-2025
+  date: 2025-06-12
+  title: Review paper on neural networks for MEG in Journal of Neural Engineering
+  description: Published a systematic review of 119 studies applying artificial neural networks to MEG decoding, brain–model alignment, and signal analysis.
   category: Research
+  tags: [Research, M/EEG]
+  links:
+  - label: Read paper
+    url: https://doi.org/10.1088/1741-2552/addd4a
+
+- id: pnpl-competition-2025
+  date: 2025-06-01
+  date_precision: month
+  title: Co-authored the 2025 PNPL Competition paper on LibriBrain
+  description: Introduced the NeurIPS 2025 speech detection and phoneme classification benchmark built on over 50 hours of within-subject MEG recordings.
+  category: Research
+  tags: [Research, M/EEG]
+  links:
+  - label: arXiv
+    url: https://arxiv.org/abs/2506.10165
+
+- id: pathfinders-2025
+  date: 2025-06-01
+  date_precision: month
+  title: Instructor at Indigenous Pathfinders in AI · Summer 2025
+  description: Taught AI fundamentals and mentored participant projects during Mila’s summer program for Indigenous learners.
+  category: Teaching
+  tags: [Teaching, Community]
+
+- id: predicting-cognitive-decline-2025
+  date: 2025-04-08
+  title: Preprint on predicting cognitive decline in prodromal synucleinopathies
+  description: Co-authored a Research Square preprint evaluating clinical markers and machine-learning models to predict cognitive progression in prodromal synucleinopathies.
+  category: Research
+  tags: [Research]
+  links:
+  - label: Preprint
+    url: https://doi.org/10.21203/rs.3.rs-4619161/v2
+
+- id: unique-phd
+  date: 2025-03-01
+  date_precision: month
+  title: UNIQUE PhD Excellence Scholarship
+  description: Awarded C$15,000 in one-year doctoral support from Centre UNIQUE for my research on the temporal dynamics of decision-making in brains and AI.
+  category: Awards
+  tags: [Awards, Research, UNIQUE]
+  links:
+  - label: Awardees
+    url: https://www.unique.quebec/2025-unique-excellence-scholarships
+
+- id: sainte-justine
+  date: 2025-01-01
+  date_precision: month
+  title: Started clinical EEG collaboration at CHU Sainte-Justine
+  description: Joined as a research collaborator at CHU Sainte-Justine to study pediatric EEG signals and machine-learning methods in ADHD and epilepsy.
+  category: Research
+  tags: [Research, M/EEG]
   links:
   - label: Research group
     url: https://recherche.chusj.org/fr/Axes-de-recherche/Bio?id=78f4c41c-7908-47b7-a441-a2891eac19a5
-- date: 2024-11-01
-  title: Against Military AI Reading Group — The myth of apolitical science
-  description: Presented a reading recap on scientific neutrality, Cold War politics, and researchers' responsibilities.
-  tags:
-  - Community
-  - Talks
-  - Policy/Ethics
-  image: /images/other/AMAI-RG-Myth-political-science.png
-  id: amai-talk
-  category: Talks
-  story_url: /updates/abint-agm-nz.html
-  resources_from: presentations:amai-apolitical-science
-- date: 2024-05-03
-  title: Against Military AI Reading Group — Deepfakes in warfare
-  description: Presented a reading recap on synthetic images, video, and voice cloning in conflict, misinformation, and trust.
-  tags:
-  - Community
-  - Policy/Ethics
-  - Talks
-  id: amai-group
-  category: Talks
-  story_url: /updates/amai-rg.html
-  resources_from: presentations:amai-deepfakes
-- date: 2024-10-25
-  title: Educational Tutorial @ MAIN 2024
-  description: Led a workshop on Representational Similarity Analysis (RSA) using MEG data at the MAIN conference.
-  tags:
-  - Methods
-  - Talks
-  - Teaching
-  image: /images/confs/main2024.jpeg
-  id: main-2024
-  category: Teaching
-  story_url: /updates/main2024.html
-- date: 2024-09-29
-  title: From Neuroscience to Artificially Intelligent Systems (NAISys)
-  description: Presented research results at the NAISys conference at Cold Spring Harbor Laboratory.
-  tags:
-  - Research
-  - Talks
-  image: /images/confs/naisys2024.png
-  id: naisys-2024
-  category: Talks
-  story_url: /updates/naisys-2024.html
-- date: 2024-09-15
-  title: Faculty of Medicine AI Merit Research Scholarship
-  description: Received three years of scholarship support for my PhD research.
-  tags:
-  - Awards
-  - Research
-  image: /images/other/fac-med-AI-scholarship.jpeg
-  id: medicine-merit
-  category: Awards
-  story_url: /updates/med-ai-scholarship.html
-- date: 2024-09-02
-  title: Started Biomedical Engineering PhD at UdeM
-  description: Began PhD journey at Université de Montréal under the supervision of Dr. Karim Jerbi.
-  tags:
-  - Research
-  - Lab
-  image: /images/orgs/udem.webp
-  id: phd-start
+
+- id: msc-thesis-2025
+  date: 2025-01-01
+  date_precision: year
+  title: Published MSc thesis on face recognition in AI and humans
+  description: Archived my master’s thesis comparing artificial neural networks and human MEG brain representations during face recognition on Papyrus (Université de Montréal).
   category: Milestones
-  story_url: /updates/phd-biomed-engineering.html
-- date: 2024-09-01
-  title: Teaching the cognitive neuroscience laboratory
-  description: Taught Python programming and computational EEG analysis in PSY2007.
-  tags:
-  - Teaching
-  id: psy2007-2024
-  category: Teaching
-  story_url: /updates/ta-mnc-lab2-a2024.html
-- date: 2024-02-28
-  title: CoSyNe 2024 Presentation
-  description: Presented a poster on latest research results at CoSyNe 2024, supported by UNIQUE and CoSyNe grants.
-  tags:
-  - Research
-  - Talks
-  - Awards
-  image: /images/confs/cosyne2024.jpeg
-  id: cosyne-2024
+  tags: [Milestones, Research, UdeM]
+  links:
+  - label: Papyrus archive
+    url: https://hdl.handle.net/1866/41128
+
+# === 2024 ===
+- id: military-ai-workshop-2024
+  date: 2024-12-02
+  title: Co-organized the Harms and Risks of AI in the Military Workshop
+  description: Co-organized a two-day workshop at Mila bringing together AI researchers and experts in governance, disarmament, and military affairs.
+  category: Community
+  tags: [Community, Policy/Ethics]
+  resources_from: community:military-ai-workshop
+
+- id: abundant-agm-2024
+  date: 2024-11-01
+  date_precision: month
+  title: Abundant Intelligences · AGM in Aotearoa
+  description: Joined Abundant Intelligences’ second annual general meeting in Aotearoa / New Zealand, connecting with collaborators and visiting Te Papa in Wellington.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Te Papa visit
+    url: https://www.linkedin.com/posts/abundantintelligences_abintagmaotearoa-abundantintelligences-activity-7264538986969284609-Tq-P
+  - label: AGM moments
+    url: https://www.linkedin.com/posts/abundantintelligences_abintagmaotearoa-abundantintelligences-activity-7263637107175219202-yrBW
+
+- id: amai-talk
+  date: 2024-11-01
+  title: Reading recap · The myth of apolitical science
+  description: Presented a reading recap at Mila’s Against Military AI Reading Group on Cold War funding, scientific neutrality, and Audra Wolfe’s Freedom’s Laboratory.
   category: Talks
-  story_url: /updates/cosyne-2024.html
-- date: 2023-11-22
-  title: UNIQUE Get-Together
-  description: Attended the UNIQUE research center community gathering.
-  tags:
-  - Community
-  id: unique-gathering
-  category: Community
-  story_url: /updates/unique-get-together.html
-- date: 2023-11-03
-  title: Scaling Workshop
-  description: Participated in the workshop on scaling in neural systems.
-  tags:
-  - Methods
-  - Research
-  id: scaling-2023
-  category: Talks
-  story_url: /updates/scaling-workshop.html
-- date: 2023-10-20
-  title: UNIQUE Retreat 2023
-  description: Shared research and connected with peers at the annual UNIQUE retreat.
-  tags:
-  - Community
-  - Lab
-  id: unique-retreat
-  category: Community
-  story_url: /updates/unique-retreat.html
-- date: 2023-10-16
-  title: CuttingEEG
-  description: Helped organize the CuttingEEG Montreal Garden, bringing together EEG and MEG researchers.
-  tags:
-  - Methods
-  - Research
-  id: cuttingeeg-2023
-  category: Community
-  story_url: /updates/cuttingeeg.html
-- date: 2023-10-10
-  title: NeuroAI Workshop
-  description: Dived into the intersection of Neuroscience and AI at this specialized workshop.
-  tags:
-  - Methods
-  - Research
-  id: neuroai-2023
-  category: Research
-  story_url: /updates/neuroai-workshop.html
-- date: 2023-09-02
-  title: Teaching methods in cognitive neuroscience
-  description: Supported PSY2008 teaching, student questions, and course assignments.
-  tags:
-  - Teaching
-  id: psy2008-2023
+  tags: [Community, Talks, Policy/Ethics]
+  resources_from: presentations:amai-apolitical-science
+
+- id: main-2024
+  date: 2024-10-25
+  title: Representational similarity analysis workshop at MAIN Educational
+  description: Led a hands-on tutorial introducing neural representations and MEG representational similarity analysis during MAIN 2024 in Montréal.
   category: Teaching
-  story_url: /updates/mnc-ta2023.html
-- date: 2023-09-01
-  title: CIRCA Scholarship Award
-  description: Honored to receive the CIRCA research scholarship.
-  tags:
-  - Awards
-  - Research
-  id: circa-2023
+  tags: [Methods, Talks, Teaching]
+  resources_from: teaching:main-rsa
+
+- id: naisys-2024
+  date: 2024-09-29
+  title: Poster on face-recognition dynamics at NAISys 2024
+  description: Presented my MSc research at Cold Spring Harbor Laboratory (29 September–2 October), my first in-person US conference after missing three earlier trips due to visa delays.
+  category: Talks
+  tags: [Research, Talks]
+  links:
+  - label: Poster
+    url: https://drive.google.com/file/d/1BHCX2JCqgcHCP9fnDpdW77P5WsolgBVx/view?usp=share_link
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_this-past-week-i-had-an-incredible-time-activity-7249084914090807296-oIUR
+
+- id: medicine-merit
+  date: 2024-09-24
+  title: Faculty of Medicine AI Research Merit Scholarship
+  description: Awarded three years of doctoral funding (C$25,000/year, starting 1 September 2024) through Université de Montréal’s AI Research Fund.
   category: Awards
-  story_url: /updates/circa-scholarship.html
+  tags: [Awards, Research, UdeM]
+  resources_from: awards:medicine-merit
+
+- id: phd-start
+  date: 2024-09-02
+  title: Started PhD in Biomedical Engineering at Université de Montréal
+  description: Began doctoral studies in Biomedical Engineering under Prof. Karim Jerbi at CoCoLab and Mila, studying how the brain tracks changing evidence during decisions.
+  category: Milestones
+  tags: [Milestones, Research, UdeM]
+  links:
+  - label: Announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_guess-who-decided-to-spend-the-next-few-years-activity-7236412382489587712-5ngR
+
+- id: psy2007-2024
+  date: 2024-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2007D · Fall 2024
+  description: Designed and taught hands-on Python and computational EEG analysis tutorials for the brain connectivity and oscillations laboratory at Université de Montréal.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
+- id: psy2008-2024
+  date: 2024-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2008 · Fall 2024
+  description: Continued supporting Methods in Cognitive Neuroscience I at Université de Montréal through recap sessions and assignment grading.
+  category: Teaching
+  tags: [Teaching, UdeM]
+
+- id: ccn-2024
+  date: 2024-08-06
+  title: Paper and poster on face-recognition dynamics at CCN 2024
+  description: Presented our conference paper combining source-space MEG and neural networks at the Conference on Cognitive Computational Neuroscience in Boston.
+  category: Talks
+  tags: [Talks, Research, M/EEG]
+  resources_from: presentations:ccn-2024
+
+- id: arabs-neuroscience-2024
+  date: 2024-07-01
+  date_precision: month
+  title: Teaching assistant at the Arabs in Neuroscience Summer School
+  description: Supported coding tutorials in mathematics and statistics and mentored a two-day machine-learning project on fMRI decoding.
+  category: Teaching
+  tags: [Teaching, Community]
+  resources_from: teaching:arabs-neuroscience
+
+- id: pathfinders-2024
+  date: 2024-06-01
+  date_precision: month
+  title: Joined Indigenous Pathfinders in AI · Summer 2024
+  description: Supported programming exercises, office hours, and hands-on AI projects during my first summer with Mila’s Indigenous Pathfinders in AI program.
+  category: Teaching
+  tags: [Teaching, Community]
+  links:
+  - label: Teaching announcement
+    url: https://www.linkedin.com/posts/karimjerbi_indigenous-ai-pathfinders-activity-7205293292555505664-Yvfl
+  - label: Program update
+    url: https://www.linkedin.com/posts/mila-quebec_as-our-indigenous-pathfinders-in-ai-program-activity-7223741277916336131-gLYd
+
+- id: uss-2024
+  date: 2024-05-08
+  title: Co-organized USS 2024 and co-chaired the Ethics and EDI panel
+  description: Co-organized the 2024 UNIQUE Student Symposium and co-chaired the “Ethics and EDI in Neuro-AI” panel with the UNIQUE Student Affairs Committee.
+  category: Community
+  tags: [Community, Policy/Ethics, UNIQUE]
+  resources_from: community:uss-2024-organizing
+
+- id: amai-group
+  date: 2024-05-03
+  title: Reading recap · Deepfakes in warfare
+  description: Presented a reading recap at Mila’s Against Military AI Reading Group on voice cloning, synthetic media, and trust in reporting across Sudan, Gaza, and Ukraine.
+  category: Talks
+  tags: [Community, Policy/Ethics, Talks]
+  resources_from: presentations:amai-deepfakes
+
+- id: circa-2024
+  date: 2024-05-01
+  title: Lightning talk at CIRCA Après-midi scientifique
+  description: Presented a flash talk on the temporal dynamics of face recognition in MEG and artificial neural networks in Montréal.
+  category: Talks
+  tags: [Talks, Research, M/EEG]
+  resources_from: presentations:circa-2024
+
+- id: rbiq-cns-2024
+  date: 2024-04-22
+  title: RBIQ travel grant and poster at CNS 2024
+  description: Presented my MSc face-recognition poster at the Cognitive Neuroscience Society annual meeting in Toronto (13–16 April), supported by a C$500 RBIQ travel grant.
+  category: Awards
+  tags: [Awards, Research, Talks]
+  resources_from: awards:rbiq-travel
+
+- id: esp-merit-2024
+  date: 2024-04-01
+  title: ESP MSc Merit Scholarship
+  description: Awarded C$3,000 from Études supérieures et postdoctorales at Université de Montréal to support the final stage of my MSc.
+  category: Awards
+  tags: [Awards, Research, UdeM]
+  resources_from: awards:computer-science-merit
+
+- id: against-military-ai-2024
+  date: 2024-03-01
+  date_precision: month
+  title: Started co-organizing the Against Military AI Reading Group
+  description: Co-organized biweekly discussions at Mila and online on autonomous weapons, surveillance, governance, and researcher responsibility (March 2024–December 2025).
+  category: Community
+  tags: [Community, Policy/Ethics]
+  resources_from: community:against-military-ai
+
+- id: cosyne-2024
+  date: 2024-02-28
+  title: Poster on face representations at COSYNE 2024
+  description: Presented my MSc MEG and CNN face-recognition research in Lisbon (29 February–5 March), supported by COSYNE and Centre UNIQUE travel grants.
+  category: Talks
+  tags: [Research, Talks, Awards]
+  resources_from: presentations:cosyne-2024
+
+# === 2023 ===
+- id: unique-gathering
+  date: 2023-11-22
+  title: Research talk and organizing at the UNIQUE Fellows Get-Together
+  description: Presented my MSc face-recognition research and helped organize the annual UNIQUE Fellows Get-Together at Mila.
+  category: Community
+  tags: [Community, Talks, UNIQUE]
+  resources_from: presentations:unique-fellows-2023
+
+- id: scaling-2023
+  date: 2023-11-03
+  title: Talk on Brain Similarity Scaling at the 5th CERC AAI Workshop
+  description: Presented “Brain Similarity Scaling” with Jordan O’Byrne in Mont-Tremblant, examining how scaling deep neural networks affects alignment with human brain activity.
+  category: Talks
+  tags: [Methods, Research, Talks]
+  resources_from: presentations:scaling-2023
+
+- id: unique-retreat
+  date: 2023-10-20
+  title: First invited talk at the UNIQUE Scientific Retreat
+  description: Delivered my first invited scientific talk on face recognition in brains and neural networks at the annual Centre UNIQUE retreat in Mont-Tremblant.
+  category: Talks
+  tags: [Talks, Community, UNIQUE]
+  resources_from: presentations:unique-retreat-2023
+
+- id: cuttingeeg-2023
+  date: 2023-10-16
+  title: Co-organized CuttingEEG Montreal Garden
+  description: Helped organize Montréal’s local hub of CuttingGardens 2023, bringing together EEG and MEG researchers around open electrophysiology methods.
+  category: Community
+  tags: [Methods, Research, Community]
+  links:
+  - label: CuttingEEG website
+    url: https://cuttinggardens2023.org/gardens/montreal/
+  - label: LinkedIn post
+    url: https://www.linkedin.com/feed/update/urn:li:activity:7122220140527501313/
+
+- id: neuroai-2023
+  date: 2023-10-10
+  title: Poster at the third NeuroAI in Montreal Workshop
+  description: Presented my MSc research on human MEG and CNN face representations at the workshop hosted by UNIQUE, CRM, and IN-BIC at Mila.
+  category: Research
+  tags: [Methods, Research, Talks, UNIQUE]
+  resources_from: presentations:neuroai-2023
+
+- id: circa-2023
+  date: 2023-09-20
+  title: CIRCA MSc Excellence Scholarship
+  description: Named one of three MSc recipients (C$8,000) supporting my interdisciplinary research on face recognition in brains and neural networks.
+  category: Awards
+  tags: [Awards, Research]
+  resources_from: awards:circa
+
+- id: psy2008-2023
+  date: 2023-09-01
+  date_precision: month
+  title: Teaching assistant for PSY2008 · Fall 2023
+  description: Started as a teaching assistant for Methods in Cognitive Neuroscience I at Université de Montréal, leading recap sessions and student Q&A.
+  category: Teaching
+  tags: [Teaching, UdeM]
+  links:
+  - label: LinkedIn post
+    url: https://www.linkedin.com/feed/update/urn:li:activity:7105193210125115392/
+
+- id: data-imbalance-2023
+  date: 2023-08-15
+  title: Paper in NeuroImage on class imbalance in brain decoding
+  description: Co-authored “Class imbalance should not throw you off balance,” evaluating balancing strategies, classifiers, and performance metrics for imbalanced neural decoding.
+  category: Research
+  tags: [Research, Methods]
+  links:
+  - label: Read paper
+    url: https://doi.org/10.1016/j.neuroimage.2023.120253
+
+- id: cerebrum-msc-2023
+  date: 2023-08-14
+  title: CerebrUM MSc Scholarship
+  description: Announced the C$5,000 CerebrUM scholarship supporting my MSc work comparing MEG recordings and convolutional neural networks.
+  category: Awards
+  tags: [Awards, Research]
+  resources_from: awards:cerebrum
+
+- id: ohbm-2023
+  date: 2023-07-25
+  title: Poster at the OHBM 2023 Annual Meeting
+  description: Presented my face-recognition MEG and CNN research (Poster 2669) across two days at the 29th OHBM meeting in Montréal.
+  category: Talks
+  tags: [Talks, Research, M/EEG]
+  resources_from: presentations:ohbm-2023
+
+- id: neuroai-hacknight-2023
+  date: 2023-07-23
+  title: Co-organized the NeuroAI Creative Hacknight at Mila
+  description: Co-organized an OHBM 2023 satellite hacknight bringing neuroscience and AI researchers together for creative prototyping at Mila.
+  category: Community
+  tags: [Community, UNIQUE]
+  resources_from: community:neuroai-hacknight-2023
+
+- id: unique-msc-2023
+  date: 2023-06-29
+  title: UNIQUE MSc Excellence Scholarship
+  description: Named one of five MSc recipients (C$10,000) in Centre UNIQUE’s 2023–2024 competition for my MEG and CNN face-recognition research.
+  category: Awards
+  tags: [Awards, Research, UNIQUE]
+  resources_from: awards:unique-msc
+
+- id: uss-2023
+  date: 2023-06-05
+  title: Co-organized the 2023 UNIQUE Student Symposium (USS)
+  description: Co-organized the two-day student-led Neuro-AI symposium at Mila with the UNIQUE Student Affairs Committee.
+  category: Community
+  tags: [Community, UNIQUE]
+  resources_from: community:uss-2023-organizing
+
+- id: diro-scholarship-2023
+  date: 2023-01-01
+  date_precision: year
+  title: DIRO International Student Scholarship
+  description: Awarded C$3,000 from the Department of Computer Science and Operations Research (DIRO) for my MSc studies at Université de Montréal.
+  category: Awards
+  tags: [Awards, Research, UdeM]
+  resources_from: awards:computer-science-international
+
+# === 2022 ===
+- id: main-poster-2022
+  date: 2022-12-13
+  title: Best Poster Award at MAIN 2022
+  description: Awarded C$200 Best Poster at Montreal AI & Neuroscience for my spectro-temporal MEG and CNN comparison of face representations, also shared as a lightning talk.
+  category: Awards
+  tags: [Awards, Research, Talks]
+  resources_from: awards:main-poster
+
+- id: main-2022-community
+  date: 2022-12-12
+  title: Co-organized MAIN 2022 and co-moderated the careers panel
+  description: Helped organize the 2022 Montreal AI & Neuroscience conference and co-moderated the “Career Perspectives in Neuro-AI” panel.
+  category: Community
+  tags: [Community, Talks]
+  resources_from: community:main-careers-panel
+
+- id: msc-start-2022
+  date: 2022-09-01
+  date_precision: month
+  title: Started MSc in AI at Université de Montréal and joined UNIQUE SAC
+  description: Began my master’s in Computer Science (AI) at CoCoLab and Mila under Karim Jerbi and Shahab Bakhtiari, and joined the UNIQUE Student Affairs Committee.
+  category: Milestones
+  tags: [Milestones, Research, UdeM, UNIQUE]
+
+- id: ccn-2022
+  date: 2022-08-25
+  title: Paper and poster on face representations at CCN 2022
+  description: Presented our conference paper comparing MEG responses with FaceNet, ResNet50, and CORnet-S at CCN 2022 in San Francisco.
+  category: Talks
+  tags: [Talks, Research, M/EEG]
+  resources_from: presentations:ccn-2022
+
+- id: uss-2022
+  date: 2022-06-09
+  title: Poster at the 2022 UNIQUE Student Symposium
+  description: Shared early results linking human MEG and CNN representations during face recognition at my first UNIQUE Student Symposium in Montréal.
+  category: Talks
+  tags: [Talks, Research, UNIQUE]
+  resources_from: presentations:uss-2022
+
+# === 2021 ===
+- id: tsyp-2021
+  date: 2021-12-20
+  title: Represented IEEE SUP’COM at TSYP 2021
+  description: Joined the Tunisian Students and Young Professionals Congress in Hammamet (20–22 December) and co-presented our branch’s bid to host the next edition.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Congress archive
+    url: https://2025-tsyp.ieee.tn/
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_last-week-i-attended-for-the-third-time-activity-6882421526029733888-JkLF
+
+- id: engineering-graduation-2021
+  date: 2021-10-20
+  title: Graduated in Telecommunications Engineering from SUP’COM
+  description: Defended my Neuro-AI graduation project carried out with Karim Jerbi’s lab at Université de Montréal and academic guidance from Amel Ben Azza at SUP’COM.
+  category: Milestones
+  tags: [Milestones]
+  links:
+  - label: SUP’COM
+    url: https://www.supcom.tn/
+  - label: Announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_graduation-engineer-ai-activity-6856512365459075072-L-2A
+
+- id: ieee-ambassador-2021
+  date: 2021-02-27
+  title: IEEE Region 8 recognition for the Tunisia Entrepreneurship Summit
+  description: Recognized among IEEE Region 8’s entrepreneurship ambassadors for managing the month-long 2020 FinTech program across three Tunisian student branches.
+  category: Awards
+  tags: [Awards, Community]
+  resources_from: awards:ieee-ambassador
+
+- id: insat-press-interview-2021
+  date: 2021-01-18
+  title: Interview on student leadership and Smart Green Tunisia
+  description: Spoke with Data Overflow and INSAT Press about chairing the IEEE SUP’COM Student Branch and co-organizing the Smart Green Tunisia Makeathon.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Read the interview
+    url: https://insatpress.tn/2021/01/18/do-interviews-4-hamza-abdelhedi/
+  - label: My announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_do-interviews-4-hamza-abdelhedi-activity-6757019622819561472-pWpT
+
+- id: mitacs-globalink-2021
+  date: 2021-01-01
+  date_precision: year
+  title: Mitacs Globalink Research Award
+  description: Awarded C$6,000 to support my undergraduate research internship in Montréal comparing face representations in human brains and artificial neural networks.
+  category: Awards
+  tags: [Awards, Research]
+
+# === 2020 ===
+- id: entrepreneurship-summit-2020
+  date: 2020-11-28
+  title: Managed the Tunisia Entrepreneurship Summit (FinTech)
+  description: Led a month-long online FinTech entrepreneurship program with the SUP’COM, FST, and ENSTAB IEEE student branches, culminating in final pitches on 28 November.
+  category: Community
+  tags: [Community]
+  resources_from: community:entrepreneurship-summit
+
+- id: ieee-day-2020
+  date: 2020-10-11
+  title: Spoke at IEEE Day · SUP’COM
+  description: Shared how student-branch volunteering shaped my engineering studies during an online IEEE Day discussion with Aymen Tmar and Soufien Kammoun.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Student branch
+    url: https://supcom.ieee.tn/
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_last-saturday-ieee-supcom-student-branch-activity-6722962396618489856-MzMP
+
+- id: supcom-challenge-2020
+  date: 2020-07-18
+  title: Third prize for AGRISITTER at the SUP’COM Challenge
+  description: Placed third out of 30 teams with AGRISITTER, a connected sensor-box and mobile-app proposal for protecting stored produce (TND 2,500 total support).
+  category: Awards
+  tags: [Awards, Community]
+  resources_from: awards:supcom-challenge
+
+- id: ieee-chair-term-2020
+  date: 2020-06-01
+  date_precision: month
+  title: Completed term as IEEE SUP’COM Student Branch Chair
+  description: Wrapped up a year leading the student branch through technical workshops, national events, and the launch of four new branch units.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Student branch
+    url: https://supcom.ieee.tn/
+  - label: Chair-term recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_today-my-journey-as-supcom-sb-chair-has-finally-activity-6673270562489454592-mHtt
+
+- id: umojahack-2020
+  date: 2020-03-21
+  title: Co-organized UmojaHack Africa at SUP’COM
+  description: Coordinated SUP’COM’s local participation in the continent-wide Zindi machine-learning hackathon across African universities.
+  category: Community
+  tags: [Community]
+  resources_from: community:umojahack
+
+- id: smart-green-island-2020
+  date: 2020-03-01
+  date_precision: month
+  title: ITQ travel grant for the Smart Green Island Makeathon
+  description: Joined the international makeathon in Gran Canaria (4–7 March) with €500 travel support from ITQ GmbH following my organizing role at Smart Green Tunisia.
+  category: Awards
+  tags: [Awards, Community]
+  resources_from: community:smart-green-island-2020
+
+- id: iot-meets-ai-2020
+  date: 2020-02-28
+  title: Co-organized IoT meets AI at SUP’COM
+  description: Co-organized a national conference, technical workshops, and hardware–AI prototyping weekend at SUP’COM (28 February–1 March).
+  category: Community
+  tags: [Community]
+  resources_from: community:iot-meets-ai
+
+# === 2019 ===
+- id: hack-for-earth-2019
+  date: 2019-11-30
+  title: Organized Hack for Earth at SUP’COM
+  description: Organized a 24-hour environmental hackathon bringing engineering students together to prototype sustainability projects at SUP’COM.
+  category: Community
+  tags: [Community]
+  resources_from: community:hack-for-earth
+
+- id: smart-green-tunisia-2019
+  date: 2019-09-21
+  title: Co-organized the Smart Green Tunisia Makeathon
+  description: Served on the core organizing team for the four-day international IoT and sustainability makeathon in Tunis with ITQ GmbH (21–24 September).
+  category: Community
+  tags: [Community]
+  resources_from: community:smart-green-tunisia
+
+- id: rightscon-2019
+  date: 2019-06-11
+  title: Volunteered at RightsCon Tunis
+  description: Supported logistics and participant sessions at RightsCon Tunis (11–14 June), the global summit on human rights in the digital age.
+  category: Community
+  tags: [Community, Policy/Ethics]
+  resources_from: community:rightscon
+
+- id: ieee-chair-start-2019
+  date: 2019-06-01
+  date_precision: month
+  title: Elected Chair of the IEEE SUP’COM Student Branch
+  description: Took office as Chair of the IEEE SUP’COM Student Branch for 2019–2020, coordinating events, technical workshops, and four new branch units.
+  category: Milestones
+  tags: [Milestones, Community]
+  links:
+  - label: Student branch
+    url: https://supcom.ieee.tn/
+
+- id: indabax-2019
+  date: 2019-04-13
+  title: Co-organized the first Deep Learning IndabaX Tunisia
+  description: Helped organize Tunisia’s inaugural IndabaX at SUP’COM, bringing together machine-learning talks, hands-on workshops, and research posters.
+  category: Community
+  tags: [Community]
+  resources_from: community:indabax
+
+- id: supcom-council-2019
+  date: 2019-03-01
+  date_precision: month
+  title: Elected to the SUP’COM Scientific Council
+  description: Served a one-year term (March 2019–February 2020) as student representative on SUP’COM’s academic governing council.
+  category: Community
+  tags: [Community]
+  resources_from: community:supcom-council
+
+- id: hult-prize-supcom-2019
+  date: 2019-01-05
+  title: Participated in the Hult Prize campus competition at SUP’COM
+  description: Took part in the 2019 Hult Prize social-entrepreneurship competition at SUP’COM, developing and pitching an impact-oriented venture idea.
+  category: Community
+  tags: [Community]
+  resources_from: community:hult-prize-supcom
+
+# === 2018 ===
+- id: tsyp-2018
+  date: 2018-12-16
+  title: Attended TSYP 2018 with IEEE SUP’COM
+  description: Joined the 16–18 December Tunisian Students and Young Professionals Congress in Hammamet for data-science and cybersecurity workshops.
+  category: Community
+  tags: [Community]
+  links:
+  - label: Congress archive
+    url: https://2025-tsyp.ieee.tn/
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_tsyp2018-activity-6483433976890421248-PVbK
+
+- id: coding-101-2018
+  date: 2018-11-24
+  title: Volunteered for Coding 101 · Scratch for school pupils
+  description: Helped school pupils build Scratch games across three sessions (17, 18, and 24 November) with IEEE SUP’COM, focusing on encouraging girls in STEM.
+  category: Teaching
+  tags: [Teaching, Community]
+  resources_from: teaching:coding-101
+
+- id: supcom-merit-2018
+  date: 2018-09-01
+  date_precision: month
+  title: National Merit Scholarship for engineering studies at SUP’COM
+  description: Received Tunisian ministry merit support through October 2021 (TND 120/month in year 1; TND 160/month in years 2–3) based on national entrance exam ranking.
+  category: Awards
+  tags: [Awards]
+  resources_from: awards:ministry-supcom
+
+- id: supcom-start-2018
+  date: 2018-09-01
+  date_precision: month
+  title: Started Telecommunications Engineering at SUP’COM
+  description: Began my engineering studies at the Higher School of Communication of Tunis (SUP’COM, University of Carthage) and joined the IEEE SUP’COM Student Branch.
+  category: Milestones
+  tags: [Milestones, Community]

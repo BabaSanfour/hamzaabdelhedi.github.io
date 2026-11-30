@@ -7,11 +7,9 @@ date: 2023-08-15
 year: 2023
 type: "journal"
 featured: false
-thumbnail: /images/minimal_data_balance.png
-banner: /images/minimal_data_balance.png
 doi: "10.1016/j.neuroimage.2023.120253"
 code_url: "https://github.com/thecocolab/data-imbalance"
-keywords: ["Research", "Methods"]
+keywords: ["brain-decoding","class-imbalance","eeg","meg","fmri"]
 id: "class-imbalance-brain-decoding"
 status: "published"
 paper_url: "https://www.sciencedirect.com/science/article/pii/S1053811923004044"

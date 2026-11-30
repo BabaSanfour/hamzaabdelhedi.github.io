@@ -1,0 +1,160 @@
+---
+title: Technology & entrepreneurship
+permalink: /community/technology-entrepreneurship/
+description: 'Organizing IoT meets AI, UmojaHack at SUP’COM, and the Tunisia Entrepreneurship Summit: connected devices, inter-university AI challenges, and FinTech ideas.'
+layout: default
+nav_parent: /community/
+image: /images/technology-events/iot-meets-ai-auditorium.jpg
+image_alt: Participants in the auditorium during IoT meets AI at SUP’COM in 2020.
+---
+
+{% assign umoja = site.data.community | where: 'id', 'umojahack' | first %}
+{% assign iot = site.data.community | where: 'id', 'iot-meets-ai' | first %}
+{% assign summit = site.data.community | where: 'id', 'entrepreneurship-summit' | first %}
+{% assign recognition = site.data.recognition | where: 'id', 'ieee-ambassador' | first %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign interview = ieee.links | where: 'label', 'Interview with INSAT Press' | first %}
+{% assign umoja_record = umoja.links | where: 'label', 'IEEE event record' | first %}
+{% assign umoja_announcement = umoja.links | where: 'label', 'Branch announcement' | first %}
+{% assign iot_record = iot.links | where: 'label', 'IEEE event record' | first %}
+{% assign iot_album = iot.links | where: 'label', 'Event retrospective' | first %}
+{% assign iot_album_two = iot.links | where: 'label', 'Photo album · Part II' | first %}
+{% assign summit_record = summit.links | where: 'label', 'IEEE event record' | first %}
+{% assign summit_program = summit.links | where: 'label', 'Event & program' | first %}
+{% assign iot_lead_photo = site.data.iot_photos | where: 'lead', true | first %}
+{% assign iot_gallery_photos = site.data.iot_photos | where_exp: 'item', 'item.lead != true' %}
+
+<article class="activity-page technology-events-page">
+  <a class="technology-events-page__back" href="{{ '/community/#outreach' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a>
+
+  <header class="technology-events-page__opening">
+    <div class="technology-events-page__intro">
+      <p class="technology-events-page__stamp"><span class="technology-events-page__dot" aria-hidden="true"></span>Tunisia · 2020</p>
+      <h1>Technology &amp; entrepreneurship</h1>
+      <p class="technology-events-page__meta">IEEE SUP’COM Student Branch &amp; IEEE Region 8 · Feb–Nov 2020</p>
+      <p>Three events I helped organize through IEEE in 2020: bringing connected devices and AI together at SUP’COM, connecting students with an Africa-wide data-science hackathon, and helping teams develop FinTech ideas.</p>
+      <p>Together, they spanned an in-person international winter school and two online programs run alongside partner student branches and organizers across Tunisia.</p>
+      <nav class="technology-events-page__jump" aria-label="On this page">
+        <a href="#iot-meets-ai">IoT meets AI <span aria-hidden="true">↓</span></a>
+        <a href="#umojahack">UmojaHack Africa <span aria-hidden="true">↓</span></a>
+        <a href="#entrepreneurship-summit">Tunisia Entrepreneurship Summit <span aria-hidden="true">↓</span></a>
+        <a href="#reflection">Looking back <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    <figure class="technology-events-page__photo">
+      <a href="{{ iot_lead_photo.src | relative_url }}" aria-label="View full photograph: {{ iot_lead_photo.caption | escape }}"><img src="{{ iot_lead_photo.src | relative_url }}" width="{{ iot_lead_photo.width }}" height="{{ iot_lead_photo.height }}" alt="{{ iot_lead_photo.alt | escape }}" loading="eager" fetchpriority="high" decoding="async"></a>
+      <figcaption><span class="technology-events-page__photo-stamp">SUP’COM · Feb–Mar 2020</span><span class="technology-events-page__photo-caption">{{ iot_lead_photo.caption }}</span></figcaption>
+    </figure>
+  </header>
+
+  <section class="technology-events-page__section" id="iot-meets-ai" aria-labelledby="iot-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="iot-title">{{ iot.title }}</h2>
+      <p>{{ iot.role }} · {{ iot.date_label }} · {{ iot.location }}</p>
+    </header>
+    <div class="technology-events-page__split">
+      <div class="technology-events-page__copy">
+        <p>During my IEEE SUP’COM chair term, I helped organize IoT meets AI, an international winter school with a parallel hackathon. The idea grew out of discussions with professors about connecting the Internet of Things with artificial intelligence.</p>
+        <p>The school brought academic and industry perspectives into lectures, tutorials, and practical workshops. Teams used the methods they were learning to develop solutions around connected devices and data, then presented their work at the end of the event.</p>
+        <ul class="technology-events-page__resources" aria-label="IoT meets AI links">
+          <li><a href="{{ iot_record.url }}">View the school program <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ iot_album.url }}">Photo album · Part I <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ iot_album_two.url }}">Photo album · Part II <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <aside class="technology-events-page__program" aria-labelledby="iot-program-title">
+        <h3 id="iot-program-title">From devices to team projects</h3>
+        <dl>
+          <div><dt>Connect</dt><dd>Device integration, interoperability, and IoT orchestration.</dd></div>
+          <div><dt>Learn</dt><dd>Data analytics and machine learning, alongside semantic technologies.</dd></div>
+          <div><dt>Build &amp; present</dt><dd>Small-team projects supported by academic and industry contributors.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="technology-events-page__gallery" aria-label="Photographs from IoT meets AI">
+      {% for photo in iot_gallery_photos %}
+      <figure class="technology-events-page__photo">
+        <a href="{{ photo.src | relative_url }}" aria-label="View full photograph: {{ photo.caption | escape }}"><img src="{{ photo.src | relative_url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-caption">{{ photo.caption }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="technology-events-page__section" id="umojahack" aria-labelledby="umoja-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="umoja-title">{{ umoja.title }}</h2>
+      <p>{{ umoja.role }} · {{ umoja.date_label }} · {{ umoja.location }}</p>
+    </header>
+    <div class="technology-events-page__split technology-events-page__split--poster">
+      <div class="technology-events-page__copy">
+        <p>As IEEE SUP’COM chair, I helped organize SUP’COM’s participation in UmojaHack Africa, Zindi’s online inter-university AI hackathon. Our student branch worked with Alliance4AI SUP’COM to coordinate the event for students on campus.</p>
+        <p>Students formed teams of up to four and worked on machine-learning challenges through Zindi alongside teams from universities across Africa. The program offered three challenges at different levels, including one designed for beginners with some Python or R experience.</p>
+        <p>Coordinating our campus track brought SUP’COM students directly into a continent-wide competition in an online format.</p>
+        <ul class="technology-events-page__resources" aria-label="UmojaHack links">
+          <li><a href="{{ umoja_record.url }}">View the IEEE event record <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ umoja_announcement.url }}">Read the branch announcement <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="technology-events-page__photo">
+        <a href="{{ '/images/technology-events/umojahack-2020.jpg' | relative_url }}" aria-label="View the full UmojaHack 2020 program"><img src="{{ '/images/technology-events/umojahack-2020.jpg' | relative_url }}" width="600" height="900" alt="UmojaHack program: morning video-conference orientation, team challenges, and local and international results in the evening." loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">Online · 21 Mar 2020</span><span class="technology-events-page__photo-caption">Announced schedule for the online hackathon</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="technology-events-page__section" id="entrepreneurship-summit" aria-labelledby="summit-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="summit-title">{{ summit.title }}</h2>
+      <p>{{ summit.role }} · {{ summit.date_label }} · {{ summit.location }}</p>
+    </header>
+    <div class="technology-events-page__split technology-events-page__split--artwork">
+      <div class="technology-events-page__copy">
+        <p>As an event manager and IEEE Region 8 Entrepreneurship Ambassador, I helped organize the FinTech edition with the IEEE SUP’COM, FST, and ENSTAB student branches.</p>
+        <p>The month-long program gave teams space to develop financial-technology ideas through technical workshops, soft-skills training, and mentoring. It culminated in an online pitching competition on <strong>28 November 2020</strong>, where teams presented their projects to a jury.</p>
+        <ul class="technology-events-page__resources" aria-label="Tunisia Entrepreneurship Summit links">
+          <li><a href="{{ summit_program.url }}">View the event &amp; program <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ summit_record.url }}">IEEE event record <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="technology-events-page__photo technology-events-page__photo--framed">
+        <a href="{{ '/images/technology-events/fintech-summit.png' | relative_url }}" aria-label="View the full Tunisia Entrepreneurship Summit artwork"><img src="{{ '/images/technology-events/fintech-summit.png' | relative_url }}" width="806" height="422" alt="Tunisia Entrepreneurship Summit FinTech announcement, with IEEE ENSTAB, FST, and SUP’COM student branch logos." loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">Online · Nov 2020</span><span class="technology-events-page__photo-caption">FinTech edition announcement artwork</span></figcaption>
+      </figure>
+    </div>
+    <aside class="technology-events-page__recognition" aria-labelledby="summit-recognition-title">
+      <div class="technology-events-page__recognition-copy">
+        <h3 id="summit-recognition-title">Recognition for the 2020 program</h3>
+        <p>On 27 February 2021, IEEE Region 8 recognized the summit among its best Entrepreneurship Initiative events of 2020 and named its ambassadors, including me.</p>
+        <a href="{{ '/awards/#ieee-ambassador' | relative_url }}">View the ambassador recognition <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="technology-events-page__photo">
+        <a href="{{ recognition.image.src | relative_url }}" aria-label="View the full IEEE recognition graphic featuring Hamza"><img src="{{ recognition.image.src | relative_url }}" width="{{ recognition.image.width }}" height="{{ recognition.image.height }}" alt="{{ recognition.image.alt | escape }}" loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">IEEE Region 8 · Feb 2021</span><span class="technology-events-page__photo-caption">Ambassador recognition graphic</span></figcaption>
+      </figure>
+    </aside>
+  </section>
+
+  <section class="technology-events-page__section" id="reflection" aria-labelledby="reflection-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="reflection-title">Looking back</h2>
+    </header>
+    <div class="technology-events-page__reflection">
+      <p>Across these organizing teams, coordinating sponsorship, media, and logistics taught me how to distribute responsibilities, rely on teammates’ strengths, and keep multi-branch programs moving from preparation to event day.</p>
+      <ul class="technology-events-page__resources" aria-label="Related links">
+        <li><a href="{{ interview.url }}">Read my INSAT Press interview <span aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="technology-events-page__footer">
+    <p id="hack-for-earth">Hack for Earth has its own page: <a href="{{ '/community/hack-for-earth/' | relative_url }}">read about the environmental hackathon and browse the photographs</a>.</p>
+    <p>Sources: <a href="{{ iot_album.url }}">IoT meets AI · Part I</a> and <a href="{{ iot_album_two.url }}">Part II</a> (IEEE SUP’COM Student Branch); UmojaHack schedule from the <a href="{{ umoja_announcement.url }}">branch announcement</a>; summit artwork from the <a href="{{ summit_record.url }}">IEEE event record</a>.</p>
+    <ul class="technology-events-page__resources" aria-label="Continue exploring">
+      <li><a href="{{ '/community/#outreach' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a></li>
+      <li><a href="{{ '/community/smart-green-makeathons/' | relative_url }}">Smart Green Makeathons <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

@@ -11,10 +11,9 @@
     {% if item.type == 'publication' %}
       {% assign spotlight_publication = site.publications | where: "slug", item.publication_id | first %}
       {% assign spotlight_title = spotlight_publication.title | default: item.title %}
-      {% assign spotlight_url = spotlight_publication.url | default: item.url %}
+      {% assign spotlight_url = spotlight_publication | publication_read_url | default: item.url %}
       {% if spotlight_publication %}
-        {% assign spotlight_url_ending = spotlight_url | slice: -5, 5 %}
-        {% unless spotlight_url_ending == '.html' %}{% assign spotlight_url = spotlight_url | append: '.html' %}{% endunless %}
+
         {% assign spotlight_meta = spotlight_publication.venue | append: ' · ' | append: spotlight_publication.year %}
         {% assign spotlight_authors = spotlight_publication.authors %}
       {% endif %}
@@ -25,6 +24,15 @@
         {% assign spotlight_url = '/teaching/#' | append: spotlight_teaching.id %}
         {% assign spotlight_summary = spotlight_teaching.spotlight_summary | default: spotlight_teaching.summary %}
         {% assign spotlight_links = spotlight_teaching.links %}
+      {% endif %}
+    {% elsif item.type == 'award' %}
+      {% assign spotlight_award = site.data.recognition | where: "id", item.award_id | first %}
+      {% if spotlight_award %}
+        {% assign spotlight_title = item.title | default: spotlight_award.title %}
+        {% assign spotlight_url = '/awards/#' | append: spotlight_award.id %}
+        {% assign spotlight_meta = item.meta | default: spotlight_award.date_label %}
+        {% assign spotlight_summary = item.summary | default: spotlight_award.summary %}
+        {% assign spotlight_links = item.links %}
       {% endif %}
     {% elsif item.type == 'software' %}
       {% assign spotlight_software = site.data.software | where: "id", item.software_id | first %}
@@ -45,7 +53,7 @@
       {% if spotlight_meta %}<p class="c-spotlight__meta">{{ spotlight_meta | escape }}</p>{% endif %}
       {% if spotlight_summary %}<p class="c-spotlight__summary">{{ spotlight_summary | escape }}</p>{% endif %}
       {% if spotlight_links.size > 0 %}
-      <ul class="c-spotlight__resources" aria-label="Workshop resources">
+      <ul class="c-spotlight__resources" aria-label="Highlight resources">
         {% for link in spotlight_links %}<li><a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }}</a></li>{% endfor %}
       </ul>
       {% endif %}

@@ -1,0 +1,10 @@
+{% assign slide_links = include.record.links | where: 'kind', 'slides' %}
+{% if slide_links.size == 1 %}
+  {% assign single_slide = slide_links | first %}
+  <a href="{{ single_slide.url | relative_url }}" aria-label="{{ single_slide.label | escape }}">Slides (PDF) <span aria-hidden="true">↗</span></a>
+{% elsif slide_links.size > 1 %}
+  <details class="teaching-slides">
+    <summary aria-label="Slides ({{ slide_links.size }} files)">Slides ({{ slide_links.size }})</summary>
+    <ul>{% for slide in slide_links %}<li><a href="{{ slide.url | relative_url }}">{{ slide.slide_title | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+  </details>
+{% endif %}

@@ -1,9 +1,11 @@
 - id: brainhack-2026
+  teaching_summary: Led a hands-on workshop comparing classical EEG decoding with pretrained and fine-tuned foundation models.
+  setting: workshops
   group: resources
   title: 'Foundation models for M/EEG: from classical decoding to pretrained representations'
   short_title: Foundation models for M/EEG
   role: Workshop instructor
-  date_label: October 2, 2026
+  date_label: 2 October 2026
   organization: Brainhack Montréal Fall 2026
   location: Thomson House, Montréal
   summary: A hands-on comparison of classical EEG decoding and pretrained foundation models on the same motor-imagery
@@ -23,42 +25,96 @@
     url: https://brainhackmtl.github.io/fall2026/#tutorials
 - id: cocolab-crash-course
   group: resources
-  title: CoCo Lab crash course
+  title: CoCoLab crash course
   role: Course creator
-  organization: CoCo Lab
-  summary: A practical introduction for new lab members, covering Git, Python, MNE-Python, Alliance Canada computing,
-    machine learning, and source estimation.
+  organization: CoCoLab
+  summary: A practical introduction for new lab members, covering Git, Python, MNE-Python, machine learning,
+    and source estimation, with best practices for using Alliance Canada’s computing resources.
   links:
   - label: Explore the course
     url: https://github.com/thecocolab/crash-course
 - id: pathfinders
+  setting: summer-schools
   group: workshops
   title: Indigenous Pathfinders in AI
   role: Teaching assistant & instructor
   date_label: Summers 2024–2026
-  organization: Mila — Quebec AI Institute
+  organization: Mila – Quebec AI Institute
   location: Montréal, Canada
   home_organization: Mila
   home_summary: I teach programming and machine learning to First Nations, Inuit, and Métis participants through lectures and hands-on AI projects.
   summary: Designed and delivered sessions on programming in the age of AI, supervised learning, model evaluation,
     and building AI systems. Held office hours and supported exercises and participant projects.
   links:
+  - label: Starter kit
+    url: https://github.com/BabaSanfour/indigenous-pathfinders-in-ai
+  - label: 2024 teaching announcement
+    kind: context
+    url: https://www.linkedin.com/posts/karimjerbi_indigenous-ai-pathfinders-activity-7205293292555505664-Yvfl
+  - label: 2024 program update
+    kind: context
+    url: https://www.linkedin.com/posts/mila-quebec_as-our-indigenous-pathfinders-in-ai-program-activity-7223741277916336131-gLYd
   - label: About the program
+    kind: context
     url: https://mila.quebec/en/ai4humanity/ai-governance-policy-and-inclusion/indigenous-pathfinders-in-ai
+  - label: "Programming in the Age of AI (PDF)"
+    kind: slides
+    slide_title: "Programming in the Age of AI"
+    url: /assets/files/teaching/pathfinders-programming-2026.pdf
+  - label: "Supervised Learning (PDF)"
+    kind: slides
+    slide_title: "Supervised Learning"
+    url: /assets/files/teaching/pathfinders-supervised-learning-2026.pdf
+  - label: "Model Evaluation (PDF)"
+    kind: slides
+    slide_title: "Model Evaluation"
+    url: /assets/files/teaching/pathfinders-model-evaluation-2026.pdf
+  - label: "Designing AI Systems (PDF)"
+    kind: slides
+    slide_title: "Designing AI Systems"
+    url: /assets/files/teaching/pathfinders-designing-ai-systems-2026.pdf
+  - label: "Mid-journey recap (PDF)"
+    kind: slides
+    slide_title: "Mid-journey recap"
+    url: /assets/files/teaching/pathfinders-mid-journey-recap-2026.pdf
 - id: future-imaginaries
+  teaching_summary: Co-developed and co-taught hands-on AI and language-modeling workshops with Ceyda Yolgörmez (and Hugo Berard in Tkaronto and Hawaiʻi) across four Indigenous-led Abundant Intelligences research hubs.
+  setting: workshops
   group: workshops
   title: Future Imaginaries Workshop Series
+  summary: Co-led with Ceyda Yolgörmez, delivering introductory AI and language-modeling workshops with Indigenous-led Abundant Intelligences research hubs in Canada and Hawaiʻi.
+  links:
+  - label: Workshop notebooks
+    url: https://github.com/BabaSanfour/ab-int-future-imagineries-workshop
+  - label: "A Brief Intro to AI · Niitsitapi (PDF)"
+    kind: slides
+    slide_title: "A Brief Intro to AI · Niitsitapi"
+    url: /assets/files/teaching/future-imaginaries-niitsitapi-intro-ai-2026.pdf
+  - label: "Intro to Language Modeling · Haudenosaunee (PDF)"
+    kind: slides
+    slide_title: "Intro to Language Modeling · Haudenosaunee"
+    url: /assets/files/teaching/future-imaginaries-haudenosaunee-language-modeling-2026.pdf
+  - label: "Intro to AI · Ka Hawaiʻi Pae ʻĀina (PDF)"
+    kind: slides
+    slide_title: "Intro to AI · Ka Hawaiʻi Pae ʻĀina (PDF)"
+    url: /assets/files/teaching/future-imaginaries-hawaii-intro-ai-2026.pdf
+  - label: "Intro to AI · Ka Hawaiʻi Pae ʻĀina (PPTX, with animations)"
+    kind: slides
+    slide_title: "Intro to AI · Ka Hawaiʻi Pae ʻĀina (PPTX, with animations)"
+    url: /assets/files/teaching/future-imaginaries-hawaii-intro-ai-2026.pptx
   role: Workshop instructor
   date_label: '2026'
   organization: Abundant Intelligences
   location: USA & Canada
   details:
-  - 'Nitsitapi Pod, University of Lethbridge (March): introduction to AI with hands-on activities.'
-  - 'Haudenosaunee Pod, Western University (March): language-modeling concepts and a technical working session on
-    LLMs.'
-  - 'Tkaronto Pod, OCAD University (June): introduction to AI and hands-on activities using CNNs and LLMs.'
-  - 'Huwai Pod (November): an additional workshop is scheduled.'
+  - 'Niitsitapi Pod, University of Lethbridge (March): introduction to AI with hands-on activities, co-led with Ceyda Yolgörmez.'
+  - 'Haudenosaunee Pod, Western University (April): language-modeling concepts and a technical working session on
+    LLMs, co-led with Ceyda Yolgörmez.'
+  - 'Tkaronto Pod, OCAD University (June): introduction to AI and hands-on activities using CNNs and LLMs, co-delivered with Ceyda Yolgörmez and Hugo Berard.'
+  - 'Ka Hawaiʻi Pae ʻĀina Pod (20 November): introduction to AI, designing AI systems, foundation models, alignment, and hands-on activities, co-delivered with Ceyda Yolgörmez and Hugo Berard.'
 - id: main-rsa
+  teaching_summary: Introduced representational similarity analysis through a guided MEG analysis tutorial.
+  setting: workshops
   group: workshops
   title: Representational Similarity Analysis with MEG
   role: Tutorial instructor
@@ -83,7 +139,36 @@
   links:
   - label: Tutorial materials
     url: https://github.com/BabaSanfour/main-edu-courses-rsa
+  - label: Workshop recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_neuroai-research-main2024-activity-7261739449963704323-AzK7
+  - label: "Introduction to Representational Similarity Analysis (PDF)"
+    kind: slides
+    slide_title: "Introduction to Representational Similarity Analysis"
+    url: /assets/files/teaching/main-educational-rsa-2024.pdf
+- id: coding-101
+  setting: workshops
+  group: workshops
+  title: 'Coding 101: Scratch for school pupils'
+  role: Volunteer
+  date_label: 17, 18 & 24 November 2018
+  organization: IEEE SUP’COM Student Branch
+  location: Ariana, Tunisia
+  summary: Helped pupils learn Scratch, with a focus on encouraging girls in STEM.
+  photo:
+    src: /images/coding-101/workshop-faces-blurred.png
+    width: 1536
+    height: 1024
+    alt: Hamza helping pupils during Coding 101, with the other visible faces blurred.
+    caption: Coding 101 · November 2018
+  links:
+  - label: Event report & photos
+    kind: context
+    url: https://www.facebook.com/media/set/?vanity=IEEE.SupCom.SB&set=a.2084662794925719
+  - label: IEEE involvement
+    kind: context
+    url: /community/ieee-supcom/
 - id: arabs-neuroscience
+  setting: summer-schools
   group: workshops
   title: Computational Neuroscience Summer School
   role: Teaching assistant
@@ -92,9 +177,27 @@
   location: Online
   summary: Supported coding tutorials in probability, calculus, linear algebra, and statistics, and mentored a two-day
     project applying machine learning to fMRI decoding.
+  links:
+  - label: My recap
+    kind: context
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_english-below-%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D8%AC%D9%85%D8%B9%D8%A7%D8%AA-%D8%AA%D8%B9%D8%AF%D8%A7%D9%88-%D9%81%D9%8A%D8%B3%D8%B9-activity-7235734027003916292-VLzl
 - id: psy2008
+  setting: university
   group: courses
   title: 'PSY2008: Methods in Cognitive Neuroscience I'
+  links:
+  - label: Practical materials
+    short_label: Practicals
+    url: https://github.com/thecocolab/PSY2008A2023
+  - label: UdeM course
+    kind: context
+    url: https://admission.umontreal.ca/cours-et-horaires/cours/psy-2008/
+  - label: Syllabus (2026 PDF)
+    kind: context
+    short_label: Syllabus (2026)
+    url: https://psy.umontreal.ca/public/FAS/psychologie/Documents/1-Programmes-cours/Plans_de_cours/Automne_2026/PSY2008A.pdf
+  course_code: PSY2008
+  course_title: Methods in Cognitive Neuroscience I
   role: Teaching assistant
   date_label: Fall 2023–2026
   organization: Department of Psychology, Université de Montréal
@@ -102,8 +205,22 @@
   summary: Led question-and-answer and recap sessions, supported students throughout course activities, and assessed
     session assignments.
 - id: psy2007
+  setting: university
   group: courses
-  title: 'PSY2007: Cognitive neuroscience laboratory'
+  title: 'PSY2007D: Brain connectivity and oscillations laboratory'
+  links:
+  - label: Course notebooks
+    short_label: Notebooks
+    url: https://github.com/thecocolab/PSY2007D-UdeM
+  - label: UdeM course
+    kind: context
+    url: https://admission.umontreal.ca/cours-et-horaires/cours/PSY-2007/
+  - label: "Séance 4 · Outils et environnement de travail (PDF)"
+    kind: slides
+    slide_title: "Séance 4 · Outils et environnement de travail"
+    url: /assets/files/teaching/psy2007-tools-environment-2026.pdf
+  course_code: PSY2007D
+  course_title: Brain connectivity & oscillations laboratory
   role: Teaching assistant
   date_label: Fall 2024–2026
   organization: Department of Psychology, Université de Montréal

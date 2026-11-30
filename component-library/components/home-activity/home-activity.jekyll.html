@@ -38,7 +38,7 @@
           <li>
             <a class="home-activity__award-link" href="{{ '/awards/#' | append: award.id | relative_url }}">
               <div class="home-activity__award-meta">
-                <span class="home-activity__award-date">{{ award.date_label | escape }}</span>
+                <span class="home-activity__award-date">{{ award.home_date_label | default: award.date_label | escape }}</span>
                 <span class="home-activity__award-arrow" aria-hidden="true">→</span>
               </div>
               <h3>{{ award_home_title | escape }}</h3>

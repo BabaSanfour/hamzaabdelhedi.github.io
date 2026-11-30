@@ -1,0 +1,50 @@
+{% assign award = include.record %}
+{% assign award_ref = 'awards:' | append: award.id %}
+{% capture award_connections %}
+  {% for edge in site.data.connections %}
+    {% if edge.from == award_ref %}
+      {% include connection-link.html ref=edge.to label=edge.forward action_only=true award_action=true %}
+    {% elsif edge.to == award_ref %}
+      {% unless edge.from contains 'update:' %}{% include connection-link.html ref=edge.from label=edge.reverse action_only=true award_action=true %}{% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% assign award_news_label = award.news_label | default: 'News' %}
+  {% for edge in site.data.connections %}
+    {% if edge.to == award_ref and edge.from contains 'update:' %}{% include connection-link.html ref=edge.from label=award_news_label action_only=true secondary=true %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign award_connections = award_connections | strip %}
+<li class="award-entry award-entry--{{ award.group }}{% if award.featured %} award-entry--featured{% endif %}{% if award.image %} award-entry--illustrated{% endif %}" id="{{ award.id }}" data-award-type="{{ award.group }}" data-award-types="{{ award.group }}{% for group in award.additional_groups %} {{ group }}{% endfor %}" data-side="{{ include.side }}">
+  <span class="award-entry__node" data-road-stop aria-hidden="true">{% if award.featured %}{% bookshop_include visual-icon name='award' %}{% endif %}</span>
+  <div class="award-entry__body">
+  <div class="award-entry__heading">
+    <p class="award-entry__type">{% if award.type_label %}{{ award.type_label | escape }}{% else %}{% case award.group %}{% when 'scholarships' %}Scholarship{% when 'distinctions' %}Distinction{% when 'travel' %}Travel support{% endcase %}{% endif %}</p>
+    {% if award.date_label.size > 4 %}<p class="award-entry__date">{{ award.date_label | escape }}</p>{% endif %}
+  </div>
+  <h3>{{ award.title | escape }}</h3>
+  {% unless award.title contains award.organization %}<p class="award-entry__meta">{{ award.organization | escape }}</p>{% endunless %}
+  {% if award.amount %}
+  <div class="award-entry__funding">
+    <p class="award-entry__amount">{{ award.amount | escape }}</p>
+    {% if award.amount_detail %}<p class="award-entry__amount-detail">{{ award.amount_detail | escape }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if award.image %}
+  <figure class="award-entry__feature">
+    <a class="award-entry__photo" href="{{ award.image.src | relative_url }}" aria-label="View full image: {{ award.image.alt | escape }}"><img src="{{ award.image.src | relative_url }}" width="{{ award.image.width }}" height="{{ award.image.height }}" alt="{{ award.image.alt | escape }}" loading="lazy"></a>
+    <div class="award-entry__copy">
+  {% endif %}
+  {% if award.summary %}<p class="award-entry__summary">{{ award.summary | escape }}</p>{% endif %}
+  {% if award.image %}
+    </div>
+    <figcaption>{{ award.image.caption | escape }}</figcaption>
+  </figure>
+  {% endif %}
+  {% if award_connections != '' or award.links %}
+  <ul class="award-entry__links" aria-label="Context for {{ award.title | escape }}">
+    {{ award_connections }}
+    {% for link in award.links %}<li><a href="{{ link.url | relative_url }}">{{ link.label | escape }} <span aria-hidden="true">{% if link.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  </div>
+</li>

@@ -1,0 +1,24 @@
+{% assign community_entry = site.data.community | where: 'id', include.id | first %}
+{% assign community_heading = include.heading | default: 'h3' %}
+{% assign community_destination = community_entry.detail_url %}
+{% if community_entry.presentation_group == 'panels' %}{% assign community_destination = '/presentations/#' | append: community_entry.id %}{% endif %}
+<li class="community-entry" id="{{ community_entry.id }}">
+  <{{ community_heading }}>{% if community_destination %}<a href="{{ community_destination | relative_url }}">{{ community_entry.title | escape }} <span aria-hidden="true">→</span></a>{% else %}{{ community_entry.title | escape }}{% endif %}</{{ community_heading }}>
+  <p class="community-page__meta">{{ community_entry.role | escape }} · {{ community_entry.date_label | escape }}{% unless include.compact %}{% if community_entry.location %} · {{ community_entry.location | escape }}{% elsif community_entry.organization %} · {{ community_entry.organization | escape }}{% endif %}{% endunless %}</p>
+  {% unless include.compact %}
+    {% if community_entry.summary %}<p>{{ community_entry.summary | escape }}</p>{% endif %}
+    {% assign community_ref = 'community:' | append: community_entry.id %}
+    {% capture community_connections %}{% include connected-content.html ref=community_ref compact=true %}{% endcapture %}
+    {% assign community_connections = community_connections | strip %}
+    {% if community_entry.links.size > 0 or community_entry.details.size > 0 or community_connections != '' %}
+    <details class="community-entry__details">
+      <summary>Details &amp; resources<span class="screen-reader-text"> for {{ community_entry.title | escape }}</span></summary>
+      <div>
+        {% if community_entry.details %}<ul>{% for detail in community_entry.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if community_entry.links %}<ul class="community-entry__links">{% for resource in community_entry.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>{% endif %}
+        {{ community_connections }}
+      </div>
+    </details>
+    {% endif %}
+  {% endunless %}
+</li>

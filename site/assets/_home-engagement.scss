@@ -4,7 +4,7 @@
   &__panel { display: flex; flex-direction: column; min-width: 0; }
   &__header { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--color-rule); }
   &__header h2 { margin: 0; font-size: 28px; line-height: 1.25; scroll-margin-top: 24px; }
-  h3 { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+  h3 { margin: 0; font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
   h3 a { color: var(--color-text); }
   h3 a:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -38,6 +38,9 @@
   &__format { color: var(--color-secondary); font-weight: 600; }
   &__program h3 a {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+
+    &:hover,
+    &:focus { -webkit-line-clamp: unset; overflow: visible; }
   }
   &__resource { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; min-height: 28px; color: var(--color-primary); font-size: .78rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -50,7 +53,7 @@
   }
   &__community-feature h3 { font-size: 1.125rem; }
   &__role { color: var(--color-secondary); font-weight: 600; }
-  &__summary { margin: 8px 0 0; font-size: .9rem; line-height: 1.6; color: var(--color-text); }
+  &__summary { margin: 8px 0 0; font-size: .9rem; line-height: 1.6; color: var(--color-text); text-wrap: pretty; }
   &__service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   &__service {
     min-width: 0;
@@ -79,5 +82,8 @@
   @media (max-width: 360px) {
     &__talk-meta { flex-wrap: wrap; }
     &__talk-details { flex-basis: 100%; }
+  }
+  @media (pointer: coarse) {
+    &__resource { min-height: 44px; }
   }
 }

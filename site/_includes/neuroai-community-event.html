@@ -1,0 +1,33 @@
+{% assign neuroai_event = site.data.community | where: 'id', include.id | first %}
+{% if neuroai_event %}
+{% assign event_photos = site.data.neuroai_photos[include.id] %}
+{% assign photo_count = event_photos.size | default: 0 %}
+<li class="neuroai-community__event{% if photo_count == 1 %} neuroai-community__event--single-photo{% endif %}{% if include.card %} neuroai-community__event--card{% endif %}" id="{{ neuroai_event.id }}">
+  <div class="neuroai-community__event-body">
+    {% if include.card and neuroai_event.artwork %}
+    <div class="neuroai-community__card-art">
+      <img src="{{ neuroai_event.artwork.src | relative_url }}" alt="{{ neuroai_event.artwork.alt | escape }}" width="{{ neuroai_event.artwork.width }}" height="{{ neuroai_event.artwork.height }}" loading="lazy" decoding="async">
+    </div>
+    {% endif %}
+    <h3>{{ neuroai_event.title | escape }}</h3>
+    <p class="neuroai-community__meta">{{ neuroai_event.role | escape }} · {{ neuroai_event.date_label | escape }}{% unless include.card %} · {{ neuroai_event.location | escape }}{% endunless %}</p>
+    <p>{{ neuroai_event.summary | escape }}</p>
+    {% if neuroai_event.highlight %}<p class="neuroai-community__highlight">{{ neuroai_event.highlight | escape }}</p>{% endif %}
+    {% if neuroai_event.links.size > 0 %}
+    <ul class="neuroai-community__resources" aria-label="Resources for {{ neuroai_event.title | escape }}">
+      {% for resource in neuroai_event.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% if photo_count == 1 %}
+    {% assign single_photo = event_photos | first %}
+    {% include neuroai-community-photo.html photo=single_photo %}
+  {% elsif photo_count > 1 %}
+    <div class="neuroai-community__gallery neuroai-community__gallery--{{ photo_count }}">
+      {% for event_photo in event_photos %}
+        {% include neuroai-community-photo.html photo=event_photo %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</li>
+{% endif %}

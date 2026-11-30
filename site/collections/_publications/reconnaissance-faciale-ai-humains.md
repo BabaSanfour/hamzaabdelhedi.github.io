@@ -1,12 +1,13 @@
 ---
 title: "La reconnaissance faciale par l’IA et par les humains : une étude comparative combinant réseaux de neurones artificiels et l’imagerie cérébrale"
+title_lang: fr
 slug: reconnaissance-faciale-ai-humains
 authors: "Hamza Abdelhedi"
 venue: "Université de Montréal"
 year: 2025
 date_precision: year
 type: "thesis"
-keywords: ["Face Recognition", "Artificial Neural Networks", "CNN", "MEG", "Neuroscience"]
+keywords: ["face-recognition","convolutional-neural-networks","meg","neuroscience"]
 id: "reconnaissance-faciale-ai-humains"
 status: "published"
 featured: false

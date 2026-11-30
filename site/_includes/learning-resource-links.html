@@ -1,0 +1,22 @@
+{%- assign material_parts = include.resource.source | split: ':' -%}
+{%- assign material_id = material_parts[1] -%}
+{%- if material_parts[0] == 'publication' -%}
+  {%- assign material_source = site.publications | where: 'slug', material_id | first -%}
+{%- else -%}
+  {%- assign material_source = site.data.teaching | where: 'id', material_id | first -%}
+{%- endif -%}
+{% for material_link in include.resource.links %}
+  {% assign material_url = material_link.url %}
+  {% if material_url %}
+    {% comment %}Standalone resources own their URLs; connected resources resolve canonical links below.{% endcomment %}
+  {% elsif material_parts[0] == 'publication' %}
+    {% if material_link.key == 'read' %}{% assign material_url = material_source | publication_read_url %}{% else %}{% assign material_url = material_source[material_link.key] %}{% endif %}
+  {% else %}
+    {% assign source_link = material_source.links | where: 'label', material_link.key | first %}
+    {% assign material_url = source_link.url %}
+  {% endif %}
+  {% if material_url %}<a href="{{ material_url | relative_url }}">{% if forloop.first and include.primary_label %}{{ include.primary_label | escape }}{% else %}{{ material_link.label | escape }}{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if include.primary_only %}{% break %}{% endif %}
+{% endfor %}
+
+{% unless include.primary_only %}{% if material_parts[0] == 'teaching' %}{% include teaching-slides.html record=material_source %}{% endif %}{% endunless %}

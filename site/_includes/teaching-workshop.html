@@ -1,0 +1,42 @@
+{% assign workshop = include.record %}
+<li class="teaching-entry teaching-workshop" id="{{ workshop.id | escape }}">
+  <div class="teaching-entry__meta">
+    <span>{{ workshop.role | escape }}</span>
+    <span>{{ workshop.date_label | escape }}</span>
+    <span>{{ workshop.home_organization | default: workshop.organization | escape }}{% if workshop.location %} · {{ workshop.location | escape }}{% endif %}</span>
+    {% if workshop.status_note %}<span class="teaching-workshop__status">{{ workshop.status_note | escape }}</span>{% endif %}
+  </div>
+  <div class="teaching-workshop__heading">
+    <h4>{{ workshop.short_title | default: workshop.title | escape }}</h4>
+    <div class="teaching-entry__links">
+      {% for resource in site.data.learning_resources %}
+        {% if resource.teaching_ids contains workshop.id %}
+        <a href="#{{ resource.id }}">View materials <span aria-hidden="true">↑</span></a>
+        {% endif %}
+      {% endfor %}
+      {% for link in workshop.links %}
+        {% if link.kind == 'context' %}<a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }} <span aria-hidden="true">{% if link.url contains '://' %}↗{% else %}→{% endif %}</span></a>{% endif %}
+      {% endfor %}
+      {% if workshop.photo.src %}
+      <details class="teaching-workshop__photo-details" name="teaching-photos">
+        <summary aria-label="Photo: {{ workshop.title | escape }}">Photo</summary>
+        <div>
+          <figure class="teaching-workshop__photo">
+            <a href="{{ workshop.photo.src | relative_url }}" aria-label="View full image: {{ workshop.photo.alt | escape }}">
+              <img src="{{ workshop.photo.src | relative_url }}" width="{{ workshop.photo.width }}" height="{{ workshop.photo.height }}" alt="{{ workshop.photo.alt | escape }}" loading="lazy" decoding="async">
+            </a>
+            {% if workshop.photo.caption %}<figcaption>{{ workshop.photo.caption | escape }}</figcaption>{% endif %}
+          </figure>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+  </div>
+  <p>{{ workshop.teaching_summary | default: workshop.summary | escape }}</p>
+  {% if workshop.details %}
+  <details class="teaching-entry__sessions">
+    <summary>Sessions &amp; locations</summary>
+    <ul>{% for detail in workshop.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</li>

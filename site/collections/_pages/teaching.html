@@ -1,71 +1,124 @@
 ---
 title: Teaching & mentoring
 permalink: /teaching/
-description: Courses, workshops, reusable teaching materials, and research mentoring by Hamza Abdelhedi in neuroscience, programming, and AI.
+description: Learn with open tutorials and courses, explore my university and summer-school teaching, and discover the research projects I mentor.
 layout: default
-feature_record_id: main-rsa
+pca_player: true
 ---
 
 <div class="activity-page teaching-page">
-  {% assign feature_record = site.data.teaching | where: 'id', page.feature_record_id | first %}
-  <div class="teaching-page__intro{% if feature_record.visual.src %} teaching-page__intro--with-photo{% endif %}">
-  <header class="activity-page__heading">
-    <p class="activity-page__eyebrow">Sharing knowledge</p>
+  <header class="teaching-page__intro">
     <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span><span>Teaching &amp; mentoring</span></h1>
-    <p class="activity-page__lead">Teaching is central to my work, from a first Python exercise to an analysis of brain signals.</p>
-    <p>I create courses and hands-on workshops, teach cognitive neuroscience, and mentor research projects. The materials below are available to explore and reuse.</p>
+    <p class="activity-page__lead">I develop courses, lead workshops, and mentor students in AI and neuroscience.</p>
+    <nav class="teaching-page__nav" aria-label="On this page">
+      <a href="#learning-resources"><span class="teaching-page__nav-number" aria-hidden="true">01</span><span>Learning resources</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#teaching-experience"><span class="teaching-page__nav-number" aria-hidden="true">02</span><span>Courses &amp; workshops</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#mentoring"><span class="teaching-page__nav-number" aria-hidden="true">03</span><span>Research mentoring</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+    </nav>
   </header>
-    {% bookshop_include teaching-feature record=feature_record sizes='(min-width: 1000px) 360px, (min-width: 761px) 32vw, (min-width: 500px) 440px, calc(100vw - 32px)' %}
-  </div>
 
-  <nav class="activity-page__jump" aria-label="On this page">
-    <a href="#learning-resources">Courses &amp; materials <span aria-hidden="true">↓</span></a>
-    <a href="#workshops">Workshops &amp; tutorials <span aria-hidden="true">↓</span></a>
-    <a href="#courses">University courses <span aria-hidden="true">↓</span></a>
-    <a href="#mentoring">Research mentoring <span aria-hidden="true">↓</span></a>
-  </nav>
-
-  <section class="activity-section" aria-labelledby="learning-resources">
-    <div class="activity-section__heading">
-      <h2 id="learning-resources" tabindex="-1">Courses &amp; materials</h2>
-      <p>Start with a workshop or work through a course at your own pace.</p>
+  <section class="teaching-page__section" aria-labelledby="learning-resources">
+    <div class="teaching-page__section-heading teaching-page__section-heading--stacked">
+      <h2 id="learning-resources" tabindex="-1">Learning resources</h2>
+      <p>Slides, tutorials, and notebooks I’ve developed for teaching and exploring AI and neuroscience.</p>
     </div>
-    <ul class="activity-list activity-list--featured">
-      {% assign resources = site.data.teaching | where: 'group', 'resources' %}
-      {% for record in resources %}{% include activity-record.html record=record kind="teaching" %}{% endfor %}
-    </ul>
+    {% assign introductory_course = site.data.learning_resources | where: 'id', 'cocolab-crash-course' | first %}
+    <article class="learning-foundation" id="{{ introductory_course.id }}">
+      <div>
+        <p class="learning-foundation__label">Core tools &amp; workflows</p>
+        <h3>{{ introductory_course.title | escape }}</h3>
+        <p>{{ introductory_course.summary | escape }}</p>
+      </div>
+      <div class="learning-links">{% include learning-resource-links.html resource=introductory_course %}</div>
+    </article>
+    <div class="learning-layout">
+      {% assign pca_resource = site.data.learning_resources | where: 'id', 'pca-trajectories' | first %}
+      <article class="learning-feature" id="{{ pca_resource.id }}">
+        <div class="learning-feature__copy">
+          <p class="learning-feature__label">From signals to trajectories</p>
+          <h3>{{ pca_resource.title | escape }}</h3>
+          <p>{{ pca_resource.summary | escape }}</p>
+          <p class="learning-feature__hint">Explore how the responses unfold over time, then work through the notebooks and interactive reports.</p>
+          <div class="learning-links">{% include learning-resource-links.html resource=pca_resource %}</div>
+        </div>
+        {% include pca-trajectory-player.html %}
+      </article>
+      <div class="learning-materials">
+        {% for collection in site.data.learning_collections %}
+          {% include learning-collection.html collection=collection %}
+        {% endfor %}
+      </div>
+    </div>
+
   </section>
 
-  <section class="activity-section" aria-labelledby="workshops">
-    <div class="activity-section__heading">
-      <h2 id="workshops" tabindex="-1">Workshops &amp; tutorials</h2>
-      <p>Hands-on learning in AI and computational neuroscience.</p>
+  <section class="teaching-page__section" aria-labelledby="teaching-experience">
+    <div class="teaching-page__section-heading">
+      <h2 id="teaching-experience" tabindex="-1">Courses &amp; workshops</h2>
+      <p>In classrooms, summer schools, and hands-on sessions.</p>
     </div>
-    <ul class="activity-list">
-      {% assign workshops = site.data.teaching | where: 'group', 'workshops' %}
-      {% for record in workshops %}{% include activity-record.html record=record kind="teaching" %}{% endfor %}
-    </ul>
+    <div class="teaching-settings">
+      <section class="teaching-setting teaching-setting--university" aria-labelledby="courses">
+        <header class="teaching-setting__heading">
+          <span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span>
+          <div><h3 id="courses" tabindex="-1">University courses</h3><p>Université de Montréal</p></div>
+        </header>
+        <ul class="teaching-entries">
+          {% assign university = site.data.teaching | where: 'setting', 'university' %}
+          {% for record in university %}{% include teaching-entry.html record=record hide_organization=true %}{% endfor %}
+        </ul>
+      </section>
+      <section class="teaching-setting teaching-setting--summer" aria-labelledby="summer-schools">
+        <header class="teaching-setting__heading">
+          <span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='community' %}</span>
+          <div><h3 id="summer-schools" tabindex="-1">Summer schools</h3><p>Lectures, coding, and project support</p></div>
+        </header>
+        <ul class="teaching-entries">
+          {% assign summer_schools = site.data.teaching | where: 'setting', 'summer-schools' %}
+          {% for record in summer_schools %}{% include teaching-entry.html record=record %}{% endfor %}
+        </ul>
+      </section>
+    </div>
+    <section class="teaching-workshops" aria-labelledby="workshops">
+      <header class="teaching-setting__heading">
+        <span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='presentation' %}</span>
+        <div><h3 id="workshops" tabindex="-1">Workshops</h3><p>Focused introductions with room to experiment</p></div>
+      </header>
+      <ul class="teaching-entries">
+        {% assign workshops = site.data.teaching | where: 'setting', 'workshops' %}
+        {% for record in workshops %}{% include teaching-workshop.html record=record %}{% endfor %}
+      </ul>
+    </section>
   </section>
 
-  <section class="activity-section" aria-labelledby="courses">
-    <div class="activity-section__heading">
-      <h2 id="courses" tabindex="-1">University courses</h2>
-      <p>Teaching assistant roles in cognitive neuroscience at Université de Montréal.</p>
-    </div>
-    <ul class="activity-list">
-      {% assign courses = site.data.teaching | where: 'group', 'courses' %}
-      {% for record in courses %}{% include activity-record.html record=record kind="teaching" %}{% endfor %}
-    </ul>
-  </section>
-
-  <section class="activity-section" aria-labelledby="mentoring">
-    <div class="activity-section__heading">
+  <section class="teaching-page__section teaching-mentoring" aria-labelledby="mentoring">
+    <div class="teaching-mentoring__intro">
+      <span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span>
       <h2 id="mentoring" tabindex="-1">Research mentoring</h2>
-      <p>Projects I have supported across brain-signal analysis, machine learning, and neural representations.</p>
+      <p>I mentor students supervised by Prof. Karim Jerbi, supporting their research in AI and neuroscience.</p>
     </div>
-    <ul class="activity-list">
-      {% for record in site.data.mentoring %}{% include activity-record.html record=record kind="mentoring" %}{% endfor %}
-    </ul>
+    <div class="mentoring-groups">
+      {% assign mentoring_statuses = 'ongoing,earlier' | split: ',' %}
+      {% for status in mentoring_statuses %}
+      <section class="mentoring-group" aria-labelledby="mentoring-{{ status }}">
+        <h3 class="mentoring-group__heading" id="mentoring-{{ status }}">{% if status == 'ongoing' %}Ongoing mentoring{% else %}Earlier mentoring{% endif %}</h3>
+        <ul class="mentoring-list">
+          {% assign mentees = site.data.mentoring | where: 'status', status %}
+          {% for record in mentees %}
+          <li class="mentoring-person" id="{{ record.id }}">
+            <h4>{{ record.title | escape }}</h4>
+            <p class="mentoring-person__meta"><span>{{ record.stage_label | default: record.role | escape }}</span><span>{{ record.date_label | escape }}</span></p>
+            <p>{{ record.summary | escape }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
   </section>
-  {% include activity-navigation.html %}
+
+  <aside class="teaching-invitation" aria-label="Get in touch">
+    <div><h2>Let’s talk</h2><p>Questions about the materials, teaching, or mentoring? Get in touch.</p></div>
+    <a href="{{ '/contact/' | relative_url }}">Contact me <span aria-hidden="true">→</span></a>
+  </aside>
 </div>

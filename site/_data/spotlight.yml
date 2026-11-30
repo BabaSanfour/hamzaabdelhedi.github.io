@@ -1,3 +1,19 @@
+- type: award
+  label: "Award"
+  icon: "🏆"
+  award_id: "unique-fellows-2026-award"
+  title: "Best Presentation Award"
+  meta: "UNIQUE Fellows Get-Together · Nov 2026"
+  summary: "Awarded for my five-minute talk on tracking human decisions across the brain before and after commitment with MEG."
+  color_class: "is-award"
+  links:
+  - label: "Award details"
+    short_label: "Award"
+    url: "/awards/#unique-fellows-2026-award"
+  - label: "Slides (PPTX)"
+    short_label: "Slides"
+    url: "/assets/files/presentations/unique-fellows-2026-decisions.pptx"
+
 - type: publication
   label: "Publication"
   icon: "📄"
@@ -8,7 +24,7 @@
   label: "Media"
   icon: "🎥"
   title: "Five Minutes With Hamza Abdelhedi: Bringing New AI Tools to Neuroscience"
-  meta: "Abundant Intelligences, Jan 2026"
+  meta: "Abundant Intelligences · Jan 2026"
   summary: "I discuss my path into Neuro-AI, clinical EEG research, and my work with Abundant Intelligences."
   url: "https://abundant-intelligences.net/blogs/five-minutes-with-abundant-intelligences-tech-pod-member-hamza-abdelhedi/"
   image: "/images/main/abint.jpeg"

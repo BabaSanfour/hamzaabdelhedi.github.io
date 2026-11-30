@@ -7,60 +7,107 @@ ordered_ids:
 
 # Enduring directions are shared by Home and Research. Projects can connect to
 # several directions; their dates and status stay in the project records.
-introduction: My research combines magnetoencephalography and electroencephalography (M/EEG), computational neuroscience, and AI to study brain dynamics and representations, and to develop methods for understanding them.
+introduction: I study how large-scale human brain dynamics support cognition over time, using magnetoencephalography and electroencephalography (M/EEG), computational models, and artificial intelligence (AI). In my PhD, I investigate how distributed brain activity combines a changing evidence signal with growing urgency as a decision unfolds. Across my broader research program, I also compare artificial neural networks with human perceptual responses, evaluate EEG foundation models on routine pediatric clinical recordings, and develop open-source analysis tools with collaborators.
 home_introduction: My work connects questions about cognition and learning with methods for studying neural activity.
+
+glance:
+  - label: PhD thesis
+    title: Decisions under a changing evidence signal
+    detail: How brain-wide dynamics, urgency, and brain state shape commitment across paradigms and individuals, supervised by Karim Jerbi and Paul Cisek.
+    url: /project/dynamic-decision-making.html
+  - label: Clinical EEG
+    title: Routine pediatric EEG at CHU Sainte-Justine
+    detail: Evaluating classical descriptors against EEG foundation models for ADHD, epilepsy, and medication questions with clinical collaborators.
+    url: /project/pediatric-clinical-eeg.html
+  - label: Open tools
+    title: MNE-Denoise · CoCo-PiPe
+    detail: Reusable open-source packages developed with collaborators for artifact removal, neural trajectories, and decoding.
+    url: /software/
 
 directions:
   - id: neural-dynamics
     title: Neural dynamics & cognition
     short_title: Dynamics & cognition
+    accent: teal
     home_summary: |-
       I study the brain dynamics of decision-making and conscious experience.
       I ask how they vary across brain states, disorders, and individuals.
-    summary: I study the brain dynamics of decision-making and conscious experience. I ask how they vary across brain states, disorders, and individuals.
+    summary: I study how distributed brain dynamics support decision-making and conscious experience, and how ongoing brain state shapes cognition across trials and individuals.
     questions:
-      - How do brain dynamics shape how we weigh evidence, update decisions, and commit to a choice?
-      - How do changes in ongoing brain activity relate to different states of consciousness?
-      - What do rhythms and complexity reveal about disorders and individual differences in cognition?
-    approach: I combine M/EEG and computational models to study rhythms, complexity, and neural trajectories. This work connects decisions under changing evidence, altered states of consciousness, and pediatric clinical questions involving ADHD, epilepsy, and medication.
+      - How do large-scale brain dynamics combine a changing evidence signal with growing urgency, up to and after commitment?
+      - How do resting-state rhythms, aperiodic slope, and signal complexity relate to verbal learning, individual differences, and non-ordinary states of consciousness?
+    approach: I combine source-reconstructed M/EEG, behavioral models, neural trajectories, coupling, and decoding across dynamic decision-making, resting-state cognition, and conscious states.
+    figure:
+      src: /images/publications/signals-to-trajectories-workflow-960.webp
+      full_src: /images/publications/signals-to-trajectories-workflow-1600.webp
+      width: 960
+      height: 890
+      alt: "Ten-step PCA workflow grouped into data preparation, dimensionality reduction, and analysis and interpretation for human EEG and MEG neural trajectories."
+      caption: "Low-dimensional neural trajectory workflow from Hadid et al. (2026); illustrates the method rather than empirical results."
+      credit: "Hadid, Abdelhedi et al. (2026) · CC BY 4.0"
+      source_url: "https://arxiv.org/abs/2609.32315"
     publication_ids:
+      - signals-to-trajectories
       - intrinsic-neural-oscillations
       - aict-brain-changes
     project_ids:
       - dynamic-decision-making
       - brain-states-and-cognition
-      - pediatric-clinical-eeg
   - id: brains-and-ai
     title: Representations in brains & AI
     short_title: Brains & AI
+    accent: navy
     home_summary: |-
       I investigate how learning shapes representations in brains and AI.
       I compare what neural networks learn with patterns of human brain activity.
-    summary: I investigate how learning shapes representations in brains and artificial neural networks. By examining what models learn and comparing their representations with M/EEG activity, I ask how learning objectives and experience shape information processing, and what similarities and differences reveal about biological and artificial systems.
+    summary: I investigate how learning objectives, pretraining, and input structure shape representations in artificial neural networks, from comparing vision models with human M/EEG to testing what pretrained EEG foundation models encode on clinical recordings.
     questions:
-      - How do learning objectives and experience shape what an artificial neural network represents?
-      - Where and when do model representations correspond to human brain activity, and what can their differences tell us?
-    approach: I compare neural networks trained for different tasks with the spatial and temporal structure of M/EEG responses. My work on visual learning and face familiarity motivates broader questions about brain–model correspondence and the representations learned by models of brain signals.
+      - How do generic pretraining, face-identity training, and emotion fine-tuning change alignment between vision models and human visual cortex?
+      - Which brain–model alignment gains survive controls for untrained baselines, permutation nulls, and low-level stimulus structure?
+      - Do pretrained EEG foundation models encode shared clinical signal across patients, or mostly individual patient identity?
+    approach: I use time-resolved representational similarity analysis (RSA) with matched untrained and stimulus controls for vision models, alongside identity and adaptation probes of EEG foundation models on routine clinical recordings.
+    figure:
+      src: /images/publications/fer-neural-alignment-design-960.webp
+      full_src: /images/publications/fer-neural-alignment-design-1600.webp
+      width: 960
+      height: 513
+      alt: "Six-panel study-design diagram showing 54 dynamic facial-expression video clips, EEG scalp regions, 21 image, video, and video-language model variants, and layer-by-time RSA alignment."
+      caption: "Dynamic facial-expression EEG–model alignment study design from Benslimane, Abdelhedi, Hadid, and Jerbi (NeurIPS 2026)."
+      credit: "Benslimane, Abdelhedi, Hadid & Jerbi (2026)"
+      source_url: "https://openreview.net/forum?id=jMlzffZ5UW"
     publication_ids:
+      - fer-neural-alignment-neurips-2026
       - face-familiarity-preprint
       - meg-ann-review
     project_ids:
       - face-familiarity
       - eeg-meg-foundation-models
+      - pediatric-clinical-eeg
   - id: meeg-methods
     title: Computational methods for M/EEG
     short_title: M/EEG methods
+    accent: ochre
     home_summary: |-
       I develop methods to extract and interpret information from M/EEG.
       I test how they generalize across people, tasks, and recordings.
-    summary: I develop and evaluate methods for extracting and interpreting information from M/EEG. My work spans signal processing, analyses of neural dynamics, and machine learning, including foundation models. I investigate how analytical choices shape our conclusions and how well methods and learned representations generalize across people, tasks, and recording settings.
+    summary: I develop and evaluate methods for cleaning, extracting, and interpreting information from M/EEG across signal processing, neural dynamics, and machine learning, including foundation models.
     questions:
-      - What information do signal features and learned representations capture, and how should we interpret it?
-      - How do preprocessing, training data, and evaluation choices affect what generalizes to new people and settings?
-    approach: I work on signal cleaning, feature extraction, representation learning, and decoding. I compare conventional descriptors with foundation-model representations, contribute to benchmarks, and study evaluation choices such as class imbalance. Reusable analysis pipelines let these methods inform both cognitive and clinical research.
+      - When do pretrained EEG foundation models outperform classical descriptors on routine clinical recordings under matched fine-tuning and baselines?
+      - How do preprocessing, class imbalance, patient-level splits, and evaluation metrics determine whether decoded signals generalize across people and recordings?
+    approach: I benchmark preprocessing, classical descriptors, and foundation-model adaptation under patient-level controls, releasing open workflows through MNE-Denoise, CoCo-PiPe, and Coord2Region.
+    figure:
+      src: /images/publications/meg-foundation-pathways.svg
+      full_src: /images/publications/meg-foundation-pathways.svg
+      width: 1131
+      height: 548
+      alt: "Diagram of proposed pathways toward reusable MEG foundation models, including MEG-native pretraining, EEG adaptation, cross-modal training, and generic time-series transfer."
+      caption: "Proposed development pathways for MEG foundation models from Thölke et al. (2026); conceptual routes rather than a benchmark ranking."
+      credit: "Thölke, Abdelhedi et al. (2026) · CC BY 4.0"
+      source_url: "https://arxiv.org/abs/2609.04461"
     publication_ids:
       - meg-foundation-roadmap
       - class-imbalance-brain-decoding
+      - coord2region
     project_ids:
       - eeg-meg-foundation-models
       - dynamic-decision-making
@@ -70,10 +117,10 @@ directions:
 methods:
   - id: dynamics
     name: Neural dynamics
-    description: Rhythms, complexity, and trajectories connect decisions with differences across people, clinical contexts, and brain states.
+    description: Rhythms, complexity, inter-regional coupling, and low-dimensional trajectories connect dynamic decisions with individual differences, conscious states, and pediatric clinical EEG.
   - id: representations
     name: Learned representations
-    description: Model representations connect human perception, EEG/MEG foundation models, and clinical-data analysis.
+    description: Model representations connect visual perception in brains and artificial networks, M/EEG foundation models, and clinical-data adaptation.
   - id: prediction
     name: Prediction & evaluation
-    description: Decoding, behavioral models, and careful evaluation help distinguish useful information from patterns that do not generalize.
+    description: Time-resolved decoding, behavioral model comparison, patient-level cross-validation, and imbalance-aware metrics test which signals generalize beyond one sample.

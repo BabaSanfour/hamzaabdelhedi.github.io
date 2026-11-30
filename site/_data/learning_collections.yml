@@ -1,0 +1,26 @@
+# These resources overlap across programming, M/EEG, machine learning, and AI.
+# PCA is featured separately; CoCoLab provides the broad starting course.
+- id: practical-learning
+  tone: neutral
+  entries:
+    - resource_ids: [meeg-foundation-models]
+      wide: true
+      tone: navy
+    - title: Python & M/EEG practicals
+      summary: Python and M/EEG notebooks covering preprocessing, oscillations, evoked responses, and decoding.
+      note: French · PSY2008 builds on earlier practicals for Karim Jerbi’s course.
+      tone: plain
+      tall: true
+      resource_ids: [psy2007-materials, psy2008-practicals]
+    - resource_ids: [future-imaginaries-notebooks]
+      summary: AI concepts, language models, and model adaptation.
+      compact: true
+      tone: teal
+    - resource_ids: [pathfinders-starter-kit]
+      summary: Programming, model training, evaluation, and AI design.
+      compact: true
+      tone: cream
+    - resource_ids: [rsa-meg]
+      tone: plain
+      wide: true
+      visual_source: main-rsa

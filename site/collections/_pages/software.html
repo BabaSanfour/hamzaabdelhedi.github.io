@@ -4,16 +4,37 @@ description: Open-source neuroscience software created, maintained, and contribu
 layout: default
 ---
 
-<div class="software-index">
-  <header class="software-index__heading">
-    <p class="software-index__eyebrow">Open-source software</p>
+<div class="activity-page software-page">
+  <header class="software-page__intro">
     <h1 class="page-title--marked section-title--marked"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='software' %}</span><span>Software</span></h1>
-    <p>I build and maintain tools for researchers working with brain signals and neuroimaging data, and contribute to shared projects in the Python neuroscience community.</p>
+    <p>I build and maintain open-source tools for neuroscience, and contribute to the tools I use.</p>
   </header>
 
-  <div class="software-index__grid">
-    {% for software in site.data.software %}
-      {% bookshop software-card software=software heading_level=2 %}
-    {% endfor %}
-  </div>
+  <section class="software-page__section" aria-labelledby="maintained-tools">
+    <div class="software-page__section-heading">
+      <h2 id="maintained-tools" tabindex="-1">Tools I developed</h2>
+      <a class="software-page__contributions-link" href="#software-contributions">Contributions <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="software-collection">
+      <div class="software-collection__highlights">
+        {% assign coco = site.data.software | where: 'id', 'coco-pipe' | first %}
+        {% assign denoise = site.data.software | where: 'id', 'mne-denoise' | first %}
+        {% include software-entry.html software=coco %}
+        {% include software-entry.html software=denoise %}
+      </div>
+      {% assign coordinates = site.data.software | where: 'id', 'coord2region' | first %}
+      {% include software-entry.html software=coordinates compact=true %}
+    </div>
+  </section>
+
+  <section class="software-page__section" aria-labelledby="software-contributions">
+    <h2 id="software-contributions" tabindex="-1">Other open-source contributions</h2>
+    <div class="software-page__contributions">
+      {% for software in site.data.software %}
+        {% if software.group == 'contributed' %}{% include software-contribution.html software=software %}{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="software-page__contact"><p>Questions or ideas about these tools?</p><a href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a></div>
 </div>

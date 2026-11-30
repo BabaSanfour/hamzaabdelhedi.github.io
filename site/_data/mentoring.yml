@@ -1,38 +1,43 @@
 - id: maryem-benslimane
+  status: ongoing
   title: Maryem Benslimane
+  stage_label: Engineering internship → MSc
   role: MSc student
   date_label: Summer 2024–present
-  summary: EEG–ANN representational similarity analysis of emotion processing, from an engineering graduation internship
-    through ongoing MSc work.
+  summary: Emotion representations in EEG and artificial neural networks using representational similarity analysis. This work led to a NeurIPS 2026 Main Track paper.
 - id: syrine-mattousi
+  status: ongoing
   title: Syrine Mattousi
   role: MSc student
   date_label: Summer 2025–present
-  summary: EEG-based analysis of epilepsy versus non-epilepsy using electrophysiological features, machine learning,
-    and foundation models.
+  summary: Epilepsy classification from EEG using signal features, machine learning, and foundation models. Her poster received a Millénium Québecor Best Poster Award at USS 2026.
 - id: fouad-lbakali
+  status: earlier
   title: Fouad Lbakali
   role: Undergraduate research intern
   date_label: Summer 2026
-  summary: Foundation-model development for MEG data.
+  summary: Foundation-model development for MEG.
 - id: alexandre-louis
+  status: earlier
   title: Alexandre Louis
   role: Undergraduate research intern
   date_label: Summer 2026
-  summary: Classification of low versus high dream recallers using Riemannian geometry and machine learning.
+  summary: Dream-recall classification using Riemannian geometry and machine learning.
 - id: mehdi-jerbi
+  status: earlier
   title: Mehdi Jerbi
   role: Undergraduate research intern
   date_label: Summer 2025
-  summary: ADHD versus non-ADHD classification from pediatric EEG using machine-learning methods.
+  summary: ADHD classification from pediatric EEG using machine learning.
 - id: anis-abdeladim
+  status: earlier
   title: Anis Abdeladim
   role: Undergraduate research intern
   date_label: Summer 2024
-  summary: Face-identity classification extending computational analyses developed during my MSc research.
+  summary: Face-identity classification building on my MSc research.
 - id: meriem-rebaani
+  status: earlier
   title: Meriem Rebaani
   role: Engineering graduation intern
   date_label: Summer 2024
-  summary: The effect of loss functions on learned representations in face-recognition models. Subsequently completed
-    her engineering degree.
+  summary: How loss functions shape representations in face-recognition models.

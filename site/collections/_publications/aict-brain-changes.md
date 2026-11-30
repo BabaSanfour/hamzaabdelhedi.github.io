@@ -8,7 +8,7 @@ year: 2025
 type: "preprint"
 doi: "10.48550/arXiv.2509.19254"
 arxiv_url: "https://arxiv.org/abs/2509.19254"
-keywords: ["Research", "Methods", "Open-source"]
+keywords: ["eeg","cognitive-trance","aperiodic-activity","complexity-entropy"]
 id: "aict-brain-changes"
 status: "under-review"
 featured: false

@@ -1,7 +1,7 @@
 # Teaching photograph derivatives
 
 Source: `site/images/confs/main2024_workshop_me.jpg` (1713 × 1002, 399,956 bytes).
-This existing site photograph appears in the October 2024 MAIN story and
+This existing site photograph appears on the Teaching page for the October 2024 MAIN workshop and
 documents Hamza teaching representational similarity analysis. It is
 used on Home and Teaching through the `main-rsa` record. No photographer
 credit is recorded in the existing source; none has been invented.

@@ -1,0 +1,68 @@
+- src: /images/smart-green/tunisia-prototype-team.jpg
+  section: tunisia-making
+  width: 1152
+  height: 768
+  alt: Six participants in green Smart Green Tunisia shirts gathered around a prototype with electronics and a transparent container.
+  caption: Team presenting its prototype in Tunis
+- src: /images/smart-green/tunisia-robot-prototype.jpg
+  section: tunisia-making
+  width: 1152
+  height: 768
+  alt: A participant holding a small wheeled robot with exposed circuitry, with laptops and teammates behind him.
+  caption: Hardware and software in a wheeled prototype
+- src: /images/smart-green/tunisia-project-display.jpg
+  section: tunisia-making
+  width: 1152
+  height: 768
+  alt: Three participants beside a project display with a laptop, tubing, containers, and electronic components.
+  caption: Project display after four days of prototyping
+
+- src: /images/smart-green/tunisia-camera-portrait.jpg
+  section: tunisia-personal
+  width: 1080
+  height: 1080
+  alt: Hamza taking a mirror self-portrait with a camera, wearing a yellow Smart Green Tunisia 2019 shirt.
+  caption: With my camera at Smart Green Tunisia
+- src: /images/smart-green/tunisia-between-sessions.jpg
+  section: tunisia-personal
+  width: 1080
+  height: 1080
+  alt: Hamza and Amina Ben Salem in yellow Smart Green Tunisia shirts sitting on a sofa with a laptop.
+  caption: With Amina Ben Salem between sessions
+- src: /images/smart-green/tunisia-personal-group.jpg
+  section: tunisia-personal
+  width: 1080
+  height: 1080
+  alt: A group in yellow Smart Green Tunisia shirts gathered in the hotel lobby.
+  caption: Organizing crew at the Laico Hotel, Tunis
+
+- src: /images/smart-green/gran-canaria-event-group.jpg
+  section: gran-canaria
+  width: 2048
+  height: 1366
+  alt: Smart Green Island participants and crew gathered outside the venue in green and yellow shirts.
+  caption: Smart Green Island’s fifth edition
+- src: /images/smart-green/gran-canaria-stage.jpg
+  section: gran-canaria
+  width: 1867
+  height: 1246
+  alt: People in yellow event shirts on stage beneath the Smart Green Island screen, with an audience seated in front.
+  caption: On stage at Smart Green Island
+- src: /images/smart-green/gran-canaria-four-person-group.jpg
+  section: gran-canaria
+  width: 1824
+  height: 1368
+  alt: Hamza with Anis and participants from Tunisia in green and yellow shirts at the Smart Green Island 2020 backdrop.
+  caption: With Anis and participants from Tunisia at the Gran Canaria backdrop
+- src: /images/smart-green/gran-canaria-pair.jpg
+  section: gran-canaria
+  width: 1824
+  height: 1368
+  alt: Hamza, on the left in a green shirt, beside Anis in a yellow shirt at the Smart Green Island backdrop.
+  caption: With Anis at the Smart Green Island backdrop
+- src: /images/smart-green/gran-canaria-informal-group.jpg
+  section: gran-canaria
+  width: 1824
+  height: 1368
+  alt: Four people posing playfully in front of the Smart Green Island 2020 backdrop.
+  caption: Between sessions in Gran Canaria

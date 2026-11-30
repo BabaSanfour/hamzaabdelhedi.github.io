@@ -1,11 +1,12 @@
 - id: phd-graduate-research-assistant
   institution_id: mila
-  start_year: 2024
-  start_date: 2024-09
+  institution_name: "CoCoLab & Mila – Quebec AI Institute"
+  start_year: 2022
+  start_date: 2022-09
   end_year: null
   current: true
   title: Graduate Research Assistant
-  summary: "Cognitive & Computational Neuroscience Lab (CoCo Lab) and Mila; supervisor: Prof. Karim Jerbi."
+  summary: "PhD (2024–present) and MSc (2022–2024) research in computational neuroscience and AI; supervisor: Prof. Karim Jerbi."
   featured: true
 
 - id: saint-justine-research-collaborator
@@ -24,16 +25,54 @@
   end_year: null
   current: true
   title: AI Lab Member / Research Contributor
-  summary: "Abundant Intelligences; part-time since March 2026."
+  summary: "Supporting Indigenous-led AI research and workshops; part-time since March 2026."
   featured: true
 
 - id: msc-graduate-research-assistant
   institution_id: snail
+  institution_name: "Systems Neuroscience and AI Lab (SNAILab)"
   start_year: 2022
   start_date: 2022-09
   end_year: 2024
   end_date: 2024-08
   current: false
-  title: Graduate Research Assistant
-  summary: "CoCo Lab, Systems Neuroscience and AI Lab (SNAILab), and Mila; MSc research on face familiarity."
-  featured: true
+  title: MSc Research Affiliate
+  summary: "Co-supervised by Prof. Shahab Bakhtiari during MSc research on face familiarity in MEG and ANNs."
+  featured: false
+
+- id: engineering-graduation-intern
+  institution_id: cocolab
+  institution_name: "UNIQUE & CoCoLab · Remote (Montréal)"
+  start_year: 2021
+  start_date: 2021-04
+  end_year: 2021
+  end_date: 2021-10
+  date_label: "Apr–Oct 2021"
+  current: false
+  title: Research Intern (Graduation Project)
+  summary: "Human and artificial neural representations of face recognition using MEG and convolutional neural networks."
+  featured: false
+
+- id: sfm-ml-intern
+  institution_name: "SFM Technologies · Tunis, Tunisia"
+  start_year: 2020
+  start_date: 2020-07
+  end_year: 2020
+  end_date: 2020-08
+  date_label: "Jul–Aug 2020"
+  current: false
+  title: Machine Learning Intern
+  summary: "Machine-learning methods for appliance identification from electrical signals using state changes, harmonics, and device signatures."
+  featured: false
+
+- id: hexastack-nlp-intern
+  institution_name: "HEXASTACK · Ariana, Tunisia"
+  start_year: 2019
+  start_date: 2019-07
+  end_year: 2019
+  end_date: 2019-08
+  date_label: "Jul–Aug 2019"
+  current: false
+  title: Natural Language Processing Intern
+  summary: "Tunisian Arabic NLP methods for intent extraction, keyword/NER extraction, and sentence segmentation."
+  featured: false

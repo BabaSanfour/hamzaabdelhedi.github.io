@@ -2,13 +2,7 @@
 {% assign card_type = publication.type | downcase %}
 {% assign card_status = publication.status | downcase %}
 {% assign card_title = publication.title | escape %}
-{% assign publication_url = publication.url %}
-{% if publication_url %}
-{% assign publication_url_ending = publication_url | slice: -5, 5 %}
-{% unless publication_url_ending == ".html" %}
-{% assign publication_url = publication_url | append: ".html" %}
-{% endunless %}
-{% endif %}
+{% assign publication_url = publication | publication_read_url %}
 
 {% if include.compact %}
 <article class="c-publication-preview{% if include.show_figure and publication.figure.src and publication.figure.src != empty %} c-publication-preview--with-figure{% endif %}">
@@ -16,7 +10,7 @@
   {% if include.show_figure and publication.figure.src and publication.figure.src != empty %}
   {% assign figure = publication.figure %}
   <figure class="c-publication-preview__figure">
-    <a class="c-publication-preview__image-link" href="{{ publication_url | relative_url | escape }}#publication-figure" aria-label="View figure and publication details: {{ publication.title | escape }}">
+    <a class="c-publication-preview__image-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
       <img src="{{ figure.src | relative_url | escape }}"
         {% if figure.sources %}srcset="{% for source in figure.sources %}{{ source.src | relative_url | escape }} {{ source.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 360px) 64px, (max-width: 576px) 80px, 112px"{% endif %}
         width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" loading="lazy" decoding="async">
@@ -25,11 +19,11 @@
   {% endif %}
   <div class="c-publication-preview__body">
   <p class="c-publication-preview__meta">{{ publication.year | escape }}{% if publication.venue %} · {{ publication.venue | escape }}{% endif %}{% if publication.status and publication.status != 'published' %} · {{ publication.status | replace: '-', ' ' | capitalize }}{% endif %}</p>
-  <h3 class="c-publication-preview__title"><a href="{{ publication_url | relative_url | escape }}" title="{{ publication.title | escape }}">{{ publication.title | escape }}</a></h3>
+  <h3 class="c-publication-preview__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}><a href="{{ publication_url | relative_url | escape }}" title="{{ publication.title | escape }}">{{ publication.title | escape }}</a></h3>
   {% if publication.home_summary %}<p class="c-publication-preview__takeaway">{{ publication.home_summary | escape }}</p>{% endif %}
   {% if publication.keywords.size > 0 %}
   <ul class="c-publication-preview__keywords" aria-label="Publication keywords" tabindex="0">
-    {% for keyword in publication.keywords %}<li>{% if keyword == 'Convolutional neural networks' %}<abbr title="{{ keyword | escape }}">CNNs</abbr>{% else %}{{ keyword | escape }}{% endif %}</li>{% endfor %}
+    {% for topic in publication.taxonomy.keywords.terms %}<li>{% if topic.short_label %}<abbr title="{{ topic.label | escape }}">{{ topic.short_label | escape }}</abbr>{% else %}{{ topic.label | escape }}{% endif %}</li>{% endfor %}
   </ul>
   {% endif %}
   {% if publication.authors %}
@@ -51,7 +45,7 @@
 
     {% if include.layout == 'list' and include.show_figure and publication.figure.src and publication.figure.src != empty %}
     {% assign figure = publication.figure %}
-    <a class="c-publication-card__figure-link" href="{{ publication_url | relative_url | escape }}#publication-figure" aria-label="View figure and publication details: {{ publication.title | escape }}">
+    <a class="c-publication-card__figure-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
       <img src="{{ figure.preview_src | default: figure.src | relative_url | escape }}"
         {% unless figure.preview_src %}{% if figure.sources %}srcset="{% for source in figure.sources %}{{ source.src | relative_url | escape }} {{ source.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 360px) 64px, (max-width: 576px) 80px, 96px"{% endif %}{% endunless %}
         width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" loading="lazy" decoding="async">
@@ -65,7 +59,7 @@
 
     <div class="c-publication-card__body">
       <div class="c-publication-card__top">
-        <h3 class="c-publication-card__title">
+        <h3 class="c-publication-card__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}>
           {% unless include.layout == 'list' %}<i class="ion ion-md-journal c-publication-card__title-icon" aria-hidden="true"></i>{% endunless %}
           {% if publication_url %}
           <a href="{{ publication_url | relative_url | escape }}">{{ publication.title | escape }}</a>
@@ -75,7 +69,30 @@
         </h3>
 
         {% if publication.authors %}
+        {% assign authors = publication.authors | split: ', ' %}
+        {% if include.layout == 'list' and authors.size > 6 %}
+        <details class="c-publication-card__author-disclosure">
+          <summary>
+            <span class="c-publication-card__authors c-publication-card__authors--preview">
+              {%- assign previous_author_index = -1 -%}
+              {%- for author in authors -%}
+                {%- if forloop.index <= 2 or author == 'Hamza Abdelhedi' or forloop.last -%}
+                  {%- assign omitted_authors = forloop.index0 | minus: previous_author_index | minus: 1 -%}
+                  {%- unless forloop.first -%}
+                    {%- if omitted_authors > 0 -%}, <span aria-hidden="true">…</span><span class="screen-reader-text">{{ omitted_authors }} authors omitted</span>, {% else %}, {% endif -%}
+                  {%- endunless -%}
+                  {%- if author == 'Hamza Abdelhedi' -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+                  {%- assign previous_author_index = forloop.index0 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span class="c-publication-card__author-toggle"><span class="c-publication-card__author-expand">All authors ({{ authors.size }})</span><span class="c-publication-card__author-collapse">Fewer authors</span><span class="screen-reader-text"> for {{ publication.title | escape }}</span></span>
+          </summary>
+          <p class="c-publication-card__authors">{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
+        </details>
+        {% else %}
         <p class="c-publication-card__authors">{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
+        {% endif %}
         {% endif %}
 
         <div class="c-publication-card__meta">
@@ -130,74 +147,7 @@
       </details>
       {% endif %}
 
-        {% if publication.paper_url or publication.preprint_url or publication.pdf_link or publication.code_url or publication.data_url or publication.project_url or publication.doi or publication.arxiv_url or publication.zenodo_url or publication.poster_url or publication.bibtex %}
-        <ul class="c-publication-card__links" aria-label="Publication resources">
-          {% if publication.paper_url %}
-          <li><a class="c-publication-card__link" href="{{ publication.paper_url | escape }}" target="_blank" rel="noopener">Paper</a></li>
-          {% endif %}
-          {% if publication.preprint_url %}
-          <li><a class="c-publication-card__link" href="{{ publication.preprint_url | escape }}" target="_blank" rel="noopener">Preprint</a></li>
-          {% endif %}
-          {% if publication.pdf_link %}
-          {% assign pdf_url = publication.pdf_link %}
-          {% unless pdf_url contains '://' %}
-          {% assign pdf_url = pdf_url | relative_url %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ pdf_url | escape }}" target="_blank" rel="noopener">PDF</a></li>
-          {% endif %}
-          {% if publication.code_url %}
-          {% assign code_url = publication.code_url %}
-          {% unless code_url contains '://' %}
-          {% assign code_url = code_url | relative_url %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ code_url | escape }}" target="_blank" rel="noopener">Code</a></li>
-          {% endif %}
-          {% if publication.data_url %}
-          {% assign data_url = publication.data_url %}
-          {% unless data_url contains '://' %}
-          {% assign data_url = data_url | relative_url %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ data_url | escape }}" target="_blank" rel="noopener">Data</a></li>
-          {% endif %}
-          {% if publication.project_url %}
-          {% assign project_url = publication.project_url %}
-          {% unless project_url contains '://' %}
-          {% assign project_url = project_url | relative_url %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ project_url | escape }}" target="_blank" rel="noopener">Project</a></li>
-          {% endif %}
-          {% if publication.doi %}
-          {% assign doi_url = publication.doi %}
-          {% unless doi_url contains '://' %}
-          {% assign doi_url = 'https://doi.org/' | append: publication.doi %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ doi_url | escape }}" target="_blank" rel="noopener">DOI</a></li>
-          {% endif %}
-          {% if publication.arxiv_url %}
-          <li><a class="c-publication-card__link" href="{{ publication.arxiv_url | escape }}" target="_blank" rel="noopener">arXiv</a></li>
-          {% endif %}
-          {% if publication.zenodo_url %}
-          <li><a class="c-publication-card__link" href="{{ publication.zenodo_url | escape }}" target="_blank" rel="noopener">Zenodo</a></li>
-          {% endif %}
-          {% if publication.poster_url %}
-          {% assign poster_url = publication.poster_url %}
-          {% unless poster_url contains '://' %}
-          {% assign poster_url = poster_url | relative_url %}
-          {% endunless %}
-          <li><a class="c-publication-card__link" href="{{ poster_url | escape }}" target="_blank" rel="noopener">Poster</a></li>
-          {% endif %}
-          {% if publication.bibtex %}
-          <li>
-            <a class="c-publication-card__link" href="{{ publication_url | relative_url | escape }}#publication-citation">BibTeX</a>
-          </li>
-          <li>
-            <button class="c-publication-card__link c-publication-card__citation-button" type="button" hidden
-              data-copy-bibtex="{{ publication.bibtex | escape }}"
-              aria-label="Copy citation for {{ card_title }}">Copy citation</button>
-          </li>
-          {% endif %}
-        </ul>
-        {% endif %}
+        {% include publication-resources.html publication=publication copy_citation=true %}
 
         {% if publication.bibtex %}
         <div class="c-publication-card__citation-feedback">
@@ -210,4 +160,10 @@
     </div>
   </div>
 </article>
+{% endif %}
+
+{% if include.show_figure and publication.figure.src and publication.figure.src != empty %}
+<template id="publication-figure-template-{{ publication.slug | escape }}">
+  {% include publication-figure.html figure=publication.figure %}
+</template>
 {% endif %}

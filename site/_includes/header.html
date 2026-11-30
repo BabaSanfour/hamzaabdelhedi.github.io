@@ -44,12 +44,12 @@
               {% endfor %}
               <li class="nav__item">
                 {% assign more_current = false %}
-                {% for item in site.data.navigation.menu__settings.more_items %}{% if page.url == item.url %}{% assign more_current = true %}{% endif %}{% endfor %}
+                {% for item in site.data.navigation.menu__settings.more_items %}{% if page.url == item.url or page.nav_parent == item.url %}{% assign more_current = true %}{% endif %}{% endfor %}
                 <details class="nav-more">
                   <summary class="nav__link{% if more_current %} active-link{% endif %}">More <span class="nav-more__chevron" aria-hidden="true">⌄</span></summary>
                   <ul class="nav-more__links list-reset">
                     {% for item in site.data.navigation.menu__settings.more_items %}
-                    <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+                    <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.nav_parent == item.url %} aria-current="location"{% endif %}>{{ item.title | escape }}</a></li>
                     {% endfor %}
                   </ul>
                 </details>

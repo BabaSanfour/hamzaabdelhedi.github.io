@@ -1,0 +1,26 @@
+- src: /images/technology-events/iot-meets-ai-auditorium.jpg
+  lead: true
+  width: 1728
+  height: 1152
+  alt: An IoT meets AI session in an auditorium with participants seated in red chairs.
+  caption: A session in the SUP’COM auditorium
+- src: /images/technology-events/iot-meets-ai-personal.jpg
+  width: 1728
+  height: 1152
+  alt: Hamza in a dark hoodie and blue lanyard posing with another attendee at IoT meets AI.
+  caption: Between sessions at IoT meets AI
+- src: /images/technology-events/iot-meets-ai-presentation.jpg
+  width: 1728
+  height: 1152
+  alt: Five people posing beneath an IoT meets AI banner, with a trophy held at the center.
+  caption: Group presentation beneath the IoT meets AI banner
+- src: /images/technology-events/iot-meets-ai-part-two-01.jpg
+  width: 1944
+  height: 1092
+  alt: Participants working at tables with laptops and electronics beneath an IoT meets AI banner.
+  caption: Working through ideas during the hackathon
+- src: /images/technology-events/iot-meets-ai-part-two-02.jpg
+  width: 1944
+  height: 1092
+  alt: Visitors gathered beside participants working at laptops in an IoT meets AI workshop room.
+  caption: Discussions around team projects in the workshop room

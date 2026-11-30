@@ -1,3 +1,27 @@
+- id: unique-fellows-2026
+  group: talks
+  format: 5-minute talk
+  title: Tracking human decisions across the brain before and after commitment
+  date_label: 25 November 2026
+  organization: UNIQUE Fellows Get-Together
+  home_organization: UNIQUE Fellows Get-Together
+  location: Montréal, Canada
+  distinction: Best Presentation Award
+  summary: Presented whole-brain MEG findings showing that beta activity tracks emerging choices before commitment and stops following new evidence afterward, while visual alpha continues tracking incoming tokens.
+  details:
+  - 'Authors: Hamza Abdelhedi, Thomas Thiery, Pierre Rainville, Paul Cisek, and Karim Jerbi.'
+  - 'Funded by a UNIQUE Excellence Scholarship.'
+  image:
+    src: /images/unique-fellows-2026/best-presentation-award.jpg
+    alt: Centre UNIQUE Best Presentation Award certificate naming Hamza Abdelhedi for The UNIQUE Fellows Get-Together Best Presentation, 200 CAD, dated November 25, 2026.
+    width: 1200
+    height: 927
+    caption: Best Presentation Award certificate, UNIQUE Fellows Get-Together, 25 November 2026.
+  links:
+  - label: Slides (PPTX)
+    url: /assets/files/presentations/unique-fellows-2026-decisions.pptx
+  - label: Certificate (PDF)
+    url: /assets/files/awards/unique-fellows-2026-best-presentation-award.pdf
 - id: mne-denoise-talk
   group: talks
   title: 'MNE-Denoise: Denoising methods for the MNE ecosystem'
@@ -5,31 +29,66 @@
   organization: MNE-Python Maintainers Conference and Sprint
   home_organization: MNE-Python sprint
   location: Meta Paris Office, Paris, France
+  image:
+    src: /images/mne-sprint-2026/group-photo.jpg
+    alt: MNE-Python maintainer sprint participants gathered on a rooftop in Paris.
+    width: 800
+    height: 599
+    caption: MNE-Python Maintainers Conference and Sprint, Paris, August 2026.
   links:
   - label: Slides (PDF)
     url: /assets/files/presentations/mne-denoise-meta-paris-2026.pdf
   - label: Code
     url: https://github.com/mne-tools/mne-denoise
+  - label: Sprint photo
+    url: /images/mne-sprint-2026/group-photo.jpg
+  - label: MNE release & sprint post
+    url: https://www.linkedin.com/posts/mne-tools_%F0%9D%97%A0%F0%9D%97%A1%F0%9D%97%98-%F0%9D%9F%AD%F0%9D%9F%AD%F0%9D%9F%AF-%F0%9D%97%B6%F0%9D%98%80-%F0%9D%97%BC%F0%9D%98%82%F0%9D%98%81-available-now-activity-7504233959594106881-chWB
+- id: acnei-2026
+  group: lectures
+  format: Invited lecture
+  title: Artificial and Biological Neural Systems
+  date_label: 19 May 2026
+  organization: ACNEI Computational Neuroscience Introductory School
+  image:
+    src: /images/acnei-2026/speaker-announcement.jpg
+    alt: ACNEI speaker announcement naming Hamza Abdelhedi for the 2026 Computational Neuroscience Introductory School.
+    width: 1080
+    height: 1350
+    caption: Invited lecture at ACNEI, 19 May 2026.
+  links:
+  - label: Slides (PDF)
+    url: /assets/files/presentations/acnei-artificial-biological-neural-systems-2026.pdf
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_last-night-ended-at-6-am-montreal-time-but-activity-7462588803803877377-z725
+  - label: ACNEI acknowledgment
+    url: https://www.linkedin.com/posts/african-computational-neuroscience-education-initiative-acnei-melvien_computationalneuroscience-acneicomputationalneuroscienceintriductoryschool-activity-7462487408614412288-JhXA
+  - label: CoCoLab announcement
+    url: https://www.linkedin.com/posts/karimjerbi_the-coco-lab-is-extremely-proud-that-our-activity-7457549408876974080-k6h-
+  - label: Lecture announcement
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_ill-be-giving-a-lecture-on-biological-and-activity-7457440230548140032--wrs
 - id: amai-apolitical-science
-  group: talks
+  group: other
+  format: Reading-group presentation
   title: The myth of apolitical science
   home_organization: Against Military AI · Mila
   role: Reading recap presenter
-  date_label: November 1, 2024
+  date_label: 1 November 2024
   organization: Against Military AI Reading Group, Mila
   location: Montréal, Canada
   summary: A discussion of scientific neutrality, Cold War funding and diplomacy, and the political responsibilities
-    of researchers, drawing on The myth of apolitical science and Audra Wolfe's Freedom's Laboratory.
+    of researchers, drawing on The myth of apolitical science and Audra Wolfe’s Freedom’s Laboratory.
   links:
   - label: Slides (PDF)
     url: /assets/files/presentations/amai-apolitical-science.pdf
   - label: Slides (Google Slides)
     url: https://docs.google.com/presentation/d/1KT9e7_GqtApJkzoigSqnilXcyY19p0XLNTIDMJJLvoc/edit?usp=sharing
 - id: amai-deepfakes
-  group: talks
+  group: other
+  format: Reading-group presentation
   title: Deepfakes in warfare
   role: Reading recap presenter
-  date_label: May 3, 2024
+  date_label: 3 May 2024
   organization: Against Military AI Reading Group, Mila
   location: Montréal, Canada
   summary: A reading recap on voice cloning, synthetic images and video in conflict, and how misinformation
@@ -41,43 +100,297 @@
     url: https://docs.google.com/presentation/d/1_XGUSKX9r9zejL-e8Ms71x5H1rDYhyumqzCHQSCu05M/edit?usp=sharing
 - id: circa-2024
   group: talks
-  title: Linking human and artificial neural representations underlying face recognition
-  date_label: April 2024
-  organization: CIRCA Scientific Day
+  format: Lightning talk
+  title: 'Temporal dynamics of face recognition: Insights from combining MEG and Artificial Neural Networks'
+  date_label: 1 May 2024
+  organization: CIRCA Après-midi scientifique
   location: Montréal, Canada
+  details:
+  - Student flash presentations, 15:50–16:45.
+  image:
+    src: /images/circa-2024/title-slide.jpg
+    alt: CIRCA talk title slide showing the face-recognition research title and 1 May 2024 date.
+    width: 800
+    height: 450
+    caption: Title slide from my CIRCA presentation, 1 May 2024.
+  links:
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_as-a-circa-centre-interdisciplinaire-sur-activity-7196872031416578048-EEO9
+  - label: Event & program
+    url: https://circa.openum.ca/evenements/apres-midi-scientifique/
+- id: unique-fellows-2023
+  group: talks
+  title: 'Exploring Neural Representations in Artificial and Biological Systems during Face Recognition: Insights from MEG and CNN'
+  date_label: 22 November 2023
+  organization: UNIQUE Fellows Get-Together
+  location: Mila, Montréal, Canada
+  image:
+    src: /images/unique-fellows-2023/research-talk.jpg
+    alt: Hamza presenting his face-recognition research at the UNIQUE Fellows Get-Together at Mila.
+    width: 800
+    height: 600
+    caption: UNIQUE Fellows research talk, 22 November 2023.
+  links:
+  - label: Talk photo
+    url: /images/unique-fellows-2023/research-talk.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_thrilled-to-once-again-share-the-latest-findings-activity-7141441804096196609-xBAb
+  - label: Program
+    url: https://unique-students.github.io/2023/get-together
 - id: scaling-2023
   group: talks
   title: Brain Similarity Scaling
-  date_label: November 2023
-  organization: 4th Scaling Workshop
+  date_label: 4 November 2023
+  organization: '5th CERC AAI Workshop · AI @ Scale: Capabilities & Alignment'
   location: Mont-Tremblant, Canada
+  details:
+  - Presented with Jordan O’Byrne.
+  image:
+    src: /images/scaling-2023/title-slide.jpg
+    alt: Brain Similarity Scaling title slide naming Hamza Abdelhedi and Jordan O’Byrne, dated 4 November 2023.
+    width: 800
+    height: 452
+    caption: Title slide from our Brain Similarity Scaling presentation.
+  links:
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_exciting-news-last-month-my-colleague-activity-7138905084477739009-novn
+  - label: Workshop website
+    url: https://sites.google.com/mila.quebec/nov2023-tremblant/home
+- id: unique-retreat-2023
+  group: talks
+  format: Invited talk
+  title: 'Exploring Neural Representations in Artificial and Biological Systems during Face Recognition: Insights from MEG and CNN'
+  date_label: 20 October 2023
+  organization: UNIQUE Scientific Retreat
+  location: Mont-Tremblant, Canada
+  summary: Presented results from my master’s research on face recognition in brains and artificial neural networks.
+  image:
+    src: /images/unique-retreat-2023/invited-talk.jpg
+    alt: Hamza presenting face-recognition research at the UNIQUE Scientific Retreat.
+    width: 800
+    height: 505
+    caption: Invited research talk, 20 October 2023.
+  links:
+  - label: Talk photo
+    url: /images/unique-retreat-2023/invited-talk.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_scientificresearch-neuralnetworks-facerecognition-activity-7125119224963829761-nh5L
+- id: main-2026
+  group: posters
+  title: Neural trajectories of decision-making reveal motor commitment and ongoing sensory evidence tracking
+  date_label: 29 October 2026
+  organization: Montreal AI & Neuroscience Conference (MAIN 2026)
+  home_organization: MAIN 2026
+  location: HEC Montréal, Montréal, Canada
+  details:
+  - 'Poster Session #1 · Day 1 · Poster 1D.'
+  - 'Authors: Hamza Abdelhedi, Thomas Thiery, Pierre Rainville, Paul Cisek, and Karim Jerbi.'
+  links:
+  - label: Poster
+    url: /assets/files/presentations/main-2026-decision-trajectories.pdf
+  - label: Abstract listing
+    url: https://www.main2026.org/abstracts
+  - label: Conference program
+    url: https://www.main2026.org/program
 - id: naisys-2024
   group: posters
   title: 'Temporal dynamics of face recognition: Insights from combining MEG and artificial neural networks'
-  date_label: October 2024
+  date_label: 29 September 2024
   organization: From Neuroscience to Artificially Intelligent Systems (NAISys)
   home_organization: NAISys
   location: Cold Spring Harbor, USA
+  details:
+  - 'Poster Session I · Sunday, 14:00–16:30.'
+  - 'Poster 36 · Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi.'
+  image:
+    src: /images/naisys-2024/poster-session.jpg
+    alt: Hamza beside his face-recognition research poster at NAISys 2024, board 36.
+    width: 864
+    height: 1536
+    caption: NAISys 2024 poster session, Cold Spring Harbor.
   links:
   - label: Poster
     url: https://drive.google.com/file/d/1BHCX2JCqgcHCP9fnDpdW77P5WsolgBVx/view?usp=share_link
+  - label: Abstract listing
+    url: https://meetings.cshl.edu/abstracts.aspx?meet=NAISYS&year=24
+  - label: Poster photo
+    url: /images/naisys-2024/poster-session.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_this-past-week-i-had-an-incredible-time-activity-7249084914090807296-oIUR
 - id: ccn-2024
   group: posters
   title: 'Temporal dynamics of face recognition: Insights from combining MEG and artificial neural networks'
-  date_label: August 2024
+  date_label: 6 August 2024
   organization: Conference on Cognitive Computational Neuroscience (CCN)
   location: Boston, USA
+  details:
+  - 'Poster A131 · Session A · 16:15–18:15.'
+  links:
+  - label: Poster schedule
+    url: https://2024.ccneuro.org/poster-sessions/?view=all
+- id: cns-2024
+  group: posters
+  title: 'Neural representations of face recognition in biological and artificial systems: Insights from MEG and CNNs'
+  date_label: 16 April 2024
+  organization: Cognitive Neuroscience Society (CNS) Annual Meeting
+  location: Toronto, Canada
+  details:
+  - 'Authors: Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi.'
+  - 'Poster F155 · Session F · 08:00–10:00 · official program, page 137.'
+  links:
+  - label: Program
+    url: https://www.cogneurosociety.org/documents/CNS_2024_Program_Booklet.pdf#page=138
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_had-the-honour-to-attend-the-cognitive-activity-7188279599552712704-DHIX
 - id: cosyne-2024
   group: posters
   title: 'Neural representations of face recognition in biological and artificial systems: Insights from MEG and
     CNNs'
-  date_label: March 2024
+  date_label: 1 March 2024
   organization: Computational and Systems Neuroscience (COSYNE)
   location: Lisbon, Portugal
+  details:
+  - 'Authors: Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi.'
+  - 'Poster 2-050 · Session 2 · official program, page 167.'
+  image:
+    src: /images/cosyne-2024/poster-session.jpg
+    alt: Hamza standing beside his face-recognition research poster at COSYNE 2024 in Lisbon.
+    width: 1152
+    height: 1536
+    caption: COSYNE 2024 poster session, Lisbon.
+  links:
+  - label: Poster photo
+    url: /images/cosyne-2024/poster-session.jpg
+  - label: Abstract
+    url: https://www.cosyne.org/s/Cosyne2024_program_book.pdf#page=187
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_attending-the-computational-and-systems-activity-7172954483876950016-C-ja
+- id: neuroai-2023
+  group: posters
+  title: Linking human and artificial neural representations underlying face recognition
+  title_pending: true
+  date_label: 11 October 2023
+  organization: NeuroAI in Montreal Workshop
+  location: Mila, Montréal, Canada
+  details:
+  - 'Authors: Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi.'
+  - 'Poster session · 16:30–18:30.'
+  image:
+    src: /images/neuroai-2023/poster.jpg
+    alt: Close-up of the face-recognition research poster presented at the NeuroAI workshop in 2023.
+    width: 800
+    height: 994
+    caption: NeuroAI 2023, Mila.
+  links:
+  - label: Poster photo
+    url: /images/neuroai-2023/poster.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_neuroai-airesearch-aiinnovation-activity-7118736641099202560-VnSE
+  - label: Program
+    url: https://www.neuroaimontreal.com/schedule
+- id: ohbm-2023
+  group: posters
+  title: Linking human and artificial neural representations underlying face recognition
+  date_label: 25–26 July 2023
+  organization: Organization for Human Brain Mapping (OHBM) Annual Meeting
+  location: Montréal, Canada
+  details:
+  - 'Authors: Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi.'
+  - 'Poster 2669 · 29th Annual Meeting.'
+  - 'Scheduled poster stand-by on both days, 12:45–14:45.'
+  image:
+    src: /images/ohbm-2023/poster-session.jpg
+    alt: Hamza standing beside his face-recognition research poster, number 2669, at OHBM 2023.
+    width: 864
+    height: 1536
+    caption: OHBM 2023 poster session, Montréal.
+  links:
+  - label: Poster PDF
+    url: /assets/files/presentations/ohbm-2023-face-representations.pdf
+  - label: Poster photo
+    url: /images/ohbm-2023/poster-session.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_ohbm2023-neuroscience-brainmapping-activity-7090430782934007809-f-2T
+  - label: Conference
+    url: https://event.fourwaves.com/ohbm2023
 - id: main-2022
   group: posters
   title: 'Linking human and artificial neural representations underlying face recognition: A spectro-temporal analysis'
-  date_label: December 2022
+  date_label: 12–13 December 2022
   organization: Montreal AI & Neuroscience Conference (MAIN)
   location: Montréal, Canada
   distinction: Best Poster Award
+  image:
+    src: /images/main-2022/poster-award.jpg
+    alt: MAIN 2022 award recipients holding certificates beside two panda mascots.
+    width: 800
+    height: 607
+    caption: MAIN 2022 award ceremony, Montréal.
+  details:
+  - 'Authors: Hamza Abdelhedi, Shahab Bakhtiari, and Karim Jerbi · CoCoLab, Université de Montréal.'
+  - 'Abstract 43 in the official MAIN 2022 booklet.'
+  - 'Poster sessions were held on both conference days.'
+  - 'Also presented in a three-minute lightning talk on 13 December 2022.'
+  links:
+  - label: Poster PDF
+    url: /assets/files/presentations/main-2022-face-representations.pdf
+  - label: Lightning talk
+    url: https://www.youtube.com/watch?v=K1K7I_qoBuI
+  - label: Award photo
+    url: /images/main-2022/poster-award.jpg
+  - label: Abstract booklet
+    url: https://drive.google.com/file/d/1nJknHMLrcHrlZ04P_ZgYRdjJd4uopueI/view
+  - label: Conference
+    url: https://www.main2022.org/
+  - label: Program
+    url: https://www.main2022.org/schedule
+- id: ccn-2022
+  group: posters
+  title: 'Linking human and artificial neural representations underlying face recognition: Insights from MEG and CNNs'
+  date_label: 25 August 2022
+  organization: Conference on Cognitive Computational Neuroscience (CCN)
+  location: San Francisco, USA
+  details:
+  - 'Authors: Hamza Abdelhedi and Karim Jerbi · Université de Montréal.'
+  - 'Poster P-1.4 · Posters 1 session.'
+  image:
+    src: /images/ccn-2022/poster-session.jpg
+    alt: Face-recognition research poster displayed on its board at CCN 2022.
+    width: 1152
+    height: 1536
+    crop:
+      x: 446
+      y: 548
+      width: 392
+      height: 590
+    caption: CCN 2022 poster session, San Francisco.
+  links:
+  - label: Poster PDF
+    url: /assets/files/presentations/ccn-2022-face-representations.pdf
+  - label: Poster photo
+    url: /images/ccn-2022/poster-session.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_ccn2022-neuroscience-deeplearning-activity-6972565256703201281-QgWp
+  - label: Program
+    url: https://2022.ccneuro.org/view_paper9ea6.html?PaperNum=1320
+- id: uss-2022
+  group: posters
+  title: 'Linking human and artificial neural representations underlying face recognition: Insights from MEG and CNNs'
+  date_label: 9 June 2022
+  organization: UNIQUE Student Symposium (USS)
+  location: Montréal, Canada
+  details:
+  - 'Authors: Hamza Abdelhedi and Karim Jerbi · CoCoLab, Université de Montréal.'
+  image:
+    src: /images/uss-2022/poster-session.jpg
+    alt: Hamza presenting his face-recognition research poster to attendees at USS 2022.
+    width: 800
+    height: 582
+    caption: USS 2022 poster session.
+  links:
+  - label: Poster photo
+    url: /images/uss-2022/poster-session.jpg
+  - label: My recap
+    url: https://www.linkedin.com/posts/hamza-abdelhedi_some-highlights-from-the-poster-session-during-activity-6940826483342921728-6Y7e
+  - label: Program
+    url: https://unique-students.github.io/2022/schedule

@@ -1,0 +1,9 @@
+<figure class="community-story-photo{% if include.class %} {{ include.class }}{% endif %}">
+  <a class="community-story-photo__frame" href="{{ include.photo.src | relative_url }}" aria-label="View full image: {{ include.photo.alt | escape }}">
+    <img src="{{ include.photo.src | relative_url }}" alt="{{ include.photo.alt | escape }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  </a>
+  <figcaption>
+    {% if include.place %}<span class="community-story-photo__stamp">{{ include.place | escape }}</span>{% endif %}
+    <span class="community-story-photo__caption">{{ include.caption | default: include.photo.caption | escape }}</span>
+  </figcaption>
+</figure>

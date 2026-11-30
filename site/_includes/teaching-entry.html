@@ -1,0 +1,27 @@
+{% assign teaching_entry = include.record %}
+<li class="teaching-entry{% if teaching_entry.visual.src %} teaching-entry--illustrated{% endif %}" id="{{ teaching_entry.id | escape }}">
+  <div class="teaching-entry__content">
+    <div class="teaching-entry__meta">
+      {% if teaching_entry.course_code %}<span class="teaching-entry__code">{{ teaching_entry.course_code | escape }}</span>{% endif %}
+      <span>{{ teaching_entry.role | escape }}</span><span>{{ teaching_entry.date_label | escape }}</span>
+    </div>
+    <h4>{{ teaching_entry.course_title | default: teaching_entry.title | escape }}</h4>
+    {% unless include.hide_organization %}<p class="teaching-entry__context">{{ teaching_entry.organization | escape }}{% if teaching_entry.location %} · {{ teaching_entry.location | escape }}{% endif %}</p>{% endunless %}
+    {% if teaching_entry.summary %}<p>{{ teaching_entry.home_summary | default: teaching_entry.summary | escape }}</p>{% endif %}
+    {% if teaching_entry.status_note %}<p class="teaching-entry__status">{{ teaching_entry.status_note | escape }}</p>{% endif %}
+    {% if teaching_entry.details %}<details class="teaching-entry__sessions"><summary>Sessions &amp; locations</summary><ul>{% for detail in teaching_entry.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul></details>{% endif %}
+    <div class="teaching-entry__links">
+      {% for learning_resource in site.data.learning_resources %}
+        {% if learning_resource.teaching_ids contains teaching_entry.id %}
+          <a class="teaching-entry__resource" href="#{{ learning_resource.id }}">View materials <span aria-hidden="true">↑</span></a>
+        {% endif %}
+      {% endfor %}
+      {% for link in teaching_entry.links %}
+        {% if link.kind == 'context' %}<a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% if teaching_entry.visual.src %}
+  <img class="teaching-entry__image" src="{{ teaching_entry.visual.src | relative_url }}"{% if teaching_entry.visual.sources %} srcset="{% for source in teaching_entry.visual.sources %}{{ source.src | relative_url }} {{ source.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(min-width: 761px) 240px, (min-width: 400px) 320px, calc(100vw - 64px)"{% endif %} width="{{ teaching_entry.visual.width }}" height="{{ teaching_entry.visual.height }}" alt="{{ teaching_entry.visual.alt | escape }}" loading="lazy" decoding="async">
+  {% endif %}
+</li>

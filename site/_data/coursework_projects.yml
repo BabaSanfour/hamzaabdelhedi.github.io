@@ -1,0 +1,55 @@
+# Preserved coursework and study-project repositories shown in a closed disclosure
+# under Education on /about/ (separate from Teaching's curated learning resources).
+- group: Machine learning from scratch
+  note: Implementations of classical models, optimizers, and evaluation methods.
+  repos:
+    - label: Regression & optimization
+      url: https://github.com/BabaSanfour/LogReg_Gradient_Descent
+    - label: kNN & decision trees
+      url: https://github.com/BabaSanfour/kNN-Descion-Tree
+    - label: Multilayer perceptron
+      url: https://github.com/BabaSanfour/Multi_Layer_Perceptron
+
+- group: Vision & self-supervised learning
+  note: Vision architectures on CIFAR-10 and self-supervised representation learning.
+  repos:
+    - label: MLP, ResNet18 & MLP-Mixer
+      url: https://github.com/BabaSanfour/MLP-ResNet18-MLPMixer-CIFAR10
+    - label: SimSiam
+      url: https://github.com/BabaSanfour/SimSiam-SSL
+
+- group: Text classification & language models
+  note: Model comparisons on movie and Amazon review datasets.
+  repos:
+    - label: Classical models & BERT
+      url: https://github.com/BabaSanfour/Text-Classification--Classic-models-vs-BERT
+    - label: GRU & transformer
+      url: https://github.com/BabaSanfour/GRU-vs-Transfomer-amazon-polarity-dataset
+
+- group: Generative models
+  note: Gaussian latent-variable modeling and denoising diffusion implementations.
+  repos:
+    - label: Variational autoencoder
+      url: https://github.com/BabaSanfour/Variational-Autoencoder
+    - label: Diffusion model
+      url: https://github.com/BabaSanfour/Generative-model-Diffusion-Denoising
+
+- group: Hopfield networks & associative memory
+  note: Standard and modern Hopfield networks, noisy recall, and capacity (extended Imbizo homework).
+  repos:
+    - label: Hopfield experiments
+      url: https://github.com/BabaSanfour/Hopefield-networks
+
+- group: Algorithms & data structures
+  note: Graphs, PageRank, matrix operations, sorting, and core data structures.
+  repos:
+    - label: Python algorithms
+      url: https://github.com/BabaSanfour/Algorithms-and-Graphs-Python
+    - label: Java data structures
+      url: https://github.com/BabaSanfour/Data-Structures-and-Graphs-Java
+
+- group: Applied machine-learning projects
+  note: Earlier undergraduate classification and regression pipelines on public datasets.
+  repos:
+    - label: Earlier ML projects
+      url: https://github.com/BabaSanfour/Machine-Learning-Projects

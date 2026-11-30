@@ -22,11 +22,11 @@ home_affiliations:
   - organization_id: cocolab
     label: Computational & Cognitive Neuroscience Lab (CoCoLab)
   - organization_id: mila
-    label: Mila - Quebec AI Institute
+    label: Mila – Quebec AI Institute
 location: Tiohtià:ke / Montréal, Québec, Canada
 origin: Sfax, Tunisia
-home_greeting: "Hi 👋, I'm Hamza"
-hero_eyebrow: Computational Neuroscience · MEG/EEG · Open Science
+home_greeting: "Hi 👋, I’m Hamza"
+hero_eyebrow: Computational Neuroscience · M/EEG · Open Science
 research_statement: I study how the human brain transforms changing sensory evidence into decisions and actions.
 # Home introduces the whole research portfolio; research_statement stays the
 # precise doctoral question for existing contexts.
@@ -36,7 +36,7 @@ tagline: Building things at the intersection of bits 🤖, brains 🧠, and Open
 home_ai_work: "I support AI development for low-resource and Indigenous-language applications and deliver technical workshops."
 home_values: "I share practical methods through teaching, mentoring, and community work, with a focus on open, accessible science."
 hero_affiliation_labels:
-  cocolab: CoCo Lab
+  cocolab: CoCoLab
   mila: Mila
   saint-justine: CHU Sainte-Justine
 portrait: /images/main/01.jpg

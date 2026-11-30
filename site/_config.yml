@@ -5,7 +5,6 @@ baseurl: ""
 plugins:
   - jekyll-bookshop
   - jekyll-sitemap
-  - jekyll/tagging
 
 # Multiple bookshops can be used on one website,
 # or different production / staging locations.
@@ -21,8 +20,7 @@ exclude:
   - .jekyll-cache
   - schemas
   - build_log.txt
-  - images/optimized/README.md
-  - images/publications/README.md
+  - "**/README.md"
 
 include:
   - _cloudcannon
@@ -38,9 +36,6 @@ collections:
     permalink: /project/:slug
   affiliations:
     output: false
-  posts:
-    output: true
-    permalink: /updates/:slug
   publications:
     output: true
     permalink: /publications/:slug
@@ -60,15 +55,6 @@ defaults:
     values:
       layout: project
   - scope:
-      type: posts
-    values:
-      layout: post
-  - scope:
       type: publications
     values:
-      layout: publication_detail
-
-# Tags
-tag_page_dir: tag
-tag_page_layout: tag_page
-tag_permalink_style: /:title
+      layout: publication_redirect

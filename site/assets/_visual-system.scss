@@ -471,53 +471,6 @@ summary:focus-visible {
 }
 
 /* Publication family */
-.publications-page {
-  padding-top: var(--space-7);
-  padding-bottom: var(--space-8);
-}
-
-.publications-page__header {
-  align-items: flex-end;
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-5);
-  border-bottom-color: var(--color-rule);
-}
-
-.publications-page__header .column-title {
-  margin: 0;
-  color: var(--color-text);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-}
-
-.publications-page__eyebrow,
-.publications-filter-group__title {
-  color: var(--color-secondary);
-}
-
-.publications-controls {
-  margin-bottom: var(--space-7);
-  padding: var(--space-5);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
-  background: rgba($text-color, 0.025);
-}
-
-.publications-filter-group + .publications-filter-group,
-.publications-controls__actions {
-  border-color: var(--color-rule);
-}
-
-.publications-results {
-  color: var(--color-muted);
-}
-
-.publication-year-heading {
-  padding-left: var(--space-3);
-  border-left: 3px solid var(--color-secondary);
-  color: var(--color-text);
-}
-
 .c-publication-card {
   border-color: var(--color-rule);
   border-radius: var(--radius-md);
@@ -530,7 +483,6 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.c-publication-card__title a,
 .c-publication-card__link {
   color: var(--color-primary);
 }
@@ -564,38 +516,7 @@ summary:focus-visible {
   color: $link-color-hover;
 }
 
-.publication-detail {
-  padding-top: var(--space-7);
-  padding-bottom: var(--space-8);
-}
 
-.publication-detail__title,
-.publication-detail__content h2,
-.publication-detail__related h2 {
-  color: var(--color-text);
-}
-
-.publication-detail__authors,
-.publication-detail__venue,
-.publication-detail__content,
-.publication-detail__related {
-  color: var(--color-muted);
-}
-
-.publication-detail__links {
-  border-color: var(--color-rule);
-}
-
-.publication-detail__links a,
-.publication-detail__related a {
-  color: var(--color-primary);
-}
-
-.publication-detail__abstract {
-  border-left-color: var(--color-secondary);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: rgba($secondary-color, 0.06);
-}
 
 /* Trajectory and updates */
 .updates-trajectory.split-layout .row {
@@ -874,24 +795,13 @@ summary:focus-visible {
     padding: var(--space-4);
   }
 
-  .publications-page,
   .updates-page,
   .research-index,
   .software-index,
   .research-project,
-  .publication-detail,
   .profile-page {
     padding-top: var(--space-6);
     padding-bottom: var(--space-7);
-  }
-
-  .publications-controls {
-    padding: var(--space-4);
-  }
-
-  .publications-controls__actions {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .research-project__facts > div {

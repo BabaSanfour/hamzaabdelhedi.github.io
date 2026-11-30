@@ -1,19 +1,54 @@
 {% if include.show_posts %}
 {% assign news_items = site.data.updates | sort: 'date' | reverse %}
-{% assign news_categories = news_items | map: 'category' | uniq | sort %}
 {% capture news_years %}{% for news in news_items %}{{ news.date | date: '%Y' }},{% endfor %}{% endcapture %}
 {% assign news_years = news_years | split: ',' | uniq %}
-<form class="news-controls" role="search" aria-label="Find updates" hidden data-news-controls>
-  <div class="news-controls__search"><label for="update-search">Search news</label><input type="search" id="update-search" placeholder="Search titles, topics, or related work"></div>
-  <div><label for="update-category">Topic</label><select id="update-category"><option value="all">All topics</option>{% for category in news_categories %}<option value="{{ category | escape }}">{{ category }}</option>{% endfor %}</select></div>
-  <div><label for="update-year">Year</label><select id="update-year"><option value="all">All years</option>{% for year in news_years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
-  <button type="reset" class="news-controls__reset">Clear filters</button>
+{% assign pill_specs = 'all:All|research:Research|awards:Awards|talks:Talks|teaching:Teaching|software:Software|community:Community|milestones:Milestones' | split: '|' %}
+<form class="news-controls" role="search" aria-label="Find updates" hidden data-news-controls data-page-size="15" data-topic-aliases="{{ site.data.topic_aliases | jsonify | escape }}" data-topic-labels="{{ site.data.topic_labels | jsonify | escape }}">
+  <div class="news-controls__bar">
+    <div class="news-controls__search"><label class="screen-reader-text" for="update-search">Search news</label><input type="search" id="update-search" placeholder="Search updates, papers, venues, or keywords…"></div>
+    <div class="news-controls__field news-controls__field--year"><label class="screen-reader-text" for="update-year">Filter by year</label><select id="update-year" aria-label="Filter by year"><option value="all">All years</option>{% for year in news_years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
+    <button type="button" class="news-controls__cats-toggle" data-news-cats-toggle aria-expanded="false" aria-controls="news-category-pills"><span data-news-cats-label>Categories</span><span class="news-controls__cats-chevron" aria-hidden="true">▾</span></button>
+    <div class="news-controls__status">
+      <p class="news-results" id="updates-results" role="status" aria-live="polite">{{ news_items.size }} updates</p>
+      <button type="reset" class="news-controls__reset">Clear</button>
+    </div>
+  </div>
+  <div class="news-controls__active-topic" hidden data-news-active-topic>
+    <span class="news-controls__active-text">Filtered by topic: <strong data-news-active-topic-label></strong></span>
+    <button type="button" class="news-controls__active-clear" data-news-active-topic-clear aria-label="Clear topic filter">Clear topic <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="news-controls__pills" id="news-category-pills" role="group" aria-label="Quick category filter" data-mobile-open="false">
+    {% for spec in pill_specs %}
+      {% assign parts = spec | split: ':' %}
+      {% assign pid = parts[0] %}
+      {% assign plabel = parts[1] %}
+      {% assign pcount = 0 %}
+      {% if pid == 'all' %}
+        {% assign pcount = news_items.size %}
+      {% else %}
+        {% for news in news_items %}
+          {% assign ntopics = news.taxonomy.tags.filter_ids | concat: news.taxonomy.category.filter_ids | uniq %}
+          {% assign ncat = news.taxonomy.category.ids | first %}
+          {% if ncat == pid or ntopics contains pid %}{% assign pcount = pcount | plus: 1 %}{% endif %}
+        {% endfor %}
+      {% endif %}
+      <button type="button" class="news-pill{% unless pid == 'all' %} news-pill--{{ pid }}{% endunless %}" data-news-category-pill="{{ pid }}" aria-pressed="{% if pid == 'all' %}true{% else %}false{% endif %}">{% unless pid == 'all' %}<span class="news-pill__dot" aria-hidden="true"></span>{% endunless %}<span>{{ plabel }}</span><span class="news-pill__count" data-news-pill-count>{{ pcount }}</span></button>
+    {% endfor %}
+  </div>
 </form>
-<p class="news-results" id="updates-results" role="status" aria-live="polite">{{ news_items.size }} updates</p>
-<div class="news-archive">
+<noscript><p class="news-results">{{ news_items.size }} updates</p></noscript>
+<div class="news-archive" id="news-archive-results" tabindex="-1" aria-label="News archive results">
 {% for year in news_years %}
-  <section class="news-year" data-news-year aria-labelledby="news-year-{{ year }}">
-    <h2 id="news-year-{{ year }}">{{ year }}</h2>
+  {% assign year_count = 0 %}
+  {% for news in news_items %}
+    {% assign item_year = news.date | date: '%Y' %}
+    {% if item_year == year %}{% assign year_count = year_count | plus: 1 %}{% endif %}
+  {% endfor %}
+  <section class="news-year" data-news-year="{{ year }}" aria-labelledby="news-year-{{ year }}">
+    <div class="news-year__rail">
+      <h2 id="news-year-{{ year }}">{{ year }}</h2>
+      <p class="news-year__count" data-news-year-count>{{ year_count }} {% if year_count == 1 %}update{% else %}updates{% endif %}</p>
+    </div>
     <div class="news-year__items">
     {% for news in news_items %}
       {% assign item_year = news.date | date: '%Y' %}
@@ -23,5 +58,6 @@
   </section>
 {% endfor %}
 </div>
-<p class="news-empty" id="updates-no-results" hidden>No updates match your search. Try another topic or clear the filters.</p>
+<nav class="news-pagination" aria-label="News archive pages" hidden data-news-pagination></nav>
+<p class="news-empty" id="updates-no-results" hidden>No updates match your search. Try another category or clear the filters.</p>
 {% endif %}

@@ -1,0 +1,42 @@
+- id: closing-group
+  src: /images/hack-for-earth/closing-group.jpg
+  width: 2048
+  height: 1365
+  alt: Hack for Earth participants gathered behind large IEEE letters, with three prize certificates and a Zindi banner.
+  caption: Participants at the close of Hack for Earth
+- id: africa-has-data
+  src: /images/hack-for-earth/africa-has-data.jpg
+  width: 2048
+  height: 1365
+  alt: A projected slide reading Africa has data beside a Zindi banner, with IEEE letters at the front of the room.
+  caption: 'Opening session: “Africa has data”'
+- id: working-session
+  src: /images/hack-for-earth/working-session.jpg
+  width: 2048
+  height: 1365
+  alt: Participants working on laptops at rows of red and blue tables during Hack for Earth.
+  caption: Teams working on the Zindi challenge
+- id: team-discussion
+  src: /images/hack-for-earth/team-discussion.jpg
+  width: 2048
+  height: 1365
+  alt: Five participants gathered around laptops at a blue table beneath an IEEE banner.
+  caption: Comparing modeling approaches
+- id: challenge-room
+  src: /images/hack-for-earth/challenge-room.jpg
+  width: 2048
+  height: 1365
+  alt: A room of participants working together on laptops, with a green Hack for Earth banner on the left.
+  caption: Shared workspace during the 12-hour hackathon
+- id: event-group
+  src: /images/hack-for-earth/event-group.jpg
+  width: 2048
+  height: 1365
+  alt: Five data-science mentors posing between the Zindi and Hack for Earth banners.
+  caption: Event mentors between the Zindi and Hack for Earth banners
+- id: prize-presentation
+  src: /images/hack-for-earth/prize-presentation.jpg
+  width: 2048
+  height: 1365
+  alt: Two people holding a Hack for Earth first-prize certificate awarded to Aziz Belkhir.
+  caption: First-prize certificate awarded to Aziz Belkhir

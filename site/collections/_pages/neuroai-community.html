@@ -1,0 +1,132 @@
+---
+title: Neuro-AI community
+permalink: /community/neuroai/
+description: Committee work, symposia, conference volunteering, and panels through UNIQUE, MAIN, CuttingEEG, and NeuroAI Creative Hacknight.
+layout: default
+nav_parent: /community/
+image: /images/uss-2023/welcome-session.jpg
+image_alt: Welcome session at the UNIQUE Student Symposium 2023, with speakers and attendees in an auditorium.
+---
+{% assign committee = site.data.community | where: 'id', 'unique-committee' | first %}
+{% assign uss = site.data.community | where: 'id', 'uss-2023-organizing' | first %}
+{% assign africa_panel = site.data.community | where: 'id', 'main-2026-africa-panel' | first %}
+{% assign careers = site.data.community | where: 'id', 'main-careers-panel' | first %}
+{% assign ethics = site.data.community | where: 'id', 'unique-dei-panel' | first %}
+{% assign garden = site.data.community | where: 'id', 'cuttingeeg' | first %}
+<article class="activity-page neuroai-community">
+  <a class="neuroai-community__back" href="{{ '/community/#unique-committee' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a>
+  <header class="neuroai-community__opening">
+    <div class="neuroai-community__intro">
+      <p class="neuroai-community__stamp"><span class="neuroai-community__dot" aria-hidden="true"></span>2022–2026</p>
+      <h1>Neuro-AI community</h1>
+      <p>I have worked with fellow students, researchers, and organizing teams on UNIQUE gatherings, MAIN conferences, and CuttingEEG. The events and panels below reflect those shared efforts.</p>
+      <p>Across these events, I have moderated panels on careers, ethics, and Neuro-AI in Africa, volunteered on logistics, and helped organize student symposia.</p>
+      <nav class="neuroai-community__jump" aria-label="On this page">
+        <a href="#shared-conversations">Panels <span aria-hidden="true">↓</span></a>
+        <a href="#conference-teams">Conferences <span aria-hidden="true">↓</span></a>
+        <a href="#unique-committee">Student committee <span aria-hidden="true">↓</span></a>
+        <a href="#student-gatherings">Symposia &amp; gatherings <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include neuroai-community-photo.html photo=uss.image lead=true place='Montréal · Jun 2023' caption='Opening the UNIQUE Student Symposium' %}
+  </header>
+
+  <section class="neuroai-community__section" id="shared-conversations" aria-labelledby="conversations-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conversations-title">Panels</h2>
+    </header>
+    <div class="neuroai-community__panels">
+        <section class="neuroai-community__dialogue" id="main-2026-africa-panel" aria-labelledby="africa-panel-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="africa-panel-title">Neuro-AI in Africa: Challenges and Opportunities</h3>
+          <p class="neuroai-community__meta">{{ africa_panel.role }} · {{ africa_panel.date_label }} · MAIN 2026</p>
+          <p>Co-chaired and moderated a panel with Karim Jerbi on Neuro-AI research, training, and collaboration across Africa.</p>
+          <a href="{{ '/presentations/#main-2026-africa-panel' | relative_url }}">View the panel &amp; speakers <span aria-hidden="true">→</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=africa_panel.image place='Montréal · Oct 2026' caption='Moderating the Neuro-AI in Africa panel at MAIN 2026' %}
+        </section>
+        <section aria-labelledby="ethics-title">
+          <h3 id="ethics-title">Ethics and EDI in Neuro-AI</h3>
+          <p class="neuroai-community__meta">Moderator · {{ ethics.date_label }} · USS 2024</p>
+          <p>Moderated a panel on ethics, equity, diversity, and inclusion at USS 2024.</p>
+          <a href="{{ '/presentations/#unique-dei-panel' | relative_url }}">View the panel &amp; program <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="neuroai-community__dialogue" aria-labelledby="careers-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="careers-title">Career Perspectives in Neuro-AI</h3>
+          <p class="neuroai-community__meta">Moderator · {{ careers.date_label }} · MAIN 2022</p>
+          <p>Prepared and moderated a panel on career paths in neuroscience and AI.</p>
+          <a href="{{ '/presentations/#main-careers-panel' | relative_url }}">Watch the panel &amp; meet the speakers <span aria-hidden="true">→</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=careers.image place='Montréal · Dec 2022' caption='Career Perspectives in Neuro-AI panel at MAIN 2022' %}
+        </section>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="conference-teams" aria-labelledby="conferences-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conferences-title">Conferences</h2>
+      <p>I volunteered on logistics for MAIN (2022, 2024, 2025) and helped organize the CuttingEEG Montreal Garden (2023).</p>
+    </header>
+    <ul class="neuroai-community__events neuroai-community__events--grid">
+      {% include neuroai-community-event.html id='main-2025-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2024-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2022-organizing' card=true %}
+    </ul>
+    <div class="neuroai-community__garden">
+      <ul class="neuroai-community__events">{% include neuroai-community-event.html id='cuttingeeg' %}</ul>
+      {% include neuroai-community-photo.html photo=garden.image place='Montréal · Oct 2023' caption='Montréal Garden organizing committee' %}
+    </div>
+    <p class="neuroai-community__teaching">Alongside conference logistics, I also taught in MAIN’s 2024 educational program. <a href="{{ '/teaching/#main-rsa' | relative_url }}">See the representational similarity analysis workshop <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="neuroai-community__role" id="unique-committee" aria-labelledby="committee-title">
+    <div>
+      <p class="neuroai-community__tag">{{ committee.date_label }}</p>
+      <h2 id="committee-title">UNIQUE Student Affairs Committee</h2>
+      <p class="neuroai-community__meta">{{ committee.role }}</p>
+      <p>I served as liaison to the Scientific Committee within UNIQUE’s Student Affairs Committee for the 2022–2023 and 2023–2024 terms, bridging student and scientific committee discussions and helping organize events alongside wider UNIQUE center gatherings.</p>
+    </div>
+    <div class="neuroai-community__role-context">
+      <h3>Bringing research groups together</h3>
+      <p>Activities ranged from annual student symposia and retreats to informal get-togethers connecting trainees working across neuroscience and AI.</p>
+      <ul class="neuroai-community__resources" aria-label="UNIQUE committee resources">
+        {% for resource in committee.links %}<li><a href="{{ resource.url }}">{{ resource.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="student-gatherings" aria-labelledby="gatherings-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="gatherings-title">Symposia &amp; student gatherings</h2>
+      <p>Symposia, retreats, and trainee events I helped organize or volunteered at during my committee term with UNIQUE.</p>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='uss-2024-organizing' %}
+      {% include neuroai-community-event.html id='unique-gathering-spring-2024' %}
+      {% include neuroai-community-event.html id='unique-celebration-2023' %}
+      {% include neuroai-community-event.html id='unique-fellows-2023' %}
+      {% include neuroai-community-event.html id='unique-retreat-2023-organizing' %}
+      {% include neuroai-community-event.html id='uss-2023-organizing' %}
+      {% include neuroai-community-event.html id='hbhl-unique-2023' %}
+    </ul>
+  </section>
+
+  <section class="neuroai-community__section" id="other-events" aria-labelledby="other-events-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="other-events-title">Other community events</h2>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='neuroai-hacknight-2023' %}
+    </ul>
+  </section>
+
+  <footer class="neuroai-community__footer">
+    <p>Symposium photographs come from the official <a href="https://unique-students.github.io/2023/gallery.html">USS 2023</a> and <a href="https://unique-students.github.io/2024/gallery.html">USS 2024</a> galleries, and MAIN edition artwork comes from the official MAIN 2022, 2024, and 2025 sites. Other photographs and committee artwork were shared in my event recaps, linked with the corresponding activities.</p>
+    <ul class="neuroai-community__resources" aria-label="Continue exploring">
+      <li><a href="{{ '/community/' | relative_url }}"><span aria-hidden="true">←</span> Community &amp; service</a></li>
+      <li><a href="{{ '/presentations/' | relative_url }}">Talks &amp; posters <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/teaching/' | relative_url }}">Teaching &amp; workshops <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

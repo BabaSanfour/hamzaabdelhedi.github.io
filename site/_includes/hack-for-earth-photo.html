@@ -1,0 +1,4 @@
+<figure class="hack-for-earth__photo">
+  <a href="{{ include.photo.src | relative_url }}" aria-label="View full photo: {{ include.photo.caption | escape }}"><img src="{{ include.photo.src | relative_url }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" alt="{{ include.photo.alt | escape }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></a>
+  <figcaption>{% if include.place %}<span class="hack-for-earth__photo-stamp">{{ include.place | escape }}</span>{% endif %}<span class="hack-for-earth__photo-caption">{{ include.caption | default: include.photo.caption | escape }}</span></figcaption>
+</figure>

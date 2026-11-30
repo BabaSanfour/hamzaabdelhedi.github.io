@@ -200,12 +200,22 @@ html_files.each do |file|
   end
 end
 
+recovery_file = output.join("404.html")
+if recovery_file.file?
+  robots = tags_with_name(recovery_file.read, "meta").find { |tag| attribute(tag, "name") == "robots" }
+  directives = attribute(robots.to_s, "content").to_s.downcase.split(/[\s,]+/)
+  errors << "404.html must have a noindex robots directive" unless directives.include?("noindex")
+else
+  errors << "missing custom recovery page: 404.html"
+end
+
 begin
   sitemap = REXML::Document.new(File.read(output.join("sitemap.xml")))
   locations = sitemap.get_elements("//*[local-name()='loc']").map(&:text)
   errors << "sitemap has no URLs" if locations.empty?
   locations.each do |location|
     parsed = URI.parse(location)
+    errors << "404.html must not appear in the sitemap" if parsed.path == "/404.html"
     errors << "sitemap URL is outside primary domain: #{location}" unless parsed.host == site_host
     next if !options[:release] && !canonical_pdf.file? && parsed.path == '/assets/files/Hamza_Abdelhedi_CV.pdf'
     target, = local_target(output, output.join("index.html"), location, site_host)

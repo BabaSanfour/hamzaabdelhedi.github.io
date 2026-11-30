@@ -7,7 +7,7 @@ date: 2025-04-08
 year: 2025
 type: "preprint"
 doi: "10.21203/rs.3.rs-4619161/v2"
-keywords: ["Machine Learning", "Parkinson’s Disease", "Dementia", "Cognitive Decline", "Clinical Markers"]
+keywords: ["machine-learning","parkinsons-disease","dementia","cognitive-decline","clinical-markers"]
 id: "predicting-cognitive-decline"
 status: "preprint"
 featured: false

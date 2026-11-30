@@ -1,0 +1,11 @@
+{% assign tool = include.software %}
+<article class="software-contribution" id="{{ tool.id | escape }}" tabindex="-1" aria-labelledby="{{ tool.id | escape }}-title">
+  <header>
+    <h3 id="{{ tool.id | escape }}-title"><a href="{{ tool.repo | escape }}">{{ tool.name | escape }}</a></h3>
+    {% if tool.role %}<p class="software-contribution__role">{{ tool.role | escape }}</p>{% endif %}
+  </header>
+  <div class="software-contribution__body">
+    <p>{{ tool.one_liner | escape }}</p>
+  </div>
+  <a class="software-contribution__code" href="{{ tool.repo | escape }}" aria-label="Code for {{ tool.name | escape }}">Code <span aria-hidden="true">↗</span></a>
+</article>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body>
+  <main class="post-redirect container">
+    <h1 class="post-redirect__title">{{ page.title | escape }}</h1>
+    <p>Opening the paper… <a href="{{ page.external_url | relative_url | escape }}">Read paper</a></p>
+    <p><a href="{{ '/publications/' | relative_url }}">Browse publications</a></p>
+  </main>
+</body>
+</html>

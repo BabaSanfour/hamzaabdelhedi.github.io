@@ -1,0 +1,162 @@
+- id: committee
+  src: /images/ieee-supcom/committee-2019.jpg
+  width: 2000
+  height: 1125
+  alt: IEEE SUP’COM executive committee announcement with five portraits, identifying Hamza Abdelhedi as chairman.
+  caption: 2019–2020 executive committee announcement
+- id: coding
+  src: /images/coding-101/workshop-faces-blurred.png
+  width: 1536
+  height: 1024
+  alt: Hamza helping pupils during Coding 101, with the other visible faces blurred.
+  caption: Helping pupils learn Scratch · Coding 101, Nov 2018
+- id: indabax
+  src: /images/indabax-2019/event-portrait.jpg
+  width: 1944
+  height: 1296
+  alt: Hamza wearing a red IndabaX Tunisia shirt and organizer badge beside the event backdrop.
+  caption: On the organizing committee · IndabaX Tunisia, Apr 2019
+- id: smart-green
+  src: /images/smart-green/tunisia-personal-group.jpg
+  width: 1080
+  height: 1080
+  alt: A group in yellow Smart Green Tunisia shirts gathered in the hotel lobby.
+  caption: Together at Smart Green Tunisia · Sep 2019
+- id: earth
+  src: /images/hack-for-earth/closing-group.jpg
+  width: 2048
+  height: 1365
+  alt: Hack for Earth participants gathered behind large IEEE letters with prize certificates and a Zindi banner.
+  caption: Closing the environmental data challenge · Nov 2019
+- id: iot
+  src: /images/technology-events/iot-meets-ai-personal.jpg
+  width: 1728
+  height: 1152
+  alt: Hamza in a dark hoodie and blue lanyard posing with another attendee at IoT meets AI.
+  caption: Between sessions at IoT meets AI · Feb–Mar 2020
+- id: tsyp-booth
+  src: /images/ieee-supcom/tsyp-2021-booth.jpg
+  width: 1280
+  height: 851
+  alt: An attendee in a gray jacket standing beside a student-branch booth filled with photographs, posters, and laptops.
+  caption: Branch activities on display · TSYP 2021, Hammamet
+- id: assembly-group
+  src: /images/ieee-supcom/assembly-2019-group.jpg
+  width: 1912
+  height: 1434
+  alt: Group selfie of student-branch members gathered on the steps of a SUP’COM lecture hall.
+  caption: Together after the general assembly · 13 Nov 2019
+- id: assembly-discussion
+  src: /images/ieee-supcom/assembly-2019-discussion.jpg
+  width: 1728
+  height: 798
+  alt: A speaker in green addressing members seated in the SUP’COM lecture hall.
+  caption: Discussing branch activities at the general assembly · Nov 2019
+- id: ieee-day-2019
+  src: /images/ieee-supcom/ieee-day-2019-group.jpg
+  width: 2048
+  height: 1365
+  alt: Members in blue IEEE Day shirts gathered behind large IEEE letters among the trees at Rimel.
+  caption: Celebrating IEEE Day together · Rimel, Bizerte, 12 Oct 2019
+- id: tsyp-presentation
+  src: /images/ieee-supcom/tsyp-2021-presentation.jpg
+  width: 939
+  height: 589
+  alt: A speaker in a dark suit holding a microphone on the TSYP stage, with a second presenter beside the lectern.
+  caption: Presenting the bid for the next congress · TSYP 2021
+- id: ieee-day-2019-campus-group
+  src: /images/ieee-supcom/ieee-day-2019-campus-group.jpg
+  width: 2048
+  height: 1365
+  alt: Members in blue IEEE Day shirts holding event banners outside the SUP’COM entrance.
+  caption: Starting the day together at SUP’COM · 12 Oct 2019
+- id: ieee-day-2019-03
+  src: /images/ieee-supcom/ieee-day-2019-03.jpg
+  width: 2048
+  height: 1142
+  alt: A large group in blue IEEE Day shirts raising their arms behind an event banner beside the water.
+  caption: A shared celebration by the water · IEEE Day 2019
+- id: ieee-day-2019-04
+  src: /images/ieee-supcom/ieee-day-2019-04.jpg
+  width: 1704
+  height: 914
+  alt: Members seated on outdoor steps with their backs to the camera, holding large IEEE letters.
+  caption: The people behind the letters · IEEE Day 2019
+- id: ieee-day-2019-05
+  src: /images/ieee-supcom/ieee-day-2019-05.jpg
+  width: 2048
+  height: 1365
+  alt: Two attendees in blue IEEE Day shirts sitting beside large IEEE letters in the forest.
+  caption: A moment together among the trees · Rimel, Oct 2019
+- id: ieee-day-2019-06
+  src: /images/ieee-supcom/ieee-day-2019-06.jpg
+  width: 2048
+  height: 1365
+  alt: An attendee taking part in a sack race while other members watch among the trees.
+  caption: Games and team activities · IEEE Day 2019
+- id: ieee-day-2019-07
+  src: /images/ieee-supcom/ieee-day-2019-07.jpg
+  width: 2048
+  height: 1365
+  alt: An attendee in a blue IEEE Day shirt and sunglasses holding a decorated cake in the forest.
+  caption: Sharing a cake during the celebration · IEEE Day 2019
+- id: ieee-day-2019-08
+  src: /images/ieee-supcom/ieee-day-2019-08.jpg
+  width: 2048
+  height: 1536
+  alt: An attendee in a blue IEEE Day shirt standing with arms folded, with members gathered in the forest behind him.
+  caption: Between activities at Rimel · IEEE Day 2019
+- id: ieee-day-2019-09
+  src: /images/ieee-supcom/ieee-day-2019-09.jpg
+  width: 1536
+  height: 2048
+  alt: Three attendees in blue shirts posing in shallow water near the shore.
+  caption: A break by the water · Bizerte, Oct 2019
+- id: ieee-day-2019-10
+  src: /images/ieee-supcom/ieee-day-2019-10.jpg
+  width: 2048
+  height: 1536
+  alt: Seven attendees in blue IEEE Day shirts standing together in clear shallow water.
+  caption: Friends by the shore · IEEE Day 2019
+- id: ieee-day-2018-01
+  src: /images/ieee-supcom/ieee-day-2018-01.jpg
+  width: 1944
+  height: 1296
+  alt: Hamza with four other attendees posing together indoors at IEEE Day 2018.
+  caption: With fellow attendees at IEEE Day · SUP’COM, 3 Oct 2018
+- id: ieee-day-2018-02
+  src: /images/ieee-supcom/ieee-day-2018-02.jpg
+  width: 1944
+  height: 1296
+  alt: Attendees standing in rows between red seats in the SUP’COM auditorium.
+  caption: Gathering in the auditorium · IEEE Day 2018
+- id: ieee-day-2018-03
+  src: /images/ieee-supcom/ieee-day-2018-03.jpg
+  width: 1944
+  height: 1092
+  alt: A full auditorium of attendees seated during an IEEE Day session.
+  caption: Sharing ideas across student branches · IEEE Day 2018
+- id: wie-ras-star-2019
+  src: /images/ieee-supcom/wie-ras-star-2019.jpg
+  width: 1944
+  height: 1296
+  alt: A wired electronic prototype on a breadboard beside a laptop during a school workshop.
+  caption: Hands-on electronics · WIE/RAS STAR outreach, Dec 2019
+- id: ras-solidworks-2020
+  src: /images/ieee-supcom/ras-solidworks-2020.jpg
+  width: 961
+  height: 540
+  alt: Participants working on laptops in a classroom during the RAS SolidWorks workshop.
+  caption: Learning CAD together · RAS SolidWorks workshop, Feb 2020
+- id: grss-geoeducation-2020
+  src: /images/ieee-supcom/grss-geoeducation-2020.jpg
+  width: 2016
+  height: 1512
+  alt: Six attendees posing together in front of a geoscience event banner.
+  caption: Connecting around geoscience · GRSS GeoEducation Day, Feb 2020
+- id: ieeextreme-2018
+  src: /images/ieee-supcom/ieeextreme-2018.jpg
+  width: 960
+  height: 640
+  alt: A participant wearing a gray SUP’COM polo and green lanyard seated at a laptop.
+  caption: At the programming challenge · IEEEXtreme 12.0, 2018

@@ -4,52 +4,125 @@ layout: default
 
 <div class="container">
   <article class="research-project research-project--connected">
-    <a class="research-project__back" href="{{ '/research/' | relative_url }}">← Explore all research</a>
-
-    <header class="research-project__header">
-      <p class="research-project__eyebrow">{{ page.status | default: 'Research' }}</p>
-      <h1 class="research-project__title">{{ page.title }}</h1>
-      <p class="research-project__summary">{{ page.summary }}</p>
-    </header>
-
-    {% if page.question %}
-    <div class="research-question">
-      <p class="research-question__label">The question</p>
-      <p class="research-question__text">{{ page.question }}</p>
+    <div class="research-project__crumb">
+      <a class="research-project__back" href="{{ '/research/' | relative_url }}">← All research</a>
+      <span class="research-project__crumb-sep" aria-hidden="true">·</span>
+      <span class="research-project__status">{{ page.status | default: 'Research' }}</span>
+      {% if page.last_reviewed %}
+      <span class="research-project__crumb-sep" aria-hidden="true">·</span>
+      <span class="research-project__reviewed">Reviewed {{ page.last_reviewed }}</span>
+      {% endif %}
     </div>
-    {% endif %}
-
-    <nav class="research-project__navigation" aria-label="On this research page">
-      <a href="#research-story">Questions &amp; approach</a>
-      {% if page.links.size > 0 or page.related_software.size > 0 %}<a href="#research-code">Code &amp; tools</a>{% endif %}
-      {% if page.publication_ids.size > 0 %}<a href="#research-papers">Related papers</a>{% endif %}
-      {% if page.connections.size > 0 %}<a href="#research-connections">Connections</a>{% endif %}
-    </nav>
 
     <div class="research-project__body">
-      <div class="research-project__content" id="research-story" tabindex="-1">
-        {{ content }}
+      <div class="research-project__main">
+        <header class="research-project__header">
+          <h1 class="research-project__title">{{ page.title }}</h1>
+          {% if page.question %}
+          <p class="research-project__question-lead">{{ page.question }}</p>
+          {% elsif page.summary %}
+          <p class="research-project__question-lead">{{ page.summary }}</p>
+          {% endif %}
+        </header>
+
+        {% assign page_ref = 'research:' | append: page.slug %}
+        {% assign has_project_activity = false %}
+        {% for edge in site.data.connections %}
+          {% if edge.from == page_ref or edge.to == page_ref %}{% assign has_project_activity = true %}{% break %}{% endif %}
+        {% endfor %}
+        <nav class="research-project__navigation" aria-label="On this research page">
+          <a href="#research-story">Overview</a>
+          {% if page.links.size > 0 or page.related_software.size > 0 %}<a href="#research-code">Code &amp; tools</a>{% endif %}
+          {% if page.publication_ids.size > 0 or page.paper_groups.size > 0 %}<a href="#research-papers">Related papers</a>{% endif %}
+          {% if page.connections.size > 0 %}<a href="#research-connections">Connections</a>{% endif %}
+          {% if has_project_activity %}<a href="#research-activity">Activity</a>{% endif %}
+        </nav>
+
+        <div class="research-project__content" id="research-story" tabindex="-1">
+          {{ content }}
+
+          {% if page.figures.size > 0 %}
+          <div class="research-figures">
+            {% for fig in page.figures %}
+            {% assign full_figure_url = fig.full_src | default: fig.src | relative_url %}
+            <figure class="research-figure">
+              <a
+                class="research-figure__zoom"
+                href="{{ full_figure_url }}"
+                data-research-figure
+                data-figure-title="{{ page.short_title | default: page.title | escape }}"
+                data-figure-alt="{{ fig.alt | escape }}"
+                data-figure-caption="{{ fig.caption | escape }}"
+                data-figure-credit="{{ fig.credit | escape }}{% if fig.license %} · {{ fig.license | escape }}{% endif %}"
+                data-figure-source="{{ fig.source_url | escape }}"
+                aria-label="Enlarge figure: {{ fig.credit | default: page.title | escape }}"
+              >
+                <img
+                  src="{{ fig.src | relative_url }}"
+                  alt="{{ fig.alt | escape }}"
+                  {% if fig.width %}width="{{ fig.width }}"{% endif %}
+                  {% if fig.height %}height="{{ fig.height }}"{% endif %}
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <figcaption>
+                <p>{{ fig.caption }}</p>
+                <p class="research-figure__credit research-figure__actions">
+                  {% if fig.credit %}
+                  <span>
+                    {% if fig.source_url %}<a href="{{ fig.source_url }}">{{ fig.credit }}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>{% else %}{{ fig.credit }}{% endif %}{% if fig.license %} · {{ fig.license }}{% endif %}
+                  </span>
+                  {% endif %}
+                  <a
+                    class="research-figure__enlarge-link"
+                    href="{{ full_figure_url }}"
+                    data-research-figure
+                    data-figure-title="{{ page.short_title | default: page.title | escape }}"
+                    data-figure-alt="{{ fig.alt | escape }}"
+                    data-figure-caption="{{ fig.caption | escape }}"
+                    data-figure-credit="{{ fig.credit | escape }}{% if fig.license %} · {{ fig.license | escape }}{% endif %}"
+                    data-figure-source="{{ fig.source_url | escape }}"
+                  >Enlarge figure<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
+                </p>
+              </figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
       </div>
+
       <aside class="research-project__context" aria-labelledby="research-context-title">
         <h2 id="research-context-title">In this work</h2>
+
+        {% if page.contribution_summary %}
+        <div class="research-project__contrib">
+          <p class="research-project__context-label">My contribution</p>
+          <p>{{ page.contribution_summary }}</p>
+        </div>
+        {% endif %}
+
         <p class="research-project__context-label">Research directions</p>
         <ul class="research-direction-links">
           {% for direction in site.data.research.directions %}
             {% if direction.project_ids contains page.slug %}
-            <li><a href="{{ '/research/#' | append: direction.id | relative_url }}">{{ direction.title }}</a></li>
+            <li><a class="research-dir-pill research-dir-pill--{{ direction.accent | default: 'teal' }}" href="{{ '/research/#' | append: direction.id | relative_url }}"><span aria-hidden="true">0{{ forloop.index }}</span> {{ direction.title }}</a></li>
             {% endif %}
           {% endfor %}
         </ul>
+
         <dl class="research-project__facts">
-          {% if page.role %}<div><dt>My role</dt><dd>{{ page.role }}</dd></div>{% endif %}
-          {% if page.collaborators.size > 0 %}<div><dt>Collaborators</dt><dd>{{ page.collaborators | join: ', ' }}</dd></div>{% endif %}
-          {% if page.methods.size > 0 %}<div><dt>Methods</dt><dd>{{ page.methods | join: ', ' }}</dd></div>{% endif %}
+          {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+          {% if page.collaborators.size > 0 %}<div><dt>Supervisors &amp; collaborators</dt><dd>{{ page.collaborators | join: ', ' }}</dd></div>{% endif %}
+          {% if page.methods.size > 0 %}<div><dt>Methods</dt><dd>{{ page.taxonomy.methods.labels | join: ', ' }}</dd></div>{% endif %}
         </dl>
-        <p class="research-project__context-label">Explore these methods across projects</p>
+
+        <p class="research-project__context-label">Shared methods across projects</p>
         <ul class="research-methods research-methods--links">
           {% for method in site.data.research.methods %}
             {% if page.method_ids contains method.id %}
-            <li><a href="{{ '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ method.name }} <span aria-hidden="true">↗</span></a></li>
+            <li><a href="{{ '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ method.name }} <span class="research-arrow" aria-hidden="true">↗</span></a></li>
             {% endif %}
           {% endfor %}
         </ul>
@@ -57,54 +130,99 @@ layout: default
     </div>
 
     {% if page.links.size > 0 or page.related_software.size > 0 %}
-    <section class="research-resources" aria-labelledby="research-code">
+    <section class="research-resources research-code-section" aria-labelledby="research-code">
       <div class="research-resources__heading">
         <h2 id="research-code" tabindex="-1">Code &amp; tools</h2>
-        <p>From the analysis to the reusable methods behind it.</p>
+        <p>Analysis repositories and reusable software behind this work.</p>
       </div>
-      <div class="research-resources__grid">
+      <ul class="research-code-list">
         {% for project_link in page.links %}
           {% if project_link.label and project_link.url %}
-          <article class="research-resource">
-            <p class="research-resource__kind">Project repository</p>
-            <h3><a href="{{ project_link.url }}">{{ project_link.label }} <span aria-hidden="true">↗</span></a></h3>
-            {% if project_link.description %}<p>{{ project_link.description }}</p>{% endif %}
-          </article>
+          <li class="research-code-list__item">
+            <div class="research-code-list__head">
+              <p class="research-code-list__kind">{{ project_link.kind | default: 'Project repository' }}</p>
+              <h3><a href="{{ project_link.url }}">{{ project_link.label }}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a></h3>
+            </div>
+            {% if project_link.description %}<p class="research-code-list__desc">{{ project_link.description }}</p>{% endif %}
+          </li>
           {% endif %}
         {% endfor %}
         {% for software_id in page.related_software %}
           {% assign software = site.data.software | where: 'id', software_id | first %}
           {% if software %}
-          <article class="research-resource">
-            <p class="research-resource__kind">Shared software · {{ software.role }}</p>
-            <h3><a href="{{ '/software/' | relative_url }}#{{ software.id }}">{{ software.name }} <span aria-hidden="true">→</span></a></h3>
-            <p>{{ page.software_context[software_id] | default: software.one_liner }}</p>
-            <a href="{{ software.repo }}">Repository <span aria-hidden="true">↗</span></a>
-          </article>
+          <li class="research-code-list__item">
+            <div class="research-code-list__head">
+              <p class="research-code-list__kind">Shared software</p>
+              <div class="research-code-list__title-row">
+                <h3><a href="{{ '/software/' | relative_url }}#{{ software.id }}">{{ software.name }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
+                <a class="research-code-list__repo" href="{{ software.repo }}" aria-label="{{ software.name }} repository">GitHub<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>
+              </div>
+            </div>
+            <p class="research-code-list__desc">{{ page.software_context[software_id] | default: software.one_liner }}</p>
+          </li>
           {% endif %}
         {% endfor %}
-      </div>
+      </ul>
     </section>
     {% endif %}
 
-    {% if page.publication_ids.size > 0 %}
+    {% if page.paper_groups.size > 0 %}
     <section class="research-resources" aria-labelledby="research-papers">
-      <div class="research-resources__heading">
+      <div class="research-resources__heading research-resources__heading--split">
+        <div>
+          <h2 id="research-papers" tabindex="-1">Related papers</h2>
+          <p>Grouped by role in this line of work.</p>
+        </div>
+        <a href="{{ '/publications/' | relative_url }}">Full publication list<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+      </div>
+      <div class="research-paper-groups">
+        {% for group in page.paper_groups %}
+        <div class="research-paper-group">
+          <h3>{{ group.title }}</h3>
+          {% if group.contribution %}
+          <p class="research-paper-group__note">{{ group.contribution }}</p>
+          {% endif %}
+          <ul class="research-paper-list">
+            {% for publication_id in group.publication_ids %}
+              {% assign pub = site.publications | where: 'slug', publication_id | first %}
+              {% if pub %}
+              {% assign pub_url = pub | publication_read_url %}
+              <li>
+                <span class="research-paper-list__year">{{ pub.year }}</span>
+                <div>
+                  <a href="{{ pub_url | relative_url }}"{% if pub.title_lang %} lang="{{ pub.title_lang | escape }}"{% endif %}>{{ pub.title | escape }}</a>
+                  <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · Preprint{% endunless %}</p>
+                  {% if page.paper_notes and page.paper_notes[publication_id] %}
+                  <p class="research-paper-list__note">{{ page.paper_notes[publication_id] }}</p>
+                  {% endif %}
+                </div>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% elsif page.publication_ids.size > 0 %}
+    <section class="research-resources" aria-labelledby="research-papers">
+      <div class="research-resources__heading research-resources__heading--split">
         <h2 id="research-papers" tabindex="-1">Related papers</h2>
-        <a href="{{ '/publications/' | relative_url }}">Full publication list <span aria-hidden="true">→</span></a>
+        <a href="{{ '/publications/' | relative_url }}">Full publication list<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
       </div>
       <ul class="research-paper-list">
         {% for publication_id in page.publication_ids %}
           {% assign pub = site.publications | where: 'slug', publication_id | first %}
           {% if pub %}
-          {% assign pub_url = pub.url %}
-          {% assign ending = pub_url | slice: -5, 5 %}
-          {% unless ending == '.html' %}{% assign pub_url = pub_url | append: '.html' %}{% endunless %}
+          {% assign pub_url = pub | publication_read_url %}
           <li>
             <span class="research-paper-list__year">{{ pub.year }}</span>
             <div>
-              <a href="{{ pub_url | relative_url }}">{{ pub.title }}</a>
-              <p>{{ pub.venue }}{% unless pub.status == 'published' %} · {{ pub.status | replace: '-', ' ' | capitalize }}{% endunless %}</p>
+              <a href="{{ pub_url | relative_url }}"{% if pub.title_lang %} lang="{{ pub.title_lang | escape }}"{% endif %}>{{ pub.title | escape }}</a>
+              <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · Preprint{% endunless %}</p>
+              {% if page.paper_notes and page.paper_notes[publication_id] %}
+              <p class="research-paper-list__note">{{ page.paper_notes[publication_id] }}</p>
+              {% endif %}
             </div>
           </li>
           {% endif %}
@@ -117,7 +235,7 @@ layout: default
     <section class="research-resources research-connections" aria-labelledby="research-connections">
       <div class="research-resources__heading">
         <h2 id="research-connections" tabindex="-1">Where this connects</h2>
-        <p>Follow the question into another part of my work.</p>
+        <p>Related lines of work that share methods or questions.</p>
       </div>
       <div class="research-resources__grid">
         {% for connection in page.connections %}
@@ -127,7 +245,7 @@ layout: default
           {% assign ending = connected_url | slice: -5, 5 %}
           {% unless ending == '.html' %}{% assign connected_url = connected_url | append: '.html' %}{% endunless %}
           <article class="research-resource">
-            <h3><a href="{{ connected_url | relative_url }}">{{ connected.short_title }} <span aria-hidden="true">→</span></a></h3>
+            <h3><a href="{{ connected_url | relative_url }}">{{ connected.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p>{{ connection.note }}</p>
           </article>
           {% endif %}
@@ -135,7 +253,16 @@ layout: default
       </div>
     </section>
     {% endif %}
-  {% assign page_ref = 'research:' | append: page.slug %}
-    {% include connected-content.html ref=page_ref %}
+
+    {% include project-connected-work.html ref=page_ref %}
+
+    <aside class="research-closing" aria-label="Contact invitation">
+      <p>Questions about this project, its analysis code, or a potential collaboration?</p>
+      <a href="{{ '/contact/' | relative_url }}">Get in touch<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    </aside>
   </article>
 </div>
+{% if page.figures.size > 0 %}
+{% include research-figure-dialog.html %}
+<script src="{{ '/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}

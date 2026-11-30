@@ -35,7 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function focusableMenuItems() {
       return Array.from(menu.querySelectorAll(menuFocusableSelector)).filter(function (item) {
-        return item.getClientRects().length > 0;
+        if (!item.getClientRects().length) return false;
+        // Descendants of closed <details> can still report layout rectangles.
+        // Only its summary participates in the keyboard order while collapsed.
+        for (var parent = item.parentElement; parent && parent !== menu; parent = parent.parentElement) {
+          if (parent.tagName === "DETAILS" && !parent.open && !parent.querySelector("summary").contains(item)) return false;
+        }
+        return true;
       });
     }
 

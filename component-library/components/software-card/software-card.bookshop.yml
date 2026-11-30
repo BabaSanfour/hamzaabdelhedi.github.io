@@ -14,6 +14,7 @@ blueprint:
     motif: ""
     name: ""
     one_liner: ""
+    catalog_purpose: ""
     audience: ""
     role: ""
     status: ""

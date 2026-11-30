@@ -1,4 +1,25 @@
 - id: mne-denoise
+  task: Clean signals
+  group: maintained
+  catalog_purpose: Remove artifacts and noise from EEG and MEG recordings with complementary denoising methods.
+  capabilities_label: cleaning targets and methods
+  capabilities:
+    - label: Transient high-amplitude artifacts
+      method_examples: ASR
+    - label: Sensor-specific noise
+      method_examples: SNS · SOUND
+    - label: Power-line contamination
+      method_examples: Spectrum interpolation · ZapLine
+    - label: Structured components
+      method_examples: DSS · SSA
+    - label: CCA & reference-based cleaning
+      method_examples: BSS-CCA · iCanClean
+    - label: TMS-evoked muscle artifacts
+      method_examples: SSP-SIR
+  catalog_status: Pre-1.0
+  status_url: https://mne.tools/mne-denoise/stable/
+  start_url: https://mne.tools/mne-denoise/stable/getting-started.html
+  start_label: Get started
   motif: denoise
   name: MNE-Denoise
   one_liner: Artifact suppression and signal denoising for EEG and MEG, with NumPy and MNE-Python integration.
@@ -16,13 +37,33 @@
   featured: true
 
 - id: coco-pipe
+  task: Compare models
+  group: maintained
+  catalog_purpose: Reproducible EEG and MEG analysis across features, dynamics, and predictive models.
+  capabilities:
+    - label: Feature extraction
+      method_examples: Spectral · parametric · complexity
+    - label: Dimensionality reduction
+      method_examples: PCA · UMAP · PHATE · PaCMAP
+    - label: State-space analysis
+      method_examples: Trajectory planes and kinematics
+    - label: Machine learning
+      method_examples: Feature selection · model tuning
+    - label: Foundation models
+      method_examples: Embeddings · fine-tuning · LoRA
+    - label: Visualization & reports
+      method_examples: Matplotlib · interactive HTML reports
+  catalog_status: Pre-alpha
+  status_url: https://github.com/BabaSanfour/coco-pipe/blob/main/pyproject.toml
+  start_url: https://babasanfour.github.io/coco-pipe/getting_started.html
+  start_label: Get started
   motif: pipeline
   name: CoCo-PiPe
   one_liner: Turns brain signals into interpretable results through reproducible analyses, model comparisons, and automated reports.
-  audience: For researchers combining signal processing and machine learning, with reusable steps for feature extraction, model evaluation, and reporting.
+  audience: For researchers combining feature extraction, dimensionality reduction, state-space analysis, machine learning, and foundation models.
   role: Creator & Maintainer
   repo: https://github.com/BabaSanfour/coco-pipe
-  docs: https://cocopipe.readthedocs.io/en/latest/index.html
+  docs: https://babasanfour.github.io/coco-pipe/
   language:
     - Python
   tags:
@@ -32,6 +73,13 @@
   featured: true
 
 - id: coord2region
+  task: Interpret coordinates
+  group: maintained
+  catalog_purpose: Map brain coordinates to anatomical regions and related studies.
+  catalog_status: Pre-1.0
+  status_url: https://coord2region.readthedocs.io/en/latest/changelog.html
+  start_url: https://coord2region.readthedocs.io/en/latest/auto_examples/example_1_harvard-oxford.html
+  start_label: Atlas example
   motif: atlas
   name: Coord2Region
   one_liner: Connects brain coordinates and atlas regions with anatomical labels and related neuroimaging studies.
@@ -48,6 +96,30 @@
   featured: true
 
 - id: mne-python
+  group: contributed
+  catalog_purpose: Explore, preprocess, and analyze EEG, MEG, and other human neurophysiological recordings in Python.
+  contribution: Source-estimate processing, covariance estimation, BIDS naming fixes, muscle annotation fixes, and bug fixes for MNE-Python.
+  catalog_status: Stable releases
+  status_url: https://mne.tools/stable/development/whats_new.html
+  contributions:
+    - label: Source-estimate Hilbert transform
+      state: merged
+      url: https://github.com/mne-tools/mne-python/pull/12323
+    - label: Covariance from Evoked objects
+      state: merged
+      url: https://github.com/mne-tools/mne-python/pull/14129
+    - label: Accept BIDS names for epochs FIF files
+      state: merged
+      url: https://github.com/mne-tools/mne-python/pull/14398
+    - label: Exclude bad channels in annotate_muscle_zscore
+      state: merged
+      url: https://github.com/mne-tools/mne-python/pull/14418
+    - label: Put split before desc in BIDS split file names
+      state: merged
+      url: https://github.com/mne-tools/mne-python/pull/14434
+    - label: Exclude bad channels in dipolefit baseline noise estimate
+      state: open
+      url: https://github.com/mne-tools/mne-python/pull/14435
   name: MNE-Python
   one_liner: Python tools for exploring, visualizing, and analyzing human neurophysiological data.
   audience: For researchers analyzing EEG, MEG, and related recordings, from preprocessing to source estimation. My contributions include source-estimate processing, covariance estimation, and bug fixes.
@@ -62,7 +134,51 @@
     - neurophysiology
   featured: true
 
+- id: braindecode
+  group: contributed
+  name: Braindecode
+  role: Contributor
+  one_liner: Deep learning toolbox for EEG, MEG, and ECoG, including brain foundation models.
+  contribution: Merged fixes and feature-extraction support for LUNA and BIOT foundation models, plus open pull requests for ST-EEGFormer and attention dropout.
+  repo: https://github.com/braindecode/braindecode
+  docs: https://braindecode.org/
+  featured: false
+  contributions:
+    - label: LUNA return_features
+      url: https://github.com/braindecode/braindecode/pull/1565
+      state: merged
+    - label: Fix LUNA DC and Nyquist phase on GPU
+      url: https://github.com/braindecode/braindecode/pull/1566
+      state: merged
+    - label: LUNA reset_head
+      url: https://github.com/braindecode/braindecode/pull/1568
+      state: merged
+    - label: Refuse partial channel positions in LUNA
+      url: https://github.com/braindecode/braindecode/pull/1569
+      state: merged
+    - label: BIOT return transformer tokens with return_features
+      url: https://github.com/braindecode/braindecode/pull/1570
+      state: merged
+    - label: Resolve ST-EEGFormer largeV2 channel names to slots
+      url: https://github.com/braindecode/braindecode/pull/1836
+      state: open
+    - label: Expose attention dropout as nn.Dropout
+      url: https://github.com/braindecode/braindecode/pull/1837
+      state: open
+
 - id: jamica
+  group: contributed
+  catalog_purpose: Separate sources in EEG recordings with Adaptive Mixture Independent Component Analysis (AMICA), implemented in JAX with MNE-Python integration.
+  contribution: Cross-platform tests, compatibility fixes, packaging, and documentation for the initial release.
+  catalog_status: Pre-1.0
+  status_url: https://github.com/snesmaeili/jamica/blob/main/CHANGELOG.md
+  contributions:
+    - label: Cross-platform test matrix
+      state: committed
+      url: https://github.com/snesmaeili/jamica/commit/9f6d1e6ece0c0282ddd7c0af120371833776b6f9
+    - label: Release documentation and dependencies
+      state: committed
+      url: https://github.com/snesmaeili/jamica/commit/4962de050204ada5cdc73cbb7153149170b6d083
   name: Jamica
   one_liner: JAX-based Adaptive Mixture Independent Component Analysis (AMICA) in Python, integrated with MNE-Python.
   audience: For researchers using independent component analysis to separate sources in brain-signal recordings, especially EEG.
@@ -76,3 +192,97 @@
     - MEG
     - ICA
   featured: true
+
+- id: mne-bids-pipeline
+  group: contributed
+  name: MNE-BIDS-Pipeline
+  role: Contributor
+  one_liner: Reproducible processing of BIDS-organized M/EEG recordings.
+  contribution: Integrated MNE-Denoise’s ZapLine implementation into the pipeline’s line-noise removal workflow.
+  repo: https://github.com/mne-tools/mne-bids-pipeline
+  featured: false
+  contributions:
+    - label: Migrate ZapLine to MNE-Denoise
+      url: https://github.com/mne-tools/mne-bids-pipeline/pull/1313
+      state: merged
+
+- id: mne-bids
+  group: contributed
+  name: MNE-BIDS
+  role: Contributor & occasional reviewer
+  one_liner: Read and write M/EEG data in the Brain Imaging Data Structure (BIDS).
+  contribution: Merged participant-table parsing, atomic sidecar writes, epoched FIF reading, and single-walk path matching, alongside occasional pull-request reviews.
+  repo: https://github.com/mne-tools/mne-bids
+  featured: false
+  contributions:
+    - label: Parse participants.tsv once
+      url: https://github.com/mne-tools/mne-bids/pull/1681
+      state: merged
+    - label: Atomic sidecar writes
+      url: https://github.com/mne-tools/mne-bids/pull/1680
+      state: merged
+    - label: Read epoched FIF files
+      url: https://github.com/mne-tools/mne-bids/pull/1679
+      state: merged
+    - label: Single dataset walk for path matching
+      url: https://github.com/mne-tools/mne-bids/pull/1678
+      state: merged
+    - label: Reviewed malformed event and TSV sidecar fix
+      url: https://github.com/mne-tools/mne-bids/pull/1714
+      state: reviewed
+    - label: Reviewed BIDSPath.read_metadata() proposal
+      url: https://github.com/mne-tools/mne-bids/pull/1724
+      state: reviewed
+
+- id: autoreject
+  group: contributed
+  name: autoreject
+  role: Contributor
+  one_liner: Automated artifact rejection for M/EEG recordings.
+  contribution: Merged consensus-loss optimization for kept epochs in autoreject.
+  repo: https://github.com/autoreject/autoreject
+  featured: false
+  contributions:
+    - label: Compute consensus loss once per set of kept epochs
+      url: https://github.com/autoreject/autoreject/pull/370
+      state: merged
+
+- id: cluv
+  group: contributed
+  name: cluv
+  role: Contributor
+  one_liner: Python environments and job submission across compute clusters.
+  contribution: Fixed Slurm job-array status parsing after submission, with regression tests.
+  # Hamza confirmed the merge and plans to continue contributing (23 October 2026).
+  repo: https://github.com/mila-iqia/cluv
+  featured: false
+  contributions:
+    - label: Fix job-array submission crash
+      url: https://github.com/mila-iqia/cluv/pull/234
+      state: merged
+
+- id: scikit-learn
+  group: contributed
+  name: scikit-learn
+  role: Open pull request
+  one_liner: Machine learning library in Python.
+  contribution: Open pull request fixing scorer metadata routing.
+  repo: https://github.com/scikit-learn/scikit-learn
+  featured: false
+  contributions:
+    - label: Fix scorer metadata routing
+      url: https://github.com/scikit-learn/scikit-learn/pull/35421
+      state: open
+
+- id: nilearn
+  group: contributed
+  name: Nilearn
+  role: Open pull request
+  one_liner: Statistical learning for neuroimaging in Python.
+  contribution: Open pull request refactoring GLM results for memory efficiency.
+  repo: https://github.com/nilearn/nilearn
+  featured: false
+  contributions:
+    - label: Refactor GLM results for memory efficiency
+      url: https://github.com/nilearn/nilearn/pull/6030
+      state: open

@@ -9,7 +9,7 @@ venue: "Conference on Cognitive Computational Neuroscience"
 type: "conference-paper"
 status: "published"
 featured: false
-keywords: ["Face recognition", "Familiarity", "MEG", "Artificial neural networks"]
+keywords: ["face-recognition","face-familiarity","meg","artificial-neural-networks"]
 figure:
   preview_src: /images/publications/ccn-2024-face-dynamics-preview.webp
   src: "/images/publications/ccn-2024-face-dynamics-960.webp"
