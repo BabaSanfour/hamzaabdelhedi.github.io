@@ -124,7 +124,7 @@ layout: default
             {% assign pub_url = pub | publication_read_url %}
             <li>
               <span class="research-topic__pub-meta">{{ pub.year }} · {% if pub.status == 'published' or pub.status == 'accepted' %}{{ pub.venue }}{% else %}Preprint · {{ pub.venue }}{% endif %}</span>
-              <a href="{{ pub_url | relative_url }}">{{ pub.title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+              <a href="{{ pub_url | relative_url }}">{{ pub.title }}<span class="research-arrow" aria-hidden="true">&nbsp;{% if pub_url contains '://' %}↗{% else %}→{% endif %}</span></a>
             </li>
             {% endif %}
           {% endfor %}
@@ -226,7 +226,7 @@ layout: default
               <div class="research-map-detail__actions">
                 <a class="research-map-detail__read" href="{{ project_url }}">Read {{ project.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
                 {% if project.publication_ids.size > 0 %}
-                <a class="research-map-detail__papers" href="{{ project_url }}#research-papers">{{ project.publication_ids.size }} related {% if project.publication_ids.size == 1 %}paper{% else %}papers{% endif %}<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>
+                <a class="research-map-detail__papers" href="{{ project_url }}#research-papers">{{ project.publication_ids.size }} related {% if project.publication_ids.size == 1 %}paper{% else %}papers{% endif %}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
                 {% endif %}
               </div>
               {% if project.related_software.size > 0 %}
@@ -291,10 +291,7 @@ layout: default
     </div>
   </section>
 
-  <aside class="research-closing" aria-label="Contact invitation">
-    <p>Interested in dynamic decision-making, clinical EEG, brain–AI comparisons, or open-source M/EEG tools?</p>
-    <a href="{{ '/contact/' | relative_url }}">Get in touch <span class="research-arrow" aria-hidden="true">→</span></a>
-  </aside>
+  {% include contact-invitation.html variant="compact" text="Interested in dynamic decision-making, clinical EEG, brain–AI comparisons, or open-source M/EEG tools?" %}
 </div>
 {% include research-figure-dialog.html %}
 <script src="{{ '/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

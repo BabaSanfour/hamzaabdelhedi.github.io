@@ -1,4 +1,5 @@
 name: Hamza Abdelhedi
+header_subtitle: Computational Neuroscience · M/EEG · AI
 pronouns: he/him
 pronouns_url: https://pronouns.org/he-him
 field: Biomedical Engineering
@@ -24,7 +25,7 @@ origin: Sfax, Tunisia
 home_greeting: "Hi 👋, I’m Hamza"
 hero_eyebrow: Computational Neuroscience · M/EEG · Open Science
 research_statement: I study how the human brain transforms changing sensory evidence into decisions and actions.
-home_research_statement: I use M/EEG and computational models to study brain dynamics, cognition, and representations in brains and AI.
+home_research_statement: I study how human brain activity drives dynamic decisions. I also study perception, clinical EEG, and representations in brains and AI.
 short_bio: I study neural dynamics, cognition, and representations in brains and AI, and develop computational methods for M/EEG.
 tagline: Building things at the intersection of bits 🤖, brains 🧠, and Open-Source 💻.
 home_ai_work: "I support AI development for low-resource and Indigenous-language applications and deliver technical workshops."

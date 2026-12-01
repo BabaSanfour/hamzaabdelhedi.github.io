@@ -9,7 +9,7 @@ pca_player: true
 <div class="activity-page teaching-page">
   <header class="teaching-page__intro">
     <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span><span>Teaching &amp; mentoring</span></h1>
-    <p class="activity-page__lead">I develop courses, lead workshops, and mentor students in AI and neuroscience.</p>
+    <p class="activity-page__lead">I develop open tutorials, teach university courses and workshops, and mentor student research projects supervised by Prof. Karim Jerbi, including student-led work that resulted in a <a href="{{ '/publications/' | relative_url }}">NeurIPS 2026 paper</a> and a <a href="{{ '/updates/#syrine-uss-2026-award' | relative_url }}">Best Poster Award</a>.</p>
     <nav class="teaching-page__nav" aria-label="On this page">
       <a href="#learning-resources"><span class="teaching-page__nav-number" aria-hidden="true">01</span><span>Learning resources</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
       <a href="#teaching-experience"><span class="teaching-page__nav-number" aria-hidden="true">02</span><span>Courses &amp; workshops</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
@@ -108,7 +108,14 @@ pca_player: true
           <li class="mentoring-person" id="{{ record.id }}">
             <h4>{{ record.title | escape }}</h4>
             <p class="mentoring-person__meta"><span>{{ record.stage_label | default: record.role | escape }}</span><span>{{ record.date_label | escape }}</span></p>
-            <p>{{ record.summary | escape }}</p>
+            <div class="mentoring-person__body">
+              <p>{{ record.summary | escape }}</p>
+              {% if record.outcome_url and record.outcome_label %}
+              {% assign outcome_href = record.outcome_url %}
+              {% unless record.outcome_external %}{% assign outcome_href = outcome_href | relative_url %}{% endunless %}
+              <p class="mentoring-person__outcome"><a href="{{ outcome_href | escape }}">{{ record.outcome_label | escape }} <span aria-hidden="true">{% if record.outcome_external %}↗{% else %}→{% endif %}</span></a></p>
+              {% endif %}
+            </div>
           </li>
           {% endfor %}
         </ul>
@@ -117,8 +124,5 @@ pca_player: true
     </div>
   </section>
 
-  <aside class="teaching-invitation" aria-label="Get in touch">
-    <div><h2>Let’s talk</h2><p>Questions about the materials, teaching, or mentoring? Get in touch.</p></div>
-    <a href="{{ '/contact/' | relative_url }}">Contact me <span aria-hidden="true">→</span></a>
-  </aside>
+  {% include contact-invitation.html variant="compact" heading="Let’s talk" text="Questions about the materials, teaching, or mentoring?" %}
 </div>

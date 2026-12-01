@@ -12,14 +12,14 @@
           <li>
             <div class="home-engagement__talk-meta">
               <div class="home-engagement__talk-details">
-                <span class="home-engagement__format">{% if presentation.group == 'posters' %}Poster{% elsif presentation.role == 'Reading recap presenter' %}Reading recap{% else %}Talk{% endif %}</span>
+                <span class="home-engagement__format">{% if presentation.group == 'posters' %}Poster{% elsif presentation.group == 'lectures' %}Lecture{% elsif presentation.role == 'Reading recap presenter' %}Reading recap{% else %}Talk{% endif %}</span>
                 <span>{{ presentation.home_organization | default: presentation.organization | escape }}</span>
                 <span>{{ presentation.date_label | escape }}</span>
               </div>
               {% for resource in presentation.links %}
-                {% if resource.label == 'Slides (PDF)' or resource.label == 'Slides (PPTX)' or resource.label == 'Poster' %}
+                {% if resource.label == 'Slides (PDF)' or resource.label == 'Slides (PPTX)' or resource.label == 'Poster' or resource.label == 'Poster (PDF)' %}
                 {% assign resource_url = resource.url %}{% unless resource_url contains '://' %}{% assign resource_url = resource_url | relative_url %}{% endunless %}
-                <a class="home-engagement__resource" href="{{ resource_url | escape }}">{% if resource.label == 'Poster' %}View poster{% else %}{{ resource.label | escape }}{% endif %} <span aria-hidden="true">↗</span></a>
+                <a class="home-engagement__resource" href="{{ resource_url | escape }}">{% if resource.label == 'Poster' %}Poster (PDF){% else %}{{ resource.label | escape }}{% endif %}{% if resource.url contains '://' %} <span aria-hidden="true">↗</span>{% endif %}</a>
                 {% endif %}
               {% endfor %}
             </div>

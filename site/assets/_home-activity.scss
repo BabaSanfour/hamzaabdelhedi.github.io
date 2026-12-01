@@ -27,6 +27,42 @@
   .home-activity__news .home-activity__header { border-bottom: 1px solid var(--color-rule); }
   .home-activity__news .home-activity__header h2 { font-size: 1.5rem; }
 
+  .compact-path { list-style: none; padding: 0; margin: 0; }
+  .compact-path__milestone { position: relative; padding: 0 0 $space-3; margin: 0; }
+  .compact-path__milestone:last-child { padding-bottom: 0; }
+  .compact-path__entry { position: relative; }
+  .compact-path__trigger {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-2 0;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    border-radius: $radius-sm;
+    &::-webkit-details-marker { display: none; }
+    &:hover, &:focus-visible { background: $background-color; }
+    &:focus-visible { outline: 3px solid $focus-color; outline-offset: 3px; }
+  }
+  .compact-path__logo { flex: 0 0 44px; width: 44px; height: 44px; object-fit: contain; border-radius: $radius-sm; background: $white; border: 1px solid $border-color; padding: 3px; }
+  .compact-path__info { flex: 1; min-width: 0; }
+  .compact-path__date { display: block; color: $secondary-color; font-size: 12px; font-weight: 700; }
+  .compact-path__title { display: block; margin: 2px 0 4px; font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .compact-path__institution { display: block; color: $gray; font-size: 13px; line-height: 1.4; }
+  .compact-path__detail {
+    margin: $space-2 0;
+    padding: $space-4;
+    border: 1px solid $border-color;
+    border-left: 3px solid $primary-color;
+    border-radius: $radius-md;
+    background: $white;
+    box-shadow: 0 8px 24px rgba($text-color, 0.08);
+    font-size: 14px;
+    line-height: 1.55;
+    p { margin: 0; }
+    .compact-path__detail-title { margin-bottom: $space-2; font-weight: 700; color: $secondary-color; }
+  }
+
   .compact-path--grouped {
     padding: 16px;
     border: 1px solid var(--color-rule);
@@ -34,22 +70,90 @@
     border-radius: var(--radius-md);
     background: linear-gradient(155deg, var(--color-surface) 65%, var(--color-accent-surface));
 
+    .compact-path__milestone { padding-bottom: 16px; }
+    .compact-path__milestone:last-child { padding-bottom: 0; }
     .compact-path__milestone:not(:last-child)::before {
+      content: "";
+      position: absolute;
       left: 17px;
       top: 28px;
+      bottom: -4px;
+      width: 1px;
       background: var(--color-primary);
       opacity: .25;
     }
-    .compact-path__trigger { gap: 10px; }
-    .compact-path__logo-frame { flex-basis: 36px; width: 36px; height: 36px; }
-    .compact-path__group-name { font-size: .875rem; }
-    .compact-path__title { font-size: .8rem; line-height: 1.5; }
-    .compact-path__date { color: var(--color-primary); font-weight: 600; }
-    .compact-path__trigger::after {
-      content: '+'; flex: 0 0 12px; color: var(--color-primary);
-      font-size: 1rem; line-height: 1.25;
+    .compact-path__trigger { position: relative; gap: 10px; padding: 0; }
+    .compact-path__trigger:hover { background: transparent; }
+    .compact-path__logo-frame {
+      display: flex; align-items: center; justify-content: center;
+      flex: 0 0 36px; width: 36px; height: 36px; border-radius: 8px;
+      background: $white;
+      border: 1px solid $border-color;
+      transition: scale 180ms ease;
     }
-    .compact-path__entry[open] > .compact-path__trigger::after { content: '−'; }
+    .compact-path__logo-frame--dark { background: $secondary-color; border-color: $secondary-color; }
+    .compact-path__logo {
+      width: auto; height: auto; max-width: 88%; max-height: 88%; flex: initial;
+      padding: 0; border: 0; border-radius: 0; background: transparent;
+      filter: none; opacity: 1;
+    }
+    .compact-path__group-name { display: block; margin-bottom: 3px; font-size: .875rem; font-weight: 700; line-height: 1.35; }
+    .compact-path__title { font-size: .8rem; font-weight: 400; line-height: 1.5; margin: 2px 0 0; }
+    .compact-path__date { font-size: 12px; color: var(--color-primary); font-weight: 600; }
+    .compact-path__role { display: block; }
+    .compact-path__role + .compact-path__role { margin-top: 6px; }
+    .compact-path__detail { border-left-width: 1px; }
+    .compact-path__detail-role + .compact-path__detail-role { margin-top: 16px; }
+    .compact-path__detail-role-title { font-weight: 600; margin-bottom: 4px; }
+    .compact-path__detail-role .compact-path__institution { margin-bottom: 8px; }
+    .compact-path__trigger::after {
+      content: '';
+      flex: 0 0 7px;
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-right: 1.75px solid var(--color-primary);
+      border-bottom: 1.75px solid var(--color-primary);
+      transform: rotate(45deg);
+      transition: transform var(--motion-fast) ease;
+    }
+    .compact-path__entry[open] > .compact-path__trigger::after {
+      transform: translateY(3px) rotate(-135deg);
+    }
+  }
+  @media only screen and (min-width: ($desktop + 1px)) {
+    .compact-path.is-enhanced .compact-path__detail {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      right: calc(100% + 16px);
+      width: 320px;
+      margin: 0;
+      &::after { content: ""; position: absolute; top: 0; right: -17px; width: 17px; height: 100%; }
+    }
+    .compact-path--grouped.is-enhanced .compact-path__detail {
+      left: calc(100% + 20px); right: auto; top: 50%; width: 280px;
+      transform: translateY(-50%);
+      &::before {
+        content: ""; position: absolute; top: 50%; left: -6px;
+        width: 10px; height: 10px; background: $white;
+        border-left: 1px solid $border-color; border-bottom: 1px solid $border-color;
+        transform: translateY(-50%) rotate(45deg);
+      }
+      &::after { right: auto; left: -21px; width: 21px; }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      .compact-path--grouped .compact-path__entry[open] .compact-path__logo-frame { scale: 1.05; }
+    }
+    @media only screen and (min-width: ($desktop + 1px)) {
+      .compact-path--grouped.is-enhanced .compact-path__entry[open] .compact-path__detail { animation: path-detail-enter 180ms ease; }
+    }
+  }
+  @keyframes path-detail-enter {
+    from { opacity: 0.85; translate: -8px 0; }
+    to { opacity: 1; translate: 0 0; }
   }
   .home-activity__scroll {
     height: 480px;

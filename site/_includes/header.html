@@ -12,8 +12,11 @@
       <div class="c-header__inner">
         <div class="logo">
           <a class="logo__link" id="page-top" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name | escape }} — Home">
-            {% if site.data.navigation.logo_image %}<img class="logo__image" src="{{ site.data.navigation.logo_image | relative_url }}" alt="" width="48" height="48">{% endif %}
-            <span class="logo__name">{{ site.data.profile.name | escape }}</span>
+            {% if site.data.navigation.logo_image %}<img class="logo__image" src="{{ site.data.navigation.logo_image | relative_url }}" data-intro-src="{{ '/images/main/logo-mark-intro.svg' | relative_url }}" alt="" width="48" height="43">{% endif %}
+            <span class="logo__text">
+              <span class="logo__name">{{ site.data.profile.name | escape }}</span>
+              {% if site.data.profile.header_subtitle %}<span class="logo__subtitle">{{ site.data.profile.header_subtitle | escape }}</span>{% endif %}
+            </span>
           </a>
         </div>
 
@@ -39,20 +42,9 @@
               {% assign is_parent = false %}
               {% if page.collection == 'projects' and item.url == '/research/' %}{% assign is_parent = true %}{% endif %}
               {% if page.collection == 'publications' and item.url == '/publications/' %}{% assign is_parent = true %}{% endif %}
+              {% if page.nav_parent == item.url %}{% assign is_parent = true %}{% endif %}
               <li class="nav__item"><a href="{{ item.url | relative_url }}" class="nav__link{% if is_current or is_parent %} active-link{% endif %}"{% if is_current %} aria-current="page"{% elsif is_parent %} aria-current="location"{% endif %}>{{ item.title | escape }}</a></li>
               {% endfor %}
-              <li class="nav__item">
-                {% assign more_current = false %}
-                {% for item in site.data.navigation.menu__settings.more_items %}{% if page.url == item.url or page.nav_parent == item.url %}{% assign more_current = true %}{% endif %}{% endfor %}
-                <details class="nav-more">
-                  <summary class="nav__link{% if more_current %} active-link{% endif %}">More <span class="nav-more__chevron" aria-hidden="true">⌄</span></summary>
-                  <ul class="nav-more__links list-reset">
-                    {% for item in site.data.navigation.menu__settings.more_items %}
-                    <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.nav_parent == item.url %} aria-current="location"{% endif %}>{{ item.title | escape }}</a></li>
-                    {% endfor %}
-                  </ul>
-                </details>
-              </li>
             </ul>
           </div>
         </nav>
@@ -62,3 +54,17 @@
     </div>
   </div>
 </header>
+<script>
+  (function () {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (sessionStorage.getItem('ha_intro_seen')) return;
+      sessionStorage.setItem('ha_intro_seen', '1');
+      var header = document.querySelector('.c-header');
+      var img = header && header.querySelector('.logo__image[data-intro-src]');
+      if (!header || !img) return;
+      header.classList.add('c-header--intro');
+      img.src = img.getAttribute('data-intro-src');
+    } catch (e) {}
+  })();
+</script>

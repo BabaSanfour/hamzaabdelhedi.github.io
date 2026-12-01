@@ -1,0 +1,85 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+{% assign profile = site.data.profile %}{% assign links = site.data.links %}# {{ profile.name }} (حمزة عبد الهادي) — Complete Academic & Research Profile
+
+Canonical URL: {{ '/' | absolute_url }}
+Summary index: {{ '/llms.txt' | absolute_url }}
+Email: {{ links.email }}
+ORCID: {{ links.orcid }}
+Google Scholar: {{ links.scholar }}
+GitHub: {{ links.github }}
+LinkedIn: {{ links.linkedin }}
+CV (PDF): {{ links.cv_pdf | absolute_url }}
+
+## Biography & Identity
+
+{{ profile.name }} (Arabic: حمزة عبد الهادي; pronunciation: HAM-za ab-del-HE-di; pronouns: {{ profile.pronouns }}) is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational & Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi and Prof. Paul Cisek. Originally from {{ profile.origin }} and based in {{ profile.location }}, he holds a telecommunications engineering diploma from SUP’COM (University of Carthage, Tunisia) and an MSc in Computer Science (Artificial Intelligence) from Université de Montréal.
+
+His research combines human magnetoencephalography (MEG) and electroencephalography (EEG), neural dynamics, computational modeling, and machine learning to study dynamic decision-making, visual representations in brains and artificial neural networks, brain states, and pediatric clinical EEG in ADHD and epilepsy (in collaboration with Dr. Alexander G. Weil and Dr. Aristides Hadjinicolaou at CHU Sainte-Justine). He builds open-source Python neuroscience tools (MNE-Denoise, CoCo-PiPe, Coord2Region), contributes to MNE-Python and Braindecode, teaches and mentors students in cognitive neuroscience and machine learning, and collaborates on Indigenous-led AI research with Abundant Intelligences.
+
+## Research Directions
+{% for direction in site.data.research.directions %}
+### {{ forloop.index }}. {{ direction.title }}
+{{ direction.summary }}
+Approach: {{ direction.approach }}
+Core questions:
+{% for q in direction.questions %}- {{ q }}
+{% endfor %}{% endfor %}
+
+## Research Projects
+{% for project_id in site.data.research.ordered_ids %}{% assign proj = site.projects | where: 'slug', project_id | first %}{% if proj %}
+### {{ proj.title }} ({{ proj.status }})
+- URL: {{ '/project/' | append: proj.slug | append: '.html' | absolute_url }}
+- Guiding question: {{ proj.question }}
+- Contribution: {{ proj.contribution_summary | default: proj.contribution_line }}
+- Role: {{ proj.role }}
+{% if proj.collaborators.size > 0 %}- Supervisors & collaborators: {{ proj.collaborators | join: ', ' }}
+{% endif %}{% if proj.methods.size > 0 %}- Methods: {{ proj.taxonomy.methods.labels | join: ', ' }}
+{% endif %}{% endif %}{% endfor %}
+
+## Publications ({{ site.publications.size }})
+{% assign pub_years = site.publications | group_by: 'year' | sort: 'name' | reverse %}{% assign sorted_pubs = '' | split: '' %}{% for yg in pub_years %}{% assign yg_dated = yg.items | where_exp: 'p', "p.date_precision != 'year'" | sort: 'title' | sort: 'date' | reverse %}{% assign yg_year_only = yg.items | where_exp: 'p', "p.date_precision == 'year'" | sort: 'title' %}{% assign sorted_pubs = sorted_pubs | concat: yg_dated | concat: yg_year_only %}{% endfor %}{% for pub in sorted_pubs %}{% assign pub_url = pub | publication_read_url %}
+- **{{ pub.title }}** ({{ pub.year }} · {{ pub.venue }} · {{ pub.type }}{% if pub.status %} · {{ pub.status }}{% endif %})
+  - Authors: {{ pub.authors }}
+  - Link: {% if pub_url contains '://' %}{{ pub_url }}{% else %}{{ pub_url | absolute_url }}{% endif %}{% if pub.code_url %} | Code: {{ pub.code_url }}{% endif %}
+  {% if pub.summary %}- Summary: {{ pub.summary | strip_html | strip_newlines }}
+{% endif %}{% endfor %}
+
+## Open-Source Software & Contributions
+{% for tool in site.data.software %}
+- **{{ tool.name }}** ({{ tool.role }} · {{ tool.group }}) — {{ tool.one_liner }}{% if tool.contribution %} Contributions: {{ tool.contribution }}{% endif %}
+  - Repo: {{ tool.repo }}{% if tool.docs %} | Docs: {{ tool.docs }}{% endif %}
+{% endfor %}
+
+## Education
+{% for edu in site.data.education %}{% assign org = site.affiliations | where: 'organization_id', edu.institution_id | first %}
+- **{{ edu.degree }}** ({{ edu.start_year }}–{{ edu.end_year | default: 'present' }}), {{ edu.institution_name | default: org.name }} — {{ edu.summary }}{% endfor %}
+
+## Research Roles & Experience
+{% for role in site.data.experience %}{% assign org = site.affiliations | where: 'organization_id', role.institution_id | first %}
+- **{{ role.title }}**, {{ role.institution_name | default: org.name }} ({{ role.date_label | default: role.start_year }}{% unless role.date_label %}–{{ role.end_year | default: 'present' }}{% endunless %}) — {{ role.summary }}{% endfor %}
+
+## Teaching, Workshops & Mentoring
+
+### Courses, Summer Schools & Workshops
+{% for item in site.data.teaching %}
+- **{{ item.title }}** ({{ item.role }}{% if item.date_label and item.date_label != '' %} · {{ item.date_label }}{% endif %}{% if item.organization and item.organization != '' %} · {{ item.organization }}{% endif %}) — {{ item.summary }}{% endfor %}
+
+### Research Mentoring
+{% for mentee in site.data.mentoring %}
+- **{{ mentee.title }}** ({{ mentee.stage_label | default: mentee.role }}{% if mentee.date_label and mentee.date_label != '' %} · {{ mentee.date_label }}{% endif %}) — {{ mentee.summary }}{% endfor %}
+
+## Selected Talks & Posters
+{% for pres in site.data.presentations %}
+- **{{ pres.title }}** ({{ pres.group }}{% if pres.date_label and pres.date_label != '' %} · {{ pres.date_label }}{% endif %}{% if pres.organization and pres.organization != '' %} · {{ pres.organization }}{% endif %}{% if pres.location %}, {{ pres.location }}{% endif %}){% if pres.distinction %} — {{ pres.distinction }}{% endif %}{% endfor %}
+
+## Awards & Scholarships
+{% for award in site.data.recognition %}
+- **{{ award.title }}** ({% if award.date_label and award.date_label != '' %}{{ award.date_label }}{% endif %}{% if award.date_label and award.date_label != '' and award.organization and award.organization != '' %} · {% endif %}{% if award.organization and award.organization != '' %}{{ award.organization }}{% endif %}){% if award.amount %} — {{ award.amount }}{% endif %}{% if award.summary %}: {{ award.summary }}{% endif %}{% endfor %}
+
+## Community & Service
+{% for item in site.data.community %}
+- **{{ item.title }}** ({{ item.role }}{% if item.date_label and item.date_label != '' %} · {{ item.date_label }}{% endif %}){% if item.summary %} — {{ item.summary }}{% endif %}{% endfor %}

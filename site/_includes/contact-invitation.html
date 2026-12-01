@@ -1,0 +1,21 @@
+{% if include.variant == 'full' %}
+<section class="contact-invitation contact-invitation--full" aria-labelledby="contact-invitation-title">
+  <div class="container">
+    <div class="contact-invitation__inner">
+      <div>
+        <h2 id="contact-invitation-title">{{ include.heading | default: 'Let’s talk' }}</h2>
+        <p>{{ include.text }}</p>
+      </div>
+      <a class="contact-invitation__action" href="{{ '/contact/' | relative_url }}">{{ include.cta | default: 'Get in touch' }} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+{% else %}
+<aside class="contact-invitation contact-invitation--compact" aria-label="Contact invitation">
+  <div>
+    {% if include.heading %}<h2>{{ include.heading }}</h2>{% endif %}
+    <p>{{ include.text }}</p>
+  </div>
+  <a class="contact-invitation__action" href="{{ '/contact/' | relative_url }}">{{ include.cta | default: 'Get in touch' }} <span aria-hidden="true">→</span></a>
+</aside>
+{% endif %}

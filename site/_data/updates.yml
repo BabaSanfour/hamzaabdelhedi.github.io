@@ -119,7 +119,7 @@
 - id: pnpl-competition-2026
   date: 2026-09-03
   title: Preprint · The 2026 PNPL Competition on LibriBrain100
-  description: Co-authored the competition paper introducing word classification and cross-subject generalization benchmarks in the 100-participant LibriBrain100 MEG dataset.
+  description: Co-authored the competition paper introducing word classification and cross-subject generalization benchmarks in the LibriBrain100 MEG dataset.
   category: Research
   tags: [Research, M/EEG]
   links:
@@ -475,7 +475,7 @@
 - id: ccn-2024
   date: 2024-08-06
   title: Paper and poster on face-recognition dynamics at CCN 2024
-  description: Presented our conference paper combining source-space MEG and neural networks at the Conference on Cognitive Computational Neuroscience in Boston.
+  description: Conference paper and poster accepted at the Conference on Cognitive Computational Neuroscience (Boston), combining source-space MEG and neural networks.
   category: Talks
   tags: [Talks, Research, M/EEG]
   resources_from: presentations:ccn-2024
@@ -691,8 +691,8 @@
 
 - id: main-2022-community
   date: 2022-12-12
-  title: Co-organized MAIN 2022 and co-moderated the careers panel
-  description: Helped organize the 2022 Montreal AI & Neuroscience conference and co-moderated the “Career Perspectives in Neuro-AI” panel.
+  title: Volunteered at MAIN 2022 and moderated the careers panel
+  description: Volunteered on student logistics for the 2022 Montreal AI & Neuroscience conference and moderated the “Career Perspectives in Neuro-AI” panel.
   category: Community
   tags: [Community, Talks]
   resources_from: community:main-careers-panel
@@ -708,7 +708,7 @@
 - id: ccn-2022
   date: 2022-08-25
   title: Paper and poster on face representations at CCN 2022
-  description: Presented our conference paper comparing MEG responses with FaceNet, ResNet50, and CORnet-S at CCN 2022 in San Francisco.
+  description: Conference paper and poster accepted at CCN 2022 (San Francisco), comparing MEG responses with FaceNet, ResNet50, and CORnet-S.
   category: Talks
   tags: [Talks, Research, M/EEG]
   resources_from: presentations:ccn-2022

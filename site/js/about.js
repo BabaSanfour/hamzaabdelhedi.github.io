@@ -28,8 +28,29 @@
     pairs.push({ button, panel });
   });
 
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const active = document.activeElement;
+    let handled = false;
+    pairs.forEach(({ button, panel }) => {
+      if (panel.hidden) return;
+      const hadFocus = active === button || (active && panel.contains(active));
+      setExpanded(button, panel, false);
+      if (hadFocus) button.focus();
+      handled = true;
+    });
+    if (handled) event.preventDefault();
+  });
+
   const revealHashTarget = () => {
-    const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const rawHash = window.location.hash.replace(/^#/, '');
+    if (!rawHash) return;
+    let id;
+    try {
+      id = decodeURIComponent(rawHash);
+    } catch {
+      return;
+    }
     if (!id) return;
     const target = document.getElementById(id);
     if (!target || !page.contains(target)) return;

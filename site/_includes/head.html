@@ -28,7 +28,7 @@
   {% elsif page.content and page.content != empty %}
     {% assign meta_description_source = page.content %}
   {% endif %}
-  {% assign meta_description = meta_description_source | strip_html | strip_newlines | replace: "  ", " " | truncate: 160 %}
+  {% assign meta_description = meta_description_source | strip_html | strip_newlines | replace: "  ", " " | truncate: 165 %}
 
   {% assign canonical_path = page.url | default: "/" | replace: "index.html", "" %}
   {% assign canonical_ending = canonical_path | slice: -5, 5 %}
@@ -54,7 +54,15 @@
     {% assign share_image_url = share_image | absolute_url %}
   {% endunless %}
   {% assign canonical_home_url = site.url | append: site.baseurl %}
+  {% assign person_id = canonical_home_url | append: "/#person" %}
+  {% assign website_id = canonical_home_url | append: "/#website" %}
+  {% assign portrait_url = profile.portrait | absolute_url %}
   {% assign og_type = "website" %}
+  {% if page.url == "/" or page.url == "/about/" %}
+    {% assign og_type = "profile" %}
+  {% elsif page.collection == "projects" %}
+    {% assign og_type = "article" %}
+  {% endif %}
 
   {% assign same_as = "" | split: "" %}
   {% for social in links.social %}
@@ -63,16 +71,24 @@
   {% endfor %}
   {% if links.orcid %}{% assign same_as = same_as | push: links.orcid %}{% endif %}
 
+  {% assign knows_about = "Computational neuroscience|Magnetoencephalography (MEG)|Electroencephalography (EEG)|M/EEG signal processing|Neural dynamics|Dynamic decision-making|State-space trajectories|Machine learning|Computational modeling|EEG and MEG foundation models|Pediatric clinical EEG|ADHD and epilepsy EEG analysis|Representational similarity analysis (RSA)|Brain-AI alignment|Open-source neuroscience software|MNE-Python|MNE-Denoise|CoCo-PiPe|Coord2Region" | split: "|" %}
+
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>{{ meta_title | escape }}</title>
   <meta name="description" content="{{ meta_description | escape }}">
-  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <meta name="author" content="{{ profile.name | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% endif %}
   <link rel="canonical" href="{{ canonical_url | escape }}">
+  <link rel="alternate" type="text/markdown" title="LLM profile summary (llms.txt)" href="{{ '/llms.txt' | absolute_url }}">
+
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/main/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="{{ '/images/main/logo-mark-dark.svg' | relative_url }}">
 
   <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="{{ profile.name | escape }}">
   <meta property="og:title" content="{{ meta_title | escape }}">
   <meta property="og:description" content="{{ meta_description | escape }}">
@@ -88,26 +104,202 @@
 
   <script type="application/ld+json">
     {
-      "@context": {{ "https://schema.org" | jsonify }},
-      "@type": "Person",
-      "name": {{ profile.name | jsonify }},
-      "url": {{ canonical_home_url | absolute_url | jsonify }},
-      "sameAs": {{ same_as | jsonify }},
-      "jobTitle": {{ current_position.title | default: profile.field | jsonify }},
-      "worksFor": {
-        "@type": "Organization",
-        "name": {{ current_organization.name | default: profile.field | jsonify }}
-      },
-      "description": {{ profile.short_bio | strip_html | strip_newlines | jsonify }}
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": {{ person_id | jsonify }},
+          "name": {{ profile.name | jsonify }},
+          "givenName": "Hamza",
+          "familyName": "Abdelhedi",
+          "alternateName": ["حمزة عبد الهادي", "BabaSanfour"],
+          "url": {{ canonical_home_url | append: "/" | jsonify }},
+          "image": {{ portrait_url | jsonify }},
+          "email": {{ "mailto:" | append: links.email | jsonify }},
+          "jobTitle": "PhD Candidate in Biomedical Engineering",
+          "description": {{ site_description | jsonify }},
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ORCID",
+            "value": "0000-0002-4638-640X",
+            "url": {{ links.orcid | jsonify }}
+          },
+          "sameAs": {{ same_as | jsonify }},
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Montréal, Québec, Canada"
+          },
+          "knowsLanguage": ["English", "French", "Arabic"],
+          "knowsAbout": {{ knows_about | jsonify }},
+          "worksFor": {
+            "@type": "Organization",
+            "name": {{ current_organization.name | default: "Mila – Quebec AI Institute" | jsonify }}{% if current_organization.external_url %},
+            "url": {{ current_organization.external_url | jsonify }}{% endif %}
+          },
+          "affiliation": [
+            {% for aff_id in profile.affiliation_ids %}{% assign aff = site.affiliations | where: "organization_id", aff_id | first %}{% if aff %}{
+              "@type": "Organization",
+              "name": {{ aff.name | jsonify }}{% if aff.external_url %},
+              "url": {{ aff.external_url | jsonify }}{% endif %}
+            }{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}
+          ],
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Université de Montréal",
+              "url": "https://www.umontreal.ca/"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Higher School of Communication of Tunis (SUP’COM)",
+              "url": "https://www.supcom.tn/"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ website_id | jsonify }},
+          "name": {{ site_title | jsonify }},
+          "url": {{ canonical_home_url | append: "/" | jsonify }},
+          "description": {{ site_description | jsonify }},
+          "inLanguage": "en",
+          "author": { "@id": {{ person_id | jsonify }} },
+          "publisher": { "@id": {{ person_id | jsonify }} }
+        }{% if page.url == "/" %},
+        {
+          "@type": "ProfilePage",
+          "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "name": {{ meta_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "isPartOf": { "@id": {{ website_id | jsonify }} },
+          "mainEntity": { "@id": {{ person_id | jsonify }} }
+        }{% elsif page.url == "/about/" %},
+        {
+          "@type": "AboutPage",
+          "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "name": {{ meta_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "isPartOf": { "@id": {{ website_id | jsonify }} },
+          "mainEntity": { "@id": {{ person_id | jsonify }} }
+        }{% elsif page.collection == "projects" %},
+        {
+          "@type": "Article",
+          "@id": {{ canonical_url | append: "#project" | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "headline": {{ page.title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "author": { "@id": {{ person_id | jsonify }} },
+          "isPartOf": { "@id": {{ website_id | jsonify }} }{% if page.taxonomy.methods.labels.size > 0 %},
+          "keywords": {{ page.taxonomy.methods.labels | jsonify }}{% endif %}
+        }{% elsif page.url == "/publications/" %},
+        {
+          "@type": "CollectionPage",
+          "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "name": {{ meta_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "isPartOf": { "@id": {{ website_id | jsonify }} },
+          "author": { "@id": {{ person_id | jsonify }} },
+          "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": {{ site.publications.size }},
+            "itemListElement": [
+              {% assign schema_pub_years = site.publications | group_by: "year" | sort: "name" | reverse %}{% assign schema_pubs = "" | split: "" %}{% for yg in schema_pub_years %}{% assign yg_dated = yg.items | where_exp: "p", "p.date_precision != 'year'" | sort: "title" | sort: "date" | reverse %}{% assign yg_year_only = yg.items | where_exp: "p", "p.date_precision == 'year'" | sort: "title" %}{% assign schema_pubs = schema_pubs | concat: yg_dated | concat: yg_year_only %}{% endfor %}{% for pub in schema_pubs %}{% assign schema_pub_url = pub | publication_read_url %}{% unless schema_pub_url contains "://" %}{% assign schema_pub_url = schema_pub_url | absolute_url %}{% endunless %}{% assign schema_pub_type = "ScholarlyArticle" %}{% if pub.type == "thesis" %}{% assign schema_pub_type = "Thesis" %}{% endif %}{% assign pub_authors = pub.authors | split: ", " %}{
+                "@type": "ListItem",
+                "position": {{ forloop.index }},
+                "item": {
+                  "@type": {{ schema_pub_type | jsonify }},
+                  "name": {{ pub.title | jsonify }},
+                  "url": {{ schema_pub_url | jsonify }},
+                  "datePublished": {{ pub.year | append: "" | jsonify }}{% if pub.status %},
+                  "creativeWorkStatus": {% case pub.status %}{% when "accepted" %}"Accepted"{% when "preprint" %}"Preprint"{% when "under-review" %}"Under review"{% when "published" %}"Published"{% else %}{{ pub.status | jsonify }}{% endcase %}{% endif %},
+                  "author": [{% for author_name in pub_authors %}{% if author_name == profile.name %}{ "@id": {{ person_id | jsonify }} }{% else %}{ "@type": "Person", "name": {{ author_name | jsonify }} }{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if pub.venue %}{% if pub.type == "journal" %},
+                  "isPartOf": { "@type": "Periodical", "name": {{ pub.venue | jsonify }} }{% elsif pub.type == "thesis" %},
+                  "sourceOrganization": { "@type": "CollegeOrUniversity", "name": {{ pub.venue | jsonify }} }{% elsif pub.type == "preprint" %},
+                  "publisher": { "@type": "Organization", "name": {{ pub.venue | jsonify }} }{% else %},
+                  "publication": { "@type": "PublicationEvent", "name": {{ pub.venue | jsonify }} }{% endif %}{% endif %}
+                }
+              }{% unless forloop.last %},{% endunless %}{% endfor %}
+            ]
+          }
+        }{% elsif page.url == "/software/" %},
+        {
+          "@type": "CollectionPage",
+          "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "name": {{ meta_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "isPartOf": { "@id": {{ website_id | jsonify }} },
+          "author": { "@id": {{ person_id | jsonify }} },
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              {% assign maintained_tools = site.data.software | where: "group", "maintained" %}{% for tool in maintained_tools %}{
+                "@type": "ListItem",
+                "position": {{ forloop.index }},
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": {{ tool.name | jsonify }},
+                  "description": {{ tool.one_liner | jsonify }},
+                  "codeRepository": {{ tool.repo | jsonify }},
+                  "url": {{ tool.docs | default: tool.repo | jsonify }},
+                  "programmingLanguage": "Python",
+                  "author": { "@id": {{ person_id | jsonify }} }
+                }
+              }{% unless forloop.last %},{% endunless %}{% endfor %}
+            ]
+          }
+        }{% endif %}{% unless page.url == "/" or page.noindex %},
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": {{ canonical_home_url | append: "/" | jsonify }}
+            }{% if page.collection == "projects" %},
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Research",
+              "item": {{ '/research/' | absolute_url | jsonify }}
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": {{ page_label | jsonify }},
+              "item": {{ canonical_url | jsonify }}
+            }{% elsif page.nav_parent == "/community/" %},
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Community",
+              "item": {{ '/community/' | absolute_url | jsonify }}
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": {{ page_label | jsonify }},
+              "item": {{ canonical_url | jsonify }}
+            }{% else %},
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": {{ page_label | jsonify }},
+              "item": {{ canonical_url | jsonify }}
+            }{% endif %}
+          ]
+        }{% endunless %}
+      ]
     }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-
-  <link rel="preconnect" href="https://unpkg.com">
-  <link href="https://unpkg.com/ionicons@4.5.10-0/dist/css/ionicons.min.css" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>

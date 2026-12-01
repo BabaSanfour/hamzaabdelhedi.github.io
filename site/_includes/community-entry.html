@@ -15,7 +15,7 @@
       <summary>Details &amp; resources<span class="screen-reader-text"> for {{ community_entry.title | escape }}</span></summary>
       <div>
         {% if community_entry.details %}<ul>{% for detail in community_entry.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
-        {% if community_entry.links %}<ul class="community-entry__links">{% for resource in community_entry.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>{% endif %}
+        {% if community_entry.links %}<ul class="community-entry__links">{% for resource in community_entry.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}</ul>{% endif %}
         {{ community_connections }}
       </div>
     </details>

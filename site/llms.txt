@@ -1,0 +1,52 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{% assign profile = site.data.profile %}{% assign links = site.data.links %}# {{ profile.name }} (حمزة عبد الهادي)
+
+> PhD candidate in Biomedical Engineering at Université de Montréal, conducting computational neuroscience and machine learning research at CoCoLab and Mila – Quebec AI Institute under Prof. Karim Jerbi and Prof. Paul Cisek, with clinical pediatric EEG collaborations at CHU Sainte-Justine and Indigenous-led AI collaborations with Abundant Intelligences.
+
+## Quick Profile
+
+- **Name**: {{ profile.name }} (Arabic: حمزة عبد الهادي; pronunciation: HAM-za ab-del-HE-di; pronouns: {{ profile.pronouns }})
+- **Role**: PhD Candidate in Biomedical Engineering (2024–present), Université de Montréal
+- **Research Labs & Affiliations**: Computational & Cognitive Neuroscience Lab (CoCoLab), Mila – Quebec AI Institute, CHU Sainte-Justine (Research Collaborator), Abundant Intelligences (AI Lab Member / Research Contributor)
+- **PhD Supervisors**: Prof. Karim Jerbi (director) and Prof. Paul Cisek (co-director)
+- **Location & Background**: Based in {{ profile.location }}; originally from {{ profile.origin }} (Telecommunications Engineering diploma from SUP’COM; MSc in Computer Science / AI from Université de Montréal)
+- **Languages**: English, French, Arabic
+- **Core Expertise**: M/EEG (MEG and EEG) signal processing, neural dynamics and state-space trajectories, dynamic decision-making, computational modeling, machine learning, EEG/MEG foundation models, representational similarity analysis (RSA), brain–AI alignment, pediatric clinical EEG (ADHD and epilepsy), and open-source Python neuroscience software.
+- **Canonical Website**: {{ '/' | absolute_url }}
+- **Email**: {{ links.email }}
+- **ORCID**: {{ links.orcid }}
+- **Google Scholar**: {{ links.scholar }}
+- **GitHub**: {{ links.github }}
+- **LinkedIn**: {{ links.linkedin }}
+- **CV (PDF)**: {{ links.cv_pdf | absolute_url }}
+- **Full Dossier for LLMs**: {{ '/llms-full.txt' | absolute_url }}
+
+## Key Pages
+
+- [Home]({{ '/' | absolute_url }}): Overview of research directions, selected publications, open-source tools, teaching, and recent news.
+- [Research]({{ '/research/' | absolute_url }}): Three intersecting directions (neural dynamics & cognition, representations in brains & AI, computational methods for M/EEG) and five research projects.
+- [Publications]({{ '/publications/' | absolute_url }}): Complete searchable list of {{ site.publications.size }} journal articles, conference papers, preprints, and MSc thesis with BibTeX and code links.
+- [Software]({{ '/software/' | absolute_url }}): Open-source neuroscience tools developed (MNE-Denoise, CoCo-PiPe, Coord2Region) and upstream contributions (MNE-Python, Braindecode, MNE-BIDS, Jamica, autoreject, scikit-learn, Nilearn).
+- [Teaching & Mentoring]({{ '/teaching/' | absolute_url }}): Open learning resources, university TA courses (PSY2007D, PSY2008), summer schools (Indigenous Pathfinders in AI, Arabs in Neuroscience), workshops (Brainhack, Future Imaginaries, MAIN), and student research mentoring.
+- [Talks & Posters]({{ '/presentations/' | absolute_url }}): Research talks, invited lectures, conference posters, and moderated panels with slides and recordings.
+- [Community & Service]({{ '/community/' | absolute_url }}): Scientific peer review, UNIQUE Student Affairs Committee, MAIN organizing, Indigenous-led AI collaboration, and IEEE SUP’COM leadership.
+- [Awards & Scholarships]({{ '/awards/' | absolute_url }}): Fellowships, merit scholarships, presentation awards, and travel grants.
+- [News & Updates]({{ '/updates/' | absolute_url }}): Chronological archive of research milestones, publications, talks, workshops, and community activity.
+- [About]({{ '/about/' | absolute_url }}): Nonlinear path from Sfax and Tunis to Montréal, education, research roles, short bio, interviews, and land acknowledgment.
+- [Contact]({{ '/contact/' | absolute_url }}): Direct email and collaboration contact details.
+
+## Research Projects
+{% for project_id in site.data.research.ordered_ids %}{% assign proj = site.projects | where: 'slug', project_id | first %}{% if proj %}
+- [{{ proj.title }}]({{ '/project/' | append: proj.slug | append: '.html' | absolute_url }}): {{ proj.question }} ({{ proj.status }}){% endif %}{% endfor %}
+
+## Open-Source Software Developed
+{% for tool in site.data.software %}{% if tool.group == 'maintained' %}
+- [{{ tool.name }}]({{ '/software/#' | append: tool.id | absolute_url }}): {{ tool.one_liner }} — Code: {{ tool.repo }} | Docs: {{ tool.docs }}{% endif %}{% endfor %}
+
+## Selected Publications
+{% assign pub_years = site.publications | group_by: 'year' | sort: 'name' | reverse %}{% assign sorted_pubs = '' | split: '' %}{% for yg in pub_years %}{% assign yg_dated = yg.items | where_exp: 'p', "p.date_precision != 'year'" | sort: 'title' | sort: 'date' | reverse %}{% assign yg_year_only = yg.items | where_exp: 'p', "p.date_precision == 'year'" | sort: 'title' %}{% assign sorted_pubs = sorted_pubs | concat: yg_dated | concat: yg_year_only %}{% endfor %}{% for pub in sorted_pubs limit: 8 %}{% assign pub_url = pub | publication_read_url %}
+- **{{ pub.title }}** ({{ pub.year }}, {{ pub.venue }}{% if pub.status and pub.status != 'published' %}, {{ pub.status }}{% endif %}) — {{ pub.authors }}. Link: {% if pub_url contains '://' %}{{ pub_url }}{% else %}{{ pub_url | absolute_url }}{% endif %}{% endfor %}

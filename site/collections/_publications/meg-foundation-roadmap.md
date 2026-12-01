@@ -8,7 +8,7 @@ date: 2026-09-03
 venue: "arXiv"
 type: "preprint"
 status: "preprint"
-featured: true
+featured: false
 home_summary: Routes to reusable MEG models, from pretraining and EEG transfer to evaluation across people and tasks.
 figure:
   preview_src: /images/publications/meg-foundation-pathways-preview.webp

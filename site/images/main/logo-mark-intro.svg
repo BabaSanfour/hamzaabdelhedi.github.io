@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 100" fill="none">
+  <style>
+    .s { stroke-dasharray: 102; stroke-dashoffset: 102; opacity: 0; }
+    .ha { animation: draw 0.90s cubic-bezier(0.32, 0, 0.18, 1) 0.14s both; }
+    .arrow { animation: draw 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.92s both; }
+    .erp-l { animation: draw 0.52s cubic-bezier(0.35, 0, 0.2, 1) 0.62s both; }
+    .erp-p { animation: draw 0.54s cubic-bezier(0.22, 0.85, 0.3, 1) 0.86s both; }
+    .erp-r { animation: draw 0.42s cubic-bezier(0.25, 0.8, 0.3, 1) 1.22s both; }
+    .echo { animation: drawEcho 0.54s cubic-bezier(0.22, 0.8, 0.28, 1) 1.36s both; }
+    .dot { transform-box: fill-box; transform-origin: center; opacity: 0; }
+    .dot-onset { animation: dotPop 0.34s cubic-bezier(0.2, 1.3, 0.4, 1) 0.04s both; }
+    .dot-apex { animation: dotPop 0.38s cubic-bezier(0.2, 1.35, 0.4, 1) 1.16s both; }
+    .ring { transform-box: fill-box; transform-origin: center; opacity: 0; }
+    .ring-onset { animation: ringFire 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+    .ring-apex { animation: ringFire 0.78s cubic-bezier(0.16, 1, 0.3, 1) 1.20s both; }
+    @keyframes draw {
+      0% { stroke-dashoffset: 102; opacity: 0; }
+      3% { stroke-dashoffset: 102; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes drawEcho {
+      0% { stroke-dashoffset: 102; opacity: 0; }
+      6% { stroke-dashoffset: 102; opacity: 0.45; }
+      100% { stroke-dashoffset: 0; opacity: 0.45; }
+    }
+    @keyframes dotPop {
+      0% { transform: scale(0); opacity: 0; }
+      65% { transform: scale(1.26); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ringFire {
+      0% { transform: scale(0.85); opacity: 0; stroke-width: 2.2; }
+      6% { transform: scale(0.95); opacity: 0.72; stroke-width: 2.2; }
+      100% { transform: scale(2.55); opacity: 0; stroke-width: 0.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; transform: none !important; }
+      .ring { opacity: 0 !important; }
+    }
+  </style>
+  <path class="s echo" pathLength="100" d="M17 23C27 13 42 14 55 23" stroke="#1495a7" stroke-width="3.6" stroke-linecap="round"/>
+  <path class="s erp-l" pathLength="100" d="M40 72C42.5 66 45 66 47.5 73C50 79 53 79 56 70C58 64 60 77 63 77C65 77 66.5 72 68 65" stroke="#006b78" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s erp-p" pathLength="100" d="M70.5 51L76 23C77.2 18 79.8 18 81 23L86.5 51" stroke="#006b78" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s erp-r" pathLength="100" d="M89 65C91 76 94 78 96.5 70C98.5 63 101 64 103 71C104.5 75 106.5 74 108 69" stroke="#006b78" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s ha" pathLength="100" d="M11 30C20 17 37 18 52 28C32 36 10 46 11 61C12 73 25 74 40 65C49 59 57 58 98 58" stroke="#110e38" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s arrow" pathLength="100" d="M93 53L99.5 58L93 63" stroke="#110e38" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ring ring-onset" cx="11" cy="30" r="4.6" stroke="#B85C4A" fill="none"/>
+  <circle class="ring ring-apex" cx="78.5" cy="19.5" r="5" stroke="#B85C4A" fill="none"/>
+  <circle class="dot dot-onset" cx="11" cy="30" r="4.6" fill="#B85C4A"/>
+  <circle class="dot dot-apex" cx="78.5" cy="19.5" r="5" fill="#B85C4A"/>
+</svg>

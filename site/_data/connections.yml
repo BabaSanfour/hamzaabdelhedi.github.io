@@ -352,12 +352,12 @@
   reverse: News
 - from: update:unique-fellows-2026
   to: awards:unique-fellows-2026-award
-  forward: Best Presentation Award
+  forward: Award
   reverse: News
 - from: awards:unique-fellows-2026-award
   to: presentations:unique-fellows-2026
   forward: Talk & slides
-  reverse: Best Presentation Award
+  reverse: Award
 - from: awards:unique-fellows-2026-award
   to: research:dynamic-decision-making
   forward: PhD project
@@ -476,11 +476,11 @@
   reverse: Ambassador recognition
 - from: update:insat-press-interview-2021
   to: community:hack-for-earth
-  forward: Hack for Earth
+  forward: Hackathon
   reverse: Interview
 - from: update:insat-press-interview-2021
   to: community:iot-meets-ai
-  forward: IoT meets AI
+  forward: Event
   reverse: Interview
 - from: awards:ministry-supcom
   to: education:engineering-diploma-telecommunication

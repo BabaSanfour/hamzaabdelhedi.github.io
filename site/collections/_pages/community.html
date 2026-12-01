@@ -289,12 +289,6 @@ layout: default
     </section>
   </section>
 
-  <aside class="community-invitation" aria-label="Get in touch">
-    <div>
-      <h2>Let’s talk</h2>
-      <p>Organizing a workshop, conference, or outreach initiative, or have a question about any of these? Get in touch.</p>
-    </div>
-    <a class="community-page__action" href="{{ '/contact/' | relative_url }}">Contact me <span aria-hidden="true">→</span></a>
-  </aside>
+  {% include contact-invitation.html variant="compact" heading="Let’s talk" text="Organizing a workshop, conference, or outreach initiative, or have a question about any of these?" %}
   {% include activity-navigation.html %}
 </article>

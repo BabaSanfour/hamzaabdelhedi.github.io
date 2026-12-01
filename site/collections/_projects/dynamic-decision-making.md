@@ -96,6 +96,8 @@ Out-of-sample model fits favored urgency gating over a fixed-threshold diffusion
 
 In source-reconstructed MEG, a beta “urgency” component rose across all conditions, choice became decodable from 0.4 s before estimated commitment in sensorimotor and premotor cortex, and motor beta power at estimated commitment varied with decision time rather than reaching a single fixed level.
 
+To make this trajectory workflow reusable beyond the thesis, I implement the state-space analysis modules in [CoCo-PiPe](/software/#coco-pipe) and share an interactive walkthrough in the [PCA trajectories tutorial](/teaching/#pca-trajectories).
+
 ## Generalization and planned crossover study
 
 Two additional studies extend these findings across paradigms, individuals, and pharmacology:

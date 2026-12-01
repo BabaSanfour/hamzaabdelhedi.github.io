@@ -6,7 +6,7 @@
   end_year: null
   current: true
   title: Graduate Research Assistant
-  summary: "PhD (2024–present) and MSc (2022–2024) research in computational neuroscience and AI; supervisor: Prof. Karim Jerbi."
+  summary: "PhD (2024–present; supervisors: Prof. Karim Jerbi and Prof. Paul Cisek) and MSc (2022–2024) research in computational neuroscience and AI."
   featured: true
 
 - id: saint-justine-research-collaborator
@@ -16,7 +16,7 @@
   end_year: null
   current: true
   title: Research Collaborator
-  summary: "Collaborating with Dr. Alexander G. Weil and Dr. Aristides Hadjinicolaou on clinical EEG research."
+  summary: "Building the pediatric EEG analysis pipeline for ADHD and epilepsy studies with Dr. Alexander G. Weil and Dr. Aristides Hadjinicolaou."
   featured: true
 
 - id: abundant-intelligences-research-contributor

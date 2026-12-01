@@ -377,11 +377,10 @@
 
   .c-publication-preview__keywords {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     max-width: 100%;
     min-width: 0;
-    overflow-x: auto;
-    gap: 4px 6px;
+    gap: 5px 6px;
     margin: 10px 0 0;
     padding: 0;
     list-style: none;

@@ -5,12 +5,18 @@
   role: MSc student
   date_label: Summer 2024–present
   summary: Emotion representations in EEG and artificial neural networks using representational similarity analysis. This work led to a NeurIPS 2026 Main Track paper.
+  outcome_label: Read NeurIPS 2026 paper
+  outcome_url: https://openreview.net/forum?id=jMlzffZ5UW
+  outcome_external: true
 - id: syrine-mattousi
   status: ongoing
   title: Syrine Mattousi
   role: MSc student
   date_label: Summer 2025–present
   summary: Epilepsy classification from EEG using signal features, machine learning, and foundation models. Her poster received a Millénium Québecor Best Poster Award at USS 2026.
+  outcome_label: USS 2026 Best Poster Award
+  outcome_url: /updates/#syrine-uss-2026-award
+  outcome_external: false
 - id: fouad-lbakali
   status: earlier
   title: Fouad Lbakali

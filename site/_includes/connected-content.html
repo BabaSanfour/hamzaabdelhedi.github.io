@@ -1,9 +1,9 @@
 {% capture connected_items %}
   {% for edge in site.data.connections %}
     {% if edge.from == include.ref %}
-      {% include connection-link.html ref=edge.to label=edge.forward %}
+      {% include connection-link.html ref=edge.to label=edge.forward exclude_urls=include.exclude_urls %}
     {% elsif edge.to == include.ref %}
-      {% include connection-link.html ref=edge.from label=edge.reverse %}
+      {% include connection-link.html ref=edge.from label=edge.reverse exclude_urls=include.exclude_urls %}
     {% endif %}
   {% endfor %}
   {% assign context_parts = include.ref | split: ':' %}
@@ -15,7 +15,7 @@
       {% if context_project.publication_ids contains context_parts[1] %}
         {% unless explicit_research contains context_project.slug %}
           {% assign context_ref = 'research:' | append: context_project.slug %}
-          {% include connection-link.html ref=context_ref label='Related research' %}
+          {% include connection-link.html ref=context_ref label='Related research' exclude_urls=include.exclude_urls %}
         {% endunless %}
       {% endif %}
     {% endfor %}
@@ -23,7 +23,7 @@
       {% if context_software.publication_id == context_parts[1] %}
         {% unless explicit_software contains context_software.id %}
           {% assign context_ref = 'software:' | append: context_software.id %}
-          {% include connection-link.html ref=context_ref label='Software' %}
+          {% include connection-link.html ref=context_ref label='Software' exclude_urls=include.exclude_urls %}
         {% endunless %}
       {% endif %}
     {% endfor %}

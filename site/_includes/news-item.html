@@ -12,9 +12,6 @@
   {% when 'milestones' %}{% assign news_icon = 'path' %}
   {% when 'talks' %}{% assign news_icon = 'presentation' %}
 {% endcase %}
-{% assign news_ref = 'update:' | append: news.id %}
-{% capture news_connected %}{% include connected-content.html ref=news_ref compact=true %}{% endcapture %}
-{% assign news_connected = news_connected | strip %}
 {% assign news_resources = news.links %}
 {% if news.resources_from %}
   {% assign resource_parts = news.resources_from | split: ':' %}
@@ -24,6 +21,14 @@
   {% assign resource_record = site.data[resource_type] | where: 'id', resource_id | first %}
   {% assign news_resources = resource_record.links %}
 {% endif %}
+{% assign exclude_urls = '|' %}
+{% for resource in news_resources %}
+  {% assign resolved_resource_url = resource.url | relative_url %}
+  {% assign exclude_urls = exclude_urls | append: resolved_resource_url | append: '|' %}
+{% endfor %}
+{% assign news_ref = 'update:' | append: news.id %}
+{% capture news_connected %}{% include connected-content.html ref=news_ref compact=true exclude_urls=exclude_urls %}{% endcapture %}
+{% assign news_connected = news_connected | strip %}
 {% assign news_dt = news.date | date: '%Y-%m-%d' %}
 {% assign news_short_date = news.date | date: '%-d %b' %}
 {% assign news_full_date = news.date | date: '%-d %b %Y' %}

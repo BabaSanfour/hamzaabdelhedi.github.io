@@ -830,42 +830,6 @@ a.research-dir-pill,
   &.research-dir-pill--ochre { border-left-color: var(--color-ochre-accent); }
 }
 
-.research-closing {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-  margin-top: 22px;
-  padding: 14px 20px;
-  border: 1px solid var(--color-rule);
-  border-left: 3px solid var(--color-primary);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: linear-gradient(110deg, var(--color-accent-surface), var(--color-surface));
-
-  p {
-    margin: 0;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--color-text);
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 40px;
-    color: var(--color-primary);
-    font-size: 0.92rem;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    white-space: nowrap;
-  }
-}
-
 .research-project--connected {
   padding-top: 22px;
   padding-bottom: 0;
@@ -1494,7 +1458,7 @@ a.research-dir-pill,
     li:last-child { padding-bottom: 2px; }
 
     &__year {
-      color: var(--color-ochre-accent);
+      color: var(--color-ochre-text);
       font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -1653,7 +1617,7 @@ a.research-dir-pill,
   }
 
   &__badge {
-    color: var(--color-ochre-accent);
+    color: var(--color-ochre-text);
     font-weight: 700;
   }
 
@@ -1830,7 +1794,6 @@ a.research-dir-pill,
   .research-map [data-project="brain-states-and-cognition"] { left: 33%; top: 61%; }
   .research-map [data-project="eeg-meg-foundation-models"] { left: 74%; top: 59%; }
   .research-map [data-method="prediction"] { left: 50%; top: 82%; }
-  .research-closing { padding: 16px; }
   .research-figure-dialog {
     width: calc(100vw - 16px);
     max-height: calc(100dvh - 16px);
@@ -1845,7 +1808,6 @@ a.research-dir-pill,
   .research-project__navigation a,
   a.research-dir-pill,
   .research-projects-filter-note__reset,
-  .research-closing a,
   .research-figure__enlarge-link,
   .research-code-list__repo {
     min-height: 44px;

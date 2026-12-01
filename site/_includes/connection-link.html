@@ -24,6 +24,11 @@
 {%- endcase -%}
 {%- if ref_record -%}
 {%- if ref_kind == 'community' and ref_record.detail_url -%}{%- assign ref_url = ref_record.detail_url -%}{%- endif -%}
+{%- assign resolved_ref_url = ref_url | relative_url -%}
+{%- assign ref_url_token = '|' | append: resolved_ref_url | append: '|' -%}
+{%- unless include.exclude_urls contains ref_url_token -%}
+{%- assign ref_arrow = '→' -%}
+{%- if ref_url contains '://' -%}{%- assign ref_arrow = '↗' -%}{%- endif -%}
 {%- assign ref_title = ref_record.short_title | default: ref_record.title | default: ref_record.name | default: ref_record.degree -%}
 {% if include.action_only %}
 {%- assign action_label = include.label -%}
@@ -38,8 +43,9 @@
     {%- when 'community' -%}{%- if ref_id == 'entrepreneurship-summit' -%}{%- assign action_label = 'Summit' -%}{%- elsif ref_id == 'smart-green-island-2020' -%}{%- assign action_label = 'Gran Canaria' -%}{%- else -%}{%- assign action_label = 'View community work' -%}{%- endif -%}
   {%- endcase -%}
 {%- endif -%}
-<li{% if include.secondary %} class="award-entry__news"{% endif %}><a href="{{ ref_url | relative_url }}" aria-label="{{ action_label | escape }}: {{ ref_title | escape }}">{{ action_label | escape }} <span aria-hidden="true">→</span></a></li>
+<li{% if include.secondary %} class="award-entry__news"{% endif %}><a href="{{ resolved_ref_url }}" aria-label="{{ action_label | escape }}: {{ ref_title | escape }}">{{ action_label | escape }} <span aria-hidden="true">{{ ref_arrow }}</span></a></li>
 {% else %}
-<li><span class="connected-links__kind">{{ include.label | escape }}</span><a href="{{ ref_url | relative_url }}"{% if ref_record.title_lang %} lang="{{ ref_record.title_lang | escape }}"{% endif %}>{{ ref_title | escape }} <span aria-hidden="true">→</span></a></li>
+<li><span class="connected-links__kind">{{ include.label | escape }}</span><a href="{{ resolved_ref_url }}"{% if ref_record.title_lang %} lang="{{ ref_record.title_lang | escape }}"{% endif %}>{{ ref_title | escape }} <span aria-hidden="true">{{ ref_arrow }}</span></a></li>
 {% endif %}
+{%- endunless -%}
 {%- endif -%}

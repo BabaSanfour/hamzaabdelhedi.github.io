@@ -22,8 +22,8 @@
   <h3 class="c-publication-preview__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}><a href="{{ publication_url | relative_url | escape }}" title="{{ publication.title | escape }}">{{ publication.title | escape }}</a></h3>
   {% if publication.home_summary %}<p class="c-publication-preview__takeaway">{{ publication.home_summary | escape }}</p>{% endif %}
   {% if publication.keywords.size > 0 %}
-  <ul class="c-publication-preview__keywords" aria-label="Publication keywords" tabindex="0">
-    {% for topic in publication.taxonomy.keywords.terms %}<li>{% if topic.short_label %}<abbr title="{{ topic.label | escape }}">{{ topic.short_label | escape }}</abbr>{% else %}{{ topic.label | escape }}{% endif %}</li>{% endfor %}
+  <ul class="c-publication-preview__keywords" aria-label="Publication keywords">
+    {% for topic in publication.taxonomy.keywords.terms limit: 5 %}<li>{% if topic.short_label %}<abbr title="{{ topic.label | escape }}">{{ topic.short_label | escape }}</abbr>{% else %}{{ topic.label | escape }}{% endif %}</li>{% endfor %}
   </ul>
   {% endif %}
   {% if publication.authors %}
@@ -79,7 +79,7 @@
                 {%- if forloop.index <= 2 or author == 'Hamza Abdelhedi' or forloop.last -%}
                   {%- assign omitted_authors = forloop.index0 | minus: previous_author_index | minus: 1 -%}
                   {%- unless forloop.first -%}
-                    {%- if omitted_authors > 0 -%}, <span aria-hidden="true">…</span><span class="screen-reader-text">{{ omitted_authors }} authors omitted</span>, {% else %}, {% endif -%}
+                    {%- if omitted_authors > 0 -%}, <span aria-hidden="true">…</span><span class="screen-reader-text">{{ omitted_authors }} {% if omitted_authors == 1 %}author{% else %}authors{% endif %} omitted</span>, {% else %}, {% endif -%}
                   {%- endunless -%}
                   {%- if author == 'Hamza Abdelhedi' -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
                   {%- assign previous_author_index = forloop.index0 -%}

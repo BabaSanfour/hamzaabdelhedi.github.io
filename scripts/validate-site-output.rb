@@ -96,6 +96,8 @@ required_routes = [
   "CNAME",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
+  "llms-full.txt",
 ]
 required_routes.each do |route|
   errors << "missing required output: #{route}" unless output.join(route).file?
@@ -164,7 +166,9 @@ html_files.each do |file|
   else
     begin
       parsed_json = JSON.parse(json_ld.first)
-      errors << "JSON-LD is not a Person in #{relative_file}" unless parsed_json["@type"] == "Person"
+      graph = parsed_json["@graph"].is_a?(Array) ? parsed_json["@graph"] : [parsed_json]
+      person = graph.find { |node| node.is_a?(Hash) && node["@type"] == "Person" }
+      errors << "JSON-LD is missing a Person node in #{relative_file}" unless person && person["name"] && person["url"]
     rescue JSON::ParserError => error
       errors << "invalid JSON-LD in #{relative_file}: #{error.message}"
     end

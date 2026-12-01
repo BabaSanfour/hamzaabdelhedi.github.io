@@ -186,7 +186,7 @@
   - 'Poster Session #1 · Day 1 · Poster 1D.'
   - 'Authors: Hamza Abdelhedi, Thomas Thiery, Pierre Rainville, Paul Cisek, and Karim Jerbi.'
   links:
-  - label: Poster
+  - label: Poster (PDF)
     url: /assets/files/presentations/main-2026-decision-trajectories.pdf
   - label: Abstract listing
     url: https://www.main2026.org/abstracts
@@ -209,7 +209,7 @@
     height: 1536
     caption: NAISys 2024 poster session, Cold Spring Harbor.
   links:
-  - label: Poster
+  - label: Poster (PDF)
     url: https://drive.google.com/file/d/1BHCX2JCqgcHCP9fnDpdW77P5WsolgBVx/view?usp=share_link
   - label: Abstract listing
     url: https://meetings.cshl.edu/abstracts.aspx?meet=NAISYS&year=24
@@ -305,7 +305,7 @@
     height: 1536
     caption: OHBM 2023 poster session, Montréal.
   links:
-  - label: Poster PDF
+  - label: Poster (PDF)
     url: /assets/files/presentations/ohbm-2023-face-representations.pdf
   - label: Poster photo
     url: /images/ohbm-2023/poster-session.jpg
@@ -332,7 +332,7 @@
   - 'Poster sessions were held on both conference days.'
   - 'Also presented in a three-minute lightning talk on 13 December 2022.'
   links:
-  - label: Poster PDF
+  - label: Poster (PDF)
     url: /assets/files/presentations/main-2022-face-representations.pdf
   - label: Lightning talk
     url: https://www.youtube.com/watch?v=K1K7I_qoBuI
@@ -365,7 +365,7 @@
       height: 590
     caption: CCN 2022 poster session, San Francisco.
   links:
-  - label: Poster PDF
+  - label: Poster (PDF)
     url: /assets/files/presentations/ccn-2022-face-representations.pdf
   - label: Poster photo
     url: /images/ccn-2022/poster-session.jpg

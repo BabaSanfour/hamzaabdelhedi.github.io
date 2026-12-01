@@ -9,7 +9,11 @@ layout: default
   <header class="presentations-page__intro">
     <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='presentation' %}</span><span>Talks &amp; posters</span></h1>
     <p>Brain representations, open methods, and the responsibilities of AI research.</p>
-    <a class="presentations-page__teaching" href="{{ '/teaching/#workshops' | relative_url }}">Hands-on workshops &amp; teaching materials <span aria-hidden="true">→</span></a>
+    <div class="presentations-page__links">
+      <a class="presentations-page__teaching" href="{{ '/teaching/#workshops' | relative_url }}">Hands-on workshops &amp; teaching materials <span aria-hidden="true">→</span></a>
+      <a class="presentations-page__teaching" href="{{ '/about/#about-bio' | relative_url }}">Short speaker bio <span aria-hidden="true">→</span></a>
+      <a class="presentations-page__teaching" href="{{ '/contact/' | relative_url }}">Invite a talk <span aria-hidden="true">→</span></a>
+    </div>
   </header>
 
   <nav class="presentations-page__nav" aria-label="Presentation sections">
@@ -44,5 +48,5 @@ layout: default
   </section>
   {% endfor %}
 
-  <div class="presentations-page__closing"><p>Questions about a presentation?</p><a href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a></div>
+  {% include contact-invitation.html variant="compact" text="Questions about a presentation, or inviting a talk?" %}
 </div>

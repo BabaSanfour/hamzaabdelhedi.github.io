@@ -1,4 +1,4 @@
-logo_image: '/images/main/neural-trajectory.svg'
+logo_image: '/images/main/logo-mark.svg'
 
 menu__settings:
   menu__items:
@@ -10,17 +10,16 @@ menu__settings:
       url: /software/
     - title: Teaching
       url: /teaching/
-    - title: About
-      url: /about/
-  more_items:
-    - title: Talks & posters
+    - title: Talks
       url: /presentations/
-    - title: Community & service
+    - title: Community
       url: /community/
-    - title: Awards & scholarships
+    - title: Awards
       url: /awards/
     - title: News
       url: /updates/
+    - title: About
+      url: /about/
   utility_items:
     - title: GitHub
       link_key: github

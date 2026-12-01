@@ -42,6 +42,8 @@ To prebuild the CV locally (requires TeX Live/MacTeX with `latexmk`):
 ```bash
 git clone --depth 1 --branch main https://github.com/BabaSanfour/cv-latex.git _cv-src
 bash scripts/build-cv.sh _cv-src
+BUNDLE_GEMFILE=site/Gemfile JEKYLL_ENV=production \
+  bundle exec jekyll build --source site --destination _site
 ruby scripts/validate-site-output.rb --cv-source _cv-src _site
 ```
 

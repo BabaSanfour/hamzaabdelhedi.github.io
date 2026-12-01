@@ -23,7 +23,7 @@ terms:
   - {id: benchmarking, label: Benchmarking, aliases: [Benchmark, Benchmarks], parent: evaluation}
   - {id: class-imbalance, label: Class imbalance, parent: evaluation}
   - {id: cross-dataset-evaluation, label: Cross-dataset evaluation, parent: evaluation}
-  - {id: cross-subject-generalisation, label: Cross-subject generalisation, aliases: [Cross-subject generalization], parent: evaluation}
+  - {id: cross-subject-generalisation, label: Cross-subject generalization, aliases: [Cross-subject generalisation], parent: evaluation}
   - {id: dimensionality-reduction, label: Dimensionality reduction, group: Analysis methods}
   - {id: pca, label: Principal component analysis, short_label: PCA, aliases: [PCA], parent: dimensionality-reduction}
   - {id: ica, label: Independent component analysis, short_label: ICA, aliases: [ICA], group: Analysis methods}

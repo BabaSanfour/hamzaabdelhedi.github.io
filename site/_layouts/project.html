@@ -87,7 +87,7 @@ layout: default
         <ul class="research-methods research-methods--links">
           {% for method in site.data.research.methods %}
             {% if page.method_ids contains method.id %}
-            <li><a href="{{ '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ method.name }} <span class="research-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="{{ '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ method.name }} <span class="research-arrow" aria-hidden="true">→</span></a></li>
             {% endif %}
           {% endfor %}
         </ul>
@@ -221,10 +221,7 @@ layout: default
 
     {% include project-connected-work.html ref=page_ref %}
 
-    <aside class="research-closing" aria-label="Contact invitation">
-      <p>Questions about this project, its analysis code, or a potential collaboration?</p>
-      <a href="{{ '/contact/' | relative_url }}">Get in touch<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
-    </aside>
+    {% include contact-invitation.html variant="compact" text="Questions about this project, its analysis code, or a potential collaboration?" %}
   </article>
 </div>
 {% if page.figures.size > 0 or page.has_figures %}

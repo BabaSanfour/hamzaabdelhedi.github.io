@@ -56,7 +56,7 @@
 
           <div class="about-practice__item">
             <h3>Teaching &amp; mentoring</h3>
-            <p>As a teaching assistant, I teach cognitive neuroscience and EEG analysis at Université de Montréal and mentor student research projects. Alongside fellow instructors and mentors, I teach programming and machine learning through <a href="{{ '/teaching/#pathfinders' | relative_url }}">Indigenous Pathfinders in AI</a> and co-lead <a href="{{ '/teaching/#future-imaginaries' | relative_url }}">Future Imaginaries workshops</a>.</p>
+            <p>As a teaching assistant, I teach cognitive neuroscience and EEG analysis at Université de Montréal, and mentor student research projects supervised by Prof. Karim Jerbi that have led to student-led publications and poster awards. Alongside fellow instructors and mentors, I teach programming and machine learning through <a href="{{ '/teaching/#pathfinders' | relative_url }}">Indigenous Pathfinders in AI</a> and co-lead <a href="{{ '/teaching/#future-imaginaries' | relative_url }}">Future Imaginaries workshops</a>.</p>
             <p><a class="about-practice__action" href="{{ '/teaching/' | relative_url }}">Teaching, mentoring &amp; materials <span aria-hidden="true">→</span></a></p>
           </div>
 
@@ -143,7 +143,7 @@
           >
             <span class="about-extend__label">More roles &amp; internships</span>
             <span class="about-extend__meta">· {{ additional_roles.size }}</span>
-            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+            <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
 
@@ -212,7 +212,7 @@
           >
             <span class="about-extend__label">More education</span>
             <span class="about-extend__meta">· 2</span>
-            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+            <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
 
@@ -252,7 +252,7 @@
           >
             <span class="about-extend__label">Coursework &amp; study projects</span>
             <span class="about-extend__meta">· 13 repos</span>
-            <span class="about-extend__chevron" aria-hidden="true">▾</span>
+            <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
         {% endif %}
@@ -262,7 +262,7 @@
             <h2 class="about-card__label" id="about-bio" tabindex="-1">Short bio · for talks &amp; events</h2>
             <button class="about-bio__copy" type="button" hidden data-about-copy-bio>Copy bio</button>
           </div>
-          <p class="about-bio__text" id="about-bio-text">Hamza Abdelhedi is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational &amp; Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi. He holds an engineering diploma in telecommunications from SUP’COM in Tunisia and an MSc in Computer Science (AI) from Université de Montréal. His research combines human M/EEG, neural dynamics, and computational modeling to study dynamic decision-making. In collaboration with clinicians at CHU Sainte-Justine, he also analyzes pediatric clinical EEG in ADHD and epilepsy using electrophysiological features and EEG foundation models. He contributes to open-source neuroscience through several tools, including the <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a> ecosystem. He also serves as a teaching assistant in cognitive neuroscience, teaches machine-learning workshops in outreach programs, and collaborates on Indigenous-led AI research with Abundant Intelligences.</p>
+          <p class="about-bio__text" id="about-bio-text">Hamza Abdelhedi is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational &amp; Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi and Prof. Paul Cisek. He holds an engineering diploma in telecommunications from SUP’COM in Tunisia and an MSc in Computer Science (AI) from Université de Montréal. His research combines human M/EEG, neural dynamics, and computational modeling to study dynamic decision-making. In collaboration with clinicians at CHU Sainte-Justine, he also analyzes pediatric clinical EEG in ADHD and epilepsy using electrophysiological features and EEG foundation models. He contributes to open-source neuroscience through several tools, including the <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a> ecosystem. He also serves as a teaching assistant in cognitive neuroscience, teaches machine-learning workshops in outreach programs, and collaborates on Indigenous-led AI research with Abundant Intelligences.</p>
           <p class="about-bio__status" role="status" aria-live="polite" data-about-copy-status></p>
         </section>
       </div>
@@ -315,8 +315,5 @@
     </div>
   </section>
 
-  <aside class="about-closing" aria-label="Contact invitation">
-    <p>Interested in M/EEG methods, open-source neuroscience tools, or collaborating on research or workshops?</p>
-    <a href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a>
-  </aside>
+  {% include contact-invitation.html variant="compact" text="Interested in M/EEG methods, open-source neuroscience tools, or collaborating on research or workshops?" %}
 </div>

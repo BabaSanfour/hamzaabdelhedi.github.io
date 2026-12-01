@@ -242,7 +242,7 @@ $publication-white: $white;
   }
   figcaption { margin-top: 16px; font-size: 15px; line-height: 1.65; }
   p { margin: 0 0 8px; }
-  &__attribution { color: var(--color-muted); font-size: 12px; }
+  &__attribution { color: var(--color-muted); font-size: 13px; }
   a { color: var(--color-primary); text-underline-offset: 3px; }
   &__full-size { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; }
 }
@@ -255,12 +255,30 @@ $publication-white: $white;
   background: $publication-white;
 
   summary {
+    display: flex;
+    align-items: center;
     min-height: 44px;
     padding: 10px 12px;
     font-size: 14px;
     font-weight: 700;
+    list-style: none;
     cursor: pointer;
     overflow-wrap: anywhere;
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin-left: auto;
+      border-right: 1.75px solid var(--color-primary);
+      border-bottom: 1.75px solid var(--color-primary);
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform var(--motion-fast) ease;
+    }
+  }
+  &[open] > summary::after {
+    transform: translateY(1px) rotate(-135deg);
   }
   [data-filter-summary] { font-weight: 400; }
   summary span::before { content: ' · '; }
@@ -309,8 +327,8 @@ $publication-white: $white;
     cursor: pointer;
   }
   &__match { display: block; font-size: 13px; font-weight: 700; }
-  &__hint { margin: 8px 0; color: var(--color-muted); font-size: 12px; line-height: 1.5; }
-  &__category { margin: 12px 0 4px; color: var(--color-secondary); font-size: 12px; font-weight: 600; }
+  &__hint { margin: 8px 0; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+  &__category { margin: 12px 0 4px; color: var(--color-secondary); font-size: 13px; font-weight: 600; }
   &__option--topic {
     padding-left: calc(var(--topic-depth, 0) * 8px);
     gap: 8px;
@@ -415,7 +433,7 @@ $publication-white: $white;
   .c-publication-card__authors { line-height: 1.5; }
   .c-publication-card__author-disclosure summary { font-size: 14px; line-height: 1.5; }
   .c-publication-card__meta { margin-top: 4px; gap: 4px 12px; }
-  .c-publication-card__badge { padding: 2px 8px; font-size: 12px; font-weight: 600; }
+  .c-publication-card__badge { padding: 2px 8px; font-size: 12.5px; font-weight: 600; }
   .c-publication-card__venue { font-style: normal; }
   .c-publication-card__footer { margin-top: 0; column-gap: 16px; align-items: flex-start; }
   .c-publication-card__links { flex: 0 1 auto; min-width: 0; gap: 0 16px; }

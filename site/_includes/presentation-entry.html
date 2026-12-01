@@ -2,7 +2,7 @@
 {% assign presentation_ref = include.kind | append: ':' | append: presentation_record.id %}
 {% capture presentation_context %}{% include connected-content.html ref=presentation_ref compact=true %}{% endcapture %}
 {% assign presentation_context = presentation_context | strip %}
-{% assign primary_labels = 'Slides (PDF)|Slides (PPTX)|Poster|Poster PDF|Code|Lightning talk|Watch panel' | split: '|' %}
+{% assign primary_labels = 'Slides (PDF)|Slides (PPTX)|Poster (PDF)|Code|Lightning talk|Watch panel' | split: '|' %}
 {% capture primary_resources %}
   {% for resource in presentation_record.links %}{% if primary_labels contains resource.label %}
   <li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>

@@ -15,7 +15,7 @@ glance:
     url: /project/dynamic-decision-making.html
   - label: Clinical EEG
     title: Routine pediatric EEG at CHU Sainte-Justine
-    detail: Evaluating classical descriptors against EEG foundation models for ADHD, epilepsy, and medication questions with clinical collaborators.
+    detail: Building the clinical EEG analysis pipeline and evaluating classical descriptors against EEG foundation models for ADHD, epilepsy, and medication questions.
     url: /project/pediatric-clinical-eeg.html
   - label: Open tools
     title: MNE-Denoise · CoCo-PiPe

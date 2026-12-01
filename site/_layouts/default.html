@@ -21,13 +21,15 @@
     </button>
 
     {% include footer.html %}
-    {% include publication-preview.html %}
+    {% if page.url == '/' or page.url contains '/publications' %}{% include publication-preview.html %}{% endif %}
 
     <script src="{{ '/js/common.js' | relative_url }}"></script>
-    <script src="{{ '/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-    <script src="{{ '/js/updates-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% if page.url == '/' or page.url contains '/publications' %}<script src="{{ '/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    {% if page.url == '/updates/' %}<script src="{{ '/js/updates-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    {% if page.url == '/' %}
     <script src="{{ '/js/spotlight.js' | relative_url }}"></script>
     <script src="{{ '/js/trajectory.js' | relative_url }}"></script>
+    {% endif %}
     {% if page.pca_player %}<script src="{{ '/js/pca-player.js' | relative_url }}"></script>{% endif %}
 </body>
 

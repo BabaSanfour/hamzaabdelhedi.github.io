@@ -4,12 +4,15 @@
 <article class="software-entry software-entry--{{ tool.id | escape }}{% if include.compact %} software-entry--compact{% endif %}" id="{{ tool.id | escape }}" tabindex="-1" aria-labelledby="{{ tool.id | escape }}-title">
   <header class="software-entry__identity">
     <h3 id="{{ tool.id | escape }}-title"><a href="{{ tool.docs | escape }}">{{ tool.name | escape }}</a></h3>
+    {% if tool.role or tool.catalog_status %}
+    <p class="software-entry__meta">{% if tool.role %}{{ tool.role | escape }}{% endif %}{% if tool.role and tool.catalog_status %} <span aria-hidden="true">·</span> {% endif %}{% if tool.catalog_status %}{{ tool.catalog_status | escape }}{% endif %}</p>
+    {% endif %}
   </header>
   <div class="software-entry__body">
   <p class="software-entry__purpose">{{ tool.catalog_purpose | escape }}</p>
   <div class="software-entry__resources">
   <ul class="software-entry__actions" role="list" aria-label="{{ tool.name | escape }} resources">
-    <li><a href="{{ tool.docs | escape }}" aria-label="Read documentation for {{ tool.name | escape }}">{% if include.compact %}Docs{% else %}Read documentation{% endif %} <span aria-hidden="true">↗</span></a></li>
+    <li><a href="{{ tool.docs | escape }}" aria-label="Documentation for {{ tool.name | escape }}">Documentation <span aria-hidden="true">↗</span></a></li>
     <li><a href="{{ tool.repo | escape }}" aria-label="Code for {{ tool.name | escape }}">Code</a></li>
     {% if tool.start_url %}<li><a href="{{ tool.start_url | escape }}" aria-label="{{ tool.start_label | escape }} — {{ tool.name | escape }}">{{ tool.start_label | escape }}</a></li>{% endif %}
     {% if tool_publication %}<li><a href="{{ tool_publication | publication_read_url | relative_url | escape }}" aria-label="Read paper about {{ tool.name | escape }}">Read paper</a></li>{% endif %}

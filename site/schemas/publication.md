@@ -43,7 +43,7 @@ image_alt:
 # Optional verified scientific figure, shown as a full-frame thumbnail on Home
 # and the publication index, opening an enlarged preview with caption and credits.
 # Index search and filters use only the publication's text metadata.
-# See README Visual styles for required provenance and responsive media fields.
+# Include provenance (credit, source_label, source_url, license) and dimensions when adding a figure.
 figure:
   src:
   # Optional small full-frame asset used only by the archive.

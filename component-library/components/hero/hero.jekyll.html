@@ -10,6 +10,7 @@
 {% assign hero_pronouns = include.pronouns %}
 {% assign hero_pronouns_url = include.pronouns_url %}
 {% assign hero_degree = nil %}
+{% assign hero_supervisors = nil %}
 {% assign hero_supervisor = nil %}
 {% assign clinical_organization_label = nil %}
 {% assign hero_is_profile = false %}
@@ -30,7 +31,8 @@
 {% assign hero_email = site.data.links.email | default: hero_email %}
 {% assign current_education = site.data.education | where: "current", true | first %}
 {% assign hero_degree = current_education.degree | replace_first: "PhD in", "PhD candidate in" %}
-{% assign hero_supervisor = current_education.summary | split: "Supervisor: " | last | split: ". Research" | first %}
+{% assign hero_supervisors = current_education.supervisors %}
+{% assign hero_supervisor = current_education.summary | split: "Supervisor: " | last | split: ". Research" | first | remove: "." %}
 {% assign hero_supervisor_url = current_education.supervisor_url %}
 {% assign clinical_position = site.data.experience | where: "id", profile.home_clinical_position_id | first %}
 {% if clinical_position %}
@@ -102,9 +104,9 @@
         {% assign mne_denoise = site.data.software | where: "id", "mne-denoise" | first %}
         {% assign coco_pipe = site.data.software | where: "id", "coco-pipe" | first %}
         <div class="{{c}}__description">
-          <p>In my PhD{% if hero_supervisor %} with {% if hero_supervisor_url %}<a href="{{ hero_supervisor_url | escape }}">{{ hero_supervisor }}</a>{% else %}{{ hero_supervisor }}{% endif %}{% endif %}, I study how changing evidence shapes decisions.{% if clinical_organization_label %} I also collaborate on pediatric EEG research at {% if clinical_organization.external_url %}<a href="{{ clinical_organization.external_url | escape }}">{{ clinical_organization_label }}</a>{% else %}{{ clinical_organization_label }}{% endif %}.{% endif %}</p>
-          <p>{% if mne_denoise and coco_pipe %}I build and maintain open-source tools for analyzing brain signals, including <a href="{{ '/software/' | relative_url }}#{{ coco_pipe.id }}">{{ coco_pipe.name }}</a> and <a href="{{ '/software/' | relative_url }}#{{ mne_denoise.id }}">{{ mne_denoise.name }}</a>, and contribute to packages across the <a href="{{ '/software/' | relative_url }}">MNE ecosystem</a>. {% endif %}{{ profile.home_values }}</p>
-          {% if abundant_organization and profile.home_ai_work %}<p>At <a href="{{ abundant_organization.external_url | escape }}">{{ abundant_organization.name | escape }}</a>, {{ profile.home_ai_work }}</p>{% endif %}
+          <p>In my PhD{% if hero_supervisors.size > 0 %} with {% for sup in hero_supervisors %}{% if forloop.last and hero_supervisors.size > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{% if sup.url %}<a href="{{ sup.url | escape }}">{{ sup.name | escape }}</a>{% else %}{{ sup.name | escape }}{% endif %}{% endfor %}{% elsif hero_supervisor %} with {% if hero_supervisor_url %}<a href="{{ hero_supervisor_url | escape }}">{{ hero_supervisor }}</a>{% else %}{{ hero_supervisor }}{% endif %}{% endif %}, I focus on dynamic decision-making in human MEG and EEG.{% if clinical_organization_label %} I also build the <a href="{{ '/project/pediatric-clinical-eeg.html' | relative_url }}">analysis pipeline for collaborative pediatric EEG research</a> at {% if clinical_organization.external_url %}<a href="{{ clinical_organization.external_url | escape }}">{{ clinical_organization_label }}</a>{% else %}{{ clinical_organization_label }}{% endif %}.{% endif %}</p>
+          <p>{% if mne_denoise and coco_pipe %}I build and maintain open-source tools for analyzing brain signals, including <a href="{{ '/software/' | relative_url }}#{{ coco_pipe.id }}">{{ coco_pipe.name }}</a> and <a href="{{ '/software/' | relative_url }}#{{ mne_denoise.id }}">{{ mne_denoise.name }}</a>, and contribute to packages across the <a href="{{ '/software/' | relative_url }}">MNE ecosystem</a>. {% endif %}I share practical methods through <a href="{{ '/teaching/' | relative_url }}">teaching</a>, <a href="{{ '/teaching/#mentoring' | relative_url }}">research mentoring</a>, and <a href="{{ '/community/' | relative_url }}">community organizing</a>, with a focus on open, accessible science.</p>
+          {% if abundant_organization and profile.home_ai_work %}<p>At <a href="{{ abundant_organization.external_url | escape }}">{{ abundant_organization.name | escape }}</a>, I support <a href="{{ '/community/#abundant-community-title' | relative_url }}">AI development for low-resource and Indigenous-language applications</a> and deliver <a href="{{ '/teaching/#future-imaginaries' | relative_url }}">technical workshops</a>.</p>{% endif %}
           <p class="{{c}}__context">Originally from {{ origin_city }} 🇹🇳, now based in <strong>{{ location_city }}</strong> 🇨🇦. <a href="{{ '/about/' | relative_url }}">More about my path</a>.</p>
         </div>
       {% elsif hero_description %}<div class="{{c}}__description">{{ hero_description }}</div>{% endif %}

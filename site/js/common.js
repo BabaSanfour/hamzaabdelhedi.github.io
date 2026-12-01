@@ -5,24 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
   var menuOpenButton = document.querySelector(".nav-button");
   var menuCloseButton = document.querySelector(".nav__icon-close");
   var menu = document.querySelector(".main-nav");
-  var moreMenu = document.querySelector(".nav-more");
-
-  if (moreMenu) {
-    moreMenu.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && moreMenu.open) {
-        event.preventDefault();
-        event.stopPropagation();
-        moreMenu.open = false;
-        moreMenu.querySelector("summary").focus();
-      }
-    });
-    document.addEventListener("click", function (event) {
-      if (!moreMenu.contains(event.target)) moreMenu.open = false;
-    });
-    moreMenu.addEventListener("focusout", function (event) {
-      if (event.relatedTarget && !moreMenu.contains(event.relatedTarget)) moreMenu.open = false;
-    });
-  }
 
   if (menuOpenButton && menuCloseButton && menu) {
     var menuFocusableSelector = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
@@ -60,7 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
       body.classList.remove("menu-open");
       previousInert.forEach(function (wasInert, item) { item.inert = wasInert; });
       previousInert.clear();
-      if (moreMenu) moreMenu.open = false;
       if (restoreFocus) menuOpenButton.focus();
     }
 
@@ -129,6 +110,20 @@ document.addEventListener("DOMContentLoaded", function () {
     wideGutter.addEventListener("change", updateScrollTopButton);
     updateScrollTopButton();
   }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    var active = document.activeElement;
+    var openDetails = active && active.closest ? active.closest("details[open]") : null;
+    if (!openDetails) {
+      openDetails = document.querySelector(".presentation-entry__details[open], .teaching-workshop__photo-details[open], .software-related[open]");
+    }
+    if (!openDetails || openDetails.matches(".publication-filter, .compact-path__entry")) return;
+    event.preventDefault();
+    openDetails.open = false;
+    var summary = openDetails.querySelector("summary");
+    if (summary) summary.focus();
+  });
 
   document.querySelectorAll("[data-back-to-top]").forEach(function (control) {
     control.addEventListener("click", function (event) {

@@ -53,7 +53,7 @@
       method_examples: Embeddings · fine-tuning · LoRA
     - label: Visualization & reports
       method_examples: Matplotlib · interactive HTML reports
-  catalog_status: Pre-alpha
+  catalog_status: Pre-1.0
   status_url: https://github.com/BabaSanfour/coco-pipe/blob/main/pyproject.toml
   start_url: https://babasanfour.github.io/coco-pipe/getting_started.html
   start_label: Get started

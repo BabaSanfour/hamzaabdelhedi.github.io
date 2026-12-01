@@ -15,7 +15,6 @@ function fixture() {
     return {
       tagName, parentElement, open: false, listeners: {}, attrs: {},
       classList: { add: x => classes.add(x), remove: x => classes.delete(x), contains: x => classes.has(x) },
-      // Reproduce Chrome's nonempty rectangles inside a closed details element.
       getClientRects: () => [{}],
       setAttribute(name, value) { this.attrs[name] = value; },
       addEventListener(name, fn) { this.listeners[name] = fn; },
@@ -27,14 +26,11 @@ function fixture() {
   const menu = node('NAV', body);
   const open = node('BUTTON', body);
   const close = node('BUTTON', menu);
-  const primary = node('A', menu);
-  const details = node('DETAILS', menu);
-  const summary = node('SUMMARY', details);
-  const hiddenLink = node('A', details);
-  details.querySelector = () => summary;
-  menu.querySelectorAll = selector => selector === 'a' ? [primary, hiddenLink] : [close, primary, summary, hiddenLink];
-  menu.querySelector = () => primary;
-  const mapping = { body, '.nav-button': open, '.nav__icon-close': close, '.main-nav': menu, '.nav-more': details };
+  const firstLink = node('A', menu);
+  const lastLink = node('A', menu);
+  menu.querySelectorAll = selector => selector === 'a' ? [firstLink, lastLink] : [close, firstLink, lastLink];
+  menu.querySelector = () => firstLink;
+  const mapping = { body, '.nav-button': open, '.nav__icon-close': close, '.main-nav': menu };
   document.querySelector = selector => mapping[selector] || null;
   const desktop = { matches: false, addEventListener(name, fn) { this.change = fn; } };
   const context = { document, window: { matchMedia: () => desktop }, Map, Array };
@@ -47,32 +43,26 @@ function fixture() {
     handlers.keydown.forEach(fn => fn(event));
     return event;
   }
-  return { document, close, primary, details, summary, hiddenLink, open, desktop, key };
+  return { document, close, firstLink, lastLink, open, desktop, key };
 }
 
-test('collapsed More excludes hidden links from both ends of the focus loop', () => {
+test('mobile navigation loops focus cleanly across all direct links', () => {
   const f = fixture();
   assert.equal(f.document.activeElement, f.close);
-  assert.equal(f.key(f.summary, 'Tab').prevented, true);
+  assert.equal(f.key(f.lastLink, 'Tab').prevented, true);
   assert.equal(f.document.activeElement, f.close);
   assert.equal(f.key(f.close, 'Tab', true).prevented, true);
-  assert.equal(f.document.activeElement, f.summary);
+  assert.equal(f.document.activeElement, f.lastLink);
 });
 
-test('expanded More includes its links; Escape and desktop transition restore usable focus', () => {
+test('Escape and desktop transition close mobile navigation and restore usable focus', () => {
   const f = fixture();
-  f.details.open = true;
-  assert.equal(f.key(f.summary, 'Tab').prevented, false);
-  f.key(f.hiddenLink, 'Tab');
-  assert.equal(f.document.activeElement, f.close);
-  f.key(f.close, 'Tab', true);
-  assert.equal(f.document.activeElement, f.hiddenLink);
-  f.key(f.hiddenLink, 'Escape');
+  f.key(f.lastLink, 'Escape');
   assert.equal(f.document.activeElement, f.open);
   assert.equal(f.open.attrs['aria-expanded'], 'false');
   f.open.listeners.click();
   f.desktop.matches = true;
   f.desktop.change();
-  assert.equal(f.document.activeElement, f.primary);
+  assert.equal(f.document.activeElement, f.firstLink);
   assert.equal(f.open.attrs['aria-expanded'], 'false');
 });
