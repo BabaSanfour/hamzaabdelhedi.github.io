@@ -1,0 +1,461 @@
+// Dark Mode Theme — neutral charcoal base (#111214 / #181a1d) with حA brand accents (#45c7d8 / #e39a67)
+
+@mixin dark-theme-styles {
+  color-scheme: dark;
+
+  --color-bg: #111214;
+  --color-surface: #181a1d;
+  --color-text: #f0f1f4;
+  --color-muted: #a0a6b0;
+  --color-rule: #2a2d32;
+  --color-primary: #45c7d8;
+  --color-primary-hover: #70dae8;
+  --color-on-primary: #0c1416;
+  --color-secondary: #89b4ff;
+  --color-accent: #2bb6c9;
+  --color-accent-surface: #172529;
+  --color-secondary-surface: #1e232c;
+  --color-warm-accent: #e39a67;
+  --color-warm-surface: #28201b;
+  --color-ochre-accent: #d9ad5b;
+  --color-ochre-text: #e4bf78;
+  --color-cream-surface: #24211b;
+  --color-focus: #45c7d8;
+  --color-control-border: #40454d;
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-primary);
+    &:hover { color: var(--color-primary-hover); }
+  }
+
+  *::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  blockquote {
+    border-left-color: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  code, pre, .highlight {
+    background-color: #1c1e22;
+    color: var(--color-text);
+  }
+
+  hr { background: var(--color-rule); }
+
+  table {
+    border-color: var(--color-rule);
+    th, td { border-color: var(--color-rule); }
+    tr:nth-child(even) { background: var(--color-surface); }
+  }
+
+  input, select, textarea {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-control-border);
+  }
+
+  // Header & mobile drawer
+  .c-header {
+    background: var(--color-surface);
+    border-bottom-color: var(--color-rule);
+
+    .logo__link,
+    .logo__name,
+    .nav__link,
+    .nav-button {
+      color: var(--color-text);
+    }
+
+    .nav__link:hover,
+    .nav__link.active-link {
+      color: var(--color-primary);
+    }
+
+    .nav__link.active-link::after {
+      background-color: var(--color-primary);
+    }
+
+    .main-nav {
+      @media only screen and (max-width: $desktop) {
+        background: var(--color-bg);
+      }
+    }
+
+    .nav__icon-close {
+      background: var(--color-surface);
+      border-color: var(--color-rule);
+      color: var(--color-text);
+    }
+
+    .nav__title {
+      color: var(--color-text);
+      border-bottom-color: var(--color-rule);
+    }
+  }
+
+  // Buttons & filled controls (dark ink on bright cyan primary for 10:1 AAA contrast)
+  .c-button--primary,
+  .contact-invitation__button,
+  .c-spotlight__step:hover,
+  .news-pill[aria-pressed="true"],
+  .research-filter button[aria-pressed="true"],
+  .research-map__question[aria-pressed="true"],
+  .research-map button[aria-pressed="true"] {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+
+    &:hover, &:focus-visible {
+      background-color: var(--color-primary-hover) !important;
+      border-color: var(--color-primary-hover) !important;
+      color: var(--color-on-primary) !important;
+    }
+
+    .news-pill__count {
+      color: rgba(8, 20, 33, 0.78);
+    }
+  }
+
+  .c-button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-control-border);
+    color: var(--color-text);
+
+    &:hover, &:focus-visible {
+      background-color: var(--color-accent-surface);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+
+  // Hero & Spotlight
+  .c-hero {
+    &__header-card {
+      background: linear-gradient(135deg, #181a1d 0%, #1d2024 100%);
+      border-color: var(--color-rule);
+    }
+
+    &__name,
+    &__statement {
+      color: var(--color-text);
+    }
+
+    &__supporting,
+    &__byline,
+    &__affiliations,
+    &__description,
+    &__context {
+      color: var(--color-muted);
+
+      strong { color: var(--color-text); }
+    }
+
+    &__utility-link {
+      color: var(--color-text);
+      border-color: var(--color-control-border);
+
+      &:hover, &:focus-visible {
+        color: var(--color-primary);
+        border-color: var(--color-primary);
+      }
+    }
+
+    &__image--portrait {
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      border-color: var(--color-rule);
+    }
+  }
+
+  .c-spotlight {
+    background: var(--color-surface);
+    border-color: var(--color-rule);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+
+    &__title,
+    &__title a { color: var(--color-text); }
+    &__meta,
+    &__summary { color: var(--color-muted); }
+
+    &__step {
+      background: var(--color-bg);
+      border-color: var(--color-control-border);
+      color: var(--color-text);
+    }
+
+    &__dot {
+      background: var(--color-rule);
+      &.is-active { background: var(--color-primary); }
+    }
+  }
+
+  // Home My Path timeline & floating popover
+  .home-activity {
+    .compact-path__trigger:hover,
+    .compact-path__trigger:focus-visible {
+      background: rgba(69, 199, 216, 0.08);
+    }
+
+    .compact-path__logo-frame {
+      background: #ffffff;
+      border-color: var(--color-rule);
+
+      &--dark {
+        background: #22252a;
+        border-color: #383c44;
+      }
+    }
+
+    .compact-path__group-name,
+    .compact-path__title,
+    .compact-path__detail-title,
+    .compact-path__detail-role-title {
+      color: var(--color-text);
+    }
+
+    .compact-path__institution {
+      color: var(--color-muted);
+    }
+
+    .compact-path__detail {
+      background: var(--color-surface);
+      border-color: var(--color-rule);
+      border-left-color: var(--color-primary);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      color: var(--color-text);
+
+      &::before {
+        background: var(--color-surface);
+        border-left-color: var(--color-rule);
+        border-bottom-color: var(--color-rule);
+      }
+    }
+  }
+
+  // Publications (cards, badges, filters, search, lightbox dialog)
+  .c-publication-card,
+  .c-publication-preview {
+    background: var(--color-surface);
+    border-color: var(--color-rule);
+    box-shadow: none;
+
+    &:hover, &:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    &__title,
+    &__title a { color: var(--color-text); }
+
+    &__authors,
+    &__venue,
+    &__summary,
+    &__abstract {
+      color: var(--color-muted);
+      strong { color: var(--color-text); }
+    }
+
+    &__badge--type {
+      background: var(--color-accent-surface);
+      color: var(--color-primary);
+    }
+
+    &__badge--status {
+      background: var(--color-secondary-surface);
+      color: var(--color-secondary);
+    }
+
+    &__keywords li,
+    .c-publication-preview__keywords li {
+      background: var(--color-bg);
+      border-color: var(--color-rule);
+      color: var(--color-muted);
+    }
+
+    &__cite-box,
+    &__bibtex {
+      background: var(--color-bg);
+      border-color: var(--color-rule);
+      color: var(--color-text);
+    }
+  }
+
+  .publications-page {
+    .publications-controls,
+    .publication-filter__panel {
+      background: var(--color-surface);
+      border-color: var(--color-rule);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .publication-filter > summary,
+    .publications-button {
+      background: var(--color-surface);
+      border-color: var(--color-control-border);
+      color: var(--color-text);
+
+      &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+
+    .publication-filter__option {
+      color: var(--color-text);
+      &:hover { background: var(--color-bg); }
+    }
+
+    .publication-year-heading {
+      color: var(--color-text);
+      border-bottom-color: var(--color-rule);
+    }
+  }
+
+  .publication-figure-dialog,
+  .research-figure-dialog,
+  dialog {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-rule);
+
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+    }
+  }
+
+  // Section marker icon tiles
+  .section-marker {
+    color: var(--color-primary);
+    background: var(--color-accent-surface);
+
+    &--navy {
+      color: var(--color-secondary);
+      background: var(--color-secondary-surface);
+    }
+
+    &--warm {
+      color: var(--color-warm-accent);
+      background: var(--color-warm-surface);
+    }
+
+    &--ochre {
+      color: var(--color-ochre-accent);
+      background: var(--color-cream-surface);
+    }
+  }
+
+  // Scientific diagrams & white-backed figures: subtle mat + gentle glare reduction
+  .c-publication-preview__image-link,
+  .c-publication-preview__figure,
+  .c-publication-card__figure-link,
+  .publication-figure-dialog__image-wrap {
+    background: #ffffff;
+    border-color: var(--color-rule);
+
+    img {
+      filter: brightness(0.92) contrast(1.04);
+    }
+  }
+
+  .technology-events-page .technology-events-page__photo--framed a {
+    background: #ffffff;
+  }
+
+  // PCA trajectory interactive SVG player on /teaching/
+  .pca-player {
+    background: var(--color-surface);
+    border-color: var(--color-rule);
+
+    svg .ref { stroke: var(--color-control-border); }
+    svg text { fill: var(--color-muted); }
+
+    &__controls button {
+      background: var(--color-bg);
+      border-color: var(--color-control-border);
+      color: var(--color-text);
+
+      &:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    }
+  }
+
+  // News archive hover surface
+  .news-item:hover .news-item__card,
+  .news-brief:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  // Research & software cards, modals, schematics
+  .research-card,
+  .software-card,
+  .article__inner,
+  .research-schematic,
+  .about-card,
+  .about-land,
+  .about-page__interview,
+  .home-engagement__panel,
+  .home-activity__award-link {
+    box-shadow: none;
+  }
+
+  .research-page .research-map__dot {
+    border-color: var(--color-surface);
+  }
+
+  .research-page button[aria-pressed="true"] .research-map__dot {
+    background: var(--color-on-primary);
+  }
+
+  .research-page button[aria-pressed="true"] .research-map__ring {
+    border-color: var(--color-on-primary);
+  }
+
+  // Footer & Back-to-top
+  .footer {
+    background: var(--color-surface);
+    border-top-color: var(--color-rule);
+    color: var(--color-muted);
+
+    a { color: var(--color-muted); &:hover { color: var(--color-primary); } }
+  }
+
+  .top {
+    background: var(--color-surface);
+    border-color: var(--color-control-border);
+    color: var(--color-text);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      background: var(--color-accent-surface);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+
+  .post-redirect {
+    background: linear-gradient(180deg, rgba(69, 199, 216, 0.05) 0%, rgba(17, 18, 20, 0) 100%);
+  }
+}
+
+html[data-theme="dark"] {
+  @include dark-theme-styles;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    @include dark-theme-styles;
+
+    .c-header .theme-toggle__icon--moon { display: none; }
+    .c-header .theme-toggle__icon--sun { display: block; }
+  }
+}

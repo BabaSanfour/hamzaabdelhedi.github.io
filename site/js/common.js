@@ -125,6 +125,52 @@ document.addEventListener("DOMContentLoaded", function () {
     if (summary) summary.focus();
   });
 
+  var themeToggle = document.querySelector("[data-theme-toggle]");
+  var logoImage = document.querySelector(".logo__image[data-light-src]");
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  var darkQuery = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getActiveTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    return darkQuery && darkQuery.matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    var isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#111214" : "#f2f6ff");
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (logoImage && persist) {
+      logoImage.setAttribute("src", logoImage.getAttribute(isDark ? "data-dark-src" : "data-light-src"));
+    }
+    if (persist) {
+      try { localStorage.setItem("ha_theme", theme); } catch (e) {}
+    }
+  }
+
+  if (themeToggle) {
+    applyTheme(getActiveTheme(), false);
+    themeToggle.addEventListener("click", function () {
+      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
+    });
+    if (darkQuery && darkQuery.addEventListener) {
+      darkQuery.addEventListener("change", function (event) {
+        var saved = null;
+        try { saved = localStorage.getItem("ha_theme"); } catch (e) {}
+        if (saved === "dark" || saved === "light") return;
+        applyTheme(event.matches ? "dark" : "light", false);
+        if (logoImage) {
+          logoImage.setAttribute("src", logoImage.getAttribute(event.matches ? "data-dark-src" : "data-light-src"));
+        }
+      });
+    }
+  }
+
   document.querySelectorAll("[data-back-to-top]").forEach(function (control) {
     control.addEventListener("click", function (event) {
       event.preventDefault();

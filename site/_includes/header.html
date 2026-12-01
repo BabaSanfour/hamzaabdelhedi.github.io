@@ -12,7 +12,7 @@
       <div class="c-header__inner">
         <div class="logo">
           <a class="logo__link" id="page-top" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name | escape }} — Home">
-            {% if site.data.navigation.logo_image %}<img class="logo__image" src="{{ site.data.navigation.logo_image | relative_url }}" data-intro-src="{{ '/images/main/logo-mark-intro.svg' | relative_url }}" alt="" width="48" height="43">{% endif %}
+            {% if site.data.navigation.logo_image %}<img class="logo__image" src="{{ site.data.navigation.logo_image | relative_url }}" data-light-src="{{ site.data.navigation.logo_image | relative_url }}" data-dark-src="{{ '/images/main/logo-mark-inverted.svg' | relative_url }}" data-intro-light-src="{{ '/images/main/logo-mark-intro.svg' | relative_url }}" data-intro-dark-src="{{ '/images/main/logo-mark-intro-dark.svg' | relative_url }}" alt="" width="48" height="43">{% endif %}
             <span class="logo__text">
               <span class="logo__name">{{ site.data.profile.name | escape }}</span>
               {% if site.data.profile.header_subtitle %}<span class="logo__subtitle">{{ site.data.profile.header_subtitle | escape }}</span>{% endif %}
@@ -28,6 +28,12 @@
             {% unless item.external %}{% assign utility_url = utility_url | relative_url %}{% endunless %}
             <li><a href="{{ utility_url | escape }}"{% if item.emphasis %} class="nav__contact"{% endif %}{% if item.url and page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}{% if item.external %}<span aria-hidden="true">↗</span>{% endif %}</a></li>
             {% endfor %}
+            <li class="nav__theme-item">
+              <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              </button>
+            </li>
           </ul>
         </nav>
 
@@ -57,14 +63,19 @@
 <script>
   (function () {
     try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (sessionStorage.getItem('ha_intro_seen')) return;
-      sessionStorage.setItem('ha_intro_seen', '1');
       var header = document.querySelector('.c-header');
-      var img = header && header.querySelector('.logo__image[data-intro-src]');
+      var img = header && header.querySelector('.logo__image[data-light-src]');
       if (!header || !img) return;
-      header.classList.add('c-header--intro');
-      img.src = img.getAttribute('data-intro-src');
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var introSeen = sessionStorage.getItem('ha_intro_seen');
+      if (!reduceMotion && !introSeen) {
+        sessionStorage.setItem('ha_intro_seen', '1');
+        header.classList.add('c-header--intro');
+        img.src = img.getAttribute(isDark ? 'data-intro-dark-src' : 'data-intro-light-src');
+      } else if (isDark) {
+        img.src = img.getAttribute('data-dark-src');
+      }
     } catch (e) {}
   })();
 </script>
