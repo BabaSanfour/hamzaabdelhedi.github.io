@@ -1,20 +1,20 @@
 brainhack-2026:
-  title: "الـ Foundation models للـ M/EEG: من الـ decoding الكلاسيكي للتمثيلات الـ pretrained"
-  short_title: "Foundation models للـ M/EEG"
+  title: "النماذج التأسيسية للـ M/EEG: من فكّ التشفير الكلاسيكي للتمثيلات المدرّبة مسبقاً"
+  short_title: "النماذج التأسيسية للـ M/EEG"
   role: "منشّط ورشة"
   date_label: "2 أكتوبر 2026"
   organization: "Brainhack Montréal، خريف 2026"
   home_organization: "Brainhack Montréal"
   location: "Thomson House، مونتريال"
-  summary: "مقارنة تطبيقية بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained على نفس معطيات التخيّل الحركي، من التمثيلات المجمّدة (frozen) حتى للـ fine-tuning."
-  teaching_summary: "نشّطت ورشة تطبيقية تقارن بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained والمعدّلة بالـ fine-tuning."
-  spotlight_summary: "قرّيت الـ EEG decoding الكلاسيكي جنباً لجنب مع الـ foundation models، سواء بتمثيلات مجمّدة ولا بالـ fine-tuning."
-  home_summary: "مقارنة تطبيقية بين الـ EEG decoding الكلاسيكي والـ foundation models، من التمثيلات الـ pretrained حتى للـ fine-tuning."
+  summary: "مقارنة تطبيقية بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً (pretrained foundation models) على نفس معطيات التخيّل الحركي، من التمثيلات المجمّدة حتى الضبط الدقيق (fine-tuning)."
+  teaching_summary: "نشّطت ورشة تطبيقية تقارن بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً (pretrained foundation models)، سواء بتمثيلات مجمّدة ولّا بالضبط الدقيق (fine-tuning)."
+  spotlight_summary: "قرّيت فكّ تشفير الـ EEG الكلاسيكي جنباً إلى جنب مع النماذج التأسيسية، سواء بتمثيلات مجمّدة ولّا بالضبط الدقيق."
+  home_summary: "مقارنة تطبيقية بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً، من التمثيلات المجمّدة حتى الضبط الدقيق."
 
 cocolab-crash-course:
-  title: "دورة CoCoLab السريعة (Crash Course)"
+  title: "دورة CoCoLab السريعة"
   role: "مصمّم الدورة"
-  summary: "مقدّمة تطبيقية لأعضاء اللابو الجدد، تغطّي Git، Python، MNE-Python، machine learning وتقدير المصادر العصبية، مع أحسن الممارسات لاستعمال موارد الحوسبة متاع Alliance Canada."
+  summary: "مقدّمة تطبيقية لأعضاء اللابو الجدد، تغطّي Git وPython وMNE-Python وتعلّم الآلة وتقدير المصادر العصبية، مع أحسن الممارسات لاستعمال موارد الحوسبة متاع Alliance Canada."
 
 pathfinders:
   title: "Indigenous Pathfinders in AI"
@@ -23,7 +23,7 @@ pathfinders:
   organization: "ميلا، معهد كيبيك للذكاء الاصطناعي"
   home_organization: "ميلا"
   location: "مونتريال، كندا"
-  home_summary: "نقرّي البرمجة والـ machine learning لمشاركين من الأمم الأولى، الإينويت والميتيس عن طريق دروس ومشاريع ذكاء اصطناعي تطبيقية."
+  home_summary: "نقرّي البرمجة وتعلّم الآلة لمشاركين من الأمم الأولى، الإينويت والميتيس عن طريق دروس ومشاريع ذكاء اصطناعي تطبيقية."
   summary: "صمّمت وقدّمت حصص حول البرمجة في عصر الذكاء الاصطناعي، التعلّم الموجّه (supervised learning)، تقييم النماذج وتصميم أنظمة الذكاء الاصطناعي. عملت زادة ساعات مكتبية وعاونت المشاركين في التمارين والمشاريع متاعهم."
 
 future-imaginaries:
@@ -35,9 +35,9 @@ future-imaginaries:
   teaching_summary: "طوّرت ونشّطت مع Ceyda Yolgörmez (ومع Hugo Berard في Tkaronto وهاواي) ورشات تطبيقية في الذكاء الاصطناعي ونماذج اللغة في أربعة أقطاب بحثية تقودها مجتمعات السكان الأصليين ضمن Abundant Intelligences."
   details:
     - "قطب Niitsitapi، جامعة Lethbridge (مارس): مقدّمة للذكاء الاصطناعي مع أنشطة تطبيقية، بالتشارك مع Ceyda Yolgörmez."
-    - "قطب Haudenosaunee، جامعة Western (أفريل): مفاهيم نمذجة اللغة وحصّة تقنية تطبيقية على الـ LLMs، بالتشارك مع Ceyda Yolgörmez."
-    - "قطب Tkaronto، جامعة OCAD (جوان): مقدّمة للذكاء الاصطناعي وأنشطة تطبيقية بالـ CNNs والـ LLMs، بالتشارك مع Ceyda Yolgörmez و Hugo Berard."
-    - "قطب Ka Hawaiʻi Pae ʻĀina (20 نوفمبر): مقدّمة للذكاء الاصطناعي، تصميم أنظمة الذكاء الاصطناعي، الـ foundation models، الـ alignment وأنشطة تطبيقية، بالتشارك مع Ceyda Yolgörmez و Hugo Berard."
+    - "قطب Haudenosaunee، جامعة Western (أفريل): مفاهيم نمذجة اللغة وحصّة تقنية تطبيقية على النماذج اللغوية الكبيرة (LLMs)، بالتشارك مع Ceyda Yolgörmez."
+    - "قطب Tkaronto، جامعة OCAD (جوان): مقدّمة للذكاء الاصطناعي وأنشطة تطبيقية بالـ CNNs والـ LLMs، بالتشارك مع Ceyda Yolgörmez وHugo Berard."
+    - "قطب Ka Hawaiʻi Pae ʻĀina (20 نوفمبر): مقدّمة للذكاء الاصطناعي، تصميم أنظمة الذكاء الاصطناعي، النماذج التأسيسية، مواءمة النماذج (alignment) وأنشطة تطبيقية، بالتشارك مع Ceyda Yolgörmez وHugo Berard."
 
 main-rsa:
   title: "تحليل تشابه التمثيلات (RSA) مع الـ MEG"
@@ -47,6 +47,7 @@ main-rsa:
   location: "مونتريال، كندا"
   summary: "مقدّمة تطبيقية للتمثيلات وتحليل تشابه التمثيلات (RSA)، بالخدمة المباشرة على معطيات MEG وكود التحليل."
   teaching_summary: "قدّمت تحليل تشابه التمثيلات (RSA) عن طريق ورشة تطبيقية موجّهة على معطيات MEG."
+  visual_alt: "حمزة يقرّي بجنب شرائح تحليل تشابه التمثيلات في قاعة درس."
   visual_caption: "تدريس تحليل تشابه التمثيلات (RSA) في MAIN Educational، مونتريال، أكتوبر 2024."
 
 coding-101:
@@ -56,6 +57,7 @@ coding-101:
   organization: "فرع طلبة IEEE سوبكوم"
   location: "أريانة، تونس"
   summary: "عاونت التلامذة يتعلّموا Scratch، مع تركيز خاص على تشجيع البنات على مجالات العلوم والتكنولوجيا (STEM)."
+  photo_alt: "حمزة يعاون التلامذة خلال ورشة Coding 101، مع تمويه باقي الوجوه الظاهرة."
   photo_caption: "Coding 101 · نوفمبر 2018"
 
 arabs-neuroscience:
@@ -63,7 +65,7 @@ arabs-neuroscience:
   role: "مساعد تدريس"
   date_label: "صيف 2024"
   location: "أونلاين"
-  summary: "واكبت حصص البرمجة التطبيقية في الاحتمالات، التحليل الرياضي، الجبر الخطي والإحصاء، وأطّرت مشروع متاع يومين يطبّق الـ machine learning في الـ fMRI decoding."
+  summary: "واكبت حصص البرمجة التطبيقية في الاحتمالات، التحليل الرياضي، الجبر الخطي والإحصاء، وأطّرت مشروع متاع يومين يطبّق تعلّم الآلة في فكّ تشفير الـ fMRI."
 
 psy2008:
   title: "PSY2008: مناهج في علوم الأعصاب المعرفية I"
@@ -81,4 +83,4 @@ psy2007:
   date_label: "خريف 2024–2026"
   organization: "قسم علم النفس، جامعة مونتريال"
   location: "مونتريال، كندا"
-  summary: "قرّيت البرمجة بـ Python والتحليل الحاسوبي للـ EEG. صمّمت حصص تطبيقية تبدأ من المعالجة الأوّلية وتنظيف الإشارة حتى لتحاليل الـ machine learning على المعطيات اللي تجمعت في القسم."
+  summary: "قرّيت البرمجة بـ Python والتحليل الحاسوبي للـ EEG. صمّمت حصص تطبيقية تبدأ من المعالجة الأوّلية وتنظيف الإشارة حتى لتحاليل تعلّم الآلة على المعطيات اللي تجمّعت في القسم."

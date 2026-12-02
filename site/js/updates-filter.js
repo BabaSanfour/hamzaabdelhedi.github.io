@@ -68,17 +68,26 @@
         badge.textContent = String(n);
       }
     });
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
     if (activeTopicWrap) {
       activeTopicWrap.hidden = !isNonPillTopic;
       if (isNonPillTopic) {
         const label = formatCategoryLabel(selectedCategory);
         if (activeTopicLabel) activeTopicLabel.textContent = label;
-        if (activeTopicClear) activeTopicClear.setAttribute('aria-label', `Clear topic filter: ${label}`);
+        if (activeTopicClear) {
+          activeTopicClear.setAttribute(
+            'aria-label',
+            isAr
+              ? `نحّي فلتر الموضوع: ${label}`
+              : isFr
+                ? `Retirer le filtre de thème : ${label}`
+                : `Clear topic filter: ${label}`
+          );
+        }
       }
     }
-    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
-    const isFr = /^fr\b/i.test(docLang);
-    const isAr = /^ar\b/i.test(docLang);
     if (catsLabel) {
       catsLabel.textContent = selectedCategory === 'all' || isNonPillTopic
         ? (isAr ? 'الفئات' : isFr ? 'Catégories' : 'Categories')

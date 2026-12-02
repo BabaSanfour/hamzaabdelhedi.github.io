@@ -2,6 +2,7 @@ unique-fellows-2026-award:
   title: "Prix de la meilleure présentation · UNIQUE Fellows Get-Together"
   date_label: "25 novembre 2026"
   summary: "Prix de la meilleure présentation reçu lors du UNIQUE Fellows Get-Together 2026 pour mon exposé de cinq minutes sur le suivi, en MEG, des décisions humaines dans le cerveau avant et après l’engagement."
+  image_alt: "Certificat du prix de la meilleure présentation du Centre UNIQUE décerné à Hamza Abdelhedi lors du UNIQUE Fellows Get-Together, 200 $ CA, daté du 25 novembre 2026."
   image_caption: "Certificat du prix de la meilleure présentation, Centre UNIQUE, 25 novembre 2026."
 
 imbizo:
@@ -68,6 +69,7 @@ main-poster:
   title: "Prix de la meilleure affiche · MAIN"
   date_label: "Décembre 2022"
   summary: "Prix reçu à Montreal AI & Neuroscience (MAIN) pour mon projet de maîtrise comparant les représentations des visages dans l’activité cérébrale humaine et les réseaux de neurones artificiels, à travers le temps et les bandes de fréquences."
+  image_alt: "Lauréat·es des prix de MAIN 2022 tenant leurs certificats aux côtés de deux mascottes pandas."
   image_caption: "Remise des prix à MAIN 2022, Montréal."
 
 ieee-ambassador:
@@ -75,6 +77,7 @@ ieee-ambassador:
   date_label: "Annoncée le 27 février 2021"
   organization: "IEEE Région 8"
   summary: "Reconnaissance reçue pour l’organisation du Tunisia Entrepreneurship Summit, classé parmi les meilleurs événements entrepreneuriaux d’IEEE Région 8 en 2020. Ce programme FinTech d’un mois réunissait ateliers, mentorat et présentations d’équipes."
+  image_alt: "Visuel d’IEEE Région 8 nommant Hamza Abdelhedi parmi les ambassadeurs des meilleurs événements entrepreneuriaux de 2020."
   image_caption: "Visuel officiel de reconnaissance d’IEEE Région 8, publié le 27 février 2021."
 
 supcom-challenge:
@@ -82,6 +85,7 @@ supcom-challenge:
   date_label: "18 juillet 2020"
   amount_detail: "Prix de 2 000 TND + soutien additionnel de 500 TND de la STB"
   summary: "Notre équipe s’est classée troisième avec AGRISITTER, une solution combinant des capteurs en entrepôt et une application mobile pour limiter la détérioration des récoltes entreposées."
+  image_alt: "Les six membres de l’équipe AGRISITTER tenant leur chèque de troisième prix au Challenge entrepreneurial de SUP’COM."
   image_caption: "L’équipe AGRISITTER lors de la remise des prix."
 
 cosyne-travel:

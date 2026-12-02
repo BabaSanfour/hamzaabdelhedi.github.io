@@ -1,18 +1,18 @@
 meeg-foundation-models:
-  title: "Foundation models للـ M/EEG"
-  summary: "قارن بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained على معطيات التخيّل الحركي، بما في ذلك الـ fine-tuning."
+  title: "النماذج التأسيسية للـ M/EEG"
+  summary: "قارن بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً (pretrained foundation models) على معطيات التخيّل الحركي، بما في ذلك الضبط الدقيق (fine-tuning)."
 
 psy2007-materials:
-  title: "أشغال تطبيقية في Python و M/EEG"
-  summary: "Notebooks متاع Python و M/EEG تغطّي المعالجة الأوّلية، الذبذبات، الاستجابات المثارة والـ decoding."
-  note: "بالفرنسية · أشغال PSY2008 مبنية على دروس تطبيقية سابقة من مادة كريم جربي."
+  title: "أشغال تطبيقية في Python وM/EEG"
+  summary: "دفاتر تحليل (notebooks) في Python وM/EEG تغطّي المعالجة الأوّلية، الذبذبات، الاستجابات المثارة وفكّ التشفير."
+  note: "بالفرنسية · أشغال PSY2008 مبنية على دروس تطبيقية سابقة من مادة كريم الجربي."
 
 future-imaginaries-notebooks:
   title: "الذكاء الاصطناعي ونماذج اللغة"
   summary: "مفاهيم الذكاء الاصطناعي، نماذج اللغة وتكييف النماذج."
 
 pathfinders-starter-kit:
-  title: "البرمجة والـ machine learning"
+  title: "البرمجة وتعلّم الآلة"
   summary: "البرمجة، تدريب وتقييم النماذج، وتصميم أنظمة الذكاء الاصطناعي."
 
 rsa-meg:

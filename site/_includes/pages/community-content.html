@@ -53,10 +53,19 @@
       </div>
     </nav>
 
-    <div class="community-contact-sheet" aria-label="Moments from recent and earlier gatherings">
+    <div class="community-contact-sheet" aria-label="{% if lang == 'qc' %}Moments tirés de rencontres récentes et passées{% elsif lang == 'tn' %}لحظات من لقاءات قريبة وسابقة{% else %}Moments from recent and earlier gatherings{% endif %}">
+      {% assign mne_alt = 'Attendees gathered on a sunny Paris rooftop with the Eiffel Tower in the distance during the August 2026 MNE-Python Maintainers Conference and Sprint.' %}
+      {% assign mne_view_prefix = 'View full image: ' %}
+      {% if lang == 'qc' %}
+        {% assign mne_alt = 'Participant·es rassemblé·es sur un toit ensoleillé à Paris, avec la tour Eiffel au loin, lors de la conférence et du sprint des mainteneurs MNE-Python en août 2026.' %}
+        {% assign mne_view_prefix = 'Voir l’image en grand : ' %}
+      {% elsif lang == 'tn' %}
+        {% assign mne_alt = 'مشاركون مجتمعون فوق سطح مشمس في باريس مع برج إيفل في الخلفية خلال مؤتمر وسبرينت مطوّري MNE-Python في أوت 2026.' %}
+        {% assign mne_view_prefix = 'شوف التصويرة بالكامل: ' %}
+      {% endif %}
       <figure class="community-story-photo community-story-photo--print community-story-photo--teal">
-        <a class="community-story-photo__frame" href="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" aria-label="View full image: Attendees gathered on a sunny Paris rooftop with the Eiffel Tower in the distance during the August 2026 MNE-Python Maintainers Conference and Sprint.">
-          <img src="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" alt="Attendees gathered on a sunny Paris rooftop with the Eiffel Tower in the distance during the August 2026 MNE-Python Maintainers Conference and Sprint." width="800" height="599" fetchpriority="high" decoding="async">
+        <a class="community-story-photo__frame" href="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" aria-label="{{ mne_view_prefix }}{{ mne_alt | escape }}">
+          <img src="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" alt="{{ mne_alt | escape }}" width="800" height="599" fetchpriority="high" decoding="async">
         </a>
         <figcaption>
           <span class="community-story-photo__stamp">{% if lang == 'qc' %}Paris · août 2026{% elsif lang == 'tn' %}باريس · أوت 2026{% else %}Paris · Aug 2026{% endif %}</span>
@@ -64,11 +73,11 @@
         </figcaption>
       </figure>
       {% if lang == 'qc' %}
-      {% include community-story-photo.html photo=main_panel.image place='Montréal · déc. 2022' caption='Animation du panel carrières en Neuro-IA à MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
-      {% include community-story-photo.html photo=ieee_day_photo place='Rimel, Tunisie · oct. 2019' caption='IEEE Day avec SUP’COM' lead=true class='community-story-photo--print community-story-photo--warm' %}
+      {% include community-story-photo.html photo=main_panel.image place='Montréal · déc. 2022' caption='Animation du panel carrières en Neuro-IA à MAIN 2022' alt='Panel sur les carrières en Neuro-IA à MAIN 2022, réunissant un animateur et quatre panélistes assis.' lead=true class='community-story-photo--print community-story-photo--navy' %}
+      {% include community-story-photo.html photo=ieee_day_photo place='Rimel, Tunisie · oct. 2019' caption='IEEE Day avec SUP’COM' alt='Membres en t-shirts bleus de l’IEEE Day réunis derrière de grandes lettres IEEE parmi les arbres à Rimel.' lead=true class='community-story-photo--print community-story-photo--warm' %}
       {% elsif lang == 'tn' %}
-      {% include community-story-photo.html photo=main_panel.image place='مونتريال · ديسمبر 2022' caption='تسيير بانيل الكاريير في Neuro-AI في MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
-      {% include community-story-photo.html photo=ieee_day_photo place='الرمال، تونس · أكتوبر 2019' caption='IEEE Day مع سوبكوم' lead=true class='community-story-photo--print community-story-photo--warm' %}
+      {% include community-story-photo.html photo=main_panel.image place='مونتريال · ديسمبر 2022' caption='تسيير بانيل الكاريير في Neuro-AI في MAIN 2022' alt='بانيل حول المسارات المهنية في Neuro-AI في مؤتمر MAIN 2022، مع منشّط وأربعة متدخلين قاعدين.' lead=true class='community-story-photo--print community-story-photo--navy' %}
+      {% include community-story-photo.html photo=ieee_day_photo place='الرمال، تونس · أكتوبر 2019' caption='IEEE Day مع سوبكوم' alt='أعضاء لابسين تيشورتات IEEE Day زرقاء مجتمعين وراء حروف IEEE كبيرة وسط الشجر في الرمل.' lead=true class='community-story-photo--print community-story-photo--warm' %}
       {% else %}
       {% include community-story-photo.html photo=main_panel.image place='Montréal · Dec 2022' caption='Moderating the Neuro-AI careers panel at MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
       {% include community-story-photo.html photo=ieee_day_photo place='Rimel, Tunisia · Oct 2019' caption='IEEE Day with SUP’COM' lead=true class='community-story-photo--print community-story-photo--warm' %}
@@ -162,9 +171,9 @@
     {% assign uq_ov = site.data[lang].community['unique-committee'] %}
     <article class="community-spread community-spread--photo-left" id="unique-committee">
       {% if lang == 'qc' %}
-      {% include community-story-photo.html photo=uss.image place='Montréal · juin 2023' caption='Ouverture du symposium étudiant de UNIQUE' %}
+      {% include community-story-photo.html photo=uss.image place='Montréal · juin 2023' caption='Ouverture du symposium étudiant de UNIQUE' alt='Conférencier·es à l’avant d’un amphithéâtre devant les diapositives d’accueil du symposium USS 2023, avec le public assis au premier plan.' %}
       {% elsif lang == 'tn' %}
-      {% include community-story-photo.html photo=uss.image place='مونتريال · جوان 2023' caption='افتتاح السيمبوزيوم الطلابي متاع UNIQUE' %}
+      {% include community-story-photo.html photo=uss.image place='مونتريال · جوان 2023' caption='افتتاح السيمبوزيوم الطلابي متاع UNIQUE' alt='متحدثون قدّام قاعة محاضرات وراهم شاشة الترحيب متاع سيمبوزيوم USS 2023 والجمهور قاعد في الصفوف الأولى.' %}
       {% else %}
       {% include community-story-photo.html photo=uss.image place='Montréal · Jun 2023' caption='Opening the UNIQUE Student Symposium' %}
       {% endif %}
@@ -223,9 +232,9 @@
         <a class="community-page__action" href="{{ lp | append: ieee.detail_url | relative_url }}">{{ t.community.ieee_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
       {% if lang == 'qc' %}
-      {% include community-story-photo.html photo=ieee_photo place='Ariana · nov. 2019' caption='Après l’assemblée générale à SUP’COM' %}
+      {% include community-story-photo.html photo=ieee_photo place='Ariana · nov. 2019' caption='Après l’assemblée générale à SUP’COM' alt='Autoportrait de groupe des membres de la branche étudiante réunis dans les gradins d’un amphithéâtre de SUP’COM.' %}
       {% elsif lang == 'tn' %}
-      {% include community-story-photo.html photo=ieee_photo place='أريانة · نوفمبر 2019' caption='بعد الجلسة العامة في سوبكوم' %}
+      {% include community-story-photo.html photo=ieee_photo place='أريانة · نوفمبر 2019' caption='بعد الجلسة العامة في سوبكوم' alt='صورة سيلفي جماعية لأعضاء الفرع الطلابي مجتمعين في مدرّج قاعة محاضرات في سوبكوم.' %}
       {% else %}
       {% include community-story-photo.html photo=ieee_photo place='Ariana · Nov 2019' caption='After the general assembly at SUP’COM' %}
       {% endif %}
@@ -240,9 +249,9 @@
         {% assign earth_ov = site.data[lang].community['hack-for-earth'] %}
         <article class="community-event-row community-event-row--photo-left" id="hack-for-earth">
           {% if lang == 'qc' %}
-          {% include community-story-photo.html photo=earth_photo place='Ariana · nov. 2019' caption='Séance de clôture de Hack for Earth' %}
+          {% include community-story-photo.html photo=earth_photo place='Ariana · nov. 2019' caption='Séance de clôture de Hack for Earth' alt='Participant·es de Hack for Earth réunis derrière de grandes lettres IEEE, avec trois certificats de prix et une bannière Zindi.' %}
           {% elsif lang == 'tn' %}
-          {% include community-story-photo.html photo=earth_photo place='أريانة · نوفمبر 2019' caption='جلسة الختام متاع Hack for Earth' %}
+          {% include community-story-photo.html photo=earth_photo place='أريانة · نوفمبر 2019' caption='جلسة الختام متاع Hack for Earth' alt='مشاركو Hack for Earth مجتمعون وراء حروف IEEE كبيرة، ومعاهم ثلاثة شهادات جوائز ولافتة Zindi.' %}
           {% else %}
           {% include community-story-photo.html photo=earth_photo place='Ariana · Nov 2019' caption='Closing session at Hack for Earth' %}
           {% endif %}
@@ -266,9 +275,9 @@
             <a class="community-page__action" href="{{ lp | append: '/community/smart-green-makeathons/' | relative_url }}">{{ t.community.green_link | escape }} <span aria-hidden="true">→</span></a>
           </div>
           {% if lang == 'qc' %}
-          {% include community-story-photo.html photo=green_photo place='Tunis · sept. 2019' caption='Construction de prototypes à Smart Green Tunisia' %}
+          {% include community-story-photo.html photo=green_photo place='Tunis · sept. 2019' caption='Construction de prototypes à Smart Green Tunisia' alt='Six participant·es en t-shirts verts Smart Green Tunisia réunis autour d’un prototype muni de composants électroniques et d’un contenant transparent.' %}
           {% elsif lang == 'tn' %}
-          {% include community-story-photo.html photo=green_photo place='تونس · سبتمبر 2019' caption='خدمة البروتوتايبات في Smart Green Tunisia' %}
+          {% include community-story-photo.html photo=green_photo place='تونس · سبتمبر 2019' caption='خدمة البروتوتايبات في Smart Green Tunisia' alt='ستة مشاركين لابسين تيشورتات Smart Green Tunisia خضراء مجتمعين حول نموذج أوّلي فيه مكونات إلكترونية وحاوية شفّافة.' %}
           {% else %}
           {% include community-story-photo.html photo=green_photo place='Tunis · Sep 2019' caption='Building prototypes at Smart Green Tunisia' %}
           {% endif %}
@@ -276,9 +285,9 @@
         {% assign indabax_ov = site.data[lang].community['indabax'] %}
         <article class="community-event-row community-event-row--photo-left" id="indabax">
           {% if lang == 'qc' %}
-          {% include community-story-photo.html photo=indabax_photo place='Ariana · avr. 2019' caption='Comité organisateur d’IndabaX Tunisia' %}
+          {% include community-story-photo.html photo=indabax_photo place='Ariana · avr. 2019' caption='Comité organisateur d’IndabaX Tunisia' alt='Hamza portant un t-shirt rouge IndabaX Tunisia et un badge d’organisateur à côté de la bannière de l’événement.' %}
           {% elsif lang == 'tn' %}
-          {% include community-story-photo.html photo=indabax_photo place='أريانة · أفريل 2019' caption='اللجنة المنظّمة متاع IndabaX Tunisia' %}
+          {% include community-story-photo.html photo=indabax_photo place='أريانة · أفريل 2019' caption='اللجنة المنظّمة متاع IndabaX Tunisia' alt='حمزة لابس تيشورت IndabaX Tunisia حمراء وبادج تنظيم بجنب لافتة الحدث.' %}
           {% else %}
           {% include community-story-photo.html photo=indabax_photo place='Ariana · Apr 2019' caption='Organizing committee at IndabaX Tunisia' %}
           {% endif %}
@@ -314,9 +323,9 @@
           <h4 id="community-outreach-title">{{ t.community.beyond_campus | escape }}</h4>
           <div class="community-outreach-lead">
             {% if lang == 'qc' %}
-            {% include community-story-photo.html photo=coding_photo place='Ariana · nov. 2018' caption='Initier des jeunes à Scratch pendant Coding 101' class='community-story-photo--embedded' %}
+            {% include community-story-photo.html photo=coding_photo place='Ariana · nov. 2018' caption='Initier des jeunes à Scratch pendant Coding 101' alt='Hamza aidant des élèves pendant l’atelier Coding 101, les autres visages visibles étant floutés.' class='community-story-photo--embedded' %}
             {% elsif lang == 'tn' %}
-            {% include community-story-photo.html photo=coding_photo place='أريانة · نوفمبر 2018' caption='نعلّموا الصغار Scratch في Coding 101' class='community-story-photo--embedded' %}
+            {% include community-story-photo.html photo=coding_photo place='أريانة · نوفمبر 2018' caption='نعلّموا الصغار Scratch في Coding 101' alt='حمزة يعاون التلامذة خلال ورشة Coding 101، مع تمويه باقي الوجوه الظاهرة.' class='community-story-photo--embedded' %}
             {% else %}
             {% include community-story-photo.html photo=coding_photo place='Ariana · Nov 2018' caption='Helping students learn Scratch during Coding 101' class='community-story-photo--embedded' %}
             {% endif %}

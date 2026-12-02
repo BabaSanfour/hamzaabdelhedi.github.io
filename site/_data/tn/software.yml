@@ -41,7 +41,7 @@ coco-pipe:
       method_examples: "اختيار الخصائص · ضبط المعاملات"
     - label: "النماذج التأسيسية"
       method_examples: "التمثيلات · الضبط الدقيق · LoRA"
-    - label: "التصوير البصري والتقارير"
+    - label: "عرض البيانات والتقارير"
       method_examples: "Matplotlib · تقارير HTML تفاعلية"
 
 coord2region:
@@ -56,7 +56,7 @@ coord2region:
 mne-python:
   role: "مساهم"
   catalog_status: "إصدارات مستقرة"
-  one_liner: "أدوات Python لاستكشاف وتصوير وتحليل بيانات الفيزيولوجيا العصبية البشرية."
+  one_liner: "أدوات Python لاستكشاف وعرض وتحليل بيانات الفيزيولوجيا العصبية البشرية."
   catalog_purpose: "استكشاف وتحضير وتحليل تسجيلات EEG وMEG وسينيالات عصبية بشرية أخرى بـ Python."
   audience: "للباحثين اللي يحلّلو بيانات EEG وMEG، من التحضير الأولي حتى تقدير المصادر. مساهماتي تشمل معالجة تقديرات المصادر، حساب التغاير (covariance)، وتصليح الأخطاء."
   contribution: "معالجة تقديرات المصادر، حساب التغاير، إصلاحات تسمية ملفات BIDS، إصلاح وسم التشويش العضلي، وتصليح أخطاء برمجية في MNE-Python."
@@ -69,8 +69,8 @@ braindecode:
 jamica:
   role: "مساهم"
   catalog_status: "قبل 1.0"
-  one_liner: "تحليل المكوّنات المستقلة التكيّفي (AMICA) بـ Python وJAX، مدمج مع MNE-Python."
-  catalog_purpose: "فصل المصادر في تسجيلات EEG باستعمال AMICA مطوّر بـ JAX ومدمج مع MNE-Python."
+  one_liner: "تحليل المكوّنات المستقلة بالمزيج التكيّفي — Adaptive Mixture Independent Component Analysis (AMICA) — بـ Python وJAX، مدمج مع MNE-Python."
+  catalog_purpose: "فصل المصادر في تسجيلات EEG باستعمال تحليل المكوّنات المستقلة بالمزيج التكيّفي (Adaptive Mixture ICA — AMICA)، مطوّر بـ JAX ومدمج مع MNE-Python."
   audience: "للباحثين اللي يستعملو ICA لفصل المصادر في سينيالات الدماغ، خصوصاً في الـ EEG."
   contribution: "اختبارات عبر عدة أنظمة تشغيل، إصلاحات توافق، تجهيز الحزمة، والتوثيق لأول إصدار."
 

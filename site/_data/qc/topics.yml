@@ -88,3 +88,9 @@ terms:
   milestones: { label: "Parcours" }
   lab: { label: "Laboratoire" }
   policy-ethics: { label: "Éthique et gouvernance" }
+  msc: { label: "Maîtrise" }
+  phd: { label: "Doctorat" }
+  biomedical-engineering: { label: "Génie biomédical" }
+  udem: { label: "Université de Montréal", short_label: "UdeM" }
+  faculty-medicine: { label: "Faculté de médecine" }
+  mila: { label: "Mila" }

@@ -33,11 +33,11 @@
       {% endfor %}
       {% if workshop.photo.src %}
       <details class="teaching-workshop__photo-details" name="teaching-photos">
-        <summary aria-label="Photo : {{ wk_title | escape }}">Photo</summary>
+        <summary aria-label="{% if lang == 'tn' %}تصويرة: {% elsif lang == 'qc' %}Photo : {% else %}Photo: {% endif %}{{ wk_title | escape }}">{% if lang == 'tn' %}تصويرة{% else %}Photo{% endif %}</summary>
         <div>
           <figure class="teaching-workshop__photo">
-            <a href="{{ workshop.photo.src | relative_url }}" aria-label="{% if lang == 'qc' %}Agrandir l’image : {% else %}View full image: {% endif %}{{ workshop.photo.alt | escape }}">
-              <img src="{{ workshop.photo.src | relative_url }}" width="{{ workshop.photo.width }}" height="{{ workshop.photo.height }}" alt="{{ workshop.photo.alt | escape }}" loading="lazy" decoding="async">
+            <a href="{{ workshop.photo.src | relative_url }}" aria-label="{% if lang == 'qc' %}Voir l’image en grand : {% elsif lang == 'tn' %}شوف التصويرة بالكامل: {% else %}View full image: {% endif %}{{ wk_ov.photo_alt | default: workshop.photo.alt | escape }}">
+              <img src="{{ workshop.photo.src | relative_url }}" width="{{ workshop.photo.width }}" height="{{ workshop.photo.height }}" alt="{{ wk_ov.photo_alt | default: workshop.photo.alt | escape }}" loading="lazy" decoding="async">
             </a>
             {% if workshop.photo.caption %}<figcaption>{{ wk_ov.photo_caption | default: workshop.photo.caption | escape }}</figcaption>{% endif %}
           </figure>

@@ -88,3 +88,9 @@ terms:
   milestones: { label: "محطات" }
   lab: { label: "مخبر" }
   policy-ethics: { label: "أخلاقيات وحوكمة" }
+  msc: { label: "ماجستير" }
+  phd: { label: "دكتوراه" }
+  biomedical-engineering: { label: "الهندسة الطبية الحيوية" }
+  udem: { label: "جامعة مونتريال", short_label: "UdeM" }
+  faculty-medicine: { label: "كلية الطب" }
+  mila: { label: "ميلا" }

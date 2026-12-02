@@ -40,13 +40,14 @@ future-imaginaries:
     - "Pôle Ka Hawaiʻi Pae ʻĀina (20 novembre) : introduction à l’IA, conception de systèmes d’IA, modèles de fondation, alignement et activités pratiques, coanimée avec Ceyda Yolgörmez et Hugo Berard."
 
 main-rsa:
-  title: "Analyse de similarité représentationnelle (RSA) avec le MEG"
+  title: "Analyse de similarité représentationnelle (RSA) en MEG"
   role: "Formateur d’atelier"
   date_label: "Octobre 2024"
   organization: "Séances éducatives MAIN"
   location: "Montréal, Canada"
   summary: "Introduction pratique aux représentations et à l’analyse de similarité représentationnelle (RSA), directement à partir de données MEG et de code d’analyse."
   teaching_summary: "Introduction à l’analyse de similarité représentationnelle (RSA) dans le cadre d’un tutoriel guidé sur des données MEG."
+  visual_alt: "Hamza enseignant à côté des diapositives d’analyse de similarité représentationnelle dans une salle de classe."
   visual_caption: "Atelier sur l’analyse de similarité représentationnelle à MAIN Educational, Montréal, octobre 2024."
 
 coding-101:
@@ -56,6 +57,7 @@ coding-101:
   organization: "Branche étudiante IEEE SUP’COM"
   location: "Ariana, Tunisie"
   summary: "Initiation des élèves à Scratch, avec une attention particulière pour encourager les filles en STIM."
+  photo_alt: "Hamza aidant des élèves pendant l’atelier Coding 101, les autres visages visibles étant floutés."
   photo_caption: "Coding 101 · novembre 2018"
 
 arabs-neuroscience:

@@ -1,6 +1,10 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign photo_alt = include.alt | default: include.photo.alt %}
+{% assign view_prefix = 'View full image: ' %}
+{% if lang == 'qc' %}{% assign view_prefix = 'Voir l’image en grand : ' %}{% elsif lang == 'tn' %}{% assign view_prefix = 'شوف التصويرة بالكامل: ' %}{% endif %}
 <figure class="community-story-photo{% if include.class %} {{ include.class }}{% endif %}">
-  <a class="community-story-photo__frame" href="{{ include.photo.src | relative_url }}" aria-label="View full image: {{ include.photo.alt | escape }}">
-    <img src="{{ include.photo.src | relative_url }}" alt="{{ include.photo.alt | escape }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  <a class="community-story-photo__frame" href="{{ include.photo.src | relative_url }}" aria-label="{{ view_prefix }}{{ photo_alt | escape }}">
+    <img src="{{ include.photo.src | relative_url }}" alt="{{ photo_alt | escape }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
   </a>
   <figcaption>
     {% if include.place %}<span class="community-story-photo__stamp">{{ include.place | escape }}</span>{% endif %}

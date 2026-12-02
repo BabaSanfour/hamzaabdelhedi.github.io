@@ -7,23 +7,23 @@ maryem-benslimane:
 syrine-mattousi:
   stage_label: "طالبة ماجستير"
   date_label: "من صيف 2025 لتوّا"
-  summary: "تصنيف الصرع من الـ EEG باستعمال خصائص الإشارة، الـ machine learning والـ foundation models. البوستر متاعها ربح جائزة Millénium Québecor لأحسن بوستر في USS 2026."
+  summary: "تصنيف الصرع من الـ EEG باستعمال خصائص الإشارة، تعلّم الآلة والنماذج التأسيسية. البوستر متاعها ربح جائزة Millénium Québecor لأحسن بوستر في USS 2026."
   outcome_label: "جائزة أحسن بوستر USS 2026"
 
 fouad-lbakali:
   stage_label: "ستاجيار بحث في الإجازة"
   date_label: "صيف 2026"
-  summary: "تطوير foundation models للـ MEG."
+  summary: "تطوير النماذج التأسيسية للـ MEG."
 
 alexandre-louis:
   stage_label: "ستاجيار بحث في الإجازة"
   date_label: "صيف 2026"
-  summary: "تصنيف تذكّر الأحلام باستعمال الهندسة الريمانية والـ machine learning."
+  summary: "تصنيف تذكّر الأحلام باستعمال الهندسة الريمانية وتعلّم الآلة."
 
 mehdi-jerbi:
   stage_label: "ستاجيار بحث في الإجازة"
   date_label: "صيف 2025"
-  summary: "تصنيف اضطراب فرط الحركة ونقص الانتباه (ADHD) من تسجيلات EEG للأطفال باستعمال الـ machine learning."
+  summary: "تصنيف اضطراب فرط الحركة ونقص الانتباه (ADHD) من تسجيلات EEG للأطفال باستعمال تعلّم الآلة."
 
 anis-abdeladim:
   stage_label: "ستاجيار بحث في الإجازة"

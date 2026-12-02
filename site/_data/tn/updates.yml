@@ -1,17 +1,17 @@
 unique-fellows-2026:
-  title: "جائزة أحسن محاضرة في UNIQUE Fellows Get-Together"
-  home_title: "جائزة أحسن محاضرة · UNIQUE Fellows Get-Together"
-  description: "ربحت جائزة أحسن محاضرة (200 دولار كندي) على مداخلتي متاع خمسة دقايق بالـ MEG حول كيفاش المخ يتابع القرارات البشرية قبل وبعد ما نحسمو في الاختيار."
+  title: "جائزة أحسن عرض علمي في UNIQUE Fellows Get-Together"
+  home_title: "جائزة أحسن عرض علمي · UNIQUE Fellows Get-Together"
+  description: "ربحت جائزة أحسن عرض علمي (200 دولار كندي) على مداخلتي متاع خمسة دقايق بالـ MEG حول كيفاش المخ يتابع القرارات البشرية قبل وبعد ما نحسمو في الاختيار."
 
 future-imaginaries-hawaii-2026:
   title: "ورشة تمهيدية في الذكاء الاصطناعي مع Ka Hawaiʻi Pae ʻĀina Pod"
   home_title: "ورشة ذكاء اصطناعي في هاواي (Future Imaginaries)"
-  description: "نشّطت الورشة مع Ceyda Yolgörmez وHugo Berard لصالح Ka Hawaiʻi Pae ʻĀina Pod، وحكينا فيها على تطبيقات الذكاء الاصطناعي، تصميم الأنظمة، الـ foundation models، والـ alignment."
+  description: "نشّطت الورشة مع Ceyda Yolgörmez وHugo Berard لصالح Ka Hawaiʻi Pae ʻĀina Pod، وحكينا فيها على تطبيقات الذكاء الاصطناعي، تصميم الأنظمة، النماذج التأسيسية، ومواءمة النماذج (alignment)."
 
 phd-candidate-2026:
-  title: "عدّيت لمرحلة الترشّح للدكتوراه في الهندسة الطبية الحيوية"
-  home_title: "مترشّح للدكتوراه في الهندسة الطبية الحيوية"
-  description: "نجحت في الامتحان الشفوي الشامل (examen de synthèse) في الهندسة الطبية الحيوية في جامعة مونتريال."
+  title: "نجحت في الامتحان الشامل للدكتوراه في الهندسة الطبية الحيوية"
+  home_title: "نجحت في الامتحان الشامل للدكتوراه"
+  description: "نجحت في الامتحان الشفوي الشامل (examen de synthèse) في الهندسة الطبية الحيوية بجامعة مونتريال، وانتقلت رسمياً لمرحلة مرشّح للدكتوراه (PhD candidacy)."
 
 neurips-2026-fer-alignment:
   title: "مقالنا تقبل في NeurIPS 2026 مع مريم بن سليمان"
@@ -29,9 +29,9 @@ aiai-talk-series-2026:
   description: "سلسلة محاضرات نظّمتها مع Hugo Berard في إطار خدمتنا في AIAI Lab في ميلا وعن بعد، وافتتحناها مع David Adelani على AfriqueLLM ونماذج اللغات الإفريقية."
 
 brainhack-2026:
-  title: "ورشة حول foundation models للـ M/EEG في Brainhack Montréal"
-  home_title: "ورشة foundation models للـ M/EEG في Brainhack Montréal"
-  description: "قرّيت ورشة تطبيقية قارنّا فيها بين فك تشفير الـ EEG الكلاسيكي وبين foundation models مدرّبة مسبقاً، سواء مجمّدة ولّا معمول لها fine-tuning، على بيانات التخيّل الحركي."
+  title: "ورشة حول النماذج التأسيسية للـ M/EEG في Brainhack Montréal"
+  home_title: "ورشة النماذج التأسيسية للـ M/EEG في Brainhack Montréal"
+  description: "قرّيت ورشة تطبيقية قارنّا فيها بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً، سواء بتمثيلات مجمّدة ولّا بالضبط الدقيق (fine-tuning)، على بيانات التخيّل الحركي."
 
 signals-to-trajectories-2026:
   title: "نسخة أولية حول المسارات العصبية منخفضة الأبعاد في EEG وMEG"
@@ -53,7 +53,7 @@ face-familiarity-2026:
 
 meg-foundation-roadmap-2026:
   title: "نسخة أولية · A Roadmap for MEG Foundation Models"
-  description: "ساهمت في كتابة خارطة طريق على arXiv تقارن بين التدريب المسبق الأصلي على MEG، النقل من EEG، التعلّم متعدد الوسائط، وأولويات التقييم لبناء MEG foundation models قابلة لإعادة الاستعمال."
+  description: "ساهمت في كتابة خارطة طريق على arXiv تقارن بين التدريب المسبق الأصلي على MEG، النقل من EEG، التعلّم متعدد الوسائط، وأولويات التقييم لبناء نماذج تأسيسية للـ MEG قابلة لإعادة الاستعمال."
 
 pnpl-competition-2026:
   title: "نسخة أولية · The 2026 PNPL Competition on LibriBrain100"

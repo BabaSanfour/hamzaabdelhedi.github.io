@@ -43,7 +43,7 @@
   {% endif %}
   {% if award.image %}
   <figure class="award-entry__feature">
-    <a class="award-entry__photo" href="{{ award.image.src | relative_url }}" aria-label="{% if lang == 'qc' %}Agrandir l’image : {% else %}View full image: {% endif %}{{ award.image.alt | escape }}"><img src="{{ award.image.src | relative_url }}" width="{{ award.image.width }}" height="{{ award.image.height }}" alt="{{ award.image.alt | escape }}" loading="lazy"></a>
+    <a class="award-entry__photo" href="{{ award.image.src | relative_url }}" aria-label="{% if lang == 'qc' %}Voir l’image en grand : {% elsif lang == 'tn' %}شوف التصويرة بالكامل: {% else %}View full image: {% endif %}{{ aw_ov.image_alt | default: award.image.alt | escape }}"><img src="{{ award.image.src | relative_url }}" width="{{ award.image.width }}" height="{{ award.image.height }}" alt="{{ aw_ov.image_alt | default: award.image.alt | escape }}" loading="lazy"></a>
     <div class="award-entry__copy">
   {% endif %}
   {% if award_summary %}<p class="award-entry__summary">{{ award_summary | escape }}</p>{% endif %}

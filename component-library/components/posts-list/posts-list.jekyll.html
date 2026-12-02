@@ -5,7 +5,9 @@
 {% capture news_years %}{% for news in news_items %}{{ news.date | date: '%Y' }},{% endfor %}{% endcapture %}
 {% assign news_years = news_years | split: ',' | uniq %}
 {% assign pill_ids = 'all,research,awards,talks,teaching,software,community,milestones' | split: ',' %}
-<form class="news-controls" role="search" aria-label="{{ t.updates.search_aria | escape }}" hidden data-news-controls data-page-size="15" data-topic-aliases="{{ site.data.topic_aliases | jsonify | escape }}" data-topic-labels="{{ site.data.topic_labels | jsonify | escape }}">
+{% assign localized_topic_labels = site.data.topic_labels %}
+{% if lang == 'qc' and site.data.topic_labels_qc %}{% assign localized_topic_labels = site.data.topic_labels_qc %}{% elsif lang == 'tn' and site.data.topic_labels_tn %}{% assign localized_topic_labels = site.data.topic_labels_tn %}{% endif %}
+<form class="news-controls" role="search" aria-label="{{ t.updates.search_aria | escape }}" hidden data-news-controls data-page-size="15" data-topic-aliases="{{ site.data.topic_aliases | jsonify | escape }}" data-topic-labels="{{ localized_topic_labels | jsonify | escape }}">
   <div class="news-controls__bar">
     <div class="news-controls__search"><label class="screen-reader-text" for="update-search">{{ t.updates.search_label | escape }}</label><input type="search" id="update-search" placeholder="{{ t.updates.search_placeholder | escape }}"></div>
     <div class="news-controls__field news-controls__field--year"><label class="screen-reader-text" for="update-year">{{ t.updates.year_label | escape }}</label><select id="update-year" aria-label="{{ t.updates.year_label | escape }}"><option value="all">{{ t.updates.all_years | escape }}</option>{% for year in news_years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>

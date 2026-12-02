@@ -156,7 +156,7 @@
 
     <div class="research-explorer__controls research-map-controls" hidden>
       <div class="research-map-workspace">
-        <div class="research-map-bar" aria-label="Active filter">
+        <div class="research-map-bar" aria-label="{% if lang == 'qc' %}Filtre actif{% elsif lang == 'tn' %}الفلتر النشط{% else %}Active filter{% endif %}">
           <p class="research-explorer__count" role="status" aria-live="polite" aria-atomic="true" data-research-count></p>
           <button type="button" class="research-map-bar__reset" data-method="all" aria-pressed="true" aria-controls="research-map-detail research-projects">{{ t.research.map_reset | escape }} <span aria-hidden="true">↺</span></button>
         </div>
@@ -177,8 +177,9 @@
           {% endfor %}
           {% for project_id in site.data.research.ordered_ids %}
             {% assign project = site.projects | where: 'slug', project_id | first %}
+            {% assign proj_btn_ov = site.data[lang].projects[project_id] %}
             {% if project %}
-            <button type="button" class="research-map__question" data-project="{{ project.slug }}" data-project-methods="{{ project.method_ids | join: ' ' }}" aria-pressed="false" aria-controls="research-map-detail research-projects" aria-label="{{ project.short_title | escape }}">
+            <button type="button" class="research-map__question" data-project="{{ project.slug }}" data-project-methods="{{ project.method_ids | join: ' ' }}" aria-pressed="false" aria-controls="research-map-detail research-projects" aria-label="{{ proj_btn_ov.short_title | default: project.short_title | escape }}">
               <span class="research-map__dot" aria-hidden="true"></span>
               <span>
               {% case project.slug %}
@@ -233,7 +234,7 @@
               <p class="research-map-detail__contribution">{{ p_contrib }}</p>
               {% endif %}
               <p class="research-map-detail__label">{{ t.research.map_methods_used | escape }}</p>
-              <p>{{ project.taxonomy.methods.labels | join: ' · ' }}</p>
+              <p>{% assign loc_terms = site.data[lang].topics.terms %}{% for mid in project.taxonomy.methods.ids %}{% assign mlbl = loc_terms[mid].label | default: project.taxonomy.methods.labels[forloop.index0] %}{{ mlbl | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
               <div class="research-map-detail__actions">
                 <a class="research-map-detail__read" href="{{ project_url }}">{{ t.research.map_read_prefix }}{{ proj_ov.short_title | default: project.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
                 {% if project.publication_ids.size > 0 %}

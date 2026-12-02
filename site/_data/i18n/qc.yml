@@ -124,7 +124,7 @@ home:
 research:
   eyebrow: "M/EEG · Neurosciences computationnelles · IA"
   title: Recherche
-  lead: J’étudie comment la dynamique du cerveau humain façonne la cognition dans le temps, en combinant le MEG et l’EEG (M/EEG), la modélisation computationnelle et l’IA. Pour mon doctorat, je regarde comment l’activité cérébrale intègre des indices sensoriels qui changent en continu alors que la pression du temps monte pendant une décision. À côté de ça, je compare des réseaux de neurones artificiels aux réponses du cerveau humain, j’évalue des modèles de fondation EEG sur des examens cliniques pédiatriques et je bâtis des outils d’analyse open-source avec mes collègues.
+  lead: J’étudie comment la dynamique du cerveau humain façonne la cognition dans le temps, en combinant des enregistrements MEG et EEG (M/EEG), la modélisation computationnelle et l’IA. Pour mon doctorat, je regarde comment l’activité cérébrale intègre des indices sensoriels qui changent en continu alors que la pression du temps monte pendant une décision. À côté de ça, je compare des réseaux de neurones artificiels aux réponses du cerveau humain, j’évalue des modèles de fondation EEG sur des examens cliniques pédiatriques et je bâtis des outils d’analyse open-source avec mes collègues.
   jump_aria: Aller à une section
   methods_map_jump: Carte des méthodes
   projects_jump: 5 projets
@@ -217,7 +217,7 @@ research:
       approach: Je développe et j’enrichis des outils comme CoCo-PiPe, MNE-Denoise, Coord2Region et MNE-Python, en évaluant leur robustesse sur des jeux de données très variés.
       questions:
         - Dans quelles conditions les modèles de fondation EEG pré-entraînés dépassent-ils vraiment les descripteurs classiques sur des examens cliniques de routine, à protocole d’entraînement égal ?
-        - Comment le prétraitement, le déséquilibre des classes, le découpage par patient·e et les métriques d’évaluation déterminent-ils ce qui généralise réellement ?
+        - Comment le prétraitement, le déséquilibre des classes, le découpage par patient·e et les métriques d’évaluation déterminent-ils quels résultats se généralisent réellement ?
       figure_caption: "Pistes de développement proposées pour des modèles de fondation MEG, tirées de Thölke et al. (2026) ; pistes conceptuelles plutôt qu’un classement."
 
 publications:
@@ -281,9 +281,9 @@ software:
 
 teaching:
   title: Enseignement et mentorat
-  lead_prefix: "Je crée des tutoriels ouverts, j’enseigne à l’université et en atelier, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi, dont un projet ayant mené à un "
-  lead_paper_link: article à NeurIPS 2026
-  lead_and: " et un autre à un "
+  lead_prefix: "Je crée des tutoriels ouverts, j’enseigne à l’université et en atelier, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi. Ces projets, menés par les étudiantes et étudiants, ont notamment donné lieu à un "
+  lead_paper_link: article accepté à NeurIPS 2026
+  lead_and: " et à un "
   lead_award_link: prix de la meilleure affiche
   nav_aria: Sur cette page
   nav_resources: Matériel ouvert
@@ -387,7 +387,7 @@ awards:
 
 updates:
   title: Nouvelles
-  lead: Étapes importantes, nouveaux papiers, présentations, ateliers, logiciels et moments communautaires.
+  lead: Étapes importantes, nouveaux articles, présentations, ateliers, logiciels et moments communautaires.
   search_aria: Chercher dans les nouvelles
   search_label: Chercher une nouvelle
   search_placeholder: Chercher une nouvelle, un article, un événement…
@@ -426,7 +426,7 @@ about:
   opensource_p_suffix: ", en mettant mon code et mes notebooks en accès libre dès que possible."
   opensource_action: Voir mes logiciels et contributions
   teaching_title: Enseignement et mentorat
-  teaching_p_prefix: "Comme auxiliaire d’enseignement à l’Université de Montréal, j’enseigne les neurosciences cognitives et l’analyse EEG, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi, et dont plusieurs ont mené à des publications et à un prix d’affiche. Avec d’autres instructeur·rices et mentors, j’enseigne aussi la programmation et l’apprentissage automatique dans "
+  teaching_p_prefix: "Comme auxiliaire d’enseignement à l’Université de Montréal, j’enseigne les neurosciences cognitives et l’analyse EEG, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi. Ces projets, menés par les étudiantes et étudiants, ont notamment donné lieu à des publications et à un prix de la meilleure affiche. Avec d’autres instructeur·rices et mentors, j’enseigne aussi la programmation et l’apprentissage automatique dans "
   teaching_p_and: " et je co-anime les "
   teaching_p_suffix: "."
   teaching_action: Enseignement, mentorat et matériel

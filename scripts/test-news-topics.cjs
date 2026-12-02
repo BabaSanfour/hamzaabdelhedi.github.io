@@ -3,7 +3,7 @@ const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const { test } = require('node:test');
 
-function fixture(query = '', { pageSize = 15, includeCategorySelect = true } = {}) {
+function fixture(query = '', { pageSize = 15, includeCategorySelect = true, docLang = '', topicLabelsOverride = null } = {}) {
   let focused = null;
   const element = (props = {}) => {
     const el = Object.assign({
@@ -53,7 +53,7 @@ function fixture(query = '', { pageSize = 15, includeCategorySelect = true } = {
     dataset: {
       pageSize: String(pageSize),
       topicAliases: JSON.stringify({ talk: 'talks', talks: 'talks', teaching: 'teaching', anns: 'artificial-neural-networks', community: 'community' }),
-      topicLabels: JSON.stringify({ 'artificial-neural-networks': 'Artificial neural networks', teaching: 'Teaching', talks: 'Talks', community: 'Community' })
+      topicLabels: JSON.stringify(topicLabelsOverride || { 'artificial-neural-networks': 'Artificial neural networks', teaching: 'Teaching', talks: 'Talks', community: 'Community' })
     },
     querySelector(selector) {
       return {
@@ -87,7 +87,7 @@ function fixture(query = '', { pageSize = 15, includeCategorySelect = true } = {
   let url = new URL('https://example.test/updates/' + query);
   const window = element();
   const context = {
-    document: { querySelector: () => archive, createElement: tag => element({ tag }) },
+    document: { documentElement: { lang: docLang }, querySelector: () => archive, createElement: tag => element({ tag }) },
     window, URL, URLSearchParams,
     history: { replaceState(_state, _title, value) { url = new URL(value); } }
   };
@@ -219,4 +219,26 @@ test('pagination moves keyboard focus deliberately to the results container', ()
   const toggleBtn = f.pagination.children[1];
   toggleBtn.handlers.click();
   assert.equal(f.focused, f.archiveResults);
+});
+
+test('localized news filters use localized topic labels and clear-topic aria labels', () => {
+  const qc = fixture('?category=ANNs', {
+    includeCategorySelect: false,
+    docLang: 'fr-CA',
+    topicLabelsOverride: { 'artificial-neural-networks': 'Réseaux de neurones artificiels', talks: 'Présentations' }
+  });
+  assert.equal(qc.activeTopicLabel.textContent, 'Réseaux de neurones artificiels');
+  assert.equal(qc.activeTopicClear.attrs['aria-label'], 'Retirer le filtre de thème : Réseaux de neurones artificiels');
+  qc.pills.find(p => p.dataset.newsCategoryPill === 'talks').handlers.click();
+  assert.equal(qc.catsLabel.textContent, 'Catégorie : Présentations');
+
+  const tn = fixture('?category=ANNs', {
+    includeCategorySelect: false,
+    docLang: 'ar-TN',
+    topicLabelsOverride: { 'artificial-neural-networks': 'الشبكات العصبية الاصطناعية', talks: 'محاضرات' }
+  });
+  assert.equal(tn.activeTopicLabel.textContent, 'الشبكات العصبية الاصطناعية');
+  assert.equal(tn.activeTopicClear.attrs['aria-label'], 'نحّي فلتر الموضوع: الشبكات العصبية الاصطناعية');
+  tn.pills.find(p => p.dataset.newsCategoryPill === 'talks').handlers.click();
+  assert.equal(tn.catsLabel.textContent, 'الفئة: محاضرات');
 });

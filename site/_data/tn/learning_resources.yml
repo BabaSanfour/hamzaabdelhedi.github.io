@@ -1,32 +1,32 @@
 pca-trajectories:
   title: "PCA والمسارات العصبية"
-  summary: "تبّع نشاط الـ EEG والـ MEG في فضاء حالات منخفض الأبعاد، مع notebooks على المسارات العصبية، الإسقاطات غير الخطية والـ decoding."
+  summary: "تبّع نشاط الـ EEG والـ MEG في فضاء حالات منخفض الأبعاد، مع دفاتر تحليل (notebooks) على المسارات العصبية، الإسقاطات غير الخطية وفكّ التشفير."
 
 cocolab-crash-course:
-  title: "دورة CoCoLab السريعة (Crash Course)"
-  summary: "مقدّمة مقسّمة لوحدات في البرمجة، M/EEG، machine learning وتقدير المصادر لأعضاء اللابو الجدد، وفيها أحسن الممارسات لاستعمال موارد الحوسبة متاع Alliance Canada."
+  title: "دورة CoCoLab السريعة"
+  summary: "مقدّمة مقسّمة لوحدات في البرمجة، M/EEG، تعلّم الآلة وتقدير المصادر لأعضاء اللابو الجدد، وفيها أحسن الممارسات لاستعمال موارد الحوسبة متاع Alliance Canada."
 
 meeg-foundation-models:
-  title: "Foundation models للـ M/EEG"
-  summary: "قارن بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained على معطيات التخيّل الحركي، بما في ذلك الـ fine-tuning."
+  title: "النماذج التأسيسية للـ M/EEG"
+  summary: "قارن بين فكّ تشفير الـ EEG الكلاسيكي والنماذج التأسيسية المدرّبة مسبقاً (pretrained foundation models) على معطيات التخيّل الحركي، بما في ذلك الضبط الدقيق (fine-tuning)."
 
 rsa-meg:
   title: "تحليل تشابه التمثيلات (RSA)"
   summary: "اخدم على معطيات MEG وكود التحليل باش تقارن التمثيلات باستعمال الـ RSA."
 
 pathfinders-starter-kit:
-  title: "البرمجة والـ machine learning"
+  title: "البرمجة وتعلّم الآلة"
   summary: "تعلّم البرمجة، التعلّم الموجّه، تقييم النماذج وتصميم أنظمة الذكاء الاصطناعي من خلال سلايدات الدروس ودليل بداية (starter kit) تطبيقي."
   link_label: "دليل البداية"
 
 future-imaginaries-notebooks:
   title: "الذكاء الاصطناعي ونماذج اللغة"
-  summary: "اكتشف كيفاش أنظمة الذكاء الاصطناعي تتعلّم وكيفاش نماذج اللغة تخدم، بسلايدات و notebooks على الـ transformers، استرجاع المعلومات، التقييم والتكييف."
-  link_label: "Notebooks"
+  summary: "اكتشف كيفاش أنظمة الذكاء الاصطناعي تتعلّم وكيفاش نماذج اللغة تخدم، بسلايدات ودفاتر تحليل (notebooks) على المحوّلات (transformers)، استرجاع المعلومات، التقييم والتكييف."
+  link_label: "دفاتر التحليل"
 
 psy2007-materials:
   title: "Python وتحليل الـ EEG"
-  summary: "Notebooks موجّهة في Python و MNE-Python، وبعدها المعالجة الأوّلية للـ EEG، استخراج الخصائص والـ decoding."
+  summary: "دفاتر تحليل موجّهة في Python وMNE-Python، وبعدها المعالجة الأوّلية للـ EEG، استخراج الخصائص وفكّ التشفير."
   link_label: "PSY2007D"
 
 psy2008-practicals:

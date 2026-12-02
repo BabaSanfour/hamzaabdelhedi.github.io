@@ -23,6 +23,13 @@ Jekyll::Hooks.register :site, :post_read do |site|
   site.data['news_topic_options'] = news_ids.map { |id| registry.terms.fetch(id) }.sort_by { |t| t['label'].downcase }
   site.data['topic_aliases'] = registry.aliases
   site.data['topic_labels'] = registry.terms.transform_values { |term| term['label'] }
+  %w[qc tn].each do |loc|
+    loc_terms = site.data.dig(loc, 'topics', 'terms') || {}
+    loc_pills = site.data.dig('i18n', loc, 'updates') || {}
+    site.data["topic_labels_#{loc}"] = registry.terms.each_with_object({}) do |(id, term), out|
+      out[id] = loc_pills["pill_#{id}"] || loc_terms.dig(id, 'label') || term['label']
+    end
+  end
 end
 
 module WebsiteTopicFilters
