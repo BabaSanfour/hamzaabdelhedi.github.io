@@ -1,0 +1,23 @@
+phd-biomedical-engineering:
+  degree: "Doctorat en génie biomédical"
+  summary: "Direction : Pr Karim Jerbi et Pr Paul Cisek."
+
+msc-artificial-intelligence:
+  degree: "Maîtrise en informatique · Intelligence artificielle"
+  summary: "Direction : Pr Karim Jerbi; codirection : Pr Shahab Bakhtiari."
+
+engineering-diploma-telecommunication:
+  degree: "Diplôme d'ingénieur en télécommunications · Applications d'imagerie intelligente"
+  summary: "Université de Carthage · École supérieure des communications de Tunis (SUP’COM)."
+
+preparatory-studies-math-physics:
+  degree: "Cycle préparatoire en mathématiques et physique"
+  institution_name: "Institut préparatoire aux études d'ingénieurs de Sfax (IPEIS) · Université de Sfax"
+  location: "Sfax, Tunisie"
+  summary: "Concours national d'entrée aux écoles d'ingénieurs : rang 150 sur 1 500 (top 10 %)."
+
+baccalaureate-mathematics:
+  degree: "Baccalauréat tunisien, section mathématiques — diplôme de fin d’études secondaires"
+  institution_name: "Lycée pilote Farhat Hached (Lycée pilote de Sfax)"
+  location: "Sfax, Tunisie"
+  summary: "Filière nationale sélective des lycées pilotes."

@@ -1,0 +1,36 @@
+phd-graduate-research-assistant:
+  title: "باحث مساعد"
+  institution_name: "CoCoLab ومعهد ميلا للذكاء الاصطناعي في كيبيك"
+  summary: "بحث في الدكتوراه (2024–لتوّا، تحت إشراف البروفيسور كريم الجربي والبروفيسور بول سيسك) والماجستير (2022–2024) في علوم الأعصاب الحسابية والذكاء الاصطناعي."
+
+saint-justine-research-collaborator:
+  title: "متعاون في البحث"
+  institution_name: "مستشفى سانت جوستين الجامعي"
+  summary: "نبني في بايبلاين تحليل EEG للأطفال لدراسات على TDAH والصرع مع الدكتور ألكسندر وايل والدكتور أريستيديس هاجينيكولاو."
+
+abundant-intelligences-research-contributor:
+  title: "عضو في لابو الـ AI / مساهم في البحث"
+  summary: "دعم أبحاث وورشات ذكاء اصطناعي تقودها مجتمعات السكان الأصليين، بدوام جزئي من مارس 2026."
+
+msc-graduate-research-assistant:
+  title: "باحث ماجستير منتسب"
+  institution_name: "مخبر SNAILab، جامعة مونتريال"
+  summary: "بإشراف مشترك من البروفيسور شهاب بختياري في بحث الماجستير حول التعرّف على الوجوه المألوفة في الـ MEG والشبكات العصبية الاصطناعية."
+
+engineering-graduation-intern:
+  title: "متربّص بحث (مشروع تخرّج)"
+  institution_name: "UNIQUE وCoCoLab · عن بعد (مونتريال)"
+  date_label: "أفريل–أكتوبر 2021"
+  summary: "مقارنة التمثيلات العصبية البشرية والاصطناعية للتعرّف على الوجوه باستعمال MEG وconvolutional neural networks."
+
+sfm-ml-intern:
+  title: "متربّص في machine learning"
+  institution_name: "SFM Technologies · تونس العاصمة، تونس"
+  date_label: "جويلية–أوت 2020"
+  summary: "طرق machine learning للتعرّف على الأجهزة الكهربائية من السينيالات متاعها، بالاعتماد على تبدّل الحالة، الـ harmonics، وبصمة كل جهاز."
+
+hexastack-nlp-intern:
+  title: "متربّص في معالجة اللغة الطبيعية (NLP)"
+  institution_name: "HEXASTACK · أريانة، تونس"
+  date_label: "جويلية–أوت 2019"
+  summary: "طرق NLP للدارجة التونسية: استخراج النيّة (intent extraction)، الكلمات المفتاحية والكيانات المسمّاة (NER)، وتقسيم الجمل."

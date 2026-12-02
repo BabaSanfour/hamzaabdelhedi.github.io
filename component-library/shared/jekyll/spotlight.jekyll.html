@@ -1,11 +1,17 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% if site.data.spotlight.size > 0 %}
-<section class="c-spotlight" data-spotlight aria-label="Spotlight highlights" aria-roledescription="carousel">
+<section class="c-spotlight" data-spotlight aria-label="{% if lang == 'qc' %}À la une{% elsif lang == 'tn' %}أبرز المحطات{% else %}Spotlight highlights{% endif %}" aria-roledescription="carousel">
   <div class="c-spotlight__slides">
     {% for item in site.data.spotlight %}
-    {% assign spotlight_title = item.title %}
+    {% assign sp_key = item.id | default: item.award_id | default: item.publication_id | default: item.teaching_id | default: item.software_id | default: item.type %}
+    {% assign sp_ov = site.data[lang].spotlight[sp_key] %}
+    {% assign spotlight_label = sp_ov.label | default: item.label %}
+    {% assign spotlight_title = sp_ov.title | default: item.title %}
     {% assign spotlight_url = item.url %}
-    {% assign spotlight_meta = item.meta %}
-    {% assign spotlight_summary = item.summary %}
+    {% assign spotlight_meta = sp_ov.meta | default: item.meta %}
+    {% assign spotlight_summary = sp_ov.summary | default: item.summary %}
     {% assign spotlight_links = nil %}
     {% assign spotlight_authors = nil %}
     {% if item.type == 'publication' %}
@@ -13,48 +19,56 @@
       {% assign spotlight_title = spotlight_publication.title | default: item.title %}
       {% assign spotlight_url = spotlight_publication | publication_read_url | default: item.url %}
       {% if spotlight_publication %}
-
         {% assign spotlight_meta = spotlight_publication.venue | append: ' · ' | append: spotlight_publication.year %}
         {% assign spotlight_authors = spotlight_publication.authors %}
       {% endif %}
     {% elsif item.type == 'teaching' %}
       {% assign spotlight_teaching = site.data.teaching | where: "id", item.teaching_id | first %}
+      {% assign t_ov = site.data[lang].teaching[item.teaching_id] %}
       {% if spotlight_teaching %}
-        {% assign spotlight_title = spotlight_teaching.short_title | default: spotlight_teaching.title %}
-        {% assign spotlight_url = '/teaching/#' | append: spotlight_teaching.id %}
-        {% assign spotlight_summary = spotlight_teaching.spotlight_summary | default: spotlight_teaching.summary %}
+        {% assign spotlight_title = t_ov.short_title | default: t_ov.title | default: spotlight_teaching.short_title | default: spotlight_teaching.title %}
+        {% assign spotlight_url = lp | append: '/teaching/#' | append: spotlight_teaching.id %}
+        {% assign spotlight_summary = sp_ov.summary | default: t_ov.spotlight_summary | default: t_ov.summary | default: spotlight_teaching.spotlight_summary | default: spotlight_teaching.summary %}
         {% assign spotlight_links = spotlight_teaching.links %}
       {% endif %}
     {% elsif item.type == 'award' %}
       {% assign spotlight_award = site.data.recognition | where: "id", item.award_id | first %}
+      {% assign a_ov = site.data[lang].recognition[item.award_id] %}
       {% if spotlight_award %}
-        {% assign spotlight_title = item.title | default: spotlight_award.title %}
-        {% assign spotlight_url = '/awards/#' | append: spotlight_award.id %}
-        {% assign spotlight_meta = item.meta | default: spotlight_award.date_label %}
-        {% assign spotlight_summary = item.summary | default: spotlight_award.summary %}
+        {% assign spotlight_title = sp_ov.title | default: a_ov.title | default: item.title | default: spotlight_award.title %}
+        {% assign spotlight_url = lp | append: '/awards/#' | append: spotlight_award.id %}
+        {% assign spotlight_meta = sp_ov.meta | default: a_ov.date_label | default: item.meta | default: spotlight_award.date_label %}
+        {% assign spotlight_summary = sp_ov.summary | default: a_ov.summary | default: item.summary | default: spotlight_award.summary %}
         {% assign spotlight_links = item.links %}
       {% endif %}
     {% elsif item.type == 'software' %}
       {% assign spotlight_software = site.data.software | where: "id", item.software_id | first %}
+      {% assign sw_ov = site.data[lang].software[item.software_id] %}
       {% if spotlight_software %}
         {% assign spotlight_title = spotlight_software.name %}
-        {% assign spotlight_url = '/software/#' | append: spotlight_software.id %}
-        {% assign spotlight_meta = spotlight_software.role %}
-        {% assign spotlight_summary = spotlight_software.one_liner %}
+        {% assign spotlight_url = lp | append: '/software/#' | append: spotlight_software.id %}
+        {% assign spotlight_meta = sw_ov.role | default: spotlight_software.role %}
+        {% assign spotlight_summary = sw_ov.one_liner | default: spotlight_software.one_liner %}
         {% assign spotlight_links = item.links %}
       {% endif %}
     {% endif %}
-    <div class="c-spotlight__item" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
+    <div class="c-spotlight__item" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}">
       <div class="c-spotlight__header">
-        <span class="c-spotlight__label">{{ item.icon }} {{ item.label | escape }}</span>
+        <span class="c-spotlight__label">{{ item.icon }} {{ spotlight_label | escape }}</span>
       </div>
-      <h2 class="c-spotlight__title">{% if spotlight_url %}<a href="{{ spotlight_url | relative_url }}">{% endif %}{{ spotlight_title | escape }}{% if spotlight_url %}</a>{% endif %}</h2>
-      {% if spotlight_authors %}<p class="c-spotlight__authors">{{ spotlight_authors | escape }}</p>{% endif %}
+      <h2 class="c-spotlight__title"{% if item.type == 'publication' and lang != 'en' %} lang="en" dir="ltr"{% endif %}>{% if spotlight_url %}<a href="{{ spotlight_url | relative_url }}">{% endif %}{{ spotlight_title | escape }}{% if spotlight_url %}</a>{% endif %}</h2>
+      {% if spotlight_authors %}<p class="c-spotlight__authors"{% if lang != 'en' %} lang="en" dir="ltr"{% endif %}>{{ spotlight_authors | escape }}</p>{% endif %}
       {% if spotlight_meta %}<p class="c-spotlight__meta">{{ spotlight_meta | escape }}</p>{% endif %}
       {% if spotlight_summary %}<p class="c-spotlight__summary">{{ spotlight_summary | escape }}</p>{% endif %}
       {% if spotlight_links.size > 0 %}
-      <ul class="c-spotlight__resources" aria-label="Highlight resources">
-        {% for link in spotlight_links %}<li><a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }}</a></li>{% endfor %}
+      <ul class="c-spotlight__resources" aria-label="{% if lang == 'qc' %}Ressources liées{% elsif lang == 'tn' %}روابط مربوطة{% else %}Highlight resources{% endif %}">
+        {% for link in spotlight_links %}
+        {% capture sl_url %}{% include localize-url.html url=link.url lang=lang %}{% endcapture %}
+        {% assign sl_url = sl_url | strip %}
+        {% assign sl_label = link.short_label | default: link.label %}
+        {% assign sl_label = t.link_labels[sl_label] | default: sl_label %}
+        <li><a href="{{ sl_url | relative_url }}">{{ sl_label | escape }}</a></li>
+        {% endfor %}
       </ul>
       {% endif %}
     </div>
@@ -63,11 +77,11 @@
   {% if site.data.spotlight.size > 1 %}
   <div class="c-spotlight__controls" hidden>
     <div class="c-spotlight__navigation">
-      <button class="c-spotlight__step" data-step="-1" type="button" aria-label="Previous highlight">←</button>
-      <div class="c-spotlight__dots" role="group" aria-label="Choose a highlight">
-        {% for item in site.data.spotlight %}<button class="c-spotlight__dot" type="button" data-index="{{ forloop.index0 }}" aria-label="Show highlight {{ forloop.index }}" aria-pressed="false"><span aria-hidden="true"></span></button>{% endfor %}
+      <button class="c-spotlight__step" data-step="-1" type="button" aria-label="{% if lang == 'qc' %}Élément précédent{% elsif lang == 'tn' %}العنصر السابق{% else %}Previous highlight{% endif %}">←</button>
+      <div class="c-spotlight__dots" role="group" aria-label="{% if lang == 'qc' %}Choisir un élément{% elsif lang == 'tn' %}اختار محطة{% else %}Choose a highlight{% endif %}">
+        {% for item in site.data.spotlight %}<button class="c-spotlight__dot" type="button" data-index="{{ forloop.index0 }}" aria-label="{% if lang == 'qc' %}Afficher l’élément {{ forloop.index }}{% elsif lang == 'tn' %}اعرض المحطة {{ forloop.index }}{% else %}Show highlight {{ forloop.index }}{% endif %}" aria-pressed="false"><span aria-hidden="true"></span></button>{% endfor %}
       </div>
-      <button class="c-spotlight__step" data-step="1" type="button" aria-label="Next highlight">→</button>
+      <button class="c-spotlight__step" data-step="1" type="button" aria-label="{% if lang == 'qc' %}Élément suivant{% elsif lang == 'tn' %}العنصر التالي{% else %}Next highlight{% endif %}">→</button>
     </div>
   </div>
   {% endif %}

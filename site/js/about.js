@@ -63,24 +63,28 @@
   revealHashTarget();
   window.addEventListener('hashchange', revealHashTarget);
 
+  const docLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+  const isFr = docLang.startsWith('fr');
+  const isAr = docLang.startsWith('ar');
   const copyBtn = page.querySelector('[data-about-copy-bio]');
   const bioEl = document.getElementById('about-bio-text');
   const statusEl = page.querySelector('[data-about-copy-status]');
   if (copyBtn && bioEl && navigator.clipboard && navigator.clipboard.writeText) {
     copyBtn.hidden = false;
+    const defaultLabel = copyBtn.textContent.trim() || (isAr ? 'انسخ البيو' : isFr ? 'Copier la bio' : 'Copy bio');
     let timer = null;
     copyBtn.addEventListener('click', () => {
       const text = bioEl.textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
-        if (statusEl) statusEl.textContent = 'Short bio copied to clipboard.';
-        copyBtn.textContent = 'Copied';
+        if (statusEl) statusEl.textContent = isAr ? 'البيو القصيرة تنسخت.' : isFr ? 'Courte bio copiée dans le presse-papiers.' : 'Short bio copied to clipboard.';
+        copyBtn.textContent = isAr ? 'تنسخت' : isFr ? 'Copié' : 'Copied';
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
-          copyBtn.textContent = 'Copy bio';
+          copyBtn.textContent = defaultLabel;
           if (statusEl) statusEl.textContent = '';
         }, 2400);
       }).catch(() => {
-        if (statusEl) statusEl.textContent = 'Select and copy the bio text above.';
+        if (statusEl) statusEl.textContent = isAr ? 'حدّد نصّ البيو الفوق وانسخو.' : isFr ? 'Sélectionne et copie le texte de la bio ci-dessus.' : 'Select and copy the bio text above.';
       });
     });
   }

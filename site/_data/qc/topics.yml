@@ -1,0 +1,90 @@
+groups:
+  "AI & machine learning": "IA et apprentissage automatique"
+  "Neuroimaging": "Neuroimagerie"
+  "Brain & cognition": "Cerveau et cognition"
+  "Analysis methods": "Méthodes d’analyse"
+  "Study types & resources": "Types d’études et ressources"
+  "Community & activities": "Communauté et activités"
+  "Training": "Formation"
+  "Organizations & events": "Organisations et événements"
+terms:
+  artificial-intelligence: { label: "Intelligence artificielle", short_label: "IA" }
+  machine-learning: { label: "Apprentissage automatique" }
+  artificial-neural-networks: { label: "Réseaux de neurones artificiels", short_label: "RNA" }
+  convolutional-neural-networks: { label: "Réseaux de neurones convolutifs", short_label: "CNN" }
+  transformers: { label: "Transformeurs" }
+  large-language-models: { label: "Grands modèles de langage", short_label: "GML" }
+  foundation-models: { label: "Modèles de fondation" }
+  foundation-model-representations: { label: "Représentations des modèles de fondation" }
+  task-optimized-neural-networks: { label: "Réseaux de neurones optimisés par tâche" }
+  representation-learning: { label: "Apprentissage de représentations" }
+  pretraining: { label: "Préentraînement" }
+  evaluation: { label: "Évaluation de modèles" }
+  benchmarking: { label: "Évaluation comparative" }
+  class-imbalance: { label: "Déséquilibre de classes" }
+  cross-dataset-evaluation: { label: "Évaluation inter-jeux de données" }
+  cross-subject-generalisation: { label: "Généralisation inter-sujets" }
+  dimensionality-reduction: { label: "Réduction de dimensionnalité" }
+  pca: { label: "Analyse en composantes principales", short_label: "ACP / PCA" }
+  ica: { label: "Analyse en composantes indépendantes", short_label: "ACI / ICA" }
+  brain-decoding: { label: "Décodage cérébral" }
+  speech-decoding: { label: "Décodage de la parole" }
+  time-resolved-decoding: { label: "Décodage résolu dans le temps" }
+  rsa: { label: "Analyse de similarité représentationnelle", short_label: "RSA" }
+  behavioral-models: { label: "Modèles comportementaux" }
+  signal-descriptors: { label: "Descripteurs du signal" }
+  spectral-analysis: { label: "Analyse spectrale" }
+  aperiodic-activity: { label: "Activité apériodique" }
+  oscillatory-coupling: { label: "Couplage oscillatoire" }
+  complexity-entropy: { label: "Complexité et entropie" }
+  spectral-complexity-measures: { label: "Mesures spectrales et de complexité" }
+  denoising: { label: "Débruitage" }
+  source-reconstruction: { label: "Reconstruction de sources" }
+  analysis-pipelines: { label: "Pipelines d’analyse" }
+  reproducible-analysis: { label: "Analyse reproductible" }
+  neuroimaging: { label: "Neuroimagerie" }
+  neurophysiology: { label: "Neurophysiologie" }
+  meeg: { label: "M/EEG" }
+  eeg: { label: "EEG" }
+  high-density-eeg: { label: "EEG haute densité" }
+  clinical-eeg: { label: "EEG clinique" }
+  meg: { label: "MEG" }
+  resting-state-meg: { label: "MEG au repos" }
+  fmri: { label: "IRMf" }
+  brain-atlases: { label: "Atlas cérébraux" }
+  neuroscience: { label: "Neurosciences" }
+  visual-recognition: { label: "Reconnaissance visuelle" }
+  face-recognition: { label: "Reconnaissance faciale" }
+  face-familiarity: { label: "Familiarité des visages" }
+  neural-representations: { label: "Représentations neuronales" }
+  neural-trajectories: { label: "Trajectoires neuronales" }
+  brain-computer-interfaces: { label: "Interfaces cerveau-ordinateur", short_label: "ICO / BCI" }
+  brain-states: { label: "États cérébraux" }
+  resting-state: { label: "État de repos" }
+  cognitive-trance: { label: "Transe cognitive" }
+  verbal-memory: { label: "Mémoire verbale" }
+  encoding-strategies: { label: "Stratégies d’encodage" }
+  parkinsons-disease: { label: "Maladie de Parkinson" }
+  dementia: { label: "Démence" }
+  cognitive-decline: { label: "Déclin cognitif" }
+  clinical-markers: { label: "Marqueurs cliniques" }
+  review: { label: "Revue de littérature" }
+  competition: { label: "Compétition" }
+  software: { label: "Logiciel" }
+  open-source: { label: "Science et code ouverts" }
+  research: { label: "Recherche" }
+  methods: { label: "Méthodes" }
+  community: { label: "Communauté" }
+  volunteering: { label: "Bénévolat" }
+  teaching: { label: "Enseignement" }
+  teaching-assistant: { label: "Auxiliaire d’enseignement", short_label: "AE" }
+  tutorial: { label: "Tutoriel" }
+  workshop: { label: "Atelier" }
+  conference: { label: "Conférence" }
+  talks: { label: "Présentations" }
+  poster: { label: "Affiche" }
+  awards: { label: "Prix et bourses" }
+  scholarship: { label: "Bourse" }
+  milestones: { label: "Parcours" }
+  lab: { label: "Laboratoire" }
+  policy-ethics: { label: "Éthique et gouvernance" }

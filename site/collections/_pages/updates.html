@@ -4,10 +4,4 @@ description: Research, teaching, software, and community news, connected to the 
 layout: default
 permalink: /updates/
 ---
-<div class="container updates-page">
-  <header class="news-heading">
-    <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='news' %}</span><span>News &amp; updates</span></h1>
-    <p>Research milestones, papers, talks, workshops, software, and community moments.</p>
-  </header>
-  {% bookshop posts-list show_posts=true %}
-</div>
+{% include pages/updates-content.html %}

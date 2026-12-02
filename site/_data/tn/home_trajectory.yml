@@ -1,0 +1,26 @@
+saint-justine:
+  label: "مستشفى سانت جوستين الجامعي"
+  records:
+    saint-justine-research-collaborator: "متعاون في البحث"
+
+abundant-intelligences:
+  label: "Abundant Intelligences"
+  records:
+    abundant-intelligences-research-contributor: "مساهم في البحث"
+
+udem:
+  label: "جامعة مونتريال"
+  records:
+    phd-biomedical-engineering: "دكتوراه · الهندسة الطبية الحيوية"
+    msc-artificial-intelligence: "ماجستير · إعلامية / ذكاء اصطناعي"
+
+mila:
+  label: "CoCoLab · ميلا"
+  summary: "باحث مساعد"
+  records:
+    phd-graduate-research-assistant: "باحث مساعد"
+
+supcom:
+  label: "سوبكوم، تونس"
+  records:
+    engineering-diploma-telecommunication: "شهادة مهندس في الاتصالات"

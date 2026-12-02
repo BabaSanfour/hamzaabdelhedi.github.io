@@ -1,3 +1,5 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign full_figure_url = include.full_src | default: include.src | relative_url %}
 <figure class="research-figure">
   <a
@@ -37,7 +39,7 @@
         data-figure-caption="{{ include.caption | escape }}"
         data-figure-credit="{{ include.credit | escape }}{% if include.license %} · {{ include.license | escape }}{% endif %}"
         data-figure-source="{{ include.source_url | escape }}"
-      >Enlarge figure<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
+      >{{ t.publications.enlarge_figure | default: 'Enlarge figure' }}<span class="research-arrow" aria-hidden="true">&nbsp;⤢</span></a>
     </p>
   </figcaption>
 </figure>

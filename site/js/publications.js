@@ -86,14 +86,17 @@
     }
 
     function applyFilters(historyMode = 'replace') {
+      const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+      const isFr = /^fr\b/i.test(docLang);
+      const isAr = /^ar\b/i.test(docLang);
       const searchTerms = normalizeSearch(searchInput.value).split(/\s+/).filter(Boolean);
       const selected = {};
       groups.forEach((group) => {
         const checked = Array.from(group.querySelectorAll('input:checked'));
         selected[group.dataset.filterGroup] = checked.map((input) => input.value);
         group.querySelector('[data-filter-summary]').textContent = checked.length && (checked.length > 1 || group.dataset.filterGroup !== 'year')
-          ? `${checked.length} selected`
-          : checked[0]?.nextElementSibling.textContent.trim() || 'All';
+          ? (isAr ? `${checked.length} مختارين` : isFr ? `${checked.length} sélectionné${checked.length > 1 ? 's' : ''}` : `${checked.length} selected`)
+          : checked[0]?.nextElementSibling.textContent.trim() || (isAr ? 'الكل' : isFr ? 'Tout' : 'All');
       });
       let visibleCount = 0;
       wrappers.forEach((wrapper) => {
@@ -111,7 +114,13 @@
         group.hidden = !Array.from(group.querySelectorAll('.publication-wrapper')).some((wrapper) => !wrapper.hidden);
       });
       if (noResults) noResults.hidden = visibleCount !== 0;
-      if (results) results.textContent = `${visibleCount} of ${wrappers.length} publications shown`;
+      if (results) {
+        results.textContent = isAr
+          ? `${visibleCount} من ${wrappers.length} منشور`
+          : isFr
+            ? `${visibleCount} sur ${wrappers.length} publications affichées`
+            : `${visibleCount} of ${wrappers.length} publications shown`;
+      }
       syncLocation(selected, historyMode);
     }
 
@@ -216,6 +225,12 @@
       if (status) status.textContent = message;
     };
 
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
+    const copiedMsg = isAr ? 'الـ BibTeX تنسخ.' : isFr ? 'Citation copiée.' : 'Citation copied.';
+    const failedMsg = isAr ? 'ما نجمتش ننسخ. حدّد النصّ لوطة وانسخو وحدك.' : isFr ? 'Échec de la copie. Sélectionne la citation ci-dessous pour la copier.' : 'Copy failed. Select the citation below to copy it manually.';
+
     const showFallback = () => {
       if (fallback) {
         fallback.value = citation;
@@ -223,7 +238,7 @@
         fallback.focus();
         fallback.select();
       }
-      announce('Copy failed. Select the citation below to copy it manually.');
+      announce(failedMsg);
     };
 
     const copyWithLegacyApi = () => {
@@ -248,13 +263,13 @@
     const clipboard = navigator.clipboard;
     if (clipboard?.writeText) {
       clipboard.writeText(citation)
-        .then(() => announce('Citation copied.'))
+        .then(() => announce(copiedMsg))
         .catch(() => {
-          if (copyWithLegacyApi()) announce('Citation copied.');
+          if (copyWithLegacyApi()) announce(copiedMsg);
           else showFallback();
         });
     } else if (copyWithLegacyApi()) {
-      announce('Citation copied.');
+      announce(copiedMsg);
     } else {
       showFallback();
     }

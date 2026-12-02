@@ -1,4 +1,7 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign lp = '' %}{% if lang != 'en' %}{% assign lp = '/' | append: lang %}{% endif %}
 {% assign software = include.software %}
+{% assign sw_ov = site.data[lang].software[software.id] %}
 {% assign related_publication = nil %}
 {% if software.publication_id %}
   {% assign related_publication = site.publications | where: "slug", software.publication_id | first %}
@@ -7,54 +10,53 @@
 
 <article class="software-card{% if include.compact %} software-card--compact{% endif %}"{% unless include.compact %} id="{{ software.id }}"{% endunless %}>
   <div class="software-card__heading">
-    <h{{ include.heading_level | default: 3 }} class="software-card__title">{% if include.compact %}<a href="{{ '/software/' | relative_url }}#{{ software.id }}">{{ software.name }} <span aria-hidden="true">→</span></a>{% else %}{{ software.name }}{% endif %}</h{{ include.heading_level | default: 3 }}>
+    <h{{ include.heading_level | default: 3 }} class="software-card__title">{% if include.compact %}<a href="{{ lp | append: '/software/' | relative_url }}#{{ software.id }}">{{ software.name }} <span aria-hidden="true">→</span></a>{% else %}{{ software.name }}{% endif %}</h{{ include.heading_level | default: 3 }}>
     {% assign supported_motifs = 'denoise,pipeline,atlas' | split: ',' %}
     {% if supported_motifs contains software.motif and include.compact != true %}
     <div class="software-card__visual" aria-hidden="true">{% bookshop_include visual-icon name=software.motif %}</div>
     {% endif %}
   </div>
-  <p class="software-card__purpose">{% if include.compact %}{{ software.catalog_purpose | default: software.one_liner | escape }}{% else %}{{ software.one_liner | escape }}{% endif %}</p>
+  <p class="software-card__purpose">{% if include.compact %}{{ sw_ov.catalog_purpose | default: sw_ov.one_liner | default: software.catalog_purpose | default: software.one_liner | escape }}{% else %}{{ sw_ov.one_liner | default: software.one_liner | escape }}{% endif %}</p>
   {% if include.compact %}
-  <ul class="software-card__links" aria-label="{{ software.name | escape }} resources">
-    {% if software.docs %}<li><a href="{{ software.docs | escape }}" aria-label="Documentation for {{ software.name | escape }}">Documentation</a></li>{% endif %}
-    {% if software.repo %}<li><a href="{{ software.repo | escape }}" aria-label="Code for {{ software.name | escape }}">Code</a></li>{% endif %}
+  <ul class="software-card__links" aria-label="{{ software.name | escape }}">
+    {% if software.docs %}<li><a href="{{ software.docs | escape }}" aria-label="{% if lang == 'tn' %}التوثيق — {{ software.name | escape }}{% else %}Documentation — {{ software.name | escape }}{% endif %}">{% if lang == 'tn' %}التوثيق{% else %}Documentation{% endif %}</a></li>{% endif %}
+    {% if software.repo %}<li><a href="{{ software.repo | escape }}" aria-label="{% if lang == 'tn' %}الكود — {{ software.name | escape }}{% else %}Code — {{ software.name | escape }}{% endif %}">{% if lang == 'tn' %}الكود{% else %}Code{% endif %}</a></li>{% endif %}
   </ul>
   {% endif %}
   {% if software.audience and include.compact != true %}
-  <p class="software-card__purpose">{{ software.audience }}</p>
+  <p class="software-card__purpose">{{ sw_ov.audience | default: software.audience }}</p>
   {% endif %}
-  {% unless include.compact %}<p class="software-card__role"><strong>Role:</strong> {{ software.role }}</p>{% endunless %}
+  {% unless include.compact %}<p class="software-card__role"><strong>{% if lang == 'qc' %}Rôle :{% elsif lang == 'tn' %}الدور:{% else %}Role:{% endif %}</strong> {{ sw_ov.role | default: software.role }}</p>{% endunless %}
   {% if software.status and include.compact != true %}
-  <p class="software-card__status"><strong>Status:</strong> {{ software.status }}</p>
+  <p class="software-card__status"><strong>{% if lang == 'qc' %}Statut :{% elsif lang == 'tn' %}الحالة:{% else %}Status:{% endif %}</strong> {{ sw_ov.status | default: software.status }}</p>
   {% endif %}
 
   {% unless include.compact %}
   {% capture research_links %}
     {% for project in site.projects %}
       {% if project.related_software contains software.id %}
-        {% assign project_url = project.url %}
-        {% assign ending = project_url | slice: -5, 5 %}
-        {% unless ending == '.html' %}{% assign project_url = project_url | append: '.html' %}{% endunless %}
-        <li><a href="{{ project_url | relative_url }}">{{ project.short_title }}</a></li>
+        {% assign proj_ov = site.data[lang].projects[project.slug] %}
+        {% assign project_url = lp | append: '/project/' | append: project.slug | append: '.html' %}
+        <li><a href="{{ project_url | relative_url }}">{{ proj_ov.short_title | default: project.short_title }}</a></li>
       {% endif %}
     {% endfor %}
   {% endcapture %}
   {% assign research_links = research_links | strip %}
   {% if research_links != '' %}
   <div class="software-card__research">
-    <p>In my research</p>
+    <p>{% if lang == 'qc' %}Dans ma recherche{% elsif lang == 'tn' %}في بحثي{% else %}In my research{% endif %}</p>
     <ul>{{ research_links }}</ul>
   </div>
   {% endif %}
-  <ul class="software-card__links" aria-label="{{ software.name }} links">
+  <ul class="software-card__links" aria-label="{{ software.name }}">
     {% if software.repo %}
-    <li><a href="{{ software.repo }}">Repository</a></li>
+    <li><a href="{{ software.repo }}">{% if lang == 'qc' %}Dépôt{% elsif lang == 'tn' %}الكود{% else %}Repository{% endif %}</a></li>
     {% endif %}
     {% if software.docs %}
-    <li><a href="{{ software.docs }}">Documentation</a></li>
+    <li><a href="{{ software.docs }}">{% if lang == 'tn' %}التوثيق{% else %}Documentation{% endif %}</a></li>
     {% endif %}
     {% if related_publication %}
-    <li><a href="{{ publication_url | relative_url }}">Publication: {{ related_publication.title }}</a></li>
+    <li><a href="{{ publication_url | relative_url }}">{% if lang == 'tn' %}مقال:{% else %}Publication:{% endif %} {{ related_publication.title }}</a></li>
     {% elsif software.paper and software.paper.url %}
     <li><a href="{{ software.paper.url }}">{{ software.paper.label | default: "Publication" }}</a></li>
     {% endif %}

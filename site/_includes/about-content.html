@@ -1,3 +1,6 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% assign profile = site.data.profile %}
 {% assign profile_image = profile.portrait | default: "/images/main/01.jpg" %}
 {% assign media_interview = site.data.spotlight | where: "type", "media" | first %}
@@ -23,93 +26,96 @@
   <div class="about-layout">
     <div class="about-main">
       <header class="about-spread__story">
-        <p class="about-spread__eyebrow"><span class="about-spread__dot" aria-hidden="true"></span><span>{{ origin_city }}, Tunisia → Tunis → {{ location_city }}</span></p>
-        <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span><span>About {{ profile.name }}</span></h1>
+        <p class="about-spread__eyebrow"><span class="about-spread__dot" aria-hidden="true"></span><span>{% if lang == 'tn' %}صفاقس، تونس ← تونس ← مونتريال{% else %}{{ origin_city }}, {{ t.about.eyebrow_tunisia }} → Tunis → {{ location_city }}{% endif %}</span></p>
+        <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span><span>{{ t.about.title_prefix }}{% if lang == 'tn' %}حمزة عبد الهادي{% else %}{{ profile.name }}{% endif %}</span></h1>
 
         <div class="about-spread__prose about-spread__prose--lead">
-          <p class="about-spread__lead">I came to computational neuroscience through mathematics, physics, and telecommunications engineering in Tunisia, before moving to Montréal for graduate studies.</p>
+          <p class="about-spread__lead">{{ t.about.lead }}</p>
         </div>
-        <section class="about-card about-profile-mobile" aria-label="Profile and contact">
+        <section class="about-card about-profile-mobile" aria-label="{{ t.chrome.utility_aria | escape }}">
           {% include about-profile.html %}
         </section>
         <div class="about-spread__prose">
-          <p>In Sfax, I spent four years at Farhat Hached Pioneer High School (Lycée Pilote) and two years in mathematics and physics preparatory classes at IPEIS, before studying telecommunications engineering at SUP’COM in Ariana, where I focused on signal processing, imaging, and machine learning.</p>
-          <p>In 2021, I completed my engineering graduation project remotely with Prof. Karim Jerbi’s lab at Université de Montréal during the COVID-19 pandemic, comparing how human MEG activity and artificial neural networks represent faces over time. I then moved to Montréal for an MSc in AI at CoCoLab, SNAILab, and Mila, and continued into a PhD in Biomedical Engineering.</p>
-          <p>In my PhD, I study how changing sensory evidence leads to decisions in human MEG and EEG using neural dynamics and computational models. In collaborative work at CHU Sainte-Justine, I also analyze pediatric EEG in ADHD and epilepsy, comparing interpretable electrophysiological features with EEG foundation-model representations.</p>
+          <p>{{ t.about.p1 }}</p>
+          <p>{{ t.about.p2 }}</p>
+          <p>{{ t.about.p3 }}</p>
         </div>
 
-        <ul class="about-spread__links" aria-label="Explore other sections">
-          <li><a href="{{ '/research/' | relative_url }}">Research <span aria-hidden="true">→</span></a></li>
-          <li><a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a></li>
-          <li><a href="{{ '/awards/' | relative_url }}">Awards <span aria-hidden="true">→</span></a></li>
+        <ul class="about-spread__links" aria-label="{{ t.chrome.explore_more | escape }}">
+          <li><a href="{{ lp | append: '/research/' | relative_url }}">{{ t.nav.research | escape }} <span aria-hidden="true">→</span></a></li>
+          <li><a href="{{ lp | append: '/publications/' | relative_url }}">{{ t.nav.publications | escape }} <span aria-hidden="true">→</span></a></li>
+          <li><a href="{{ lp | append: '/awards/' | relative_url }}">{{ t.nav.awards | escape }} <span aria-hidden="true">→</span></a></li>
         </ul>
       </header>
 
       <section class="about-main__section about-practice" aria-labelledby="about-practice">
-        <h2 id="about-practice" tabindex="-1">Open science, teaching &amp; community</h2>
+        <h2 id="about-practice" tabindex="-1">{{ t.about.practice_title | escape }}</h2>
         <div class="about-practice__list">
           <div class="about-practice__item">
-            <h3>Open-source neuroscience &amp; reproducibility</h3>
-            <p>I build tools that other labs can inspect, adapt, and reuse. I develop <a href="{{ '/software/#mne-denoise' | relative_url }}">MNE-Denoise</a> and contribute to <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a>, sharing analysis code and notebooks publicly wherever possible.</p>
-            <p><a class="about-practice__action" href="{{ '/software/' | relative_url }}">Explore software &amp; contributions <span aria-hidden="true">→</span></a></p>
+            <h3>{{ t.about.opensource_title | escape }}</h3>
+            <p>{{ t.about.opensource_p_prefix }}<a href="{{ lp | append: '/software/#mne-denoise' | relative_url }}">MNE-Denoise</a>{{ t.about.opensource_p_and }}<a href="{{ lp | append: '/software/#mne-python' | relative_url }}">MNE-Python</a>{{ t.about.opensource_p_suffix }}</p>
+            <p><a class="about-practice__action" href="{{ lp | append: '/software/' | relative_url }}">{{ t.about.opensource_action | escape }} <span aria-hidden="true">→</span></a></p>
           </div>
 
           <div class="about-practice__item">
-            <h3>Teaching &amp; mentoring</h3>
-            <p>As a teaching assistant, I teach cognitive neuroscience and EEG analysis at Université de Montréal, and mentor student research projects supervised by Prof. Karim Jerbi that have led to student-led publications and poster awards. Alongside fellow instructors and mentors, I teach programming and machine learning through <a href="{{ '/teaching/#pathfinders' | relative_url }}">Indigenous Pathfinders in AI</a> and co-lead <a href="{{ '/teaching/#future-imaginaries' | relative_url }}">Future Imaginaries workshops</a>.</p>
-            <p><a class="about-practice__action" href="{{ '/teaching/' | relative_url }}">Teaching, mentoring &amp; materials <span aria-hidden="true">→</span></a></p>
+            <h3>{{ t.about.teaching_title | escape }}</h3>
+            <p>{{ t.about.teaching_p_prefix }}<a href="{{ lp | append: '/teaching/#pathfinders' | relative_url }}">Indigenous Pathfinders in AI</a>{{ t.about.teaching_p_and }}<a href="{{ lp | append: '/teaching/#future-imaginaries' | relative_url }}">Future Imaginaries workshops</a>{{ t.about.teaching_p_suffix }}</p>
+            <p><a class="about-practice__action" href="{{ lp | append: '/teaching/' | relative_url }}">{{ t.about.teaching_action | escape }} <span aria-hidden="true">→</span></a></p>
           </div>
 
           <div class="about-practice__item">
-            <h3>Community organizing &amp; service</h3>
-            <p>I helped rebuild the <a href="{{ '/community/ieee-supcom/' | relative_url }}">IEEE SUP’COM Student Branch</a> with fellow members in Tunisia, then helped organize Québec Neuro-AI events through the <a href="{{ '/community/#unique-committee' | relative_url }}">UNIQUE Student Affairs Committee</a>. I also contribute to Indigenous-led AI research with Abundant Intelligences.</p>
-            <p>My service includes <a href="{{ '/community/#peer-review' | relative_url }}">peer review</a> for the <em>Journal of Neural Engineering</em> and COSYNE, and application reviews and prospective-student Q&amp;A sessions at Mila.</p>
-            <p><a class="about-practice__action" href="{{ '/community/' | relative_url }}">Community activities &amp; service <span aria-hidden="true">→</span></a></p>
+            <h3>{{ t.about.community_title | escape }}</h3>
+            <p>{{ t.about.community_p1_prefix }}<a href="{{ lp | append: '/community/ieee-supcom/' | relative_url }}">{% if lang == 'tn' %}الفرع الطلابي لـ IEEE في سوبكوم{% else %}IEEE SUP’COM Student Branch{% endif %}</a>{{ t.about.community_p1_mid }}<a href="{{ lp | append: '/community/#unique-committee' | relative_url }}">{% if lang == 'tn' %}لجنة شؤون الطلبة في UNIQUE{% else %}UNIQUE Student Affairs Committee{% endif %}</a>{{ t.about.community_p1_suffix }}</p>
+            <p>{{ t.about.community_p2_prefix }}<a href="{{ lp | append: '/community/#peer-review' | relative_url }}">{{ t.about.community_p2_link }}</a>{{ t.about.community_p2_suffix }}</p>
+            <p><a class="about-practice__action" href="{{ lp | append: '/community/' | relative_url }}">{{ t.about.community_action | escape }} <span aria-hidden="true">→</span></a></p>
           </div>
 
           <div class="about-practice__item">
-            <h3>Societal impacts of AI</h3>
-            <p>At Mila, I previously co-organized the <a href="{{ '/community/#against-military-ai' | relative_url }}">Against Military AI Reading Group</a> and a <a href="{{ '/community/#military-ai-workshop' | relative_url }}">workshop on the harms and risks of AI in the military</a>, examining the socio-environmental and governance risks of AI systems.</p>
+            <h3>{{ t.about.societal_title | escape }}</h3>
+            <p>{{ t.about.societal_p_prefix }}<a href="{{ lp | append: '/community/#against-military-ai' | relative_url }}">Against Military AI Reading Group</a>{{ t.about.societal_p_and }}<a href="{{ lp | append: '/community/#military-ai-workshop' | relative_url }}">{{ t.about.societal_p_workshop }}</a>{{ t.about.societal_p_suffix }}</p>
           </div>
         </div>
       </section>
     </div>
 
-    <aside class="about-card" aria-label="Profile, research roles, and education">
+    <aside class="about-card" aria-label="{{ t.about.roles_title | escape }}">
       <div class="about-card__profile">
         {% include about-profile.html %}
       </div>
       <div class="about-card__details">
         <section class="about-card__section" aria-labelledby="about-trajectory">
-          <h2 class="about-card__label" id="about-trajectory" tabindex="-1">Research roles &amp; collaborations</h2>
+          <h2 class="about-card__label" id="about-trajectory" tabindex="-1">{{ t.about.roles_title | escape }}</h2>
           <ol class="about-card__diplomas">
             {% assign org = site.affiliations | where: "organization_id", phd_ra.institution_id | first %}
+            {% assign ov = site.data[lang].experience[phd_ra.id] %}
             <li id="{{ phd_ra.id | escape }}" data-record-id="{{ phd_ra.id | escape }}">
               <span class="about-card__year">2022–</span>
               <div>
-                <p class="about-card__degree">{{ phd_ra.title | escape }}</p>
-                <p class="about-card__school">{{ phd_ra.institution_name | default: org.name | escape }}</p>
-                <p class="about-card__note">{{ phd_ra.summary | escape }}</p>
+                <p class="about-card__degree">{{ ov.title | default: phd_ra.title | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: phd_ra.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: phd_ra.summary | escape }}</p>
               </div>
             </li>
 
             {% assign org = site.affiliations | where: "organization_id", sj_role.institution_id | first %}
+            {% assign ov = site.data[lang].experience[sj_role.id] %}
             <li id="{{ sj_role.id | escape }}" data-record-id="{{ sj_role.id | escape }}">
               <span class="about-card__year">2025–</span>
               <div>
-                <p class="about-card__degree">{{ sj_role.title | escape }}</p>
-                <p class="about-card__school">{{ org.name | escape }}</p>
-                <p class="about-card__note">{{ sj_role.summary | escape }}</p>
+                <p class="about-card__degree">{{ ov.title | default: sj_role.title | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: sj_role.summary | escape }}</p>
               </div>
             </li>
 
             {% assign org = site.affiliations | where: "organization_id", abint_role.institution_id | first %}
+            {% assign ov = site.data[lang].experience[abint_role.id] %}
             <li id="{{ abint_role.id | escape }}" data-record-id="{{ abint_role.id | escape }}">
               <span class="about-card__year">2024–</span>
               <div>
-                <p class="about-card__degree">{{ abint_role.title | escape }}</p>
-                <p class="about-card__school">{{ org.name | escape }}</p>
-                <p class="about-card__note">{{ abint_role.summary | escape }}</p>
+                <p class="about-card__degree">{{ ov.title | default: abint_role.title | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: abint_role.summary | escape }}</p>
               </div>
             </li>
           </ol>
@@ -118,13 +124,14 @@
             <ol class="about-card__diplomas about-card__diplomas--continuation">
               {% for role in additional_roles %}
               {% assign org = site.affiliations | where: "organization_id", role.institution_id | first %}
+              {% assign ov = site.data[lang].experience[role.id] %}
               {% assign end_str = role.end_year | append: "" %}
               <li id="{{ role.id | escape }}" data-record-id="{{ role.id | escape }}">
                 <span class="about-card__year">{{ role.start_year }}{% if role.end_year and role.end_year != role.start_year %}–{{ end_str | slice: 2, 2 }}{% endif %}</span>
                 <div>
-                  <p class="about-card__degree">{{ role.title | escape }}</p>
-                  <p class="about-card__school">{{ role.institution_name | default: org.name | escape }}</p>
-                  <p class="about-card__note">{{ role.summary | escape }}</p>
+                  <p class="about-card__degree">{{ ov.title | default: role.title | escape }}</p>
+                  <p class="about-card__school">{{ ov.institution_name | default: role.institution_name | default: org.name | escape }}</p>
+                  <p class="about-card__note">{{ ov.summary | default: role.summary | escape }}</p>
                 </div>
               </li>
               {% endfor %}
@@ -137,64 +144,69 @@
             aria-expanded="false"
             aria-controls="about-roles-more"
             data-about-extend-toggle
-            data-more-label="More roles &amp; internships"
+            data-more-label="{{ t.about.more_roles | escape }}"
             data-more-meta="· {{ additional_roles.size }}"
-            data-less-label="Show less"
+            data-less-label="{{ t.about.show_less | escape }}"
           >
-            <span class="about-extend__label">More roles &amp; internships</span>
+            <span class="about-extend__label">{{ t.about.more_roles | escape }}</span>
             <span class="about-extend__meta">· {{ additional_roles.size }}</span>
             <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
 
         <section class="about-card__section" aria-labelledby="about-education">
-          <h2 class="about-card__label" id="about-education" tabindex="-1">Education &amp; diplomas</h2>
+          <h2 class="about-card__label" id="about-education" tabindex="-1">{{ t.about.education_title | escape }}</h2>
           <ol class="about-card__diplomas">
             {% assign org = site.affiliations | where: "organization_id", phd_edu.institution_id | first %}
+            {% assign ov = site.data[lang].education[phd_edu.id] %}
             <li id="{{ phd_edu.id | escape }}" data-record-id="{{ phd_edu.id | escape }}">
               <span class="about-card__year">2024–</span>
               <div>
-                <p class="about-card__degree">{{ phd_edu.degree | escape }}</p>
-                <p class="about-card__school">{{ org.name | escape }}</p>
-                <p class="about-card__note">{{ phd_edu.summary | escape }}</p>
+                <p class="about-card__degree">{{ ov.degree | default: phd_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: phd_edu.summary | escape }}</p>
               </div>
             </li>
             {% assign org = site.affiliations | where: "organization_id", msc_edu.institution_id | first %}
+            {% assign ov = site.data[lang].education[msc_edu.id] %}
             <li id="{{ msc_edu.id | escape }}" data-record-id="{{ msc_edu.id | escape }}">
               <span class="about-card__year">2022–24</span>
               <div>
-                <p class="about-card__degree">{{ msc_edu.degree | escape }}</p>
-                <p class="about-card__school">{{ org.name | escape }}</p>
-                <p class="about-card__note">{{ msc_edu.summary | escape }}</p>
+                <p class="about-card__degree">{{ ov.degree | default: msc_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: org.name | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: msc_edu.summary | escape }}</p>
               </div>
             </li>
             {% assign org = site.affiliations | where: "organization_id", eng_edu.institution_id | first %}
+            {% assign ov = site.data[lang].education[eng_edu.id] %}
             <li id="{{ eng_edu.id | escape }}" data-record-id="{{ eng_edu.id | escape }}">
               <span class="about-card__year">2018–21</span>
               <div>
-                <p class="about-card__degree">{{ eng_edu.degree | escape }}</p>
-                <p class="about-card__school">{{ org.name | escape }} (SUP’COM)</p>
-                <p class="about-card__note">University of Carthage · Ariana, Tunisia.</p>
+                <p class="about-card__degree">{{ ov.degree | default: eng_edu.degree | escape }}</p>
+                <p class="about-card__school">{{ ov.institution_name | default: org.name | append: ' (SUP’COM)' | escape }}</p>
+                <p class="about-card__note">{{ ov.summary | default: 'University of Carthage · Ariana, Tunisia.' | escape }}</p>
               </div>
             </li>
           </ol>
 
           <div class="about-extend__panel" id="about-education-more" data-about-extend-panel>
             <ol class="about-card__diplomas about-card__diplomas--continuation">
+              {% assign ov = site.data[lang].education[prepa_edu.id] %}
               <li id="{{ prepa_edu.id | escape }}" data-record-id="{{ prepa_edu.id | escape }}">
                 <span class="about-card__year">2016–18</span>
                 <div>
-                  <p class="about-card__degree">{{ prepa_edu.degree | escape }}</p>
-                  <p class="about-card__school">{{ prepa_edu.institution_name | escape }}</p>
-                  <p class="about-card__note">{{ prepa_edu.summary | escape }}</p>
+                  <p class="about-card__degree">{{ ov.degree | default: prepa_edu.degree | escape }}</p>
+                  <p class="about-card__school">{{ ov.institution_name | default: prepa_edu.institution_name | escape }}</p>
+                  <p class="about-card__note">{{ ov.summary | default: prepa_edu.summary | escape }}</p>
                 </div>
               </li>
+              {% assign ov = site.data[lang].education[pilote_edu.id] %}
               <li id="{{ pilote_edu.id | escape }}" data-record-id="{{ pilote_edu.id | escape }}">
                 <span class="about-card__year">2012–16</span>
                 <div>
-                  <p class="about-card__degree">{{ pilote_edu.degree | escape }}</p>
-                  <p class="about-card__school">{{ pilote_edu.institution_name | escape }}</p>
-                  <p class="about-card__note">{{ pilote_edu.summary | escape }}</p>
+                  <p class="about-card__degree">{{ ov.degree | default: pilote_edu.degree | escape }}</p>
+                  <p class="about-card__school">{{ ov.institution_name | default: pilote_edu.institution_name | escape }}</p>
+                  <p class="about-card__note">{{ ov.summary | default: pilote_edu.summary | escape }}</p>
                 </div>
               </li>
             </ol>
@@ -206,28 +218,29 @@
             aria-expanded="false"
             aria-controls="about-education-more"
             data-about-extend-toggle
-            data-more-label="More education"
+            data-more-label="{{ t.about.more_education | escape }}"
             data-more-meta="· 2"
-            data-less-label="Show less"
+            data-less-label="{{ t.about.show_less | escape }}"
           >
-            <span class="about-extend__label">More education</span>
+            <span class="about-extend__label">{{ t.about.more_education | escape }}</span>
             <span class="about-extend__meta">· 2</span>
             <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
 
         {% if site.data.coursework_projects.size > 0 %}
-        <section class="about-card__section about-card__section--compact" aria-label="Coursework and study projects">
+        <section class="about-card__section about-card__section--compact" aria-label="{{ t.about.coursework_title | escape }}">
           <div class="about-extend__panel" id="about-coursework-more" data-about-extend-panel>
             <div class="about-coursework-inline">
-              <h2 class="about-card__label" id="about-coursework" tabindex="-1">Coursework &amp; study projects · 13 repos</h2>
-              <p class="about-coursework__intro">Study implementations and exploratory code from coursework and training (separate from maintained tools and teaching resources).</p>
+              <h2 class="about-card__label" id="about-coursework" tabindex="-1">{{ t.about.coursework_title | escape }} {{ t.about.coursework_meta | escape }}</h2>
+              <p class="about-coursework__intro">{{ t.about.coursework_intro | escape }}</p>
               <ul class="about-coursework__list">
                 {% for group in site.data.coursework_projects %}
+                {% assign cw_ov = site.data[lang].coursework_projects[group.group] %}
                 <li>
                   <div class="about-coursework__group">
-                    <strong>{{ group.group | escape }}</strong>
-                    <p>{{ group.note | escape }}</p>
+                    <strong>{{ cw_ov.group | default: group.group | escape }}</strong>
+                    <p>{{ cw_ov.note | default: group.note | escape }}</p>
                   </div>
                   <ul class="about-coursework__repos">
                     {% for repo in group.repos %}
@@ -246,12 +259,12 @@
             aria-expanded="false"
             aria-controls="about-coursework-more"
             data-about-extend-toggle
-            data-more-label="Coursework &amp; study projects"
-            data-more-meta="· 13 repos"
-            data-less-label="Hide coursework"
+            data-more-label="{{ t.about.coursework_title | escape }}"
+            data-more-meta="{{ t.about.coursework_meta | escape }}"
+            data-less-label="{{ t.about.hide_coursework | escape }}"
           >
-            <span class="about-extend__label">Coursework &amp; study projects</span>
-            <span class="about-extend__meta">· 13 repos</span>
+            <span class="about-extend__label">{{ t.about.coursework_title | escape }}</span>
+            <span class="about-extend__meta">{{ t.about.coursework_meta | escape }}</span>
             <span class="about-extend__chevron" aria-hidden="true"></span>
           </button>
         </section>
@@ -259,10 +272,10 @@
 
         <section class="about-card__section about-bio" aria-labelledby="about-bio">
           <div class="about-bio__head">
-            <h2 class="about-card__label" id="about-bio" tabindex="-1">Short bio · for talks &amp; events</h2>
-            <button class="about-bio__copy" type="button" hidden data-about-copy-bio>Copy bio</button>
+            <h2 class="about-card__label" id="about-bio" tabindex="-1">{{ t.about.bio_title | escape }}</h2>
+            <button class="about-bio__copy" type="button" hidden data-about-copy-bio>{{ t.about.bio_copy | escape }}</button>
           </div>
-          <p class="about-bio__text" id="about-bio-text">Hamza Abdelhedi is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational &amp; Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi and Prof. Paul Cisek. He holds an engineering diploma in telecommunications from SUP’COM in Tunisia and an MSc in Computer Science (AI) from Université de Montréal. His research combines human M/EEG, neural dynamics, and computational modeling to study dynamic decision-making. In collaboration with clinicians at CHU Sainte-Justine, he also analyzes pediatric clinical EEG in ADHD and epilepsy using electrophysiological features and EEG foundation models. He contributes to open-source neuroscience through several tools, including the <a href="{{ '/software/#mne-python' | relative_url }}">MNE-Python</a> ecosystem. He also serves as a teaching assistant in cognitive neuroscience, teaches machine-learning workshops in outreach programs, and collaborates on Indigenous-led AI research with Abundant Intelligences.</p>
+          <p class="about-bio__text" id="about-bio-text">{{ t.about.bio_text_prefix }}<a href="{{ lp | append: '/software/#mne-python' | relative_url }}">MNE-Python</a>{{ t.about.bio_text_suffix }}</p>
           <p class="about-bio__status" role="status" aria-live="polite" data-about-copy-status></p>
         </section>
       </div>
@@ -273,33 +286,33 @@
     <section class="about-lower__col" aria-labelledby="about-land">
       <div class="about-land">
         <p class="about-land__kicker">Tiohtià:ke / Montréal</p>
-        <h2 id="about-land" tabindex="-1">Land acknowledgment</h2>
-        <p>Tiohtià:ke / Montréal is on unceded Indigenous lands. I recognize the Kanien’kehá:ka Nation as the custodians of the lands and waters on which I live and work. During the years I have lived in Montréal, I have come to embrace it as my home and am learning about the rich history of the land and the peoples who have lived here for thousands of years. I extend my deep gratitude to them, celebrate the beauty and diversity of this land, and reaffirm my commitment to truth and reconciliation.</p>
+        <h2 id="about-land" tabindex="-1">{{ t.about.land_title | escape }}</h2>
+        <p>{{ t.about.land_text }}</p>
         <div class="about-land__links">
-          <a href="{{ '/community/#indigenous-communities' | relative_url }}">Working with Indigenous communities <span aria-hidden="true">→</span></a>
+          <a href="{{ lp | append: '/community/#indigenous-communities' | relative_url }}">{{ t.about.land_link | escape }} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <section class="about-lower__col about-interviews" aria-labelledby="about-interviews">
-      <h2 id="about-interviews" tabindex="-1">Interviews &amp; conversations</h2>
+      <h2 id="about-interviews" tabindex="-1">{{ t.about.interviews_title | escape }}</h2>
       <div class="about-interviews__list">
         {% if media_interview %}
         <article class="about-page__interview">
           {% if media_interview.image %}<img src="{{ media_interview.image | relative_url }}" alt="Abundant Intelligences artwork" width="535" height="575" loading="lazy" decoding="async">{% endif %}
           <div>
-            <p class="about-page__interview-label">Abundant Intelligences · Jan 2026</p>
+            <p class="about-page__interview-label">Abundant Intelligences · {% if lang == 'qc' %}janv. 2026{% elsif lang == 'tn' %}جانفي 2026{% else %}Jan 2026{% endif %}</p>
             <h3><a href="{{ media_interview.url }}">{{ media_interview.title }} <span aria-hidden="true">↗</span></a></h3>
-            <p>On moving from engineering into neuroscience, clinical EEG, and building open-source M/EEG tools.</p>
+            <p>{{ t.about.interview1_desc }}</p>
           </div>
         </article>
         {% endif %}
         {% if insat_interview %}
         <article class="about-page__interview about-page__interview--compact">
           <div>
-            <p class="about-page__interview-label">Data Overflow · INSAT Press · Jan 2021</p>
-            <h3><a href="{{ insat_interview.url }}">Interview on student leadership &amp; Smart Green Tunisia <span aria-hidden="true">↗</span></a></h3>
-            <p>An earlier conversation about chairing IEEE SUP’COM and co-organizing technical events in Tunisia.</p>
+            <p class="about-page__interview-label">Data Overflow · INSAT Press · {% if lang == 'qc' %}janv. 2021{% elsif lang == 'tn' %}جانفي 2021{% else %}Jan 2021{% endif %}</p>
+            <h3><a href="{{ insat_interview.url }}">{{ t.about.interview2_title | escape }} <span aria-hidden="true">↗</span></a></h3>
+            <p>{{ t.about.interview2_desc }}</p>
           </div>
         </article>
         {% endif %}
@@ -308,12 +321,12 @@
   </div>
 
   <section class="about-failures about-failures--wide" aria-labelledby="about-failures">
-    <h2 id="about-failures" tabindex="-1">Rejections &amp; setbacks</h2>
+    <h2 id="about-failures" tabindex="-1">{{ t.about.failures_title | escape }}</h2>
     <div class="about-failures__card">
-      <p>Academic websites usually list only accepted papers, grants, and finished projects. Rejected applications, revised papers, and plans that did not work out are just as much a part of research.</p>
-      <p class="about-failures__sub">I plan to add specific notes and lessons here over time.</p>
+      <p>{{ t.about.failures_p1 }}</p>
+      <p class="about-failures__sub">{{ t.about.failures_p2 }}</p>
     </div>
   </section>
 
-  {% include contact-invitation.html variant="compact" text="Interested in M/EEG methods, open-source neuroscience tools, or collaborating on research or workshops?" %}
+  {% include contact-invitation.html variant="compact" text=t.contact_banner.about_text %}
 </div>

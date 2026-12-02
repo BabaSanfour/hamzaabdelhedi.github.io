@@ -1,0 +1,48 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+<div class="activity-page presentations-page">
+  <header class="presentations-page__intro">
+    <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='presentation' %}</span><span>{{ t.presentations.title | escape }}</span></h1>
+    <p>{{ t.presentations.lead }}</p>
+    <div class="presentations-page__links">
+      <a class="presentations-page__teaching" href="{{ lp | append: '/teaching/#workshops' | relative_url }}">{{ t.presentations.link_workshops | escape }} <span aria-hidden="true">→</span></a>
+      <a class="presentations-page__teaching" href="{{ lp | append: '/about/#about-bio' | relative_url }}">{{ t.presentations.link_bio | escape }} <span aria-hidden="true">→</span></a>
+      <a class="presentations-page__teaching" href="{{ lp | append: '/contact/' | relative_url }}">{{ t.presentations.link_invite | escape }} <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <nav class="presentations-page__nav" aria-label="{{ t.presentations.nav_aria | escape }}">
+    <a href="#talks">{{ t.presentations.section_talks | escape }} <span aria-hidden="true">↓</span></a>
+    <a href="#lectures">{{ t.presentations.section_lectures | escape }} <span aria-hidden="true">↓</span></a>
+    <a href="#posters">{{ t.presentations.section_posters | escape }} <span aria-hidden="true">↓</span></a>
+    <a href="#panels">{{ t.presentations.section_panels | escape }} <span aria-hidden="true">↓</span></a>
+    <a href="#other">{{ t.presentations.section_other | escape }} <span aria-hidden="true">↓</span></a>
+  </nav>
+
+  {% assign presentation_sections = 'talks,lectures,posters,panels,other' | split: ',' %}
+  {% for section_key in presentation_sections %}
+    {% case section_key %}
+      {% when 'talks' %}{% assign section_label = t.presentations.section_talks %}
+      {% when 'lectures' %}{% assign section_label = t.presentations.section_lectures %}
+      {% when 'other' %}{% assign section_label = t.presentations.section_other_heading %}
+      {% when 'posters' %}{% assign section_label = t.presentations.section_posters %}
+      {% when 'panels' %}{% assign section_label = t.presentations.section_panels %}
+    {% endcase %}
+    {% if section_key == 'panels' %}
+      {% assign section_records = site.data.community | where: 'presentation_group', 'panels' %}
+      {% assign record_kind = 'community' %}
+    {% else %}
+      {% assign section_records = site.data.presentations | where: 'group', section_key %}
+      {% assign record_kind = 'presentations' %}
+    {% endif %}
+  <section class="presentation-section presentation-section--{{ section_key }}" aria-labelledby="{{ section_key }}">
+    <header class="presentation-section__heading"><h2 id="{{ section_key }}" tabindex="-1">{{ section_label | escape }}</h2></header>
+    <ul class="presentation-section__list" aria-label="{{ section_label | escape }}">
+      {% for record in section_records %}{% include presentation-entry.html record=record kind=record_kind %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  {% include contact-invitation.html variant="compact" text=t.contact_banner.presentations_text %}
+</div>

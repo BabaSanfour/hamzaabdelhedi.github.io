@@ -1,25 +1,27 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign resource_publication = include.publication %}
 {% assign read_url = resource_publication | publication_read_url %}
 {% if read_url or resource_publication.code_url or resource_publication.tutorial_url or resource_publication.bibtex or resource_publication.data_url or resource_publication.project_url or resource_publication.poster_url or resource_publication.zenodo_url %}
-<ul class="c-publication-card__links" aria-label="Publication resources">
+<ul class="c-publication-card__links" aria-label="{{ t.publications.title | escape }}">
   {% if read_url and read_url != empty %}
   {% unless read_url contains '://' %}{% assign read_url = read_url | relative_url %}{% endunless %}
-  <li><a class="c-publication-card__link" href="{{ read_url | escape }}" target="_blank" rel="noopener">Read paper</a></li>
+  <li><a class="c-publication-card__link" href="{{ read_url | escape }}" target="_blank" rel="noopener">{{ t.publications.read_paper | default: 'Read paper' }}</a></li>
   {% endif %}
   {% if resource_publication.code_url %}
   {% assign resource_code_url = resource_publication.code_url %}
   {% unless resource_code_url contains '://' %}{% assign resource_code_url = resource_code_url | relative_url %}{% endunless %}
-  <li><a class="c-publication-card__link" href="{{ resource_code_url | escape }}" target="_blank" rel="noopener">Code</a></li>
+  <li><a class="c-publication-card__link" href="{{ resource_code_url | escape }}" target="_blank" rel="noopener">{{ t.publications.code_label | default: 'Code' }}</a></li>
   {% endif %}
   {% if resource_publication.bibtex %}
-  <li><a class="c-publication-card__link" href="{{ resource_publication.citation_url | relative_url | escape }}" download aria-label="Cite {{ resource_publication.title | escape }}"{% if include.copy_citation %} data-copy-bibtex="{{ resource_publication.bibtex | escape }}"{% endif %}>Cite</a></li>
+  <li><a class="c-publication-card__link" href="{{ resource_publication.citation_url | relative_url | escape }}" download aria-label="{{ t.publications.cite_label | default: 'Cite' }} {{ resource_publication.title | escape }}"{% if include.copy_citation %} data-copy-bibtex="{{ resource_publication.bibtex | escape }}"{% endif %}>{{ t.publications.cite_label | default: 'Cite' }}</a></li>
   {% endif %}
     {% assign resource_fields = 'tutorial_url,data_url,project_url,poster_url,zenodo_url' | split: ',' %}
     {% for resource_field in resource_fields %}
       {% assign resource_url = resource_publication[resource_field] %}
       {% if resource_url and resource_url != empty and resource_url != read_url and resource_url != resource_publication.code_url %}
         {% unless resource_url contains '://' %}{% assign resource_url = resource_url | relative_url %}{% endunless %}
-        <li><a class="c-publication-card__link" href="{{ resource_url | escape }}" target="_blank" rel="noopener">{% case resource_field %}{% when 'tutorial_url' %}Tutorial{% when 'data_url' %}Data{% when 'project_url' %}Project{% when 'poster_url' %}Poster{% when 'zenodo_url' %}Zenodo{% endcase %}</a></li>
+        <li><a class="c-publication-card__link" href="{{ resource_url | escape }}" target="_blank" rel="noopener">{% case resource_field %}{% when 'tutorial_url' %}{{ t.publications.tutorial_label | default: 'Tutorial' }}{% when 'data_url' %}{{ t.publications.data_label | default: 'Data' }}{% when 'project_url' %}{{ t.publications.project_label | default: 'Project' }}{% when 'poster_url' %}{{ t.publications.poster_label | default: 'Poster' }}{% when 'zenodo_url' %}Zenodo{% endcase %}</a></li>
       {% endif %}
     {% endfor %}
 </ul>

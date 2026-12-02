@@ -1,5 +1,11 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% assign brief = include.item %}
+{% assign up_ov = site.data[lang].updates[brief.id] %}
+{% assign brief_title = up_ov.home_title | default: up_ov.title | default: brief.home_title | default: brief.title %}
 {% assign news_icon = 'news' %}
+{% assign brief_cat_key = brief.category | downcase %}
 {% case brief.category %}
   {% when 'Teaching' %}{% assign news_icon = 'teaching' %}
   {% when 'Software' %}{% assign news_icon = 'software' %}
@@ -10,11 +16,25 @@
   {% when 'Talks' %}{% assign news_icon = 'presentation' %}
   {% when 'Publications' %}{% assign news_icon = 'publication' %}
 {% endcase %}
+{% assign cat_pill_key = 'pill_' | append: brief_cat_key %}
+{% assign brief_cat_display = t.updates[cat_pill_key] | default: brief.category %}
+{% if brief.date_precision == 'year' %}
+  {% assign brief_date_str = brief.date | date: '%Y' %}
+{% elsif brief.date_precision == 'month' %}
+  {% assign brief_date_str = brief.date | date: '%b %Y' %}
+{% else %}
+  {% assign brief_date_str = brief.date | date: '%d %b %Y' %}
+{% endif %}
+{% if lang == 'qc' %}
+  {% assign brief_date_str = brief_date_str | replace: 'Jan', 'janv.' | replace: 'Feb', 'févr.' | replace: 'Mar', 'mars' | replace: 'Apr', 'avr.' | replace: 'May', 'mai' | replace: 'Jun', 'juin' | replace: 'Jul', 'juill.' | replace: 'Aug', 'août' | replace: 'Sep', 'sept.' | replace: 'Oct', 'oct.' | replace: 'Nov', 'nov.' | replace: 'Dec', 'déc.' %}
+{% elsif lang == 'tn' %}
+  {% assign brief_date_str = brief_date_str | replace: 'Jan', 'جانفي' | replace: 'Feb', 'فيفري' | replace: 'Mar', 'مارس' | replace: 'Apr', 'أفريل' | replace: 'May', 'ماي' | replace: 'Jun', 'جوان' | replace: 'Jul', 'جويلية' | replace: 'Aug', 'أوت' | replace: 'Sep', 'سبتمبر' | replace: 'Oct', 'أكتوبر' | replace: 'Nov', 'نوفمبر' | replace: 'Dec', 'ديسمبر' %}
+{% endif %}
 <article class="news-brief">
   <div class="news-brief__meta">
-    <time class="news-brief__date" datetime="{% if brief.date_precision == 'year' %}{{ brief.date | date: '%Y' }}{% elsif brief.date_precision == 'month' %}{{ brief.date | date: '%Y-%m' }}{% else %}{{ brief.date | date: '%Y-%m-%d' }}{% endif %}">{% if brief.date_precision == 'year' %}{{ brief.date | date: '%Y' }}{% elsif brief.date_precision == 'month' %}{{ brief.date | date: '%b %Y' }}{% else %}{{ brief.date | date: '%d %b %Y' }}{% endif %}</time>
+    <time class="news-brief__date" datetime="{% if brief.date_precision == 'year' %}{{ brief.date | date: '%Y' }}{% elsif brief.date_precision == 'month' %}{{ brief.date | date: '%Y-%m' }}{% else %}{{ brief.date | date: '%Y-%m-%d' }}{% endif %}">{{ brief_date_str }}</time>
     <span aria-hidden="true">·</span>
-    <a class="news-brief__category" href="{{ '/updates/' | relative_url }}?category={{ brief.category | url_encode }}">{% if include.show_icon %}{% bookshop_include visual-icon name=news_icon %}{% endif %}{{ brief.category | escape }}</a>
+    <a class="news-brief__category" href="{{ lp | append: '/updates/' | relative_url }}?category={{ brief.category | url_encode }}">{% if include.show_icon %}{% bookshop_include visual-icon name=news_icon %}{% endif %}{{ brief_cat_display | escape }}</a>
   </div>
-  <h3><a href="{{ '/updates/#' | append: brief.id | relative_url }}">{{ brief.home_title | default: brief.title | escape }}</a></h3>
+  <h3><a href="{{ lp | append: '/updates/#' | append: brief.id | relative_url }}">{{ brief_title | escape }}</a></h3>
 </article>

@@ -1,0 +1,126 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+<div class="activity-page teaching-page">
+  <header class="teaching-page__intro">
+    <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span><span>{{ t.teaching.title | escape }}</span></h1>
+    <p class="activity-page__lead">{{ t.teaching.lead_prefix }}<a href="{{ lp | append: '/publications/' | relative_url }}">{{ t.teaching.lead_paper_link | escape }}</a>{{ t.teaching.lead_and }}<a href="{{ lp | append: '/updates/#syrine-uss-2026-award' | relative_url }}">{{ t.teaching.lead_award_link | escape }}</a>.</p>
+    <nav class="teaching-page__nav" aria-label="{{ t.teaching.nav_aria | escape }}">
+      <a href="#learning-resources"><span class="teaching-page__nav-number" aria-hidden="true">01</span><span>{{ t.teaching.nav_resources | escape }}</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#teaching-experience"><span class="teaching-page__nav-number" aria-hidden="true">02</span><span>{{ t.teaching.nav_courses | escape }}</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+      <a href="#mentoring"><span class="teaching-page__nav-number" aria-hidden="true">03</span><span>{{ t.teaching.nav_mentoring | escape }}</span><span class="teaching-page__nav-arrow" aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <section class="teaching-page__section" aria-labelledby="learning-resources">
+    <div class="teaching-page__section-heading teaching-page__section-heading--stacked">
+      <h2 id="learning-resources" tabindex="-1">{{ t.teaching.resources_title | escape }}</h2>
+      <p>{{ t.teaching.resources_lead }}</p>
+    </div>
+    {% assign introductory_course = site.data.learning_resources | where: 'id', 'cocolab-crash-course' | first %}
+    {% assign intro_ov = site.data[lang].learning_resources[introductory_course.id] %}
+    <article class="learning-foundation" id="{{ introductory_course.id }}">
+      <div>
+        <p class="learning-foundation__label">{{ t.teaching.foundation_label | escape }}</p>
+        <h3>{{ intro_ov.title | default: introductory_course.title | escape }}</h3>
+        <p>{{ intro_ov.summary | default: introductory_course.summary | escape }}</p>
+      </div>
+      <div class="learning-links">{% include learning-resource-links.html resource=introductory_course %}</div>
+    </article>
+    <div class="learning-layout">
+      {% assign pca_resource = site.data.learning_resources | where: 'id', 'pca-trajectories' | first %}
+      {% assign pca_ov = site.data[lang].learning_resources[pca_resource.id] %}
+      <article class="learning-feature" id="{{ pca_resource.id }}">
+        <div class="learning-feature__copy">
+          <p class="learning-feature__label">{{ t.teaching.pca_label | escape }}</p>
+          <h3>{{ pca_ov.title | default: pca_resource.title | escape }}</h3>
+          <p>{{ pca_ov.summary | default: pca_resource.summary | escape }}</p>
+          <p class="learning-feature__hint">{{ t.teaching.pca_hint }}</p>
+          <div class="learning-links">{% include learning-resource-links.html resource=pca_resource %}</div>
+        </div>
+        {% include pca-trajectory-player.html %}
+      </article>
+      <div class="learning-materials">
+        {% for collection in site.data.learning_collections %}
+          {% include learning-collection.html collection=collection %}
+        {% endfor %}
+      </div>
+    </div>
+
+  </section>
+
+  <section class="teaching-page__section" aria-labelledby="teaching-experience">
+    <div class="teaching-page__section-heading">
+      <h2 id="teaching-experience" tabindex="-1">{{ t.teaching.courses_title | escape }}</h2>
+      <p>{{ t.teaching.courses_lead }}</p>
+    </div>
+    <div class="teaching-settings">
+      <section class="teaching-setting teaching-setting--university" aria-labelledby="courses">
+        <header class="teaching-setting__heading">
+          <span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span>
+          <div><h3 id="courses" tabindex="-1">{{ t.teaching.university_title | escape }}</h3><p>{{ t.teaching.university_sub | escape }}</p></div>
+        </header>
+        <ul class="teaching-entries">
+          {% assign university = site.data.teaching | where: 'setting', 'university' %}
+          {% for record in university %}{% include teaching-entry.html record=record hide_organization=true %}{% endfor %}
+        </ul>
+      </section>
+      <section class="teaching-setting teaching-setting--summer" aria-labelledby="summer-schools">
+        <header class="teaching-setting__heading">
+          <span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='community' %}</span>
+          <div><h3 id="summer-schools" tabindex="-1">{{ t.teaching.summer_title | escape }}</h3><p>{{ t.teaching.summer_sub | escape }}</p></div>
+        </header>
+        <ul class="teaching-entries">
+          {% assign summer_schools = site.data.teaching | where: 'setting', 'summer-schools' %}
+          {% for record in summer_schools %}{% include teaching-entry.html record=record %}{% endfor %}
+        </ul>
+      </section>
+    </div>
+    <section class="teaching-workshops" aria-labelledby="workshops">
+      <header class="teaching-setting__heading">
+        <span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='presentation' %}</span>
+        <div><h3 id="workshops" tabindex="-1">{{ t.teaching.workshops_title | escape }}</h3><p>{{ t.teaching.workshops_sub | escape }}</p></div>
+      </header>
+      <ul class="teaching-entries">
+        {% assign workshops = site.data.teaching | where: 'setting', 'workshops' %}
+        {% for record in workshops %}{% include teaching-workshop.html record=record %}{% endfor %}
+      </ul>
+    </section>
+  </section>
+
+  <section class="teaching-page__section teaching-mentoring" aria-labelledby="mentoring">
+    <div class="teaching-mentoring__intro">
+      <span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span>
+      <h2 id="mentoring" tabindex="-1">{{ t.teaching.mentoring_title | escape }}</h2>
+      <p>{{ t.teaching.mentoring_lead }}</p>
+    </div>
+    <div class="mentoring-groups">
+      {% assign mentoring_statuses = 'ongoing,earlier' | split: ',' %}
+      {% for status in mentoring_statuses %}
+      <section class="mentoring-group" aria-labelledby="mentoring-{{ status }}">
+        <h3 class="mentoring-group__heading" id="mentoring-{{ status }}">{% if status == 'ongoing' %}{{ t.teaching.mentoring_ongoing | escape }}{% else %}{{ t.teaching.mentoring_earlier | escape }}{% endif %}</h3>
+        <ul class="mentoring-list">
+          {% assign mentees = site.data.mentoring | where: 'status', status %}
+          {% for record in mentees %}
+          {% assign m_ov = site.data[lang].mentoring[record.id] %}
+          <li class="mentoring-person" id="{{ record.id }}">
+            <h4>{{ record.title | escape }}</h4>
+            <p class="mentoring-person__meta"><span>{{ m_ov.stage_label | default: record.stage_label | default: record.role | escape }}</span><span>{{ m_ov.date_label | default: record.date_label | escape }}</span></p>
+            <div class="mentoring-person__body">
+              <p>{{ m_ov.summary | default: record.summary | escape }}</p>
+              {% if record.outcome_url and record.outcome_label %}
+              {% assign outcome_href = record.outcome_url %}
+              {% unless record.outcome_external %}{% assign outcome_href = lp | append: outcome_href | relative_url %}{% endunless %}
+              <p class="mentoring-person__outcome"><a href="{{ outcome_href | escape }}">{{ m_ov.outcome_label | default: record.outcome_label | escape }} <span aria-hidden="true">{% if record.outcome_external %}↗{% else %}→{% endif %}</span></a></p>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include contact-invitation.html variant="compact" heading=t.contact_banner.heading text=t.contact_banner.teaching_text %}
+</div>

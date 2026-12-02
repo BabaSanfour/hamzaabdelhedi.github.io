@@ -1,10 +1,13 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign ph_raw_place = include.place | default: include.photo.place %}
+{% assign photo_stamp = site.data[lang].photos[ph_raw_place] | default: ph_raw_place %}
+{% assign ph_caption = include.caption | default: site.data[lang].photos[include.photo.src] | default: include.photo.caption %}
 <figure class="neuroai-community__photo">
-  <a href="{% if include.photo.full_url %}{{ include.photo.full_url | escape }}{% else %}{{ include.photo.src | relative_url }}{% endif %}" aria-label="View full image: {{ include.photo.alt | escape }}">
+  <a href="{% if include.photo.full_url %}{{ include.photo.full_url | escape }}{% else %}{{ include.photo.src | relative_url }}{% endif %}" aria-label="{{ ph_caption | default: include.photo.alt | escape }}">
     <img src="{{ include.photo.src | relative_url }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}" alt="{{ include.photo.alt | escape }}" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
   </a>
   <figcaption>
-    {% assign photo_stamp = include.place | default: include.photo.place %}
     {% if photo_stamp %}<span class="neuroai-community__photo-stamp">{{ photo_stamp | escape }}</span>{% endif %}
-    <span class="neuroai-community__photo-caption">{{ include.caption | default: include.photo.caption | escape }}</span>
+    <span class="neuroai-community__photo-caption">{{ ph_caption | escape }}</span>
   </figcaption>
 </figure>

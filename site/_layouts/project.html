@@ -1,16 +1,19 @@
 ---
 layout: default
 ---
-
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+{% assign proj_slug = page.project_slug | default: page.slug %}
 <div class="container">
   <article class="research-project research-project--connected">
     <div class="research-project__crumb">
-      <a class="research-project__back" href="{{ '/research/' | relative_url }}">← All research</a>
+      <a class="research-project__back" href="{{ lp | append: '/research/' | relative_url }}">{% if lang == 'qc' %}← Toute la recherche{% elsif lang == 'tn' %}→ كل بحوثي{% else %}← All research{% endif %}</a>
       <span class="research-project__crumb-sep" aria-hidden="true">·</span>
-      <span class="research-project__status">{{ page.status | default: 'Research' }}</span>
+      <span class="research-project__status">{{ page.status | default: t.research.title }}</span>
       {% if page.last_reviewed %}
       <span class="research-project__crumb-sep" aria-hidden="true">·</span>
-      <span class="research-project__reviewed">Reviewed {{ page.last_reviewed }}</span>
+      <span class="research-project__reviewed">{% if lang == 'qc' %}Mis à jour {% elsif lang == 'tn' %}آخر تحديث {% else %}Reviewed {% endif %}{{ page.last_reviewed }}</span>
       {% endif %}
     </div>
 
@@ -27,22 +30,22 @@ layout: default
 
         {% if page.contribution_summary %}
         <div class="research-project__contrib research-project__contrib--mobile">
-          <p class="research-project__context-label">My contribution</p>
+          <p class="research-project__context-label">{% if lang == 'qc' %}Ma contribution{% elsif lang == 'tn' %}مساهمتي{% else %}My contribution{% endif %}</p>
           <p>{{ page.contribution_summary }}</p>
         </div>
         {% endif %}
 
-        {% assign page_ref = 'research:' | append: page.slug %}
+        {% assign page_ref = 'research:' | append: proj_slug %}
         {% assign has_project_activity = false %}
         {% for edge in site.data.connections %}
           {% if edge.from == page_ref or edge.to == page_ref %}{% assign has_project_activity = true %}{% break %}{% endif %}
         {% endfor %}
-        <nav class="research-project__navigation" aria-label="On this research page">
-          <a href="#research-story">Overview</a>
-          {% if page.links.size > 0 or page.related_software.size > 0 %}<a href="#research-code">Code &amp; tools</a>{% endif %}
-          {% if page.publication_ids.size > 0 or page.paper_groups.size > 0 %}<a href="#research-papers">Related papers</a>{% endif %}
-          {% if page.connections.size > 0 %}<a href="#research-connections">Connections</a>{% endif %}
-          {% if has_project_activity %}<a href="#research-activity">Activity</a>{% endif %}
+        <nav class="research-project__navigation" aria-label="{% if lang == 'qc' %}Sur cette page{% elsif lang == 'tn' %}في الصفحة هاذي{% else %}On this research page{% endif %}">
+          <a href="#research-story">{% if lang == 'qc' %}Aperçu{% elsif lang == 'tn' %}نظرة عامة{% else %}Overview{% endif %}</a>
+          {% if page.links.size > 0 or page.related_software.size > 0 %}<a href="#research-code">{% if lang == 'qc' %}Code et outils{% elsif lang == 'tn' %}الكود والأدوات{% else %}Code &amp; tools{% endif %}</a>{% endif %}
+          {% if page.publication_ids.size > 0 or page.paper_groups.size > 0 %}<a href="#research-papers">{% if lang == 'qc' %}Articles liés{% elsif lang == 'tn' %}مقالات مربوطة{% else %}Related papers{% endif %}</a>{% endif %}
+          {% if page.connections.size > 0 %}<a href="#research-connections">{% if lang == 'qc' %}Liens{% elsif lang == 'tn' %}الروابط{% else %}Connections{% endif %}</a>{% endif %}
+          {% if has_project_activity %}<a href="#research-activity">{% if lang == 'qc' %}Activités{% elsif lang == 'tn' %}الأنشطة{% else %}Activity{% endif %}</a>{% endif %}
         </nav>
 
         <div class="research-project__content" id="research-story" tabindex="-1">
@@ -59,35 +62,37 @@ layout: default
       </div>
 
       <aside class="research-project__context" aria-labelledby="research-context-title">
-        <h2 id="research-context-title">In this work</h2>
+        <h2 id="research-context-title">{% if lang == 'qc' %}Dans ce projet{% elsif lang == 'tn' %}في المشروع هذا{% else %}In this work{% endif %}</h2>
 
         {% if page.contribution_summary %}
         <div class="research-project__contrib research-project__contrib--desktop">
-          <p class="research-project__context-label">My contribution</p>
+          <p class="research-project__context-label">{% if lang == 'qc' %}Ma contribution{% elsif lang == 'tn' %}مساهمتي{% else %}My contribution{% endif %}</p>
           <p>{{ page.contribution_summary }}</p>
         </div>
         {% endif %}
 
-        <p class="research-project__context-label">Research directions</p>
+        <p class="research-project__context-label">{% if lang == 'qc' %}Axes de recherche{% elsif lang == 'tn' %}محاور البحث{% else %}Research directions{% endif %}</p>
         <ul class="research-direction-links">
           {% for direction in site.data.research.directions %}
-            {% if direction.project_ids contains page.slug %}
-            <li><a class="research-dir-pill research-dir-pill--{{ direction.accent | default: 'teal' }}" href="{{ '/research/#' | append: direction.id | relative_url }}"><span aria-hidden="true">0{{ forloop.index }}</span> {{ direction.title }}</a></li>
+            {% if direction.project_ids contains proj_slug %}
+            {% assign dir_i18n = t.research.directions[direction.id] %}
+            <li><a class="research-dir-pill research-dir-pill--{{ direction.accent | default: 'teal' }}" href="{{ lp | append: '/research/#' | append: direction.id | relative_url }}"><span aria-hidden="true">0{{ forloop.index }}</span> {{ dir_i18n.title | default: direction.title }}</a></li>
             {% endif %}
           {% endfor %}
         </ul>
 
         <dl class="research-project__facts">
-          {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
-          {% if page.collaborators.size > 0 %}<div><dt>Supervisors &amp; collaborators</dt><dd>{{ page.collaborators | join: ', ' }}</dd></div>{% endif %}
-          {% if page.methods.size > 0 %}<div><dt>Methods</dt><dd>{{ page.taxonomy.methods.labels | join: ', ' }}</dd></div>{% endif %}
+          {% if page.role %}<div><dt>{% if lang == 'qc' %}Rôle{% elsif lang == 'tn' %}الدور{% else %}Role{% endif %}</dt><dd>{{ page.role }}</dd></div>{% endif %}
+          {% if page.collaborators.size > 0 %}<div><dt>{% if lang == 'qc' %}Direction et collaborations{% elsif lang == 'tn' %}التأطير والشركاء{% else %}Supervisors &amp; collaborators{% endif %}</dt><dd>{{ page.collaborators | join: ', ' }}</dd></div>{% endif %}
+          {% if page.methods_display %}<div><dt>{% if lang == 'qc' %}Méthodes{% elsif lang == 'tn' %}المناهج{% else %}Methods{% endif %}</dt><dd>{{ page.methods_display }}</dd></div>{% elsif page.methods.size > 0 %}<div><dt>{% if lang == 'qc' %}Méthodes{% elsif lang == 'tn' %}المناهج{% else %}Methods{% endif %}</dt><dd>{{ page.taxonomy.methods.labels | default: page.methods | join: ', ' }}</dd></div>{% endif %}
         </dl>
 
-        <p class="research-project__context-label">Shared methods across projects</p>
+        <p class="research-project__context-label">{% if lang == 'qc' %}Méthodes partagées{% elsif lang == 'tn' %}مناهج مشتركة{% else %}Shared methods across projects{% endif %}</p>
         <ul class="research-methods research-methods--links">
           {% for method in site.data.research.methods %}
             {% if page.method_ids contains method.id %}
-            <li><a href="{{ '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ method.name }} <span class="research-arrow" aria-hidden="true">→</span></a></li>
+            {% assign m_ov = site.data[lang].research_methods[method.id] %}
+            <li><a href="{{ lp | append: '/research/' | relative_url }}?method={{ method.id }}#research-explorer">{{ m_ov.name | default: method.name }} <span class="research-arrow" aria-hidden="true">→</span></a></li>
             {% endif %}
           {% endfor %}
         </ul>
@@ -97,8 +102,8 @@ layout: default
     {% if page.links.size > 0 or page.related_software.size > 0 %}
     <section class="research-resources research-code-section" aria-labelledby="research-code">
       <div class="research-resources__heading">
-        <h2 id="research-code" tabindex="-1">Code &amp; tools</h2>
-        <p>Analysis repositories and reusable software behind this work.</p>
+        <h2 id="research-code" tabindex="-1">{% if lang == 'qc' %}Code et outils{% elsif lang == 'tn' %}الكود والأدوات{% else %}Code &amp; tools{% endif %}</h2>
+        <p>{% if lang == 'qc' %}Dépôts d’analyse et logiciels open-source liés à ce travail.{% elsif lang == 'tn' %}الكود وأدوات الـ open-source اللي نخدم بيهم في المشروع هذا.{% else %}Analysis repositories and reusable software behind this work.{% endif %}</p>
       </div>
       <ul class="research-code-list">
         {% for project_link in page.links %}
@@ -114,16 +119,17 @@ layout: default
         {% endfor %}
         {% for software_id in page.related_software %}
           {% assign software = site.data.software | where: 'id', software_id | first %}
+          {% assign sw_ov = site.data[lang].software[software_id] %}
           {% if software %}
           <li class="research-code-list__item">
             <div class="research-code-list__head">
-              <p class="research-code-list__kind">Shared software</p>
+              <p class="research-code-list__kind">{% if lang == 'qc' %}Logiciel partagé{% else %}Shared software{% endif %}</p>
               <div class="research-code-list__title-row">
-                <h3><a href="{{ '/software/' | relative_url }}#{{ software.id }}">{{ software.name }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
+                <h3><a href="{{ lp | append: '/software/' | relative_url }}#{{ software.id }}">{{ software.name }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
                 <a class="research-code-list__repo" href="{{ software.repo }}" aria-label="{{ software.name }} repository">GitHub<span class="research-arrow" aria-hidden="true">&nbsp;↗</span></a>
               </div>
             </div>
-            <p class="research-code-list__desc">{{ page.software_context[software_id] | default: software.one_liner }}</p>
+            <p class="research-code-list__desc">{{ page.software_context[software_id] | default: sw_ov.one_liner | default: software.one_liner }}</p>
           </li>
           {% endif %}
         {% endfor %}
@@ -135,10 +141,10 @@ layout: default
     <section class="research-resources" aria-labelledby="research-papers">
       <div class="research-resources__heading research-resources__heading--split">
         <div>
-          <h2 id="research-papers" tabindex="-1">Related papers</h2>
-          <p>Grouped by role in this line of work.</p>
+          <h2 id="research-papers" tabindex="-1">{% if lang == 'qc' %}Articles liés{% elsif lang == 'tn' %}مقالات مربوطة{% else %}Related papers{% endif %}</h2>
+          <p>{% if lang == 'qc' %}Regroupés selon leur rôle dans ce volet.{% elsif lang == 'tn' %}مقسّمين حسب دورهم في المشروع هذا.{% else %}Grouped by role in this line of work.{% endif %}</p>
         </div>
-        <a href="{{ '/publications/' | relative_url }}">Full publication list<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+        <a href="{{ lp | append: '/publications/' | relative_url }}">{% if lang == 'qc' %}Toutes les publications{% elsif lang == 'tn' %}كل المنشورات{% else %}Full publication list{% endif %}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
       </div>
       <div class="research-paper-groups">
         {% for group in page.paper_groups %}
@@ -156,7 +162,7 @@ layout: default
                 <span class="research-paper-list__year">{{ pub.year }}</span>
                 <div>
                   <a href="{{ pub_url | relative_url }}"{% if pub.title_lang %} lang="{{ pub.title_lang | escape }}"{% endif %}>{{ pub.title | escape }}</a>
-                  <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · Preprint{% endunless %}</p>
+                  <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · {% if lang == 'qc' %}Prépublication{% else %}Preprint{% endif %}{% endunless %}</p>
                   {% if page.paper_notes and page.paper_notes[publication_id] %}
                   <p class="research-paper-list__note">{{ page.paper_notes[publication_id] }}</p>
                   {% endif %}
@@ -172,8 +178,8 @@ layout: default
     {% elsif page.publication_ids.size > 0 %}
     <section class="research-resources" aria-labelledby="research-papers">
       <div class="research-resources__heading research-resources__heading--split">
-        <h2 id="research-papers" tabindex="-1">Related papers</h2>
-        <a href="{{ '/publications/' | relative_url }}">Full publication list<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+        <h2 id="research-papers" tabindex="-1">{% if lang == 'qc' %}Articles liés{% elsif lang == 'tn' %}مقالات مربوطة{% else %}Related papers{% endif %}</h2>
+        <a href="{{ lp | append: '/publications/' | relative_url }}">{% if lang == 'qc' %}Toutes les publications{% elsif lang == 'tn' %}كل المنشورات{% else %}Full publication list{% endif %}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
       </div>
       <ul class="research-paper-list">
         {% for publication_id in page.publication_ids %}
@@ -184,7 +190,7 @@ layout: default
             <span class="research-paper-list__year">{{ pub.year }}</span>
             <div>
               <a href="{{ pub_url | relative_url }}"{% if pub.title_lang %} lang="{{ pub.title_lang | escape }}"{% endif %}>{{ pub.title | escape }}</a>
-              <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · Preprint{% endunless %}</p>
+              <p>{{ pub.venue }}{% unless pub.status == 'published' or pub.status == 'accepted' %} · {% if lang == 'qc' %}Prépublication{% else %}Preprint{% endif %}{% endunless %}</p>
               {% if page.paper_notes and page.paper_notes[publication_id] %}
               <p class="research-paper-list__note">{{ page.paper_notes[publication_id] }}</p>
               {% endif %}
@@ -199,18 +205,17 @@ layout: default
     {% if page.connections.size > 0 %}
     <section class="research-resources research-connections" aria-labelledby="research-connections">
       <div class="research-resources__heading">
-        <h2 id="research-connections" tabindex="-1">Where this connects</h2>
-        <p>Related lines of work that share methods or questions.</p>
+        <h2 id="research-connections" tabindex="-1">{% if lang == 'qc' %}Liens avec d’autres projets{% elsif lang == 'tn' %}الروابط مع مشاريع أخرى{% else %}Where this connects{% endif %}</h2>
+        <p>{% if lang == 'qc' %}Autres volets qui partagent des questions ou des méthodes.{% elsif lang == 'tn' %}مشاريع أخرى تتشارك نفس الأسئلة أو المناهج.{% else %}Related lines of work that share methods or questions.{% endif %}</p>
       </div>
       <div class="research-resources__grid">
         {% for connection in page.connections %}
           {% assign connected = site.projects | where: 'slug', connection.project | first %}
+          {% assign conn_ov = site.data[lang].projects[connection.project] %}
           {% if connected %}
-          {% assign connected_url = connected.url %}
-          {% assign ending = connected_url | slice: -5, 5 %}
-          {% unless ending == '.html' %}{% assign connected_url = connected_url | append: '.html' %}{% endunless %}
+          {% assign connected_url = lp | append: '/project/' | append: connected.slug | append: '.html' %}
           <article class="research-resource">
-            <h3><a href="{{ connected_url | relative_url }}">{{ connected.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
+            <h3><a href="{{ connected_url | relative_url }}">{{ conn_ov.short_title | default: connected.short_title }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p>{{ connection.note }}</p>
           </article>
           {% endif %}
@@ -221,7 +226,9 @@ layout: default
 
     {% include project-connected-work.html ref=page_ref %}
 
-    {% include contact-invitation.html variant="compact" text="Questions about this project, its analysis code, or a potential collaboration?" %}
+    {% assign proj_contact = "Questions about this project, its analysis code, or a potential collaboration?" %}
+    {% if lang == 'qc' %}{% assign proj_contact = "Des questions sur ce projet, son code d’analyse ou une collaboration possible ?" %}{% elsif lang == 'tn' %}{% assign proj_contact = "عندك سؤال على المشروع هذا، الكود، ولا تحب نخدمو مع بعضنا؟" %}{% endif %}
+    {% include contact-invitation.html variant="compact" text=proj_contact %}
   </article>
 </div>
 {% if page.figures.size > 0 or page.has_figures %}

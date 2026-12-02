@@ -1,3 +1,25 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+{% assign base_route = page.base_route | default: page.url %}
+{% assign localized_routes = '/|/research/|/publications/|/software/|/teaching/|/presentations/|/community/|/awards/|/updates/|/about/|/contact/|/community/neuroai/|/community/ieee-supcom/|/community/hack-for-earth/|/community/smart-green-makeathons/|/community/indabax-tunisia/|/community/technology-entrepreneurship/|/awards/supcom-challenge/' | split: '|' %}
+{% assign en_switch_url = base_route %}
+{% if localized_routes contains base_route %}
+  {% assign qc_switch_url = '/qc' | append: base_route %}
+  {% assign tn_switch_url = '/tn' | append: base_route %}
+{% elsif page.collection == 'projects' or page.project_slug %}
+  {% assign p_slug = page.project_slug | default: page.slug %}
+  {% assign en_switch_url = '/project/' | append: p_slug | append: '.html' %}
+  {% assign qc_switch_url = '/qc/project/' | append: p_slug | append: '.html' %}
+  {% assign tn_switch_url = '/tn/project/' | append: p_slug | append: '.html' %}
+{% elsif page.nav_parent == '/community/' %}
+  {% assign qc_switch_url = '/qc/community/' %}
+  {% assign tn_switch_url = '/tn/community/' %}
+{% else %}
+  {% assign qc_switch_url = '/qc/' %}
+  {% assign tn_switch_url = '/tn/' %}
+{% endif %}
+{% assign home_url = lp | append: '/' %}
 <noscript>
   <style>
     @media (max-width: 1024px) {
@@ -11,25 +33,51 @@
     <div class="row">
       <div class="c-header__inner">
         <div class="logo">
-          <a class="logo__link" id="page-top" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name | escape }} — Home">
+          <a class="logo__link" id="page-top" href="{{ home_url | relative_url }}" aria-label="{{ t.chrome.home_aria | escape }}">
             {% if site.data.navigation.logo_image %}<img class="logo__image" src="{{ site.data.navigation.logo_image | relative_url }}" data-light-src="{{ site.data.navigation.logo_image | relative_url }}" data-dark-src="{{ '/images/main/logo-mark-inverted.svg' | relative_url }}" data-intro-light-src="{{ '/images/main/logo-mark-intro.svg' | relative_url }}" data-intro-dark-src="{{ '/images/main/logo-mark-intro-dark.svg' | relative_url }}" alt="" width="48" height="43">{% endif %}
             <span class="logo__text">
-              <span class="logo__name">{{ site.data.profile.name | escape }}</span>
-              {% if site.data.profile.header_subtitle %}<span class="logo__subtitle">{{ site.data.profile.header_subtitle | escape }}</span>{% endif %}
+              <span class="logo__name">{{ t.chrome.brand_name | default: site.data.profile.name | escape }}</span>
+              {% if t.chrome.header_subtitle %}<span class="logo__subtitle">{{ t.chrome.header_subtitle | escape }}</span>{% endif %}
             </span>
           </a>
         </div>
 
-        <nav class="header-utility" aria-label="Profiles and contact">
+        <nav class="header-utility" aria-label="{{ t.chrome.utility_aria | escape }}">
           <ul class="nav__utility list-reset">
             {% for item in site.data.navigation.menu__settings.utility_items %}
             {% assign utility_url = item.url %}
-            {% if item.link_key %}{% assign utility_url = site.data.links[item.link_key] %}{% endif %}
+            {% assign utility_title = item.title %}
+            {% if item.link_key %}
+              {% assign utility_url = site.data.links[item.link_key] %}
+              {% if item.link_key == 'cv_pdf' %}{% assign utility_title = t.chrome.cv_label %}{% endif %}
+            {% elsif item.url == '/contact/' %}
+              {% assign utility_url = lp | append: item.url %}
+              {% assign utility_title = t.chrome.contact_label %}
+            {% endif %}
             {% unless item.external %}{% assign utility_url = utility_url | relative_url %}{% endunless %}
-            <li><a href="{{ utility_url | escape }}"{% if item.emphasis %} class="nav__contact"{% endif %}{% if item.url and page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}{% if item.external %}<span aria-hidden="true">↗</span>{% endif %}</a></li>
+            <li><a href="{{ utility_url | escape }}"{% if item.emphasis %} class="nav__contact"{% endif %}{% if item.url and base_route == item.url %} aria-current="page"{% endif %}>{{ utility_title | escape }}{% if item.external %}<span aria-hidden="true">↗</span>{% endif %}</a></li>
             {% endfor %}
+            <li class="nav__lang-item">
+              <div class="lang-switch" role="group" aria-label="{{ t.chrome.lang_switcher_aria | escape }}">
+                {% if lang == 'en' %}
+                <span class="lang-switch__item lang-switch__item--active" aria-current="true">EN</span>
+                {% else %}
+                <a class="lang-switch__item" href="{{ en_switch_url | relative_url }}" lang="en" hreflang="en" title="English">EN</a>
+                {% endif %}
+                {% if lang == 'qc' %}
+                <span class="lang-switch__item lang-switch__item--active" aria-current="true">FR-CA</span>
+                {% else %}
+                <a class="lang-switch__item" href="{{ qc_switch_url | relative_url }}" lang="fr-CA" hreflang="fr-CA" title="Français québécois (fr-CA)">FR-CA</a>
+                {% endif %}
+                {% if lang == 'tn' %}
+                <span class="lang-switch__item lang-switch__item--active" aria-current="true">تونسي</span>
+                {% else %}
+                <a class="lang-switch__item" href="{{ tn_switch_url | relative_url }}" lang="ar-TN" hreflang="ar-TN" title="النسخة التونسية (ar-TN)">تونسي</a>
+                {% endif %}
+              </div>
+            </li>
             <li class="nav__theme-item">
-              <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+              <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="{{ t.chrome.theme_to_dark | escape }}" data-label-light="{{ t.chrome.theme_to_light | escape }}" aria-label="{{ t.chrome.theme_to_dark | escape }}" aria-pressed="false" title="{{ t.chrome.theme_toggle_title | escape }}">
                 <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
               </button>
@@ -37,25 +85,28 @@
           </ul>
         </nav>
 
-        <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
+        <nav class="main-nav" id="primary-navigation" aria-label="{{ t.chrome.primary_nav_aria | escape }}">
           <div class="main-nav__box">
-            <button class="nav__icon-close" type="button" aria-label="Close navigation menu"><span aria-hidden="true">×</span></button>
-            <div class="nav__title">Menu</div>
+            <button class="nav__icon-close" type="button" aria-label="{{ t.chrome.close_menu | escape }}"><span aria-hidden="true">×</span></button>
+            <div class="nav__title">{{ t.chrome.menu_title | escape }}</div>
             <ul class="nav__list nav__list--primary list-reset">
               {% for item in site.data.navigation.menu__settings.menu__items %}
+              {% assign nav_key = item.url | remove: '/' %}
+              {% assign nav_label = t.nav[nav_key] | default: item.title %}
+              {% assign nav_href = lp | append: item.url %}
               {% assign is_current = false %}
-              {% if page.url == item.url %}{% assign is_current = true %}{% endif %}
+              {% if base_route == item.url %}{% assign is_current = true %}{% endif %}
               {% assign is_parent = false %}
               {% if page.collection == 'projects' and item.url == '/research/' %}{% assign is_parent = true %}{% endif %}
               {% if page.collection == 'publications' and item.url == '/publications/' %}{% assign is_parent = true %}{% endif %}
               {% if page.nav_parent == item.url %}{% assign is_parent = true %}{% endif %}
-              <li class="nav__item"><a href="{{ item.url | relative_url }}" class="nav__link{% if is_current or is_parent %} active-link{% endif %}"{% if is_current %} aria-current="page"{% elsif is_parent %} aria-current="location"{% endif %}>{{ item.title | escape }}</a></li>
+              <li class="nav__item"><a href="{{ nav_href | relative_url }}" class="nav__link{% if is_current or is_parent %} active-link{% endif %}"{% if is_current %} aria-current="page"{% elsif is_parent %} aria-current="location"{% endif %}>{{ nav_label | escape }}</a></li>
               {% endfor %}
             </ul>
           </div>
         </nav>
 
-        <button class="nav-button" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">☰</span></button>
+        <button class="nav-button" type="button" aria-controls="primary-navigation" aria-expanded="false" data-label-open="{{ t.chrome.open_menu | escape }}" data-label-close="{{ t.chrome.close_menu | escape }}" aria-label="{{ t.chrome.open_menu | escape }}"><span aria-hidden="true">☰</span></button>
       </div>
     </div>
   </div>

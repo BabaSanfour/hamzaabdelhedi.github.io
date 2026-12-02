@@ -1,0 +1,29 @@
+dynamic-decision-making:
+  short_title: "Décisions et engagement"
+  status: "Doctorat en cours"
+  question: "Quand les indices sensoriels changent pendant la délibération, comment l’activité cérébrale pèse-t-elle la nouvelle information face à la pression du temps qui monte, et jusqu’à quel point reste-t-elle réactive une fois le choix engagé ?"
+  contribution_line: "Thèse de doctorat (32 adultes en MEG, 74 adultes en EEG, étude croisée prévue sur les stimulants et le TDAH) · pipeline en espace des sources, modèles comportementaux et décodeurs."
+
+face-familiarity:
+  short_title: "Perception : cerveau et modèles"
+  status: "Mémoire de maîtrise et collaboration subséquente"
+  question: "Qu’est-ce qu’un modèle de vision doit apprendre pour s’aligner sur la façon dont le cerveau humain perçoit les visages et les expressions en mouvement ?"
+  contribution_line: "Prépublication bioRxiv 2026 en premier auteur (mémoire de maîtrise) et article NeurIPS 2026 en deuxième auteur (mentor) · analyse de similarité représentationnelle en M/EEG."
+
+brain-states-and-cognition:
+  short_title: "États cérébraux et cognition"
+  status: "Recherche collaborative"
+  question: "Comment la dynamique cérébrale spontanée se relie-t-elle aux différences individuelles en cognition et dans l’expérience consciente ?"
+  contribution_line: "Coauteur d’études dans iScience (2026) et sur arXiv (2025) · modèles et analyses d’apprentissage automatique en MEG au repos et en EEG haute densité."
+
+pediatric-clinical-eeg:
+  short_title: "EEG clinique et pédiatrique"
+  status: "Collaboration clinique en cours"
+  question: "Sur des EEG hospitaliers de routine marqués par des comorbidités, les modèles de fondation EEG préentraînés surpassent-ils les descripteurs classiques, et quelle part d’identité du patient encodent-ils ?"
+  contribution_line: "CHU Sainte-Justine (1 218 EEG pédiatriques de routine, 1 127 enfants) · curation, contrôles appariés, adaptation de modèles de fondation et tests d’identité."
+
+eeg-meg-foundation-models:
+  short_title: "Apprentissage de représentations M/EEG"
+  status: "Volet méthodologique en cours"
+  question: "Qu’est-ce que les modèles apprennent vraiment des signaux cérébraux, et comment vérifier si ces représentations se généralisent d’une personne et d’un enregistrement à l’autre ?"
+  contribution_line: "Synthèse de revue (JNE 2025, deuxième auteur de la feuille de route MEG 2026), analyses sur le déséquilibre des classes et les benchmarks, et développement de MNE-Denoise, CoCo-PiPe et Coord2Region."

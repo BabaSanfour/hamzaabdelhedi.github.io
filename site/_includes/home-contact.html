@@ -1,1 +1,1 @@
-{% include contact-invitation.html variant="full" heading="Let’s talk" text="Have a question, an idea, or just want to say hello? Get in touch." %}
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}{% include contact-invitation.html variant="full" heading=t.contact_banner.heading text=t.contact_banner.home_text cta=t.contact_banner.cta %}

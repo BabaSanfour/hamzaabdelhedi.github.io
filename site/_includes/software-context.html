@@ -1,10 +1,13 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign lp = '' %}{% if lang != 'en' %}{% assign lp = '/' | append: lang %}{% endif %}
 {% assign context_tool = include.software %}
 {% assign research_count = 0 %}
 {% capture research_links %}
   {% for project in site.projects %}
     {% if project.related_software contains context_tool.id %}
       {% if research_count < 2 %}
-        <li><a href="{{ '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ project.short_title | escape }}</a></li>
+        {% assign proj_ov = site.data[lang].projects[project.slug] %}
+        <li><a href="{{ lp | append: '/project/' | append: project.slug | append: '.html' | relative_url }}">{{ proj_ov.short_title | default: project.short_title | escape }}</a></li>
         {% assign research_count = research_count | plus: 1 %}
       {% endif %}
     {% endif %}
@@ -24,16 +27,16 @@
 {% assign activity_links = activity_links | strip %}
 {% if research_links != '' or activity_links != '' %}
 <details class="software-related">
-  <summary>Research &amp; updates<span class="screen-reader-text">: {{ context_tool.name | escape }}</span></summary>
+  <summary>{% if lang == 'qc' %}Recherche et nouvelles{% elsif lang == 'tn' %}البحث والأخبار{% else %}Research &amp; updates{% endif %}<span class="screen-reader-text">: {{ context_tool.name | escape }}</span></summary>
   <div class="software-context">
   {% if research_links != '' %}
   <div class="software-context__research">
-    <span class="software-context__label">Research</span>
+    <span class="software-context__label">{% if lang == 'qc' %}Recherche{% elsif lang == 'tn' %}البحث{% else %}Research{% endif %}</span>
     <ul role="list">{{ research_links }}</ul>
   </div>
   {% endif %}
   {% if activity_links != '' %}
-  <ul class="connected-links" role="list" aria-label="Talks and updates for {{ context_tool.name | escape }}">{{ activity_links }}</ul>
+  <ul class="connected-links" role="list" aria-label="{{ context_tool.name | escape }}">{{ activity_links }}</ul>
   {% endif %}
   </div>
 </details>

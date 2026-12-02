@@ -1,16 +1,19 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 <section class="section home-section teaching-section" aria-labelledby="home-teaching-title">
   <div class="container">
     <div class="section__info">
       <div class="section__head">
-        <h2 class="section__title section-title--marked" id="home-teaching-title"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span><span>{{ include.title | default: 'Teaching & mentoring' }}</span></h2>
-        <a class="section__link" href="{{ '/teaching/' | relative_url }}">View courses & workshops <span aria-hidden="true">→</span></a>
+        <h2 class="section__title section-title--marked" id="home-teaching-title"><span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='teaching' %}</span><span>{{ include.title | default: t.home.teaching_title }}</span></h2>
+        <a class="section__link" href="{{ lp | append: '/teaching/' | relative_url }}">{{ t.home.teaching_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
       {% if include.description_html %}<div class="section__description">{{ include.description_html }}</div>{% endif %}
     </div>
     {% assign feature_record = site.data.teaching | where: 'id', include.feature_record_id | first %}
     <div class="teaching-section__body{% if feature_record.visual.src %} teaching-section__body--with-photo{% endif %}">
       <div class="teaching-section__feature">
-        {% bookshop_include teaching-feature record=feature_record %}
+        {% bookshop_include teaching-feature record=feature_record lang=lang %}
       </div>
       <div class="teaching-section__grid">
       {% assign resources = site.data.teaching | where: 'group', 'resources' %}
@@ -22,10 +25,11 @@
         {% endfor %}
       {% endif %}
       {% for resource in resources %}
+      {% assign r_ov = site.data[lang].teaching[resource.id] %}
       <article class="learning-preview">
-        <p class="learning-preview__meta">{{ resource.home_organization | default: resource.organization | escape }}{% if resource.date_label %} · {{ resource.date_label | escape }}{% endif %}{% if resource.role %} · {{ resource.role | escape }}{% endif %}</p>
-        <h3><a href="{{ '/teaching/' | relative_url }}#{{ resource.id }}">{{ resource.short_title | default: resource.title | escape }} <span aria-hidden="true">→</span></a></h3>
-        <p class="learning-preview__summary">{{ resource.home_summary | default: resource.summary | escape }}</p>
+        <p class="learning-preview__meta">{{ r_ov.home_organization | default: r_ov.organization | default: resource.home_organization | default: resource.organization | escape }}{% assign r_date = r_ov.date_label | default: resource.date_label %}{% if r_date %} · {{ r_date | escape }}{% endif %}{% assign r_role = r_ov.role | default: resource.role %}{% if r_role %} · {{ r_role | escape }}{% endif %}</p>
+        <h3><a href="{{ lp | append: '/teaching/' | relative_url }}#{{ resource.id }}">{{ r_ov.short_title | default: r_ov.title | default: resource.short_title | default: resource.title | escape }} <span aria-hidden="true">→</span></a></h3>
+        <p class="learning-preview__summary">{{ r_ov.home_summary | default: r_ov.summary | default: resource.home_summary | default: resource.summary | escape }}</p>
       </article>
       {% endfor %}
       </div>

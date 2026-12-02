@@ -1,0 +1,154 @@
+unique-fellows-2026:
+  format: "مداخلة في 5 دقايق"
+  date_label: "25 نوفمبر 2026"
+  organization: "لقاء طلبة منحة UNIQUE"
+  home_organization: "لقاء طلبة منحة UNIQUE"
+  location: "مونتريال، كندا"
+  distinction: "جائزة أحسن مداخلة"
+  summary: "قدّمت نتائج MEG على الدماغ الكلّ، تبيّن الّي نشاط موجات الـ beta يتبّع القرار وهو يتكوّن قبل لحظة الحسم، وبعدها يحبس وما عادش يتبع المعطيات الجديدة، في حين الـ alpha البصرية تكمّل تتبّع المؤشّرات الجديدة الّي توصل."
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، Thomas Thiery، Pierre Rainville، بول سيسك و كريم الجربي."
+    - "بدعم من منحة التميّز متاع UNIQUE."
+  image_caption: "شهادة جائزة أحسن مداخلة، لقاء طلبة منحة UNIQUE، 25 نوفمبر 2026."
+
+mne-denoise-talk:
+  date_label: "أوت 2026"
+  organization: "مؤتمر و sprint مطوّري MNE-Python"
+  home_organization: "Sprint MNE-Python"
+  location: "مقرّ Meta، باريس، فرنسا"
+  image_caption: "مؤتمر و sprint مطوّري MNE-Python، باريس، أوت 2026."
+
+acnei-2026:
+  format: "محاضرة بدعوة"
+  date_label: "19 ماي 2026"
+  organization: "المدرسة التمهيدية لعلوم الأعصاب الحاسوبية متاع ACNEI"
+  image_caption: "محاضرة بدعوة في ACNEI، 19 ماي 2026."
+
+amai-apolitical-science:
+  format: "عرض في نادي قراءة"
+  role: "تقديم تلخيص القراءة"
+  date_label: "1 نوفمبر 2024"
+  organization: "نادي القراءة Against Military AI، ميلا"
+  home_organization: "Against Military AI · ميلا"
+  location: "مونتريال، كندا"
+  summary: "نقاش حول حياد العلم، التمويل والدبلوماسية وقت الحرب الباردة، والمسؤولية السياسية متاع الباحثين، بالاعتماد على The myth of apolitical science وكتاب Freedom’s Laboratory متاع Audra Wolfe."
+
+amai-deepfakes:
+  format: "عرض في نادي قراءة"
+  role: "تقديم تلخيص القراءة"
+  date_label: "3 ماي 2024"
+  organization: "نادي القراءة Against Military AI، ميلا"
+  location: "مونتريال، كندا"
+  summary: "تلخيص قراءة على استنساخ الأصوات، والصور والفيديوهات المفبركة (deepfakes) في الحروب، وكيفاش التضليل ينجّم يضرب الثقة في التقارير الحقيقية، مع أمثلة من السودان، غزّة، وأوكرانيا."
+
+circa-2024:
+  format: "مداخلة سريعة"
+  date_label: "1 ماي 2024"
+  organization: "الأمسية العلمية متاع CIRCA"
+  location: "مونتريال، كندا"
+  details:
+    - "مداخلات سريعة للطلبة، من 15:50 لـ 16:45."
+  image_caption: "شريحة العنوان متاع مداخلتي في CIRCA، 1 ماي 2024."
+
+unique-fellows-2023:
+  date_label: "22 نوفمبر 2023"
+  organization: "لقاء طلبة منحة UNIQUE"
+  location: "ميلا، مونتريال، كندا"
+  image_caption: "مداخلة بحثية في لقاء طلبة منحة UNIQUE، 22 نوفمبر 2023."
+
+scaling-2023:
+  date_label: "4 نوفمبر 2023"
+  organization: "الورشة الخامسة CERC AAI · AI @ Scale: Capabilities & Alignment"
+  location: "Mont-Tremblant، كندا"
+  details:
+    - "قدّمتها مع Jordan O’Byrne."
+  image_caption: "شريحة العنوان متاع عرضنا Brain Similarity Scaling."
+
+unique-retreat-2023:
+  format: "مداخلة بدعوة"
+  date_label: "20 أكتوبر 2023"
+  organization: "الملتقى العلمي السنوي متاع UNIQUE"
+  location: "Mont-Tremblant، كندا"
+  summary: "قدّمت نتائج بحث الماستر متاعي على التعرّف على الوجوه في الدماغ البشري وفي الشبكات العصبية الاصطناعية."
+  image_caption: "مداخلة بحثية بدعوة، 20 أكتوبر 2023."
+
+main-2026:
+  date_label: "29 أكتوبر 2026"
+  location: "HEC مونتريال، مونتريال، كندا"
+  details:
+    - "جلسة البوسترات عدد 1 · النهار الأوّل · بوستر 1D."
+    - "المؤلّفين: Hamza Abdelhedi، Thomas Thiery، Pierre Rainville، بول سيسك و كريم الجربي."
+
+naisys-2024:
+  date_label: "29 سبتمبر 2024"
+  location: "Cold Spring Harbor، الولايات المتحدة"
+  details:
+    - "جلسة البوسترات I · الأحد، من 14:00 لـ 16:30."
+    - "بوستر 36 · Hamza Abdelhedi، شهاب بختياري و كريم الجربي."
+  image_caption: "جلسة البوسترات في NAISys 2024، Cold Spring Harbor."
+
+ccn-2024:
+  date_label: "6 أوت 2024"
+  location: "بوسطن، الولايات المتحدة"
+  details:
+    - "بوستر A131 · الجلسة A · من 16:15 لـ 18:15."
+
+cns-2024:
+  date_label: "16 أفريل 2024"
+  location: "تورونتو، كندا"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، شهاب بختياري و كريم الجربي."
+    - "بوستر F155 · الجلسة F · من 08:00 لـ 10:00 · البرنامج الرسمي، صفحة 137."
+
+cosyne-2024:
+  date_label: "1 مارس 2024"
+  location: "لشبونة، البرتغال"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، شهاب بختياري و كريم الجربي."
+    - "بوستر 2-050 · الجلسة 2 · البرنامج الرسمي، صفحة 167."
+  image_caption: "جلسة البوسترات في COSYNE 2024، لشبونة."
+
+neuroai-2023:
+  date_label: "11 أكتوبر 2023"
+  organization: "ورشة NeuroAI in Montreal"
+  location: "ميلا، مونتريال، كندا"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، شهاب بختياري و كريم الجربي."
+    - "جلسة البوسترات · من 16:30 لـ 18:30."
+  image_caption: "NeuroAI 2023، ميلا."
+
+ohbm-2023:
+  date_label: "25–26 جويلية 2023"
+  location: "مونتريال، كندا"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، شهاب بختياري و كريم الجربي."
+    - "بوستر 2669 · الدورة 29 للمؤتمر السنوي."
+    - "تواجد قدّام البوستر في النهارين، من 12:45 لـ 14:45."
+  image_caption: "جلسة البوسترات في OHBM 2023، مونتريال."
+
+main-2022:
+  date_label: "12–13 ديسمبر 2022"
+  location: "مونتريال، كندا"
+  distinction: "جائزة أحسن بوستر"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi، شهاب بختياري و كريم الجربي · CoCoLab، جامعة مونتريال."
+    - "الملخّص 43 في الكتيّب الرسمي متاع MAIN 2022."
+    - "جلسات البوسترات صاروا في نهارين المؤتمر الزوز."
+    - "تقدّم زادة في مداخلة سريعة متاع ثلاث دقايق نهار 13 ديسمبر 2022."
+  image_caption: "حفل توزيع الجوائز في MAIN 2022، مونتريال."
+
+ccn-2022:
+  date_label: "25 أوت 2022"
+  location: "سان فرانسيسكو، الولايات المتحدة"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi و كريم الجربي · جامعة مونتريال."
+    - "بوستر P-1.4 · جلسة Posters 1."
+  image_caption: "جلسة البوسترات في CCN 2022، سان فرانسيسكو."
+
+uss-2022:
+  date_label: "9 جوان 2022"
+  organization: "الملتقى الطلابي متاع UNIQUE (USS)"
+  location: "مونتريال، كندا"
+  details:
+    - "المؤلّفين: Hamza Abdelhedi و كريم الجربي · CoCoLab، جامعة مونتريال."
+  image_caption: "جلسة البوسترات في USS 2022."

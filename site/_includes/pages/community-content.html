@@ -1,0 +1,344 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign unique = site.data.community | where: 'id', 'unique-committee' | first %}
+{% assign uss = site.data.community | where: 'id', 'uss-2023-organizing' | first %}
+{% assign main_panel = site.data.community | where: 'id', 'main-careers-panel' | first %}
+{% assign earth = site.data.community | where: 'id', 'hack-for-earth' | first %}
+{% assign indabax = site.data.community | where: 'id', 'indabax' | first %}
+{% assign green = site.data.community | where: 'id', 'smart-green-tunisia' | first %}
+{% assign island = site.data.community | where: 'id', 'smart-green-island-2020' | first %}
+{% assign ieee_day_photo = site.data.ieee_photos | where: 'id', 'ieee-day-2019' | first %}
+{% assign ieee_photo = site.data.ieee_photos | where: 'id', 'assembly-group' | first %}
+{% assign coding_photo = site.data.ieee_photos | where: 'id', 'coding' | first %}
+{% assign earth_photo = site.data.hack_for_earth_photos | first %}
+{% assign indabax_photo = site.data.ieee_photos | where: 'id', 'indabax' | first %}
+{% assign green_photo = site.data.smart_green_photos | where: 'section', 'tunisia-making' | first %}
+{% assign indigenous_role = site.data.experience | where: 'id', 'abundant-intelligences-research-contributor' | first %}
+{% assign indigenous_interview = site.data.spotlight | where: 'type', 'media' | first %}
+{% assign pathfinders = site.data.teaching | where: 'id', 'pathfinders' | first %}
+{% assign pathfinders_program = pathfinders.links | where: 'label', 'About the program' | first %}
+{% assign future_imaginaries = site.data.teaching | where: 'id', 'future-imaginaries' | first %}
+<article class="activity-page community-page">
+  <header class="community-hero">
+    <div class="community-hero__head">
+      <h1 class="page-title--marked section-title--marked">
+        <span class="section-marker section-marker--warm" aria-hidden="true">{% bookshop_include visual-icon name='community' %}</span>
+        <span>{{ t.community.title | escape }}</span>
+      </h1>
+      <p class="community-hero__lead">{{ t.community.lead }}</p>
+    </div>
+
+    <nav class="community-route" aria-label="{{ t.community.chapters_aria | escape }}">
+      <div class="community-route__chapters">
+        <a class="community-route__stop community-route__stop--now" href="#community-now">
+          <span class="community-route__dot" aria-hidden="true"></span>
+          <span class="community-route__label">{{ t.community.chapter_now | escape }}</span>
+          <span class="community-route__stamp">{{ t.community.chapter_now_stamp | escape }}</span>
+        </a>
+        <a class="community-route__stop community-route__stop--research" href="#research-community">
+          <span class="community-route__dot" aria-hidden="true"></span>
+          <span class="community-route__label">{{ t.community.chapter_research | escape }}</span>
+          <span class="community-route__stamp"><bdi dir="ltr">{{ t.community.chapter_research_stamp | escape }}</bdi></span>
+        </a>
+        <a class="community-route__stop community-route__stop--roots" href="#leadership">
+          <span class="community-route__dot" aria-hidden="true"></span>
+          <span class="community-route__label">{{ t.community.chapter_roots | escape }}</span>
+          <span class="community-route__stamp"><bdi dir="ltr">{{ t.community.chapter_roots_stamp | escape }}</bdi></span>
+        </a>
+      </div>
+      <div class="community-route__shortcuts">
+        <a href="#leadership">{{ t.community.start_2018 | escape }} <span aria-hidden="true">↓</span></a>
+      </div>
+    </nav>
+
+    <div class="community-contact-sheet" aria-label="Moments from recent and earlier gatherings">
+      <figure class="community-story-photo community-story-photo--print community-story-photo--teal">
+        <a class="community-story-photo__frame" href="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" aria-label="View full image: Attendees gathered on a sunny Paris rooftop with the Eiffel Tower in the distance during the August 2026 MNE-Python Maintainers Conference and Sprint.">
+          <img src="{{ '/images/mne-sprint-2026/group-photo.jpg' | relative_url }}" alt="Attendees gathered on a sunny Paris rooftop with the Eiffel Tower in the distance during the August 2026 MNE-Python Maintainers Conference and Sprint." width="800" height="599" fetchpriority="high" decoding="async">
+        </a>
+        <figcaption>
+          <span class="community-story-photo__stamp">{% if lang == 'qc' %}Paris · août 2026{% elsif lang == 'tn' %}باريس · أوت 2026{% else %}Paris · Aug 2026{% endif %}</span>
+          <span class="community-story-photo__caption">{% if lang == 'qc' %}Sprint des mainteneurs MNE-Python{% elsif lang == 'tn' %}سبرينت مطوّري MNE-Python{% else %}MNE-Python maintainers sprint{% endif %}</span>
+        </figcaption>
+      </figure>
+      {% if lang == 'qc' %}
+      {% include community-story-photo.html photo=main_panel.image place='Montréal · déc. 2022' caption='Animation du panel carrières en Neuro-IA à MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
+      {% include community-story-photo.html photo=ieee_day_photo place='Rimel, Tunisie · oct. 2019' caption='IEEE Day avec SUP’COM' lead=true class='community-story-photo--print community-story-photo--warm' %}
+      {% elsif lang == 'tn' %}
+      {% include community-story-photo.html photo=main_panel.image place='مونتريال · ديسمبر 2022' caption='تسيير بانيل الكاريير في Neuro-AI في MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
+      {% include community-story-photo.html photo=ieee_day_photo place='الرمال، تونس · أكتوبر 2019' caption='IEEE Day مع سوبكوم' lead=true class='community-story-photo--print community-story-photo--warm' %}
+      {% else %}
+      {% include community-story-photo.html photo=main_panel.image place='Montréal · Dec 2022' caption='Moderating the Neuro-AI careers panel at MAIN 2022' lead=true class='community-story-photo--print community-story-photo--navy' %}
+      {% include community-story-photo.html photo=ieee_day_photo place='Rimel, Tunisia · Oct 2019' caption='IEEE Day with SUP’COM' lead=true class='community-story-photo--print community-story-photo--warm' %}
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="community-era community-era--now" id="community-now" tabindex="-1" aria-labelledby="era-now-heading">
+    <header class="community-era__header">
+      <p class="community-era__stamp"><span class="community-era__dot" aria-hidden="true"></span>{{ t.community.chapter_now_stamp | escape }}</p>
+      <h2 id="era-now-heading">{{ t.community.chapter_now | escape }}</h2>
+    </header>
+
+    <section class="community-subsection" id="indigenous-communities" tabindex="-1" aria-labelledby="indigenous-communities-heading">
+      <header class="community-subsection__header">
+        <h3 id="indigenous-communities-heading">{{ t.community.indigenous_title | escape }}</h3>
+      </header>
+      <div class="community-indigenous">
+        <article class="community-wash community-wash--teal" aria-labelledby="abundant-community-title">
+          <p class="community-tag">{{ t.community.abundant_tag | escape }}</p>
+          <h4 id="abundant-community-title">Abundant Intelligences</h4>
+          {% assign ind_ov = site.data[lang].experience[indigenous_role.id] %}
+          <p class="community-page__meta">{{ ind_ov.title | default: indigenous_role.title | escape }} · {% bookshop_include date-range record=indigenous_role lang=lang %}</p>
+          <p>{{ t.community.abundant_p1 }}</p>
+          <p>{{ t.community.abundant_p2 }}</p>
+          <div class="community-links-row">
+            <a class="community-page__action" href="{{ lp | append: '/about/#' | append: indigenous_role.id | relative_url }}">{{ t.community.abundant_role_link | escape }} <span aria-hidden="true">→</span></a>
+            <a class="community-page__action" href="{{ indigenous_interview.url }}">{{ t.community.abundant_interview_link | escape }} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <div class="community-indigenous__teaching">
+          {% assign pf_ov = site.data[lang].teaching[pathfinders.id] %}
+          <article aria-labelledby="pathfinders-community-title">
+            <h4 id="pathfinders-community-title"><a href="{{ lp | append: '/teaching/#' | append: pathfinders.id | relative_url }}">{{ pf_ov.title | default: pathfinders.title | escape }}</a></h4>
+            <p class="community-page__meta">{{ pf_ov.role | default: pathfinders.role | escape }} · {{ pf_ov.date_label | default: pathfinders.date_label | escape }} · {{ pathfinders.home_organization | escape }}</p>
+            <p>{{ t.community.pathfinders_p }}</p>
+            <div class="community-links-row">
+              <a class="community-page__action" href="{{ lp | append: '/teaching/#' | append: pathfinders.id | relative_url }}">{{ t.community.pathfinders_materials | escape }} <span aria-hidden="true">→</span></a>
+              <a class="community-page__action" href="{{ pathfinders_program.url }}">{{ t.community.pathfinders_about | escape }} <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          {% assign fi_ov = site.data[lang].teaching[future_imaginaries.id] %}
+          <article aria-labelledby="future-imaginaries-community-title">
+            <h4 id="future-imaginaries-community-title"><a href="{{ lp | append: '/teaching/#' | append: future_imaginaries.id | relative_url }}">{{ fi_ov.title | default: future_imaginaries.title | escape }}</a></h4>
+            <p class="community-page__meta">{{ fi_ov.role | default: future_imaginaries.role | escape }} · {{ fi_ov.date_label | default: future_imaginaries.date_label | escape }} · {{ future_imaginaries.organization | escape }}</p>
+            <p>{{ t.community.future_p }}</p>
+            <a class="community-page__action" href="{{ lp | append: '/teaching/#' | append: future_imaginaries.id | relative_url }}">{{ t.community.future_materials | escape }} <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-subsection" id="scientific" tabindex="-1" aria-labelledby="scientific-heading">
+      <header class="community-subsection__header">
+        <h3 id="scientific-heading">{{ t.community.scientific_title | escape }}</h3>
+      </header>
+      <div class="community-service-spread">
+        <section class="community-service-column" aria-labelledby="research-community-title">
+          <h4 id="research-community-title">{{ t.community.opensource_col | escape }}</h4>
+          <ul class="community-entries">
+            {% assign service_ids = 'aiai-talk-series,mila-student-outreach,mne-sprint' | split: ',' %}
+            {% for record_id in service_ids %}{% include community-entry.html id=record_id heading='h5' %}{% endfor %}
+          </ul>
+        </section>
+        <section class="community-note-sheet community-note-sheet--cream" aria-labelledby="responsibility-title">
+          <h4 id="responsibility-title">{{ t.community.military_col | escape }}</h4>
+          <ul class="community-entries">
+            {% assign responsibility_ids = 'against-military-ai,military-ai-workshop' | split: ',' %}
+            {% for record_id in responsibility_ids %}{% include community-entry.html id=record_id heading='h5' %}{% endfor %}
+          </ul>
+        </section>
+      </div>
+      {% assign peer_review = site.data.community | where: 'id', 'peer-review' | first %}
+      {% assign pr_rev_ov = site.data[lang].community['peer-review'] %}
+      <section class="community-peer-strip" id="{{ peer_review.id }}" aria-labelledby="peer-review-title">
+        <div class="community-peer-strip__head">
+          <h4 id="peer-review-title">{{ t.community.peer_review_title | escape }}</h4>
+          <p class="community-page__meta">{{ pr_rev_ov.role | default: peer_review.role | escape }} · {{ pr_rev_ov.date_label | default: peer_review.date_label | escape }}</p>
+        </div>
+        <p>{{ pr_rev_ov.summary | default: peer_review.summary | escape }}</p>
+      </section>
+    </section>
+  </section>
+
+  <section class="community-era community-era--research" id="research-community" tabindex="-1" aria-labelledby="era-research-heading">
+    <header class="community-era__header">
+      <p class="community-era__stamp"><span class="community-era__dot" aria-hidden="true"></span><bdi dir="ltr">{{ t.community.chapter_research_stamp | escape }}</bdi></p>
+      <h2 id="era-research-heading">{{ t.community.chapter_research | escape }}</h2>
+    </header>
+
+    {% assign uq_ov = site.data[lang].community['unique-committee'] %}
+    <article class="community-spread community-spread--photo-left" id="unique-committee">
+      {% if lang == 'qc' %}
+      {% include community-story-photo.html photo=uss.image place='Montréal · juin 2023' caption='Ouverture du symposium étudiant de UNIQUE' %}
+      {% elsif lang == 'tn' %}
+      {% include community-story-photo.html photo=uss.image place='مونتريال · جوان 2023' caption='افتتاح السيمبوزيوم الطلابي متاع UNIQUE' %}
+      {% else %}
+      {% include community-story-photo.html photo=uss.image place='Montréal · Jun 2023' caption='Opening the UNIQUE Student Symposium' %}
+      {% endif %}
+      <div class="community-spread__copy">
+        <h3><a href="{{ lp | append: '/community/neuroai/' | relative_url }}">{{ t.community.unique_title | escape }}</a></h3>
+        <p class="community-page__meta">{{ uq_ov.role | default: unique.role }} · {{ uq_ov.date_label | default: unique.date_label }}</p>
+        <p>{{ t.community.unique_p1 }}</p>
+        <p>{{ t.community.unique_p2 }}</p>
+        <a class="community-page__action" href="{{ lp | append: '/community/neuroai/' | relative_url }}">{{ t.community.unique_link | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <section class="community-subsection" id="neuroai-work" tabindex="-1" aria-labelledby="neuroai-work-heading">
+      <header class="community-subsection__header">
+        <h3 id="neuroai-work-heading">{{ t.community.neuroai_sub | escape }}</h3>
+      </header>
+      <div class="community-highlights-pair">
+        <section class="community-note-sheet community-note-sheet--navy" aria-labelledby="neuroai-conferences-title">
+          <h4 id="neuroai-conferences-title">{{ t.community.conferences_col | escape }}</h4>
+          <ul class="community-entries">
+            {% assign conference_ids = 'main-2025-organizing,main-2024-organizing,cuttingeeg,main-2022-organizing' | split: ',' %}
+            {% for record_id in conference_ids %}{% include community-entry.html id=record_id compact=true heading='h5' %}{% endfor %}
+          </ul>
+        </section>
+        <section class="community-note-sheet community-note-sheet--teal" aria-labelledby="neuroai-panels-title">
+          <h4 id="neuroai-panels-title">{{ t.community.panels_col | escape }}</h4>
+          <ul class="community-entries">
+            {% assign panel_ids = 'main-2026-africa-panel,unique-dei-panel,unique-celebration-2023,neuroai-hacknight-2023,main-careers-panel' | split: ',' %}
+            {% for record_id in panel_ids %}{% include community-entry.html id=record_id compact=true heading='h5' %}{% endfor %}
+          </ul>
+        </section>
+      </div>
+      <section class="community-ledger" aria-labelledby="unique-gatherings-title">
+        <h4 id="unique-gatherings-title">{{ t.community.unique_gatherings_col | escape }}</h4>
+        <ul class="community-entries community-entries--index">
+          {% assign unique_gathering_ids = 'uss-2024-organizing,unique-gathering-spring-2024,unique-fellows-2023,unique-retreat-2023-organizing,uss-2023-organizing,hbhl-unique-2023' | split: ',' %}
+          {% for record_id in unique_gathering_ids %}{% include community-entry.html id=record_id compact=true heading='h5' %}{% endfor %}
+        </ul>
+      </section>
+    </section>
+  </section>
+
+  <section class="community-era community-era--roots" id="leadership" tabindex="-1" aria-labelledby="era-tunisia-heading">
+    <header class="community-era__header">
+      <p class="community-era__stamp"><span class="community-era__dot" aria-hidden="true"></span><bdi dir="ltr">{{ t.community.chapter_roots_stamp | escape }}</bdi></p>
+      <h2 id="era-tunisia-heading">{{ t.community.chapter_roots | escape }}</h2>
+    </header>
+
+    {% assign ieee_ov = site.data[lang].community['ieee-supcom'] %}
+    <article class="community-spread community-spread--photo-right" id="ieee-supcom">
+      <div class="community-spread__copy">
+        <h3><a href="{{ lp | append: ieee.detail_url | relative_url }}">{{ t.community.ieee_title | escape }}</a></h3>
+        <p class="community-page__meta">{{ ieee_ov.role | default: ieee.role }} · {{ ieee_ov.date_label | default: ieee.date_label }}</p>
+        <p>{{ t.community.ieee_p1 }}</p>
+        <p>{{ t.community.ieee_p2 }}</p>
+        <a class="community-page__action" href="{{ lp | append: ieee.detail_url | relative_url }}">{{ t.community.ieee_link | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% if lang == 'qc' %}
+      {% include community-story-photo.html photo=ieee_photo place='Ariana · nov. 2019' caption='Après l’assemblée générale à SUP’COM' %}
+      {% elsif lang == 'tn' %}
+      {% include community-story-photo.html photo=ieee_photo place='أريانة · نوفمبر 2019' caption='بعد الجلسة العامة في سوبكوم' %}
+      {% else %}
+      {% include community-story-photo.html photo=ieee_photo place='Ariana · Nov 2019' caption='After the general assembly at SUP’COM' %}
+      {% endif %}
+    </article>
+
+    <section class="community-subsection" id="outreach" tabindex="-1" aria-labelledby="outreach-heading">
+      <header class="community-subsection__header">
+        <h3 id="outreach-heading">{{ t.community.outreach_sub | escape }}</h3>
+      </header>
+
+      <div class="community-event-list">
+        {% assign earth_ov = site.data[lang].community['hack-for-earth'] %}
+        <article class="community-event-row community-event-row--photo-left" id="hack-for-earth">
+          {% if lang == 'qc' %}
+          {% include community-story-photo.html photo=earth_photo place='Ariana · nov. 2019' caption='Séance de clôture de Hack for Earth' %}
+          {% elsif lang == 'tn' %}
+          {% include community-story-photo.html photo=earth_photo place='أريانة · نوفمبر 2019' caption='جلسة الختام متاع Hack for Earth' %}
+          {% else %}
+          {% include community-story-photo.html photo=earth_photo place='Ariana · Nov 2019' caption='Closing session at Hack for Earth' %}
+          {% endif %}
+          <div class="community-event-row__copy">
+            <h4><a href="{{ lp | append: earth.detail_url | relative_url }}">Hack for Earth</a></h4>
+            <p class="community-page__meta">{{ earth_ov.role | default: earth.role }} · {{ earth_ov.date_label | default: earth.date_label }} · {% if lang == 'tn' %}سوبكوم{% else %}SUP’COM{% endif %}</p>
+            <p>{{ t.community.hack_p }}</p>
+            <a class="community-page__action" href="{{ lp | append: earth.detail_url | relative_url }}">{{ t.community.hack_link | escape }} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        {% assign green_ov = site.data[lang].community['smart-green-tunisia'] %}
+        <article class="community-event-row community-event-row--photo-right" id="smart-green-tunisia">
+          <div class="community-event-row__copy">
+            <h4><a href="{{ lp | append: green.detail_url | relative_url }}">Smart Green Makeathons</a></h4>
+            <p class="community-page__meta">{{ green_ov.role | default: green.role }} · {{ green_ov.date_label | default: green.date_label }}</p>
+            <p>{{ t.community.green_p }}</p>
+            <p id="smart-green-island-2020" class="community-continuation">
+              <span class="community-continuation__tag">{% if lang == 'qc' %}Gran Canaria · mars 2020{% elsif lang == 'tn' %}غران كناريا · مارس 2020{% else %}Gran Canaria · Mar 2020{% endif %}</span>
+              {{ t.community.green_cont_prefix }}<a href="{{ lp | append: island.detail_url | relative_url }}">{{ t.community.green_cont_link | escape }}</a>{{ t.community.green_cont_suffix }}
+            </p>
+            <a class="community-page__action" href="{{ lp | append: '/community/smart-green-makeathons/' | relative_url }}">{{ t.community.green_link | escape }} <span aria-hidden="true">→</span></a>
+          </div>
+          {% if lang == 'qc' %}
+          {% include community-story-photo.html photo=green_photo place='Tunis · sept. 2019' caption='Construction de prototypes à Smart Green Tunisia' %}
+          {% elsif lang == 'tn' %}
+          {% include community-story-photo.html photo=green_photo place='تونس · سبتمبر 2019' caption='خدمة البروتوتايبات في Smart Green Tunisia' %}
+          {% else %}
+          {% include community-story-photo.html photo=green_photo place='Tunis · Sep 2019' caption='Building prototypes at Smart Green Tunisia' %}
+          {% endif %}
+        </article>
+        {% assign indabax_ov = site.data[lang].community['indabax'] %}
+        <article class="community-event-row community-event-row--photo-left" id="indabax">
+          {% if lang == 'qc' %}
+          {% include community-story-photo.html photo=indabax_photo place='Ariana · avr. 2019' caption='Comité organisateur d’IndabaX Tunisia' %}
+          {% elsif lang == 'tn' %}
+          {% include community-story-photo.html photo=indabax_photo place='أريانة · أفريل 2019' caption='اللجنة المنظّمة متاع IndabaX Tunisia' %}
+          {% else %}
+          {% include community-story-photo.html photo=indabax_photo place='Ariana · Apr 2019' caption='Organizing committee at IndabaX Tunisia' %}
+          {% endif %}
+          <div class="community-event-row__copy">
+            <h4><a href="{{ lp | append: indabax.detail_url | relative_url }}">IndabaX Tunisia</a></h4>
+            <p class="community-page__meta">{{ indabax_ov.role | default: indabax.role }} · {{ indabax_ov.date_label | default: indabax.date_label }}</p>
+            <p>{{ t.community.indabax_p }}</p>
+            <a class="community-page__action" href="{{ lp | append: indabax.detail_url | relative_url }}">{{ t.community.indabax_link | escape }} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <article class="community-technology" aria-labelledby="technology-title">
+        <div class="community-technology__intro">
+          <p class="community-tag">2020</p>
+          <h4 id="technology-title"><a href="{{ lp | append: '/community/technology-entrepreneurship/' | relative_url }}">{{ t.community.tech_title | escape }}</a></h4>
+          <p>{{ t.community.tech_p }}</p>
+          <a class="community-page__action" href="{{ lp | append: '/community/technology-entrepreneurship/' | relative_url }}">{{ t.community.tech_link | escape }} <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="community-entries">
+          {% assign technology_ids = 'iot-meets-ai,umojahack,entrepreneurship-summit' | split: ',' %}
+          {% for record_id in technology_ids %}{% include community-entry.html id=record_id compact=true heading='h5' %}{% endfor %}
+        </ul>
+      </article>
+    </section>
+
+    <section class="community-subsection" id="civic-outreach" tabindex="-1" aria-labelledby="civic-outreach-heading">
+      <header class="community-subsection__header">
+        <h3 id="civic-outreach-heading">{{ t.community.civic_sub | escape }}</h3>
+      </header>
+      <div class="community-civic-spread">
+        <section class="community-note-sheet community-note-sheet--warm" aria-labelledby="community-outreach-title">
+          <h4 id="community-outreach-title">{{ t.community.beyond_campus | escape }}</h4>
+          <div class="community-outreach-lead">
+            {% if lang == 'qc' %}
+            {% include community-story-photo.html photo=coding_photo place='Ariana · nov. 2018' caption='Initier des jeunes à Scratch pendant Coding 101' class='community-story-photo--embedded' %}
+            {% elsif lang == 'tn' %}
+            {% include community-story-photo.html photo=coding_photo place='أريانة · نوفمبر 2018' caption='نعلّموا الصغار Scratch في Coding 101' class='community-story-photo--embedded' %}
+            {% else %}
+            {% include community-story-photo.html photo=coding_photo place='Ariana · Nov 2018' caption='Helping students learn Scratch during Coding 101' class='community-story-photo--embedded' %}
+            {% endif %}
+            <ul class="community-entries">
+              {% include community-entry.html id='coding-101' heading='h5' %}
+            </ul>
+          </div>
+          <ul class="community-entries community-entries--follow">
+            {% include community-entry.html id='pacte' heading='h5' %}
+          </ul>
+        </section>
+        <section class="community-service-column" aria-labelledby="representation-forums-title">
+          <h4 id="representation-forums-title">{{ t.community.representation_col | escape }}</h4>
+          <ul class="community-entries">
+            {% assign forum_ids = 'supcom-council,rightscon,hult-prize-supcom' | split: ',' %}
+            {% for record_id in forum_ids %}{% include community-entry.html id=record_id heading='h5' %}{% endfor %}
+          </ul>
+        </section>
+      </div>
+    </section>
+  </section>
+
+  {% include contact-invitation.html variant="compact" heading=t.contact_banner.heading text=t.contact_banner.community_text %}
+  {% include activity-navigation.html %}
+</article>

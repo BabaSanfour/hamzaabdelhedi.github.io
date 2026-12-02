@@ -1,6 +1,7 @@
+{% assign lang = page.lang | default: 'en' %}
 {% if include.resource.teaching_ids.size > 0 %}
 <div class="learning-context">
-  <span>Teaching</span>
+  <span>{% if lang == 'qc' %}Cours{% elsif lang == 'tn' %}تدريس{% else %}Teaching{% endif %}</span>
   {% for context_id in include.resource.teaching_ids %}
     {% assign context_teaching = site.data.teaching | where: 'id', context_id | first %}
     <a href="#{{ context_id }}">{{ include.resource.context_label | default: context_teaching.course_code | default: context_teaching.home_organization | default: context_teaching.organization | escape }} <span aria-hidden="true">↓</span></a>

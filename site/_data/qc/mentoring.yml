@@ -1,0 +1,36 @@
+maryem-benslimane:
+  stage_label: "Stage d’ingénierie → Maîtrise"
+  date_label: "Été 2024 à aujourd’hui"
+  summary: "Représentations des émotions en EEG et dans des réseaux de neurones artificiels par analyse de similarité représentationnelle (RSA). Ses travaux ont mené à un article accepté au Main Track de NeurIPS 2026."
+  outcome_label: "Lire l’article NeurIPS 2026"
+
+syrine-mattousi:
+  stage_label: "Étudiante à la maîtrise"
+  date_label: "Été 2025 à aujourd’hui"
+  summary: "Classification de l’épilepsie à partir de l’EEG à l’aide de caractéristiques du signal, d’apprentissage automatique et de modèles de fondation. Son affiche a remporté un prix Millénium Québecor de la meilleure affiche à USS 2026."
+  outcome_label: "Prix de la meilleure affiche USS 2026"
+
+fouad-lbakali:
+  stage_label: "Stagiaire de recherche au baccalauréat"
+  date_label: "Été 2026"
+  summary: "Développement de modèles de fondation pour le MEG."
+
+alexandre-louis:
+  stage_label: "Stagiaire de recherche au baccalauréat"
+  date_label: "Été 2026"
+  summary: "Classification du rappel des rêves par géométrie riemannienne et apprentissage automatique."
+
+mehdi-jerbi:
+  stage_label: "Stagiaire de recherche au baccalauréat"
+  date_label: "Été 2025"
+  summary: "Classification du TDAH à partir d’EEG pédiatriques par apprentissage automatique."
+
+anis-abdeladim:
+  stage_label: "Stagiaire de recherche au baccalauréat"
+  date_label: "Été 2024"
+  summary: "Classification de l’identité faciale dans la continuité de mes travaux de maîtrise."
+
+meriem-rebaani:
+  stage_label: "Stagiaire de fin d’études en ingénierie"
+  date_label: "Été 2024"
+  summary: "Influence des fonctions de perte sur les représentations apprises par des modèles de reconnaissance faciale."

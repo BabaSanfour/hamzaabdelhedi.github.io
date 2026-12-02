@@ -1,5 +1,14 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign neuroai_event = site.data.community | where: 'id', include.id | first %}
+{% assign ne_ov = site.data[lang].community[include.id] %}
 {% if neuroai_event %}
+{% assign ne_title = ne_ov.title | default: neuroai_event.title %}
+{% assign ne_role = ne_ov.role | default: neuroai_event.role %}
+{% assign ne_date = ne_ov.date_label | default: neuroai_event.date_label %}
+{% assign ne_loc = ne_ov.location | default: neuroai_event.location %}
+{% assign ne_summary = ne_ov.summary | default: neuroai_event.summary %}
+{% assign ne_highlight = ne_ov.highlight | default: neuroai_event.highlight %}
 {% assign event_photos = site.data.neuroai_photos[include.id] %}
 {% assign photo_count = event_photos.size | default: 0 %}
 <li class="neuroai-community__event{% if photo_count == 1 %} neuroai-community__event--single-photo{% endif %}{% if include.card %} neuroai-community__event--card{% endif %}" id="{{ neuroai_event.id }}">
@@ -9,13 +18,17 @@
       <img src="{{ neuroai_event.artwork.src | relative_url }}" alt="{{ neuroai_event.artwork.alt | escape }}" width="{{ neuroai_event.artwork.width }}" height="{{ neuroai_event.artwork.height }}" loading="lazy" decoding="async">
     </div>
     {% endif %}
-    <h3>{{ neuroai_event.title | escape }}</h3>
-    <p class="neuroai-community__meta">{{ neuroai_event.role | escape }} · {{ neuroai_event.date_label | escape }}{% unless include.card %} · {{ neuroai_event.location | escape }}{% endunless %}</p>
-    <p>{{ neuroai_event.summary | escape }}</p>
-    {% if neuroai_event.highlight %}<p class="neuroai-community__highlight">{{ neuroai_event.highlight | escape }}</p>{% endif %}
+    <h3>{{ ne_title | escape }}</h3>
+    <p class="neuroai-community__meta">{{ ne_role | escape }} · {{ ne_date | escape }}{% unless include.card %} · {{ ne_loc | escape }}{% endunless %}</p>
+    <p>{{ ne_summary | escape }}</p>
+    {% if ne_highlight %}<p class="neuroai-community__highlight">{{ ne_highlight | escape }}</p>{% endif %}
     {% if neuroai_event.links.size > 0 %}
-    <ul class="neuroai-community__resources" aria-label="Resources for {{ neuroai_event.title | escape }}">
-      {% for resource in neuroai_event.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}
+    <ul class="neuroai-community__resources" aria-label="{{ ne_title | escape }}">
+      {% for resource in neuroai_event.links %}
+      {% assign res_lbl = t.link_labels[resource.label] | default: resource.label %}
+      {% capture res_url %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}{% assign res_url = res_url | strip %}
+      <li><a href="{{ res_url | relative_url }}">{{ res_lbl | escape }} <span aria-hidden="true">{% if res_url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
+      {% endfor %}
     </ul>
     {% endif %}
   </div>

@@ -1,0 +1,105 @@
+mne-denoise:
+  task: "تنظيف السينيالات"
+  role: "مبتكر مشارك ومشرف على الصيانة"
+  catalog_status: "قبل 1.0"
+  status: "في تطوير مستمر"
+  one_liner: "ينظّف تسجيلات EEG وMEG من التشويش، مع دمج مباشر في NumPy وMNE-Python."
+  catalog_purpose: "ينظّف تسجيلات EEG وMEG من التشويش والضجيج بطرق معالجة متكاملة."
+  audience: "للباحثين اللي ينظّفو تسجيلات الدماغ ومحتاجين طرق تنظيف متكاملة داخل سلاسل تحليل Python."
+  start_label: "ابدا من هنا"
+  capabilities_label: "أنواع التشويش وطرق التنظيف"
+  capabilities:
+    - label: "تشويش عابر بسعة عالية"
+      method_examples: "ASR"
+    - label: "ضجيج خاص بالحسّاسات"
+      method_examples: "SNS · SOUND"
+    - label: "تشويش شبكة الكهرباء"
+      method_examples: "Spectrum interpolation · ZapLine"
+    - label: "مكوّنات مهيكلة"
+      method_examples: "DSS · SSA"
+    - label: "تنظيف بـ CCA وقنوات مرجعية"
+      method_examples: "BSS-CCA · iCanClean"
+    - label: "تشويش عضلي ناتج عن TMS"
+      method_examples: "SSP-SIR"
+
+coco-pipe:
+  task: "مقارنة النماذج"
+  role: "مبتكر ومشرف على الصيانة"
+  catalog_status: "قبل 1.0"
+  one_liner: "يحوّل تسجيلات الدماغ لنتائج مفهومة عبر تحليلات قابلة للتكرار، مقارنة نماذج، وتقارير آلية."
+  catalog_purpose: "تحليل EEG وMEG قابل للتكرار يغطّي استخراج الخصائص، الديناميكية العصبية، والنماذج التنبّؤية."
+  audience: "للباحثين اللي يجمعو بين استخراج الخصائص، تقليص الأبعاد، تحليل فضاء الحالات، تعلّم الآلة، والنماذج التأسيسية."
+  start_label: "ابدا من هنا"
+  capabilities:
+    - label: "استخراج الخصائص"
+      method_examples: "طيفية · بارامترية · تعقيد السينيال"
+    - label: "تقليص الأبعاد"
+      method_examples: "PCA · UMAP · PHATE · PaCMAP"
+    - label: "تحليل فضاء الحالات"
+      method_examples: "مستويات المسار والحركية"
+    - label: "تعلّم الآلة"
+      method_examples: "اختيار الخصائص · ضبط المعاملات"
+    - label: "النماذج التأسيسية"
+      method_examples: "التمثيلات · الضبط الدقيق · LoRA"
+    - label: "التصوير البصري والتقارير"
+      method_examples: "Matplotlib · تقارير HTML تفاعلية"
+
+coord2region:
+  task: "تفسير الإحداثيات"
+  role: "مبتكر ومشرف على الصيانة"
+  catalog_status: "قبل 1.0"
+  one_liner: "يربط إحداثيات الدماغ ومناطق الأطلس بالتسميات التشريحية والدراسات المربوطة بيها في تصوير الدماغ."
+  catalog_purpose: "يربط إحداثيات الدماغ بالمناطق التشريحية والدراسات العلمية القريبة منها."
+  audience: "لباحثي تصوير الدماغ اللي يفسّرو إحداثيات ولّا مناطق دماغية، سواء بـ Python ولّا من سطر الأوامر، للبحث في الأطالس والأدبيات العلمية."
+  start_label: "مثال أطلس"
+
+mne-python:
+  role: "مساهم"
+  catalog_status: "إصدارات مستقرة"
+  one_liner: "أدوات Python لاستكشاف وتصوير وتحليل بيانات الفيزيولوجيا العصبية البشرية."
+  catalog_purpose: "استكشاف وتحضير وتحليل تسجيلات EEG وMEG وسينيالات عصبية بشرية أخرى بـ Python."
+  audience: "للباحثين اللي يحلّلو بيانات EEG وMEG، من التحضير الأولي حتى تقدير المصادر. مساهماتي تشمل معالجة تقديرات المصادر، حساب التغاير (covariance)، وتصليح الأخطاء."
+  contribution: "معالجة تقديرات المصادر، حساب التغاير، إصلاحات تسمية ملفات BIDS، إصلاح وسم التشويش العضلي، وتصليح أخطاء برمجية في MNE-Python."
+
+braindecode:
+  role: "مساهم"
+  one_liner: "مكتبة تعلّم عميق للـ EEG وMEG وECoG، بما فيها النماذج التأسيسية للدماغ."
+  contribution: "إصلاحات مدمجة ودعم استخراج الخصائص لنماذج LUNA وBIOT، مع طلبات دمج مفتوحة لـ ST-EEGFormer وattention dropout."
+
+jamica:
+  role: "مساهم"
+  catalog_status: "قبل 1.0"
+  one_liner: "تحليل المكوّنات المستقلة التكيّفي (AMICA) بـ Python وJAX، مدمج مع MNE-Python."
+  catalog_purpose: "فصل المصادر في تسجيلات EEG باستعمال AMICA مطوّر بـ JAX ومدمج مع MNE-Python."
+  audience: "للباحثين اللي يستعملو ICA لفصل المصادر في سينيالات الدماغ، خصوصاً في الـ EEG."
+  contribution: "اختبارات عبر عدة أنظمة تشغيل، إصلاحات توافق، تجهيز الحزمة، والتوثيق لأول إصدار."
+
+mne-bids-pipeline:
+  role: "مساهم"
+  one_liner: "معالجة قابلة للتكرار لتسجيلات M/EEG المنظّمة حسب معيار BIDS."
+  contribution: "دمج تطبيق ZapLine من MNE-Denoise في مرحلة إزالة تشويش شبكة الكهرباء داخل سلسلة التحليل."
+
+mne-bids:
+  role: "مساهم ومراجع أحياناً"
+  one_liner: "قراءة وكتابة بيانات M/EEG حسب معيار BIDS لتنظيم بيانات تصوير الدماغ."
+  contribution: "مساهمات مدمجة لقراءة جدول المشاركين، الكتابة الآمنة للملفات المرافقة، قراءة ملفات FIF المقسّمة، ومسح المسارات في جولة واحدة، مع مراجعة عدة طلبات دمج."
+
+autoreject:
+  role: "مساهم"
+  one_liner: "استبعاد آلي للتشويش في تسجيلات M/EEG."
+  contribution: "تحسين مدمج لحساب خسارة الإجماع (consensus loss) على المقاطع المحفوظة في autoreject."
+
+cluv:
+  role: "مساهم"
+  one_liner: "إدارة بيئات Python وبعث مهام الحساب على خوادم الحوسبة العنقودية."
+  contribution: "تصليح قراءة حالة مهام Slurm بعد البعث، مع اختبارات تراجع."
+
+scikit-learn:
+  role: "طلب دمج مفتوح"
+  one_liner: "مكتبة تعلّم الآلة في Python."
+  contribution: "طلب دمج مفتوح لتصليح تمرير البيانات الوصفية داخل مقاييس التقييم (metadata routing)."
+
+nilearn:
+  role: "طلب دمج مفتوح"
+  one_liner: "التعلّم الإحصائي لتصوير الدماغ في Python."
+  contribution: "طلب دمج مفتوح لإعادة هيكلة نتائج نماذج GLM باش تستهلك أقل ذاكرة."

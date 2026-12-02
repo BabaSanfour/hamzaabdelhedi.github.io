@@ -1,0 +1,90 @@
+groups:
+  "AI & machine learning": "الذكاء الاصطناعي وتعلّم الآلة"
+  "Neuroimaging": "تصوير الدماغ"
+  "Brain & cognition": "المخ والإدراك"
+  "Analysis methods": "طرق التحليل"
+  "Study types & resources": "أنواع الدراسات والموارد"
+  "Community & activities": "المجتمع والأنشطة"
+  "Training": "التكوين"
+  "Organizations & events": "المؤسسات والإيفنتات"
+terms:
+  artificial-intelligence: { label: "الذكاء الاصطناعي", short_label: "AI" }
+  machine-learning: { label: "تعلّم الآلة" }
+  artificial-neural-networks: { label: "الشبكات العصبية الاصطناعية", short_label: "ANNs" }
+  convolutional-neural-networks: { label: "الشبكات العصبية التلافيفية", short_label: "CNNs" }
+  transformers: { label: "المحولات (Transformers)" }
+  large-language-models: { label: "النماذج اللغوية الكبيرة", short_label: "LLMs" }
+  foundation-models: { label: "النماذج التأسيسية" }
+  foundation-model-representations: { label: "تمثيلات النماذج التأسيسية" }
+  task-optimized-neural-networks: { label: "شبكات عصبية مضبوطة لمهام" }
+  representation-learning: { label: "تعلّم التمثيلات" }
+  pretraining: { label: "التدريب المسبق" }
+  evaluation: { label: "تقييم النماذج" }
+  benchmarking: { label: "المقارنة المرجعية" }
+  class-imbalance: { label: "عدم توازن الفئات" }
+  cross-dataset-evaluation: { label: "تقييم عبر مجموعات بيانات" }
+  cross-subject-generalisation: { label: "التعميم عبر الأشخاص" }
+  dimensionality-reduction: { label: "تقليص الأبعاد" }
+  pca: { label: "تحليل المكوّنات الرئيسية", short_label: "PCA" }
+  ica: { label: "تحليل المكوّنات المستقلة", short_label: "ICA" }
+  brain-decoding: { label: "فكّ تشفير الدماغ" }
+  speech-decoding: { label: "فكّ تشفير الكلام" }
+  time-resolved-decoding: { label: "فكّ التشفير عبر الزمن" }
+  rsa: { label: "تحليل تشابه التمثيلات", short_label: "RSA" }
+  behavioral-models: { label: "النماذج السلوكية" }
+  signal-descriptors: { label: "واصفات السينيال" }
+  spectral-analysis: { label: "التحليل الطيفي" }
+  aperiodic-activity: { label: "النشاط غير الدوري" }
+  oscillatory-coupling: { label: "الاقتران التذبذبي" }
+  complexity-entropy: { label: "التعقيد والإنتروبيا" }
+  spectral-complexity-measures: { label: "مقاييس الطيف والتعقيد" }
+  denoising: { label: "تنظيف السينيال" }
+  source-reconstruction: { label: "إعادة بناء المصادر" }
+  analysis-pipelines: { label: "سلاسل التحليل" }
+  reproducible-analysis: { label: "تحليل قابل للتكرار" }
+  neuroimaging: { label: "تصوير الدماغ" }
+  neurophysiology: { label: "فيزيولوجيا الأعصاب" }
+  meeg: { label: "M/EEG" }
+  eeg: { label: "EEG" }
+  high-density-eeg: { label: "EEG عالي الكثافة" }
+  clinical-eeg: { label: "EEG طبي" }
+  meg: { label: "MEG" }
+  resting-state-meg: { label: "MEG حالة الراحة" }
+  fmri: { label: "fMRI" }
+  brain-atlases: { label: "أطالس الدماغ" }
+  neuroscience: { label: "علوم الأعصاب" }
+  visual-recognition: { label: "التعرّف البصري" }
+  face-recognition: { label: "التعرّف على الوجوه" }
+  face-familiarity: { label: "ألفة الوجوه" }
+  neural-representations: { label: "التمثيلات العصبية" }
+  neural-trajectories: { label: "المسارات العصبية" }
+  brain-computer-interfaces: { label: "واجهات الدماغ والحاسوب", short_label: "BCIs" }
+  brain-states: { label: "حالات الدماغ" }
+  resting-state: { label: "حالة الراحة" }
+  cognitive-trance: { label: "الغشية الإدراكية" }
+  verbal-memory: { label: "الذاكرة اللفظية" }
+  encoding-strategies: { label: "استراتيجيات الترميز" }
+  parkinsons-disease: { label: "مرض باركنسون" }
+  dementia: { label: "الخرف" }
+  cognitive-decline: { label: "التدهور الإدراكي" }
+  clinical-markers: { label: "المؤشرات الطبية" }
+  review: { label: "مراجعة علمية" }
+  competition: { label: "مسابقة" }
+  software: { label: "لوجيسيال" }
+  open-source: { label: "مفتوح المصدر" }
+  research: { label: "بحث" }
+  methods: { label: "طرق" }
+  community: { label: "مجتمع" }
+  volunteering: { label: "تطوّع" }
+  teaching: { label: "تدريس" }
+  teaching-assistant: { label: "مساعد تدريس", short_label: "TA" }
+  tutorial: { label: "توتوريال" }
+  workshop: { label: "ورشة" }
+  conference: { label: "مؤتمر" }
+  talks: { label: "محاضرات" }
+  poster: { label: "بوستر" }
+  awards: { label: "جوائز ومنح" }
+  scholarship: { label: "منحة" }
+  milestones: { label: "محطات" }
+  lab: { label: "مخبر" }
+  policy-ethics: { label: "أخلاقيات وحوكمة" }

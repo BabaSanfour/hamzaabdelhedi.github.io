@@ -1,0 +1,21 @@
+unique-fellows-2026-award:
+  label: "Prix"
+  title: "Prix de la meilleure présentation"
+  meta: "Rencontre des boursiers UNIQUE · Nov. 2026"
+  summary: "Remis pour ma présentation de cinq minutes sur le suivi par MEG des décisions humaines dans le cerveau, avant et après l'engagement."
+
+face-familiarity-preprint:
+  label: "Publication"
+
+media:
+  label: "Entrevue"
+  title: "Cinq minutes avec Hamza Abdelhedi : apporter de nouveaux outils d'IA aux neurosciences"
+  meta: "Abundant Intelligences · Janv. 2026"
+  summary: "J'y raconte mon parcours vers la neuro-IA, mes recherches en EEG clinique et mon travail au sein d'Abundant Intelligences."
+
+brainhack-2026:
+  label: "Enseignement"
+  meta: "Brainhack Montréal · Oct. 2026"
+
+mne-denoise:
+  label: "Logiciel"

@@ -1,0 +1,111 @@
+unique-fellows-2026-award:
+  title: "Prix de la meilleure présentation · UNIQUE Fellows Get-Together"
+  date_label: "25 novembre 2026"
+  summary: "Prix de la meilleure présentation reçu lors du UNIQUE Fellows Get-Together 2026 pour mon exposé de cinq minutes sur le suivi, en MEG, des décisions humaines dans le cerveau avant et après l’engagement."
+  image_caption: "Certificat du prix de la meilleure présentation, Centre UNIQUE, 25 novembre 2026."
+
+imbizo:
+  type_label: "Bourse d’études et de voyage"
+  title: "Bourse Imbizo"
+  home_title: "Simons Computational Neuroscience Imbizo"
+  home_support: "École soutenue par la Simons Foundation et IBRO"
+  date_label: "Programme : 12 janvier au 1er février 2026"
+  home_date_label: "2026"
+  news_label: "Nouvelle"
+  amount: "Frais couverts + bourses de voyage"
+  amount_detail: "1 550 € de frais d’inscription · hébergement, repas, activités et transport local"
+  summary: "Financement pour trois semaines de formation en neurosciences computationnelles au Cap, combinant cours, travaux pratiques et projet de recherche. L’attribution tient compte du mérite et des besoins financiers."
+
+unique-phd:
+  title: "Bourse d’excellence au doctorat UNIQUE"
+  date_label: "Concours 2025–2026"
+  home_date_label: "2025"
+  news_label: "Nouvelle"
+  amount_detail: "Bourse d’un an · non renouvelable"
+  summary: "Bourse qui appuie mon doctorat sur la prise de décision dans le cerveau et en IA. La sélection repose sur la qualité du projet, sa pertinence pour les axes d’UNIQUE, les ponts entre neurosciences et IA ainsi que le dossier universitaire."
+
+medicine-merit:
+  title: "Bourse de mérite en recherche en IA"
+  date_label: "2024–2027 · début le 1er septembre 2024"
+  home_date_label: "2024–2027"
+  news_label: "Nouvelle"
+  organization: "Faculté de médecine, Université de Montréal"
+  summary: "Soutien doctoral sur trois ans financé par le Fonds de recherche en IA. L’évaluation porte sur les publications, la qualité du projet, le dossier universitaire et l’expérience de recherche."
+
+computer-science-merit:
+  title: "Bourse de mérite à la maîtrise des ESP"
+  date_label: "Annoncée en avril 2024"
+  organization: "Études supérieures et postdoctorales, Université de Montréal"
+  summary: "Bourse de mérite liée aux concours de bourses de fin d’études à la maîtrise (BFEM) d’automne 2023 et d’hiver 2024, pour soutenir la dernière étape de ma maîtrise."
+
+circa:
+  title: "Bourse d’excellence à la maîtrise du CIRCA"
+  date_label: "Septembre 2023"
+  summary: "L’une des trois bourses à la maîtrise attribuées en 2023, qui a financé mes travaux sur la reconnaissance des visages dans le cerveau et les réseaux de neurones artificiels en MEG et par CNN. Le programme appuie la recherche interdisciplinaire sur le cerveau et l’apprentissage."
+
+cerebrum:
+  title: "Bourse de maîtrise CerebrUM"
+  date_label: "Mars 2023"
+  summary: "Soutien à mes travaux de maîtrise comparant les représentations neuronales humaines et artificielles des visages à partir d’enregistrements MEG et de réseaux de neurones convolutifs."
+
+unique-msc:
+  title: "Bourse d’excellence à la maîtrise UNIQUE"
+  date_label: "Concours 2023–2024"
+  amount_detail: "Bourse d’un an · non renouvelable"
+  summary: "L’une des cinq bourses à la maîtrise remises au concours 2023–2024, pour appuyer ma recherche sur la reconnaissance des visages dans le cerveau et les réseaux de neurones à l’aide du MEG et de CNN. La sélection tient compte de la qualité scientifique, de l’arrimage aux thèmes d’UNIQUE, des liens entre neurosciences et IA et du dossier universitaire."
+
+computer-science-international:
+  title: "Bourse pour étudiants internationaux"
+  date_label: "2023"
+  summary: "Soutien financier pour mes études en informatique."
+
+mitacs:
+  title: "Bourse de recherche Globalink"
+  date_label: "2021"
+  summary: "Financement de mon stage de recherche sur les représentations des visages dans le cerveau et les réseaux de neurones artificiels."
+
+main-poster:
+  title: "Prix de la meilleure affiche · MAIN"
+  date_label: "Décembre 2022"
+  summary: "Prix reçu à Montreal AI & Neuroscience (MAIN) pour mon projet de maîtrise comparant les représentations des visages dans l’activité cérébrale humaine et les réseaux de neurones artificiels, à travers le temps et les bandes de fréquences."
+  image_caption: "Remise des prix à MAIN 2022, Montréal."
+
+ieee-ambassador:
+  title: "Reconnaissance d’ambassadeur en entrepreneuriat"
+  date_label: "Annoncée le 27 février 2021"
+  organization: "IEEE Région 8"
+  summary: "Reconnaissance reçue pour l’organisation du Tunisia Entrepreneurship Summit, classé parmi les meilleurs événements entrepreneuriaux d’IEEE Région 8 en 2020. Ce programme FinTech d’un mois réunissait ateliers, mentorat et présentations d’équipes."
+  image_caption: "Visuel officiel de reconnaissance d’IEEE Région 8, publié le 27 février 2021."
+
+supcom-challenge:
+  title: "Troisième prix, Challenge entrepreneurial de SUP’COM"
+  date_label: "18 juillet 2020"
+  amount_detail: "Prix de 2 000 TND + soutien additionnel de 500 TND de la STB"
+  summary: "Notre équipe s’est classée troisième avec AGRISITTER, une solution combinant des capteurs en entrepôt et une application mobile pour limiter la détérioration des récoltes entreposées."
+  image_caption: "L’équipe AGRISITTER lors de la remise des prix."
+
+cosyne-travel:
+  title: "Bourse New Attendee de COSYNE"
+  date_label: "Congrès : 29 février au 5 mars 2024"
+  summary: "Soutien pour ma première participation à COSYNE, à Lisbonne et Cascais, où j’ai présenté mes travaux de maîtrise comparant les représentations de visages en MEG et dans des réseaux de neurones. Le programme New Attendees aide les chercheuses et chercheurs à participer une première fois et à échanger avec la communauté."
+
+unique-travel:
+  title: "Bourse de voyage UNIQUE"
+  date_label: "Congrès : 29 février au 5 mars 2024"
+  summary: "Soutien pour la présentation de mon affiche à COSYNE 2024. La sélection porte sur la qualité de la proposition, la pertinence du congrès et les liens entre neurosciences et IA."
+
+rbiq-travel:
+  title: "Bourse de voyage en congrès du RBIQ"
+  date_label: "Congrès : 13 au 16 avril 2024"
+  summary: "Soutien pour mon affiche sur la reconnaissance des visages dans le cerveau et les réseaux de neurones lors de CNS 2024, le congrès annuel de la Cognitive Neuroscience Society à Toronto."
+
+green-island-travel:
+  title: "Bourse de voyage Smart Green Island"
+  date_label: "Makeathon : 4 au 7 mars 2020"
+  summary: "Bourse de voyage pour participer au Smart Green Island Makeathon 2020 à Grande Canarie, à la suite de mon implication dans l’équipe organisatrice de Smart Green Tunisia en 2019."
+
+ministry-supcom:
+  title: "Bourse nationale de mérite"
+  date_label: "Septembre 2018 à octobre 2021"
+  organization: "Ministère de l’Enseignement supérieur et de la Recherche scientifique, Tunisie · par l’entremise de SUP’COM"
+  summary: "Attribuée selon mon classement au concours national d’entrée aux écoles d’ingénieurs et mon admission à SUP’COM."

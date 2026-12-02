@@ -1,0 +1,36 @@
+maryem-benslimane:
+  stage_label: "تربّص هندسة ← ماجستير"
+  date_label: "من صيف 2024 لتوّا"
+  summary: "تمثيلات المشاعر في الـ EEG والشبكات العصبية الاصطناعية باستعمال تحليل تشابه التمثيلات (RSA). هالخدمة أثمرت ورقة بحثية تقبلت في الـ Main Track متاع NeurIPS 2026."
+  outcome_label: "اقرا ورقة NeurIPS 2026"
+
+syrine-mattousi:
+  stage_label: "طالبة ماجستير"
+  date_label: "من صيف 2025 لتوّا"
+  summary: "تصنيف الصرع من الـ EEG باستعمال خصائص الإشارة، الـ machine learning والـ foundation models. البوستر متاعها ربح جائزة Millénium Québecor لأحسن بوستر في USS 2026."
+  outcome_label: "جائزة أحسن بوستر USS 2026"
+
+fouad-lbakali:
+  stage_label: "ستاجيار بحث في الإجازة"
+  date_label: "صيف 2026"
+  summary: "تطوير foundation models للـ MEG."
+
+alexandre-louis:
+  stage_label: "ستاجيار بحث في الإجازة"
+  date_label: "صيف 2026"
+  summary: "تصنيف تذكّر الأحلام باستعمال الهندسة الريمانية والـ machine learning."
+
+mehdi-jerbi:
+  stage_label: "ستاجيار بحث في الإجازة"
+  date_label: "صيف 2025"
+  summary: "تصنيف اضطراب فرط الحركة ونقص الانتباه (ADHD) من تسجيلات EEG للأطفال باستعمال الـ machine learning."
+
+anis-abdeladim:
+  stage_label: "ستاجيار بحث في الإجازة"
+  date_label: "صيف 2024"
+  summary: "تصنيف هوية الوجوه في استمرارية لبحث الماجستير متاعي."
+
+meriem-rebaani:
+  stage_label: "ستاجيار تخرّج في الهندسة"
+  date_label: "صيف 2024"
+  summary: "كيفاش دوال الخسارة (loss functions) تأثّر على التمثيلات في نماذج التعرّف على الوجوه."

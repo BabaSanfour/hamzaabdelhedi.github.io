@@ -26,7 +26,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (desktopMenu.matches) return;
       menu.classList.add("is-open");
       menuOpenButton.setAttribute("aria-expanded", "true");
-      menuOpenButton.setAttribute("aria-label", "Close navigation menu");
+      var closeLabel = typeof menuOpenButton.getAttribute === "function" ? menuOpenButton.getAttribute("data-label-close") : null;
+      menuOpenButton.setAttribute("aria-label", closeLabel || "Close navigation menu");
       body.classList.add("menu-open");
       menuCloseButton.focus();
       backgroundItems.forEach(function (item) {
@@ -38,7 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function menuClose(restoreFocus) {
       menu.classList.remove("is-open");
       menuOpenButton.setAttribute("aria-expanded", "false");
-      menuOpenButton.setAttribute("aria-label", "Open navigation menu");
+      var openLabel = typeof menuOpenButton.getAttribute === "function" ? menuOpenButton.getAttribute("data-label-open") : null;
+      menuOpenButton.setAttribute("aria-label", openLabel || "Open navigation menu");
       body.classList.remove("menu-open");
       previousInert.forEach(function (wasInert, item) { item.inert = wasInert; });
       previousInert.clear();
@@ -141,9 +143,11 @@ document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.setAttribute("data-theme", theme);
     if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#111214" : "#f2f6ff");
     if (themeToggle) {
+      var labelLight = themeToggle.getAttribute("data-label-light") || "Switch to light mode";
+      var labelDark = themeToggle.getAttribute("data-label-dark") || "Switch to dark mode";
       themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-label", isDark ? labelLight : labelDark);
+      themeToggle.setAttribute("title", isDark ? labelLight : labelDark);
     }
     if (logoImage && persist) {
       logoImage.setAttribute("src", logoImage.getAttribute(isDark ? "data-dark-src" : "data-light-src"));

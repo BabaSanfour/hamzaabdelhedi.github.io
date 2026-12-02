@@ -1,0 +1,38 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign award_years = site.data.recognition | group_by: 'year' | sort: 'name' | reverse %}
+<div class="activity-page awards-page">
+  <header class="awards-heading">
+    <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span><span>{{ t.awards.title | escape }}</span></h1>
+    <p class="awards-heading__lead">{{ t.awards.lead }}</p>
+  </header>
+  <div class="awards-controls" data-awards-controls hidden>
+    <div class="awards-filters" role="group" aria-label="{{ t.awards.filter_aria | escape }}">
+      <button type="button" data-award-filter="all" aria-pressed="true">{{ t.awards.filter_all | escape }}</button>
+      <button type="button" data-award-filter="scholarships" aria-pressed="false">{{ t.awards.filter_scholarships | escape }}</button>
+      <button type="button" data-award-filter="distinctions" aria-pressed="false">{{ t.awards.filter_distinctions | escape }}</button>
+      <button type="button" data-award-filter="travel" aria-pressed="false">{{ t.awards.filter_travel | escape }}</button>
+    </div>
+    <p class="awards-results" data-awards-results role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="awards-timeline" data-awards-timeline>
+    <svg class="awards-road" aria-hidden="true" focusable="false"><path class="awards-road__wash"/><path class="awards-road__line"/></svg>
+    {% assign award_position = 0 %}
+    {% for year in award_years %}
+    <section class="awards-year" aria-labelledby="awards-{{ year.name }}">
+      <h2 id="awards-{{ year.name }}" tabindex="-1" data-road-stop>{{ year.name }}</h2>
+      <ul class="awards-year__records">
+        {% assign dated_awards = year.items | where_exp: 'record', 'record.sort_date != nil' | sort: 'sort_date' | reverse %}
+        {% assign year_only_awards = year.items | where_exp: 'record', 'record.sort_date == nil' %}
+        {% assign ordered_awards = dated_awards | concat: year_only_awards %}
+        {% for record in ordered_awards %}
+          {% assign award_side = award_position | modulo: 2 %}
+          {% include award-entry.html record=record side=award_side %}
+          {% assign award_position = award_position | plus: 1 %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ '/js/awards.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

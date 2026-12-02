@@ -1,0 +1,135 @@
+---
+title: مجتمع Neuro-AI
+lang: tn
+layout: default
+nav_parent: /community/
+base_route: /community/neuroai/
+permalink: /tn/community/neuroai/
+description: نشاطي في لجنة شؤون الطلبة في UNIQUE، تنظيم السيمبوزيومات، التطوّع في المؤتمرات وتسيير البانيلات في MAIN وCuttingEEG وNeuroAI Creative Hacknight.
+image: /images/uss-2023/welcome-session.jpg
+image_alt: الجلسة الافتتاحية لسيمبوزيوم طلبة UNIQUE 2023، قدّام قاعة معبّية بمحاضرين ومشاركين.
+---
+{% assign committee = site.data.community | where: 'id', 'unique-committee' | first %}
+{% assign uss = site.data.community | where: 'id', 'uss-2023-organizing' | first %}
+{% assign africa_panel = site.data.community | where: 'id', 'main-2026-africa-panel' | first %}
+{% assign careers = site.data.community | where: 'id', 'main-careers-panel' | first %}
+{% assign ethics = site.data.community | where: 'id', 'unique-dei-panel' | first %}
+{% assign garden = site.data.community | where: 'id', 'cuttingeeg' | first %}
+<article class="activity-page neuroai-community">
+  <a class="neuroai-community__back" href="{{ '/tn/community/#unique-committee' | relative_url }}"><span aria-hidden="true">→</span> رجوع للمجتمع</a>
+  <header class="neuroai-community__opening">
+    <div class="neuroai-community__intro">
+      <p class="neuroai-community__stamp"><span class="neuroai-community__dot" aria-hidden="true"></span>2022–2026</p>
+      <h1>مجتمع Neuro-AI</h1>
+      <p>خدمت مع زملاء طلبة، باحثين وفرق تنظيم على لقاءات UNIQUE ومؤتمرات MAIN وCuttingEEG. الإيفنتات والبانيلات اللي لوطة تحكي على المجهودات الجماعية هاذي.</p>
+      <p>مع المواعيد هاذي الكلّ، سيّرت بانيلات على الكاريير، الأخلاقيات والـ Neuro-AI في إفريقيا، عاونت في اللوجستيك وشاركت في تنظيم سيمبوزيومات طلابية.</p>
+      <nav class="neuroai-community__jump" aria-label="في الصفحة هاذي">
+        <a href="#shared-conversations">البانيلات <span aria-hidden="true">↓</span></a>
+        <a href="#conference-teams">المؤتمرات <span aria-hidden="true">↓</span></a>
+        <a href="#unique-committee">لجنة الطلبة <span aria-hidden="true">↓</span></a>
+        <a href="#student-gatherings">السيمبوزيومات واللقاءات <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include neuroai-community-photo.html photo=uss.image lead=true place='مونتريال · جوان 2023' caption='افتتاح سيمبوزيوم طلبة UNIQUE' %}
+  </header>
+
+  <section class="neuroai-community__section" id="shared-conversations" aria-labelledby="conversations-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conversations-title">البانيلات</h2>
+    </header>
+    <div class="neuroai-community__panels">
+        <section class="neuroai-community__dialogue" id="main-2026-africa-panel" aria-labelledby="africa-panel-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="africa-panel-title">Neuro-AI in Africa: Challenges and Opportunities</h3>
+          <p class="neuroai-community__meta">رئيس مشارك ومسيّر · 30 أكتوبر 2026 · MAIN 2026</p>
+          <p>بانيل ترأّستو وسيّرتو مع كريم الجربي، خصّصناه للبحث العلمي، التكوين والتعاونات في مجال Neuro-AI في إفريقيا الكلّ.</p>
+          <a href="{{ '/tn/presentations/#main-2026-africa-panel' | relative_url }}">شوف البانيل والمتدخّلين <span aria-hidden="true">←</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=africa_panel.image place='مونتريال · أكتوبر 2026' caption='تسيير بانيل Neuro-AI in Africa في MAIN 2026' %}
+        </section>
+        <section aria-labelledby="ethics-title">
+          <h3 id="ethics-title">الأخلاقيات والإنصاف والتنوّع والإدماج في Neuro-AI</h3>
+          <p class="neuroai-community__meta">مسيّر · 9 ماي 2024 · USS 2024</p>
+          <p>تسيير بانيل حول الأخلاقيات، الإنصاف، التنوّع والإدماج في سيمبوزيوم طلبة UNIQUE 2024.</p>
+          <a href="{{ '/tn/presentations/#unique-dei-panel' | relative_url }}">شوف البانيل والبرنامج <span aria-hidden="true">←</span></a>
+        </section>
+        <section class="neuroai-community__dialogue" aria-labelledby="careers-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="careers-title">آفاق الكاريير في Neuro-AI</h3>
+          <p class="neuroai-community__meta">مسيّر · 12 ديسمبر 2022 · MAIN 2022</p>
+          <p>تحضير وتسيير بانيل نستكشفو فيه مختلف المسارات المهنية بين علوم الأعصاب والذكاء الاصطناعي.</p>
+          <a href="{{ '/tn/presentations/#main-careers-panel' | relative_url }}">تفرّج في البانيل وتعرّف على الضيوف <span aria-hidden="true">←</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=careers.image place='مونتريال · ديسمبر 2022' caption='بانيل آفاق الكاريير في Neuro-AI في MAIN 2022' %}
+        </section>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="conference-teams" aria-labelledby="conferences-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conferences-title">المؤتمرات</h2>
+      <p>تطوّعت في اللوجستيك في مؤتمر MAIN (2022 و2024 و2025) وعاونت في تنظيم CuttingEEG Montreal Garden في 2023.</p>
+    </header>
+    <ul class="neuroai-community__events neuroai-community__events--grid">
+      {% include neuroai-community-event.html id='main-2025-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2024-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2022-organizing' card=true %}
+    </ul>
+    <div class="neuroai-community__garden">
+      <ul class="neuroai-community__events">{% include neuroai-community-event.html id='cuttingeeg' %}</ul>
+      {% include neuroai-community-photo.html photo=garden.image place='مونتريال · أكتوبر 2023' caption='اللجنة التنظيمية لـ CuttingEEG Montreal Garden' %}
+    </div>
+    <p class="neuroai-community__teaching">وبخلاف اللوجستيك، قرّيت زادة في الجزء التعليمي متاع MAIN 2024. <a href="{{ '/tn/teaching/#main-rsa' | relative_url }}">شوف ورشة تحليل التشابه التمثيلي (RSA) <span aria-hidden="true">←</span></a></p>
+  </section>
+
+  <section class="neuroai-community__role" id="unique-committee" aria-labelledby="committee-title">
+    <div>
+      <p class="neuroai-community__tag">سبتمبر 2022–أوت 2024</p>
+      <h2 id="committee-title">لجنة شؤون الطلبة في UNIQUE</h2>
+      <p class="neuroai-community__meta">همزة وصل مع اللجنة العلمية</p>
+      <p>في عهدتي 2022–2023 و2023–2024، كنت همزة الوصل بين لجنة الطلبة واللجنة العلمية في UNIQUE، وفي نفس الوقت نعاون في تنظيم الأنشطة الطلابية وبرشا لقاءات متاع المركز.</p>
+    </div>
+    <div class="neuroai-community__role-context">
+      <h3>تقريب فرق البحث من بعضها</h3>
+      <p>الأنشطة كانت تتنوّع بين السيمبوزيومات الطلابية السنوية والخلوات العلمية، حتى للّقاءات الخفيفة والمفتوحة اللي تربط الجيل الجديد في علوم الأعصاب والذكاء الاصطناعي.</p>
+      <ul class="neuroai-community__resources" aria-label="روابط لجنة UNIQUE">
+        <li><a href="https://unique-students.github.io/">موقع لجنة شؤون الطلبة <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.unique.quebec/students">أرشيف اللجنة <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="student-gatherings" aria-labelledby="gatherings-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="gatherings-title">السيمبوزيومات واللقاءات الطلابية</h2>
+      <p>سيمبوزيومات، خلوات ولقاءات طلبة عاونت في تنظيمها ولّا مدّيت فيها يد العون خلال تجربتي في UNIQUE.</p>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='uss-2024-organizing' %}
+      {% include neuroai-community-event.html id='unique-gathering-spring-2024' %}
+      {% include neuroai-community-event.html id='unique-celebration-2023' %}
+      {% include neuroai-community-event.html id='unique-fellows-2023' %}
+      {% include neuroai-community-event.html id='unique-retreat-2023-organizing' %}
+      {% include neuroai-community-event.html id='uss-2023-organizing' %}
+      {% include neuroai-community-event.html id='hbhl-unique-2023' %}
+    </ul>
+  </section>
+
+  <section class="neuroai-community__section" id="other-events" aria-labelledby="other-events-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="other-events-title">إيفنتات مجتمعية أخرى</h2>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='neuroai-hacknight-2023' %}
+    </ul>
+  </section>
+
+  <footer class="neuroai-community__footer">
+    <p>تصاور السيمبوزيومات ماخوذة من الألبومات الرسمية متاع <a href="https://unique-students.github.io/2023/gallery.html">USS 2023</a> و<a href="https://unique-students.github.io/2024/gallery.html">USS 2024</a>، والـ visuals متاع دورات MAIN من المواقع الرسمية لـ MAIN 2022 و2024 و2025. بقية التصاور تبارطاجات في ملخّصاتي للإيفنتات، تلقى روابطها مع كل نشاط.</p>
+    <ul class="neuroai-community__resources" aria-label="كمّل تصفّح">
+      <li><a href="{{ '/tn/community/' | relative_url }}"><span aria-hidden="true">→</span> المجتمع والعمل التطوعي</a></li>
+      <li><a href="{{ '/tn/presentations/' | relative_url }}">المحاضرات والبوسترات <span aria-hidden="true">←</span></a></li>
+      <li><a href="{{ '/tn/teaching/' | relative_url }}">التدريس والتأطير <span aria-hidden="true">←</span></a></li>
+    </ul>
+  </footer>
+</article>

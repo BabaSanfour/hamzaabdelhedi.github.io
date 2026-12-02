@@ -1,0 +1,636 @@
+code: qc
+html_lang: fr-CA
+og_locale: fr_CA
+dir: ltr
+prefix: /qc
+label: FR-CA
+name: Français (Québec)
+
+chrome:
+  skip_to_content: Aller au contenu principal
+  home_aria: "Hamza Abdelhedi — Accueil"
+  header_subtitle: "Neurosciences computationnelles · M/EEG · IA"
+  utility_aria: Profils et contact
+  primary_nav_aria: Navigation principale
+  open_menu: Ouvrir le menu
+  close_menu: Fermer le menu
+  menu_title: Menu
+  back_to_top: Haut de page
+  theme_to_dark: Passer au mode sombre
+  theme_to_light: Passer au mode clair
+  theme_toggle_title: Changer de thème
+  lang_switcher_aria: Langue
+  contact_label: Contact
+  cv_label: CV (PDF)
+  full_cv_label: CV complet (PDF)
+  footer_work: Travaux
+  footer_more: Explorer
+  footer_social_aria: Réseaux et profils
+  footer_built: Fait avec Jekyll et Bookshop.
+  explore_more: Continuer la visite
+
+nav:
+  research: Recherche
+  publications: Publications
+  software: Logiciels
+  teaching: Enseignement
+  presentations: Présentations
+  community: Communauté
+  awards: Prix
+  updates: Nouvelles
+  about: À propos
+
+footer_nav:
+  research: Recherche
+  publications: Publications
+  software: Logiciels
+  teaching: Enseignement et mentorat
+  about: À propos
+  community: Communauté et implication
+  presentations: Présentations et affiches
+  awards: Prix et bourses
+  updates: Nouvelles
+
+contact_banner:
+  heading: On jase ?
+  cta: Écris-moi
+  aria: Invitation à prendre contact
+  home_text: Une question, une idée, ou juste envie de dire allô ? Ça me ferait plaisir de te lire.
+  about_text: Envie de jaser de M/EEG, d’outils open-source en neurosciences, d’une collaboration ou d’un atelier ?
+  research_text: Envie d’échanger sur la prise de décision, l’EEG clinique, les liens cerveau–IA ou le M/EEG open-source ?
+  software_text: Des questions sur le débruitage M/EEG, les pipelines reproductibles ou l’envie de contribuer ?
+  teaching_text: Des questions sur le matériel de cours, les ateliers ou le mentorat ?
+  presentations_text: Une question sur une présentation ou envie de m’inviter à parler ?
+  community_text: En train de monter un atelier, un événement ou un projet communautaire ? Hésite pas à m’écrire.
+
+home:
+  greeting: "Allô 👋, moi c’est Hamza"
+  pronouns: il/lui
+  pronouns_url: ""
+  statement: Je cherche à comprendre comment l’activité du cerveau guide nos décisions en temps réel. Je travaille aussi sur la perception, l’EEG clinique et ce qui rapproche le cerveau et l’IA.
+  degree_prefix: Doctorant en génie biomédical
+  faculty_label: Faculté de médecine
+  affiliations_aria: Affiliations
+  p1_prefix: "Dans le cadre de mon doctorat, sous la direction de "
+  p1_and: " et "
+  p1_mid: ", j’étudie comment le cerveau humain prend des décisions en temps réel à partir d’enregistrements MEG et EEG. En parallèle, je bâtis le "
+  p1_clinical_link: pipeline d’analyse en EEG pédiatrique
+  p1_at: " en collaboration avec le "
+  p2_prefix: "Je développe des outils open-source pour analyser les signaux cérébraux, comme "
+  p2_and: " et "
+  p2_mne_prefix: ", et je contribue à l’"
+  p2_mne_link: écosystème MNE
+  p2_share_prefix: ". J’aime partager des méthodes concrètes par l’"
+  p2_teaching: enseignement
+  p2_mentoring: le mentorat
+  p2_and_final: " et l’"
+  p2_community: implication communautaire
+  p2_share_suffix: ", toujours dans un esprit de science ouverte."
+  p3_prefix: "Chez "
+  p3_mid: ", je participe à des "
+  p3_ai_link: projets d’IA pour les langues autochtones et peu représentées
+  p3_and: " et j’anime des "
+  p3_workshops_link: ateliers pratiques
+  p4_origin_prefix: "Je viens de "
+  p4_now_based: " et je vis maintenant à "
+  p4_more_link: Mon parcours en détail
+  research_title: Axes de recherche
+  research_link: Toute ma recherche
+  research_intro: Je fais le pont entre des questions de cognition et d’apprentissage et les méthodes pour lire l’activité cérébrale.
+  research_direction_cta: Voir cet axe
+  publications_title: Publications choisies
+  publications_link: Toutes les publications
+  software_title: Logiciels open-source
+  software_link: Tous les logiciels
+  teaching_title: Enseignement et mentorat
+  teaching_link: Voir cours et ateliers
+  path_title: Mon parcours
+  path_link: Voir tout mon parcours
+  news_title: Dernières nouvelles
+  news_link: Toutes les nouvelles
+  news_hint: Défiler pour voir la suite
+  awards_title: Prix et bourses
+  awards_link: Tous les prix et bourses
+  talks_title: Présentations et affiches
+  talks_link: Toutes les présentations
+  community_title: Communauté et implication
+  community_link: Voir mon implication
+  visit_website: Voir le site
+  format_poster: Affiche
+  format_lecture: Cours invité
+  format_reading: Club de lecture
+  format_talk: Présentation
+
+research:
+  eyebrow: "M/EEG · Neurosciences computationnelles · IA"
+  title: Recherche
+  lead: J’étudie comment la dynamique du cerveau humain façonne la cognition dans le temps, en combinant le MEG et l’EEG (M/EEG), la modélisation computationnelle et l’IA. Pour mon doctorat, je regarde comment l’activité cérébrale intègre des indices sensoriels qui changent en continu alors que la pression du temps monte pendant une décision. À côté de ça, je compare des réseaux de neurones artificiels aux réponses du cerveau humain, j’évalue des modèles de fondation EEG sur des examens cliniques pédiatriques et je bâtis des outils d’analyse open-source avec mes collègues.
+  jump_aria: Aller à une section
+  methods_map_jump: Carte des méthodes
+  projects_jump: 5 projets
+  glance_aria: En bref
+  glance_kicker: En ce moment
+  core_questions: Questions clés
+  projects_label: Projets
+  enlarge_figure: Agrandir la figure
+  key_papers: Articles clés
+  preprint_label: Prépublication
+  map_title: Comment tout se relie
+  map_key_aria: Légende de la carte
+  map_legend_project: Projet
+  map_legend_method: Méthode partagée
+  map_intro: Clique sur une méthode ou un projet pour voir ce qui les relie et filtrer la liste en dessous. Les zones regroupent les méthodes par proximité conceptuelle.
+  map_fallback: Dynamique neuronale, représentations apprises et prédiction relient ces cinq projets. Chaque projet renvoie directement à ses axes de recherche.
+  map_reset: Tout afficher
+  map_eyebrow: Carte conceptuelle
+  map_all_title: Une même question, plusieurs angles
+  map_all_p1: Le M/EEG et la modélisation computationnelle relient mes trois axes grâce à des méthodes communes. Chaque zone rassemble des projets qui partagent une même approche analytique.
+  map_all_p2: L’EEG clinique pédiatrique se retrouve au centre parce qu’il croise à la fois dynamique neuronale, représentations apprises et évaluation prédictive.
+  map_tip_prefix: "Clique sur un point pour filtrer, ou appuie sur "
+  map_tip_suffix: " pour tout réafficher."
+  map_shared_method: Méthode partagée
+  map_connected_projects: Projets liés
+  map_project_prefix: "Projet · "
+  map_methods_used: Méthodes utilisées
+  map_read_prefix: "Découvrir : "
+  map_related_paper: article lié
+  map_related_papers: articles liés
+  map_tools_used: Outils utilisés
+  node_decisions: Décisions
+  node_perception: Perception
+  node_brain_states: États cérébraux
+  node_clinical_eeg: EEG clinique
+  node_foundation_models: Modèles M/EEG
+  projects_title: Projets et collaborations
+  projects_intro: Cinq projets en cours ou terminés, avec la question au cœur du travail, mon rôle et les axes associés.
+  show_all_5: Voir les 5
+  footer_publications: Voir toutes les publications
+  footer_software: Logiciels et contributions open-source
+  footer_presentations: Présentations et affiches
+  footer_mentoring: Mentorat en recherche
+  glance:
+    - label: Thèse de doctorat
+      title: Décider quand l’information change
+      detail: Comment la dynamique cérébrale, la pression du temps et l’état du cerveau mènent à un choix, sous la direction de Karim Jerbi et Paul Cisek.
+      url: /qc/project/dynamic-decision-making.html
+    - label: EEG clinique
+      title: EEG pédiatrique au CHU Sainte-Justine
+      detail: Mise en place du pipeline clinique et comparaison entre mesures classiques et modèles de fondation EEG en TDAH et en épilepsie.
+      url: /qc/project/pediatric-clinical-eeg.html
+    - label: Outils open-source
+      title: MNE-Denoise · CoCo-PiPe
+      detail: Des bibliothèques Python bâties avec des collaborateurs pour le débruitage, les trajectoires neuronales et le décodage.
+      url: /qc/software/
+  directions:
+    neural-dynamics:
+      title: Dynamique neuronale et cognition
+      short_title: Dynamique et cognition
+      home_summary: |-
+        J’étudie comment le cerveau orchestre nos décisions et notre expérience consciente.
+        Je regarde comment ça varie selon l’état cérébral, les troubles et les personnes.
+      summary: J’étudie comment l’activité distribuée du cerveau guide la prise de décision et l’expérience consciente, et comment l’état cérébral du moment influence la cognition d’un essai et d’une personne à l’autre.
+      approach: Je combine reconstruction de sources M/EEG, modèles comportementaux, trajectoires neuronales, couplage et décodage pour explorer les décisions dynamiques, l’activité au repos et les états de conscience.
+      questions:
+        - Comment l’activité cérébrale à grande échelle combine-t-elle des indices sensoriels qui évoluent et la pression du temps qui monte, avant et après le moment du choix ?
+        - Comment les rythmes au repos, la pente apériodique et la complexité du signal sont-ils liés à l’apprentissage verbal, aux différences individuelles et aux états non ordinaires de conscience ?
+      figure_caption: "Démarche d’analyse des trajectoires neuronales de faible dimension tirée de Hadid et al. (2026) ; illustre la méthode plutôt que des résultats empiriques."
+    brains-and-ai:
+      title: "Représentations : cerveau et IA"
+      short_title: Cerveau et IA
+      home_summary: |-
+        Je regarde comment l’apprentissage façonne les représentations dans le cerveau et en IA.
+        Je compare ce que les réseaux de neurones apprennent aux signaux cérébraux humains.
+      summary: Je cherche à voir comment la façon d’entraîner un modèle façonne ses représentations internes, autant en comparant des modèles de vision au M/EEG humain qu’en testant ce que captent vraiment les modèles de fondation EEG en clinique.
+      approach: J’utilise l’analyse de similarité représentationnelle (RSA) dans le temps avec des contrôles stricts (modèles non entraînés et structure des stimuli), ainsi que des tests d’identité et d’adaptation sur des EEG cliniques.
+      questions:
+        - Comment le pré-entraînement générique, la reconnaissance d’identité faciale et l’affinage sur les émotions changent-ils l’alignement entre les modèles de vision et le cortex visuel humain ?
+        - Quels gains d’alignement cerveau–modèle tiennent encore la route face à des contrôles stricts (modèles non entraînés, permutations et structure visuelle de bas niveau) ?
+        - Les modèles de fondation EEG encodent-ils un signal clinique partagé entre patient·es, ou surtout l’identité individuelle de chaque personne ?
+      figure_caption: "Plan d’étude sur l’alignement EEG–modèles pour les expressions faciales dynamiques, tiré de Benslimane, Abdelhedi, Hadid et Jerbi (NeurIPS 2026)."
+    meeg-methods:
+      title: Méthodes computationnelles pour le M/EEG
+      short_title: Méthodes M/EEG
+      home_summary: |-
+        Je développe des méthodes pour extraire et interpréter l’information des signaux M/EEG.
+        Je vérifie comment elles tiennent la route d’une tâche et d’une personne à l’autre.
+      summary: Je conçois et je teste des méthodes open-source pour nettoyer les signaux EEG et MEG, suivre des trajectoires de faible dimension et bâtir des pipelines reproductibles, en labo comme en clinique.
+      approach: Je développe et j’enrichis des outils comme CoCo-PiPe, MNE-Denoise, Coord2Region et MNE-Python, en évaluant leur robustesse sur des jeux de données très variés.
+      questions:
+        - Dans quelles conditions les modèles de fondation EEG pré-entraînés dépassent-ils vraiment les descripteurs classiques sur des examens cliniques de routine, à protocole d’entraînement égal ?
+        - Comment le prétraitement, le déséquilibre des classes, le découpage par patient·e et les métriques d’évaluation déterminent-ils ce qui généralise réellement ?
+      figure_caption: "Pistes de développement proposées pour des modèles de fondation MEG, tirées de Thölke et al. (2026) ; pistes conceptuelles plutôt qu’un classement."
+
+publications:
+  title: Publications
+  lead: Articles publiés, prépublications et contributions scientifiques.
+  filters_aria: Filtres des publications
+  search_label: Chercher dans les publications
+  search_placeholder: Chercher un article, un auteur, un mot-clé…
+  type_label: Type
+  year_label: Année
+  keywords_label: Mots-clés
+  all_label: Tout
+  clear_types: Effacer les types
+  clear_years: Effacer les années
+  clear_keywords: Effacer les mots-clés
+  match_keywords: Correspondance
+  match_any: Au moins un
+  match_all: Tous
+  keywords_hint: Les grands thèmes incluent leurs sous-thèmes.
+  reset: Réinitialiser
+  reset_aria: Réinitialiser tous les filtres
+  newest_first: Les plus récentes d’abord
+  no_results: Aucune publication ne correspond à ces filtres.
+  reset_filters: Réinitialiser les filtres
+  empty: Aucune publication trouvée pour l’instant.
+  type_journal: Articles de revue
+  type_conference_proceedings: Actes de conférence
+  type_conference_paper: Articles de conférence
+  type_conference_abstract: Résumés de conférence
+  type_preprint: Prépublications
+  type_thesis: Mémoires et thèses
+  badge_journal: Article de revue
+  badge_conference_proceedings: Actes de conférence
+  badge_conference_paper: Article de conférence
+  badge_conference_abstract: Résumé de conférence
+  badge_preprint: Prépublication
+  badge_thesis: Thèse / mémoire
+  status_published: Publié
+  status_accepted: Accepté
+  status_preprint: Prépublication
+  status_under_review: En évaluation
+  status_submitted: Soumis
+  abstract_label: Résumé
+  read_paper: Lire l’article
+  code_label: Code
+  cite_label: Citer
+  tutorial_label: Tutoriel
+  data_label: Données
+  project_label: Projet
+  poster_label: Affiche
+  all_authors: Tous les auteurs
+  fewer_authors: Moins d’auteurs
+  enlarge_figure: Agrandir la figure
+
+software:
+  title: Logiciels
+  lead: Je bâtis et je maintiens des outils open-source pour les neurosciences, et je contribue aux bibliothèques que j’utilise au quotidien.
+  developed_title: Outils que j’ai développés
+  contributions_jump: Contributions
+  contributions_title: Autres contributions open-source
+
+teaching:
+  title: Enseignement et mentorat
+  lead_prefix: "Je crée des tutoriels ouverts, j’enseigne à l’université et en atelier, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi, dont un projet ayant mené à un "
+  lead_paper_link: article à NeurIPS 2026
+  lead_and: " et un autre à un "
+  lead_award_link: prix de la meilleure affiche
+  nav_aria: Sur cette page
+  nav_resources: Matériel ouvert
+  nav_courses: Cours et ateliers
+  nav_mentoring: Mentorat
+  resources_title: Matériel d’apprentissage
+  resources_lead: Diapos, tutoriels et notebooks mis en ligne pour apprendre et explorer l’IA et les neurosciences.
+  foundation_label: Bases et workflows
+  pca_label: Des signaux aux trajectoires
+  pca_hint: Observe comment les réponses évoluent dans le temps, puis fouille dans les notebooks et rapports interactifs.
+  courses_title: Cours et ateliers
+  courses_lead: À l’université, en école d’été et en atelier pratique.
+  university_title: Cours universitaires
+  university_sub: Université de Montréal
+  summer_title: Écoles d’été
+  summer_sub: Cours, code et accompagnement de projets
+  workshops_title: Ateliers
+  workshops_sub: Des ateliers concrets pour mettre les mains dans le code
+  mentoring_title: Mentorat en recherche
+  mentoring_lead: J’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi.
+  mentoring_ongoing: En ce moment
+  mentoring_earlier: Projets précédents
+
+presentations:
+  title: Présentations et affiches
+  lead: Représentations cérébrales, méthodes ouvertes et questions de responsabilité en IA.
+  link_workshops: Ateliers pratiques et matériel
+  link_bio: Courte bio (conférences)
+  link_invite: M’inviter à présenter
+  nav_aria: Sections des présentations
+  section_talks: Présentations
+  section_lectures: Cours invités
+  section_posters: Affiches
+  section_panels: Panels
+  section_other: Autres
+  section_other_heading: Autres présentations
+
+community:
+  title: Communauté et implication
+  lead: Conférences, ateliers et projets communautaires entre la Tunisie, le Québec et ailleurs.
+  chapters_aria: Chapitres de cette page
+  chapter_now: Enseignement, science ouverte et responsabilité en IA
+  chapter_now_stamp: 2024–aujourd’hui
+  chapter_research: Neuro-IA au Québec
+  chapter_research_stamp: 2022–2026
+  chapter_roots: Tech, IA et implication en Tunisie
+  chapter_roots_stamp: 2018–2023
+  start_2018: Partir de 2018
+  indigenous_title: Collaborations avec des communautés autochtones
+  abundant_tag: Recherche et collaboration
+  abundant_p1: Avec l’AIAI Lab et les ateliers Future Imaginaries, je mets mon bagage en apprentissage automatique et en neurosciences au service de projets en IA dirigés par des Autochtones, aux côtés d’artistes, de linguistes et de chercheur·es.
+  abundant_p2: Dans mon entrevue avec le projet, je reviens sur mon parcours, l’enseignement interdisciplinaire et ce que ça veut dire d’appuyer une IA portée par des communautés autochtones.
+  abundant_role_link: Mon rôle de recherche
+  abundant_interview_link: Lire l’entrevue
+  pathfinders_p: Avec l’équipe d’instructeur·rices et de mentors, j’enseigne la programmation et l’apprentissage automatique à des participant·es des Premières Nations, Inuit et Métis, entre cours, heures de bureau et projets concrets en IA.
+  pathfinders_materials: Cours et matériel
+  pathfinders_about: À propos du programme
+  future_p: Co-animés avec Ceyda Yolgörmez (et Hugo Berard à Tkaronto et Hawaiʻi), ces ateliers d’introduction à l’IA et aux modèles de langage ont été montés avec quatre pôles de recherche autochtones au Canada et à Hawaiʻi.
+  future_materials: Séances et matériel
+  scientific_title: Science ouverte, rayonnement et responsabilité en IA
+  opensource_col: Open-source, conférences et soutien étudiant
+  military_col: Questionner l’IA militaire
+  peer_review_title: Évaluation par les pairs
+  unique_title: Comité des affaires étudiantes de UNIQUE
+  unique_p1: Au comité étudiant de UNIQUE (le centre québécois en Neuro-IA), j’ai fait le lien avec le comité scientifique et aidé à organiser des symposiums, retraites, hacknights et panels sur les carrières, l’éthique et l’inclusion.
+  unique_p2: J’ai aussi donné un coup de main pour organiser le CuttingEEG Montreal Garden en octobre 2023, fait du bénévolat à MAIN en 2022, 2024 et 2025, et co-animé le panel Neuro-AI in Africa à MAIN 2026.
+  unique_link: Voir les événements Neuro-IA et photos
+  neuroai_sub: Conférences, panels et rencontres étudiantes
+  conferences_col: Conférences
+  panels_col: Panels et événements
+  unique_gatherings_col: Symposiums, retraites et rencontres UNIQUE
+  ieee_title: Relancer IEEE SUP’COM
+  ieee_p1: Je suis entré dans la branche étudiante IEEE de SUP’COM (École supérieure des communications de Tunis) comme membre, puis je l’ai présidée pour la remettre sur pied après plusieurs années d’arrêt, avant d’accompagner les équipes suivantes.
+  ieee_p2: C’était avant tout une aventure collective, lancée avec le soutien de l’ancienne présidente Amal Nammouchi et de nos ami·es, et poursuivie depuis par chaque comité.
+  ieee_link: Voir les événements IEEE SUP’COM et photos
+  outreach_sub: Hackathons, makeathons et événements tech
+  hack_p: Un hackathon Zindi de 12 heures en apprentissage automatique autour de la protection des tortues marines, histoire de réunir étudiant·es et mentors sur un vrai problème environnemental plutôt qu’un simple jeu de données de classe.
+  hack_link: Détails et photos de Hack for Earth
+  green_p: Co-organisation du premier Smart Green Makeathon en Tunisie, en marge du sommet Afric’Up, où 120 participant·es de 10 pays ont bâti de vrais prototypes matériels et logiciels.
+  green_cont_prefix: "J’ai aussi participé au "
+  green_cont_link: 5e Smart Green Island Makeathon
+  green_cont_suffix: ", avec le soutien d’ITQ GmbH."
+  green_link: Détails et photos de Smart Green
+  indabax_p: "Co-organisation du premier Deep Learning IndabaX en Tunisie à SUP’COM : toute une journée de conférences en IA, d’affiches et d’ateliers pratiques avec plus de 300 personnes."
+  indabax_link: Détails et photos d’IndabaX
+  tech_title: IoT, IA africaine et FinTech
+  tech_p: Une école d’hiver, un défi Zindi interuniversitaire et un mois d’entrepreneuriat organisés avec IEEE SUP’COM et des branches étudiantes partenaires.
+  tech_link: Voir les trois événements et photos
+  civic_sub: Implication citoyenne, représentation et bénévolat
+  beyond_campus: Hors campus
+  representation_col: Représentation étudiante et forums
+
+awards:
+  title: Prix et bourses
+  lead: Les bourses, prix et soutiens qui ont appuyé mes études, ma recherche et mon implication.
+  filter_aria: Filtrer par catégorie
+  filter_all: Tout
+  filter_scholarships: Bourses d’études et d’excellence
+  filter_distinctions: Prix et distinctions
+  filter_travel: Bourses de voyage
+
+updates:
+  title: Nouvelles
+  lead: Étapes importantes, nouveaux papiers, présentations, ateliers, logiciels et moments communautaires.
+  search_aria: Chercher dans les nouvelles
+  search_label: Chercher une nouvelle
+  search_placeholder: Chercher une nouvelle, un article, un événement…
+  year_label: Filtrer par année
+  all_years: Toutes
+  categories_label: Catégories
+  updates_word: nouvelles
+  update_word: nouvelle
+  clear_label: Effacer
+  filtered_by_topic: "Thème sélectionné : "
+  clear_topic: Retirer le thème
+  pills_aria: Filtrer par catégorie
+  archive_aria: Liste des nouvelles
+  pagination_aria: Pages des nouvelles
+  empty: Rien trouvé avec ces filtres. Essaie une autre catégorie ou efface ta recherche.
+  pill_all: Tout
+  pill_research: Recherche
+  pill_awards: Prix
+  pill_talks: Présentations
+  pill_teaching: Enseignement
+  pill_software: Logiciels
+  pill_community: Communauté
+  pill_milestones: Parcours
+
+about:
+  eyebrow_tunisia: Tunisie
+  title_prefix: "À propos de "
+  lead: Avant d’arriver en neurosciences computationnelles à Montréal, je suis passé par les maths, la physique et le génie des télécommunications en Tunisie.
+  p1: À Sfax, j’ai fait mon secondaire au Lycée Pilote Farhat Hached puis deux ans de prépa maths-physique à l’IPEIS, avant d’entrer en génie des télécommunications à SUP’COM (Ariana), où je me suis passionné pour le traitement du signal, l’imagerie et l’apprentissage automatique.
+  p2: En 2021, en pleine pandémie, j’ai fait mon projet de fin d’études à distance avec le labo du Pr Karim Jerbi à l’Université de Montréal, sur la façon dont la MEG humaine et les réseaux de neurones représentent les visages dans le temps. J’ai ensuite déménagé à Montréal pour ma maîtrise en IA au CoCoLab, au SNAILab et à Mila, puis j’ai enchaîné au doctorat en génie biomédical.
+  p3: Au doctorat, je regarde comment le cerveau intègre des indices sensoriels qui changent en temps réel pour mener à une décision, à partir d’enregistrements MEG et EEG et de modèles computationnels. Avec des clinicien·nes du CHU Sainte-Justine, je travaille aussi sur l’EEG pédiatrique en TDAH et en épilepsie, en comparant des marqueurs électrophysiologiques interprétables aux modèles de fondation EEG.
+  practice_title: Science ouverte, enseignement et communauté
+  opensource_title: Neurosciences open-source et reproductibilité
+  opensource_p_prefix: "Je veux que mes outils servent vraiment à d’autres labos, qu’on puisse ouvrir le code, l’adapter et le réutiliser facilement. Je développe "
+  opensource_p_and: " et je contribue à "
+  opensource_p_suffix: ", en mettant mon code et mes notebooks en accès libre dès que possible."
+  opensource_action: Voir mes logiciels et contributions
+  teaching_title: Enseignement et mentorat
+  teaching_p_prefix: "Comme auxiliaire d’enseignement à l’Université de Montréal, j’enseigne les neurosciences cognitives et l’analyse EEG, et j’accompagne au quotidien des étudiantes et étudiants dont les projets sont dirigés par le Pr Karim Jerbi, et dont plusieurs ont mené à des publications et à un prix d’affiche. Avec d’autres instructeur·rices et mentors, j’enseigne aussi la programmation et l’apprentissage automatique dans "
+  teaching_p_and: " et je co-anime les "
+  teaching_p_suffix: "."
+  teaching_action: Enseignement, mentorat et matériel
+  community_title: Implication communautaire et service
+  community_p1_prefix: "J’ai aidé à relancer la "
+  community_p1_mid: " en Tunisie, puis à organiser des événements en Neuro-IA ici au Québec avec le "
+  community_p1_suffix: ". Je collabore aussi à des recherches en IA dirigées par des Autochtones au sein d’Abundant Intelligences."
+  community_p2_prefix: "Je fais aussi de l’"
+  community_p2_link: évaluation par les pairs
+  community_p2_suffix: " pour le <em>Journal of Neural Engineering</em> et COSYNE, en plus d’évaluer des candidatures et de répondre aux questions des futur·es étudiant·es à Mila."
+  community_action: Voir mes implications
+  societal_title: Impacts sociétaux de l’IA
+  societal_p_prefix: "À Mila, j’ai co-organisé le "
+  societal_p_and: " ainsi qu’un "
+  societal_p_workshop: atelier sur les risques et dérives de l’IA militaire
+  societal_p_suffix: ", pour réfléchir aux enjeux sociaux, environnementaux et de gouvernance autour de l’IA."
+  fact_role: Rôle
+  fact_role_val: Doctorant
+  fact_based: Ville
+  fact_from: Origine
+  fact_from_val: Sfax, Tunisie
+  fact_focus: Sujets
+  fact_focus_val: "M/EEG · Prise de décision · Cerveau et IA · EEG clinique · Open-source"
+  fact_pronouns: Pronoms
+  btn_cv: Télécharger le CV (PDF)
+  btn_contact: Écris-moi
+  btn_bio: Courte bio
+  roles_title: Postes de recherche et collaborations
+  more_roles: Autres postes et stages
+  show_less: Réduire
+  education_title: Formation et diplômes
+  more_education: Parcours antérieur
+  coursework_title: Projets de cours et d’études
+  coursework_meta: "· 13 dépôts"
+  coursework_intro: Code exploratoire et travaux réalisés dans mes cours et formations (à part de mes outils maintenus et de mon matériel de cours).
+  hide_coursework: Masquer les projets de cours
+  bio_title: "Courte bio · conférences et événements"
+  bio_copy: Copier la bio
+  bio_text_prefix: "Hamza Abdelhedi est doctorant en génie biomédical à l’Université de Montréal, au Laboratoire de neurosciences cognitives et computationnelles (CoCoLab) et à Mila – Institut québécois d’intelligence artificielle, sous la direction des professeurs Karim Jerbi et Paul Cisek. Ingénieur en télécommunications diplômé de SUP’COM (Tunisie) et titulaire d’une maîtrise en informatique (IA) de l’Université de Montréal, il combine le M/EEG humain, la dynamique neuronale et la modélisation computationnelle pour étudier la prise de décision dynamique. En collaboration avec des clinicien·nes du CHU Sainte-Justine, il analyse aussi l’EEG pédiatrique en TDAH et en épilepsie à l’aide de marqueurs électrophysiologiques et de modèles de fondation EEG. Très engagé en science ouverte, il contribue à plusieurs outils en neurosciences, dont l’écosystème "
+  bio_text_suffix: ". Il est également auxiliaire d’enseignement en neurosciences cognitives, anime des ateliers d’apprentissage automatique et collabore à des recherches en IA dirigées par des Autochtones au sein d’Abundant Intelligences."
+  land_title: Reconnaissance territoriale
+  land_text: Tiohtià:ke / Montréal se trouve sur des terres autochtones non cédées. Je reconnais la Nation Kanien’kehá:ka comme gardienne des terres et des eaux sur lesquelles je vis et je travaille. Au fil de mes années à Montréal, cette ville est devenue mon chez-moi et j’apprends à mieux connaître l’histoire de ce territoire et des peuples qui y vivent depuis des millénaires. Je leur exprime ma profonde gratitude, je célèbre la richesse et la diversité de ces terres et je réaffirme mon engagement envers la vérité et la réconciliation.
+  land_link: Collaborer avec des communautés autochtones
+  interviews_title: Entrevues et conversations
+  interview1_desc: Mon passage du génie aux neurosciences, l’EEG clinique et la création d’outils M/EEG open-source.
+  interview2_title: Entrevue sur le leadership étudiant et Smart Green Tunisia
+  interview2_desc: Un retour plus ancien sur la relance d’IEEE SUP’COM et l’organisation d’événements tech en Tunisie.
+  failures_title: Refus et détours
+  failures_p1: Sur les sites académiques, on ne montre presque jamais les refus, les bourses ratées ou les idées qui mènent nulle part. Pourtant, ça fait autant partie de la recherche que le reste.
+  failures_p2: Je compte ajouter ici des notes concrètes et ce que j’en ai retenu au fil du temps.
+
+contact:
+  title: On jase ?
+  lead: Une question sur les neurosciences, l’IA, la science ouverte ou les études au Québec et au Canada ? Une idée à partager, ou juste envie de dire allô ? Ça me ferait vraiment plaisir de te lire.
+  write_title: Écris-moi
+  copy_email: Copier le courriel
+  based_prefix: "Installé à "
+  territorial_link: Reconnaissance territoriale
+  elsewhere_title: Me trouver ailleurs
+  support_title: S’y retrouver dans le milieu universitaire
+  support_p: J’ai eu la chance de pouvoir compter sur plusieurs personnes en chemin. Si tu es aux études ou que tu cherches tes repères dans le milieu universitaire, n’hésite pas à m’écrire. J’essaie de redonner ce que j’ai appris, surtout aux personnes sous-représentées en Neuro-IA.
+
+link_labels:
+  "Project page": "Page du projet"
+  "News": "Nouvelle"
+  "Award": "Prix"
+  "Talk": "Présentation"
+  "Talk & slides": "Présentation et diapos"
+  "Poster": "Affiche"
+  "Poster (PDF)": "Affiche (PDF)"
+  "Slides": "Diapos"
+  "Slides (PDF)": "Diapos (PDF)"
+  "Slides (PPTX)": "Diapos (PPTX)"
+  "Slides (Google Slides)": "Diapos (Google Slides)"
+  "Certificate (PDF)": "Certificat (PDF)"
+  "Paper": "Article"
+  "Read paper": "Lire l’article"
+  "Conference paper": "Article de conférence"
+  "Preprint": "Prépublication"
+  "Abstract": "Résumé"
+  "Abstract listing": "Liste des résumés"
+  "Abstract booklet": "Livret des résumés"
+  "Software": "Logiciel"
+  "Teaching": "Enseignement"
+  "Mentoring": "Mentorat"
+  "Workshop": "Atelier"
+  "Workshop program": "Programme de l’atelier"
+  "Workshop website": "Site de l’atelier"
+  "Workshop website & program": "Site et programme de l’atelier"
+  "Workshop recap": "Retour sur l’atelier"
+  "Workshop series": "Série d’ateliers"
+  "Tutorial materials": "Matériel du tutoriel"
+  "About the program": "À propos du programme"
+  "PhD project": "Projet de doctorat"
+  "PhD studies": "Doctorat"
+  "MSc research": "Projet de maîtrise"
+  "MSc studies": "Maîtrise"
+  "Related talk": "Présentation liée"
+  "Lightning talk": "Présentation éclair"
+  "Watch panel": "Voir le panel"
+  "Browse the course": "Parcourir le cours"
+  "Browse the notebooks": "Parcourir les notebooks"
+  "Browse the practicals": "Voir les travaux pratiques"
+  "Open the notebooks": "Ouvrir les notebooks"
+  "Open the starter kit": "Ouvrir la trousse de départ"
+  "Open the tutorial": "Ouvrir le tutoriel"
+  "Start the tutorial": "Commencer le tutoriel"
+  "Starter kit": "Trousse de départ"
+  "Code": "Code"
+  "Code & notebooks": "Code et notebooks"
+  "Docs": "Documentation"
+  "Course notebooks": "Notebooks du cours"
+  "Workshop notebooks": "Notebooks de l’atelier"
+  "Practical materials": "Matériel pratique"
+  "Explore the course": "Explorer le cours"
+  "Tutorial": "Tutoriel"
+  "Read the paper": "Lire l’article"
+  "Read the interview": "Lire l’entrevue"
+  "Interview with INSAT Press": "Entrevue avec INSAT Press"
+  "Discover AGRISITTER": "Découvrir AGRISITTER"
+  "Program": "Programme"
+  "Program update": "Mise à jour du programme"
+  "2024 program update": "Mise à jour 2024 du programme"
+  "Announcement": "Annonce"
+  "My announcement": "Mon annonce"
+  "My post": "Ma publication"
+  "My recap": "Mon retour"
+  "LinkedIn post": "Publication LinkedIn"
+  "Conference": "Conférence"
+  "Conference program": "Programme de la conférence"
+  "Conference website": "Site de la conférence"
+  "Event": "Événement"
+  "Event & program": "Événement et programme"
+  "Event announcement": "Annonce de l’événement"
+  "Event archive": "Archive de l’événement"
+  "Event context": "Contexte de l’événement"
+  "Event report & photos": "Compte rendu et photos"
+  "Event retrospective": "Rétrospective de l’événement"
+  "Event website": "Site de l’événement"
+  "Event, program & organizing team": "Événement, programme et équipe"
+  "Official event guide": "Guide officiel de l’événement"
+  "Award photo": "Photo du prix"
+  "Awardees": "Lauréat·es"
+  "Poster photo": "Photo de l’affiche"
+  "Poster schedule": "Horaire des affiches"
+  "Talk photo": "Photo de la présentation"
+  "Panel photo": "Photo du panel"
+  "Panel I moderated": "Panel que j’ai animé"
+  "Organizing team": "Équipe organisatrice"
+  "Speakers & panelists": "Conférencier·es et panélistes"
+  "Scholarship details": "Détails de la bourse"
+  "Funding": "Financement"
+  "Team": "Équipe"
+  "Day 1 recordings": "Enregistrements · Jour 1"
+  "Day 2 recordings": "Enregistrements · Jour 2"
+  "Research group": "Groupe de recherche"
+  "Student branch": "Branche étudiante"
+  "Student branch website": "Site de la branche étudiante"
+  "Student Affairs Committee website": "Site du comité étudiant"
+  "Committee archive": "Archive du comité"
+  "Graduation ceremony": "Cérémonie de remise des diplômes"
+  "Criteria": "Critères"
+  "Current criteria": "Critères actuels"
+  "2024 rules": "Règles 2024"
+  "Concours rules": "Règles du concours"
+  "2026 call": "Appel 2026"
+  "2024 teaching announcement": "Annonce d’enseignement 2024"
+  "Teaching announcement": "Annonce d’enseignement"
+  "Lecture announcement": "Annonce du cours"
+  "Participation announcement": "Annonce de participation"
+  "Branch announcement": "Annonce de la branche"
+  "CoCoLab announcement": "Annonce du CoCoLab"
+  "Chair-term recap": "Bilan de mandat"
+  "Mid-journey recap (PDF)": "Bilan de mi-parcours (PDF)"
+  "Outcomes report": "Rapport des retombées"
+  "ITQ overview": "Présentation ITQ"
+  "ITQ report": "Rapport ITQ"
+  "2019 organizer report": "Rapport d’organisation 2019"
+  "Competition publications": "Publications de la compétition"
+  "Congress archive": "Archive du congrès"
+  "Summit archive": "Archive du sommet"
+  "Photo album · Part II": "Album photo · Partie II"
+  "Sprint photo": "Photo du sprint"
+  "MNE release & sprint post": "Annonce de sortie et sprint MNE"
+  "Reading group & session archive": "Archive du groupe de lecture"
+  "UdeM course": "Cours à l’UdeM"
+  "Syllabus (2026 PDF)": "Plan de cours (PDF 2026)"
+  "Website source on GitHub": "Code source du site sur GitHub"
+  "AIAI Lab page": "Page de l’AIAI Lab"
+  "CuttingEEG website": "Site de CuttingEEG"
+  "Hult Prize website": "Site du Hult Prize"
+  "IndabaX website": "Site d’IndabaX"
+  "IEEE event record": "Fiche d’événement IEEE"
+  "IEEE involvement": "Implication IEEE"
+  "IEEE post": "Publication IEEE"
+  "Ambassador selection": "Sélection d’ambassadeur"
+  "ACNEI acknowledgment": "Mention ACNEI"
+  "Student Q&A acknowledgment": "Remerciements Q&R étudiant"
+  "DIRO funding": "Financement DIRO"
+  "ESP funding": "Financement ESP"
+  "AGM moments": "Moments de l’assemblée"
+  "Graphic": "Visuel"
+  "Papyrus archive": "Archive Papyrus"
+  "Te Papa visit": "Visite à Te Papa"
+  "Talk 1 announcement": "Annonce · Présentation 1"
+  "Talk 2 announcement": "Annonce · Présentation 2"
+

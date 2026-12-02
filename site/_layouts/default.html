@@ -1,11 +1,17 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+{% assign is_home = false %}
+{% if page.url == '/' or page.is_home %}{% assign is_home = true %}{% endif %}
+{% assign base_route = page.base_route | default: page.url %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ t.html_lang | default: 'en' }}"{% if t.dir == 'rtl' %} dir="rtl"{% endif %}>
 
 {% include head.html %}
 
-<body{% if page.url == '/' %} class="page-home"{% endif %}>
+<body{% if is_home %} class="page-home"{% endif %}>
 
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">{{ t.chrome.skip_to_content | escape }}</a>
 
     {% include header.html %}
 
@@ -13,20 +19,20 @@
         {{ content }}
 
         {% bookshop_include page content_blocks=page.content_blocks page_theme=page.page_theme %}
-        {% if page.url == '/' %}{% include home-contact.html %}{% endif %}
+        {% if is_home %}{% include home-contact.html %}{% endif %}
     </main>
 
-    <button class="top" data-back-to-top type="button" title="Back to top" aria-label="Back to top" hidden>
+    <button class="top" data-back-to-top type="button" title="{{ t.chrome.back_to_top | escape }}" aria-label="{{ t.chrome.back_to_top | escape }}" hidden>
         <span aria-hidden="true">↑</span>
     </button>
 
     {% include footer.html %}
-    {% if page.url == '/' or page.url contains '/publications' %}{% include publication-preview.html %}{% endif %}
+    {% if is_home or base_route contains '/publications' %}{% include publication-preview.html %}{% endif %}
 
     <script src="{{ '/js/common.js' | relative_url }}"></script>
-    {% if page.url == '/' or page.url contains '/publications' %}<script src="{{ '/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
-    {% if page.url == '/updates/' %}<script src="{{ '/js/updates-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
-    {% if page.url == '/' %}
+    {% if is_home or base_route contains '/publications' %}<script src="{{ '/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    {% if base_route == '/updates/' %}<script src="{{ '/js/updates-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    {% if is_home %}
     <script src="{{ '/js/spotlight.js' | relative_url }}"></script>
     <script src="{{ '/js/trajectory.js' | relative_url }}"></script>
     {% endif %}

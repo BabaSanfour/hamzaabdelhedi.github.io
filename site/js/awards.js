@@ -82,7 +82,14 @@
       year.hidden = ![...year.querySelectorAll('[data-award-type]')].some(entry => !entry.hidden);
     });
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.awardFilter === type)));
-    results.textContent = `${visible} recognition${visible === 1 ? '' : 's'}`;
+    const docLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+    const isFr = docLang.startsWith('fr');
+    const isAr = docLang.startsWith('ar');
+    results.textContent = isAr
+      ? `${visible} تتويج ومنحة`
+      : isFr
+        ? `${visible} distinction${visible === 1 ? '' : 's'}`
+        : `${visible} recognition${visible === 1 ? '' : 's'}`;
     scheduleDraw();
   }
   function anchorTarget() {

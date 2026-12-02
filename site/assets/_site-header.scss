@@ -58,6 +58,56 @@
   .nav__utility a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 13px; font-weight: 500; color: var(--color-muted); }
   .nav__utility .nav__contact { color: var(--color-primary); font-weight: 600; }
   .nav__utility a:hover, .nav__utility a[aria-current] { color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+  .nav__lang-item { display: inline-flex; align-items: center; }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-bg);
+    gap: 2px;
+  }
+  .lang-switch__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+  .nav__utility .lang-switch__item {
+    min-height: 28px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nav__utility .lang-switch__item:hover {
+    color: var(--color-primary);
+    background: var(--color-accent-surface);
+    text-decoration: none;
+  }
+  .lang-switch__item--active {
+    background: var(--color-primary);
+    color: var(--color-on-primary, #ffffff);
+    cursor: default;
+  }
+  @media (pointer: coarse) {
+    .lang-switch__item,
+    .nav__utility .lang-switch__item {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+    }
+  }
   .nav__theme-item { display: inline-flex; align-items: center; }
   .theme-toggle {
     display: inline-flex;

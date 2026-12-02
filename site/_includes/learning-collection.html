@@ -1,3 +1,5 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign lc_ov = site.data[lang].learning_collections %}
 <div class="learning-collection learning-collection--{{ include.collection.tone }}">
   {% if include.collection.title %}
   <header class="learning-collection__heading">
@@ -9,17 +11,24 @@
     {% for entry in include.collection.entries %}
       {% assign first_resource_id = entry.resource_ids | first %}
       {% assign first_resource = site.data.learning_resources | where: 'id', first_resource_id | first %}
+      {% assign lr_ov = site.data[lang].learning_resources[first_resource_id] %}
+      {% assign row_ov = lc_ov[first_resource_id] %}
+      {% assign row_title = row_ov.title | default: lr_ov.title | default: entry.title | default: first_resource.title %}
+      {% assign row_summary = row_ov.summary | default: lr_ov.summary | default: entry.summary | default: first_resource.summary %}
+      {% assign row_note = row_ov.note | default: entry.note %}
       <div class="learning-row learning-row--{{ entry.tone | default: 'plain' }}{% if entry.wide %} learning-row--wide{% endif %}{% if entry.tall %} learning-row--tall{% endif %}{% if entry.compact %} learning-row--compact{% endif %}{% if entry.visual_source %} learning-row--illustrated{% endif %}"{% if entry.resource_ids.size == 1 %} id="{{ first_resource.id }}"{% endif %}>
-        {% capture resource_heading %}{% if include.collection.title %}<h4>{{ entry.title | default: first_resource.title | escape }}</h4>{% else %}<h3>{{ entry.title | default: first_resource.title | escape }}</h3>{% endif %}{% endcapture %}
+        {% capture resource_heading %}{% if include.collection.title %}<h4>{{ row_title | escape }}</h4>{% else %}<h3>{{ row_title | escape }}</h3>{% endif %}{% endcapture %}
         {% if entry.visual_source %}{{ resource_heading }}{% endif %}
         <div class="learning-row__copy">
         {% unless entry.visual_source %}{{ resource_heading }}{% endunless %}
-        <p>{{ entry.summary | default: first_resource.summary | escape }}</p>
-        {% if entry.note %}<p class="learning-row__note">{{ entry.note | escape }}</p>{% endif %}
+        <p>{{ row_summary | escape }}</p>
+        {% if row_note %}<p class="learning-row__note">{{ row_note | escape }}</p>{% endif %}
         {% for row_resource_id in entry.resource_ids %}
           {% assign row_resource = site.data.learning_resources | where: 'id', row_resource_id | first %}
+          {% assign r_ov = site.data[lang].learning_resources[row_resource_id] %}
+          {% assign r_primary_label = r_ov.link_label | default: row_resource.link_label %}
           <div class="learning-row__resource"{% if entry.resource_ids.size > 1 %} id="{{ row_resource.id }}"{% endif %}>
-            <div class="learning-links">{% include learning-resource-links.html resource=row_resource primary_label=row_resource.link_label %}</div>
+            <div class="learning-links">{% include learning-resource-links.html resource=row_resource primary_label=r_primary_label %}</div>
             {% include learning-resource-context.html resource=row_resource %}
           </div>
         {% endfor %}

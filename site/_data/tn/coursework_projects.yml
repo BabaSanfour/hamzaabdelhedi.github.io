@@ -1,0 +1,27 @@
+"Machine learning from scratch":
+  group: "Machine learning من الصفر"
+  note: "تطبيق موديلات كلاسيكية، optimizers، وطرق تقييم من غير مكتبات جاهزة."
+
+"Vision & self-supervised learning":
+  group: "الرؤية الحاسوبية وself-supervised learning"
+  note: "موديلات رؤية على CIFAR-10 وتعلّم تمثيلات بـ self-supervised learning."
+
+"Text classification & language models":
+  group: "تصنيف النصوص والنماذج اللغوية"
+  note: "مقارنة موديلات على داتا متاع تقييمات أفلام ومراجعات Amazon."
+
+"Generative models":
+  group: "الموديلات التوليدية (Generative models)"
+  note: "نمذجة بمتغيّرات كامنة غاوسية (Gaussian latent variables) وتطبيق denoising diffusion models."
+
+"Hopfield networks & associative memory":
+  group: "شبكات Hopfield والذاكرة الترابطية"
+  note: "شبكات Hopfield الكلاسيكية والحديثة، استرجاع المعلومة مع الـ noise، وسعة التخزين (تطوير لخدمة من مدرسة Imbizo)."
+
+"Algorithms & data structures":
+  group: "الخوارزميات وهياكل البيانات"
+  note: "الـ graphs، PageRank، عمليات على المصفوفات، الفرز، وهياكل البيانات الأساسية."
+
+"Applied machine-learning projects":
+  group: "مشاريع تطبيقية في machine learning"
+  note: "أول pipelines تصنيف وregression خدمتهم وقت القراية الجامعية على داتا مفتوحة."

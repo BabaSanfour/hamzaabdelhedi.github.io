@@ -1,0 +1,135 @@
+---
+title: Communauté Neuro-IA
+lang: qc
+layout: default
+nav_parent: /community/
+base_route: /community/neuroai/
+permalink: /qc/community/neuroai/
+description: Implication au comité étudiant de UNIQUE, symposiums, bénévolat en conférence et animation de panels à MAIN, CuttingEEG et au NeuroAI Creative Hacknight.
+image: /images/uss-2023/welcome-session.jpg
+image_alt: Séance d’ouverture du UNIQUE Student Symposium 2023, devant un auditorium rempli de conférencier·es et de participant·es.
+---
+{% assign committee = site.data.community | where: 'id', 'unique-committee' | first %}
+{% assign uss = site.data.community | where: 'id', 'uss-2023-organizing' | first %}
+{% assign africa_panel = site.data.community | where: 'id', 'main-2026-africa-panel' | first %}
+{% assign careers = site.data.community | where: 'id', 'main-careers-panel' | first %}
+{% assign ethics = site.data.community | where: 'id', 'unique-dei-panel' | first %}
+{% assign garden = site.data.community | where: 'id', 'cuttingeeg' | first %}
+<article class="activity-page neuroai-community">
+  <a class="neuroai-community__back" href="{{ '/qc/community/#unique-committee' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a>
+  <header class="neuroai-community__opening">
+    <div class="neuroai-community__intro">
+      <p class="neuroai-community__stamp"><span class="neuroai-community__dot" aria-hidden="true"></span>2022–2026</p>
+      <h1>Communauté Neuro-IA</h1>
+      <p>J’ai travaillé avec des collègues étudiant·es, des chercheur·es et des équipes d’organisation sur les rassemblements de UNIQUE, les conférences MAIN et CuttingEEG. Les événements et panels ci-dessous racontent ces efforts collectifs.</p>
+      <p>Au fil de ces rendez-vous, j’ai animé des panels sur les carrières, l’éthique et la Neuro-IA en Afrique, donné un coup de main à la logistique et aidé à mettre sur pied des symposiums étudiants.</p>
+      <nav class="neuroai-community__jump" aria-label="Sur cette page">
+        <a href="#shared-conversations">Panels <span aria-hidden="true">↓</span></a>
+        <a href="#conference-teams">Conférences <span aria-hidden="true">↓</span></a>
+        <a href="#unique-committee">Comité étudiant <span aria-hidden="true">↓</span></a>
+        <a href="#student-gatherings">Symposiums et rencontres <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include neuroai-community-photo.html photo=uss.image lead=true place='Montréal · juin 2023' caption='Ouverture du UNIQUE Student Symposium' %}
+  </header>
+
+  <section class="neuroai-community__section" id="shared-conversations" aria-labelledby="conversations-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conversations-title">Panels</h2>
+    </header>
+    <div class="neuroai-community__panels">
+        <section class="neuroai-community__dialogue" id="main-2026-africa-panel" aria-labelledby="africa-panel-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="africa-panel-title">Neuro-AI in Africa: Challenges and Opportunities</h3>
+          <p class="neuroai-community__meta">Coprésident et modérateur · 30 octobre 2026 · MAIN 2026</p>
+          <p>Coprésidé et animé avec Karim Jerbi, un panel consacré à la recherche, à la formation et aux collaborations en Neuro-IA partout en Afrique.</p>
+          <a href="{{ '/qc/presentations/#main-2026-africa-panel' | relative_url }}">Voir le panel et les intervenant·es <span aria-hidden="true">→</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=africa_panel.image place='Montréal · oct. 2026' caption='Animation du panel Neuro-AI in Africa à MAIN 2026' %}
+        </section>
+        <section aria-labelledby="ethics-title">
+          <h3 id="ethics-title">Éthique et EDI en Neuro-IA</h3>
+          <p class="neuroai-community__meta">Modérateur · 9 mai 2024 · USS 2024</p>
+          <p>Animation d’un panel sur l’éthique, l’équité, la diversité et l’inclusion au UNIQUE Student Symposium 2024.</p>
+          <a href="{{ '/qc/presentations/#unique-dei-panel' | relative_url }}">Voir le panel et le programme <span aria-hidden="true">→</span></a>
+        </section>
+        <section class="neuroai-community__dialogue" aria-labelledby="careers-title">
+          <div class="neuroai-community__panel-copy">
+          <h3 id="careers-title">Perspectives de carrière en Neuro-IA</h3>
+          <p class="neuroai-community__meta">Modérateur · 12 décembre 2022 · MAIN 2022</p>
+          <p>Préparation et animation d’un panel pour explorer les différents parcours professionnels entre neurosciences et IA.</p>
+          <a href="{{ '/qc/presentations/#main-careers-panel' | relative_url }}">Regarder le panel et découvrir les panélistes <span aria-hidden="true">→</span></a>
+          </div>
+          {% include neuroai-community-photo.html photo=careers.image place='Montréal · déc. 2022' caption='Panel sur les carrières en Neuro-IA à MAIN 2022' %}
+        </section>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="conference-teams" aria-labelledby="conferences-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="conferences-title">Conférences</h2>
+      <p>J’ai été bénévole à la logistique pour MAIN (2022, 2024, 2025) et j’ai aidé à organiser le CuttingEEG Montreal Garden en 2023.</p>
+    </header>
+    <ul class="neuroai-community__events neuroai-community__events--grid">
+      {% include neuroai-community-event.html id='main-2025-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2024-organizing' card=true %}
+      {% include neuroai-community-event.html id='main-2022-organizing' card=true %}
+    </ul>
+    <div class="neuroai-community__garden">
+      <ul class="neuroai-community__events">{% include neuroai-community-event.html id='cuttingeeg' %}</ul>
+      {% include neuroai-community-photo.html photo=garden.image place='Montréal · oct. 2023' caption='Comité organisateur du Montréal Garden' %}
+    </div>
+    <p class="neuroai-community__teaching">En parallèle de la logistique, j’ai aussi enseigné dans le volet éducatif de MAIN 2024. <a href="{{ '/qc/teaching/#main-rsa' | relative_url }}">Voir l’atelier d’analyse de similarité représentationnelle <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="neuroai-community__role" id="unique-committee" aria-labelledby="committee-title">
+    <div>
+      <p class="neuroai-community__tag">Septembre 2022–août 2024</p>
+      <h2 id="committee-title">Comité des affaires étudiantes de UNIQUE</h2>
+      <p class="neuroai-community__meta">Agent de liaison avec le comité scientifique</p>
+      <p>Pendant les mandats 2022–2023 et 2023–2024, j’ai fait le pont entre le comité étudiant et le comité scientifique de UNIQUE, tout en participant à l’organisation des activités étudiantes et de plusieurs rassemblements du centre.</p>
+    </div>
+    <div class="neuroai-community__role-context">
+      <h3>Rapprocher les groupes de recherche</h3>
+      <p>Ça allait des symposiums étudiants annuels et retraites scientifiques jusqu’à des 5 à 7 et rencontres plus informelles pour connecter la relève en neurosciences et en IA.</p>
+      <ul class="neuroai-community__resources" aria-label="Ressources du comité UNIQUE">
+        <li><a href="https://unique-students.github.io/">Site du comité des affaires étudiantes <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.unique.quebec/students">Archives du comité <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="neuroai-community__section" id="student-gatherings" aria-labelledby="gatherings-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="gatherings-title">Symposiums et rencontres étudiantes</h2>
+      <p>Symposiums, retraites et rencontres de la relève que j’ai aidé à organiser ou où j’ai prêté main-forte pendant mon mandat chez UNIQUE.</p>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='uss-2024-organizing' %}
+      {% include neuroai-community-event.html id='unique-gathering-spring-2024' %}
+      {% include neuroai-community-event.html id='unique-celebration-2023' %}
+      {% include neuroai-community-event.html id='unique-fellows-2023' %}
+      {% include neuroai-community-event.html id='unique-retreat-2023-organizing' %}
+      {% include neuroai-community-event.html id='uss-2023-organizing' %}
+      {% include neuroai-community-event.html id='hbhl-unique-2023' %}
+    </ul>
+  </section>
+
+  <section class="neuroai-community__section" id="other-events" aria-labelledby="other-events-title">
+    <header class="neuroai-community__section-head">
+      <h2 id="other-events-title">Autres événements communautaires</h2>
+    </header>
+    <ul class="neuroai-community__events">
+      {% include neuroai-community-event.html id='neuroai-hacknight-2023' %}
+    </ul>
+  </section>
+
+  <footer class="neuroai-community__footer">
+    <p>Les photos des symposiums proviennent des galeries officielles de <a href="https://unique-students.github.io/2023/gallery.html">USS 2023</a> et <a href="https://unique-students.github.io/2024/gallery.html">USS 2024</a>, et les visuels des éditions de MAIN viennent des sites officiels MAIN 2022, 2024 et 2025. Les autres photos et visuels du comité ont été partagés dans mes retours d’événements, accessibles depuis chaque activité.</p>
+    <ul class="neuroai-community__resources" aria-label="Continuer la visite">
+      <li><a href="{{ '/qc/community/' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a></li>
+      <li><a href="{{ '/qc/presentations/' | relative_url }}">Présentations et affiches <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/qc/teaching/' | relative_url }}">Enseignement et ateliers <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

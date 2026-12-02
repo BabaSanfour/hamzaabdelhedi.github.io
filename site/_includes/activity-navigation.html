@@ -1,10 +1,14 @@
-<nav class="activity-navigation" aria-label="Explore more">
-  <p class="activity-navigation__label">Explore more</p>
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
+{% assign base_route = page.base_route | default: page.url %}
+<nav class="activity-navigation" aria-label="{{ t.chrome.explore_more | escape }}">
+  <p class="activity-navigation__label">{{ t.chrome.explore_more | escape }}</p>
   <div>
-    {% unless page.url == '/community/' %}<a href="{{ '/community/' | relative_url }}">Community &amp; service <span aria-hidden="true">→</span></a>{% endunless %}
-    {% unless page.url == '/teaching/' %}<a href="{{ '/teaching/' | relative_url }}">Teaching &amp; mentoring <span aria-hidden="true">→</span></a>{% endunless %}
-    {% unless page.url == '/presentations/' %}<a href="{{ '/presentations/' | relative_url }}">Talks &amp; posters <span aria-hidden="true">→</span></a>{% endunless %}
-    {% unless page.url == '/awards/' %}<a href="{{ '/awards/' | relative_url }}">Awards &amp; scholarships <span aria-hidden="true">→</span></a>{% endunless %}
-    <a href="{{ site.data.links.cv_pdf | relative_url }}">Full CV (PDF) <span aria-hidden="true">↗</span></a>
+    {% unless base_route == '/community/' %}<a href="{{ lp | append: '/community/' | relative_url }}">{{ t.footer_nav.community | escape }} <span aria-hidden="true">→</span></a>{% endunless %}
+    {% unless base_route == '/teaching/' %}<a href="{{ lp | append: '/teaching/' | relative_url }}">{{ t.footer_nav.teaching | escape }} <span aria-hidden="true">→</span></a>{% endunless %}
+    {% unless base_route == '/presentations/' %}<a href="{{ lp | append: '/presentations/' | relative_url }}">{{ t.footer_nav.presentations | escape }} <span aria-hidden="true">→</span></a>{% endunless %}
+    {% unless base_route == '/awards/' %}<a href="{{ lp | append: '/awards/' | relative_url }}">{{ t.footer_nav.awards | escape }} <span aria-hidden="true">→</span></a>{% endunless %}
+    <a href="{{ site.data.links.cv_pdf | relative_url }}">{{ t.chrome.full_cv_label | escape }} <span aria-hidden="true">↗</span></a>
   </div>
 </nav>

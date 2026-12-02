@@ -1,47 +1,67 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign presentation_record = include.record %}
+{% if include.kind == 'community' %}
+  {% assign pr_ov = site.data[lang].community[presentation_record.id] %}
+{% else %}
+  {% assign pr_ov = site.data[lang].presentations[presentation_record.id] %}
+{% endif %}
+{% assign pr_date = pr_ov.date_label | default: presentation_record.date_label %}
+{% assign pr_location = pr_ov.location | default: presentation_record.location %}
+{% assign pr_format = pr_ov.format | default: presentation_record.format %}
+{% assign pr_status = pr_ov.status | default: presentation_record.status %}
+{% assign pr_role = pr_ov.role | default: presentation_record.role %}
+{% assign pr_org = pr_ov.organization | default: presentation_record.organization %}
+{% assign pr_distinction = pr_ov.distinction | default: presentation_record.distinction %}
+{% assign pr_summary = pr_ov.summary | default: presentation_record.summary %}
+{% assign pr_details = pr_ov.details | default: presentation_record.details %}
 {% assign presentation_ref = include.kind | append: ':' | append: presentation_record.id %}
 {% capture presentation_context %}{% include connected-content.html ref=presentation_ref compact=true %}{% endcapture %}
 {% assign presentation_context = presentation_context | strip %}
 {% assign primary_labels = 'Slides (PDF)|Slides (PPTX)|Poster (PDF)|Code|Lightning talk|Watch panel' | split: '|' %}
 {% capture primary_resources %}
   {% for resource in presentation_record.links %}{% if primary_labels contains resource.label %}
-  <li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
+  {% assign r_lbl = t.link_labels[resource.label] | default: resource.label %}
+  {% capture r_url %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}{% assign r_url = r_url | strip %}
+  <li><a href="{{ r_url | relative_url }}">{{ r_lbl | escape }} <span aria-hidden="true">{% if r_url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
   {% endif %}{% endfor %}
 {% endcapture %}
 {% assign primary_resources = primary_resources | strip %}
 {% capture secondary_resources %}
   {% for resource in presentation_record.links %}{% unless primary_labels contains resource.label %}
-  <li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
+  {% assign sr_lbl = t.link_labels[resource.label] | default: resource.label %}
+  {% capture sr_url %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}{% assign sr_url = sr_url | strip %}
+  <li><a href="{{ sr_url | relative_url }}">{{ sr_lbl | escape }} <span aria-hidden="true">{% if sr_url contains '://' %}↗{% else %}→{% endif %}</span></a></li>
   {% endunless %}{% endfor %}
 {% endcapture %}
 {% assign secondary_resources = secondary_resources | strip %}
 <li class="presentation-entry{% if presentation_record.status %} presentation-entry--planned{% endif %}" id="{{ presentation_record.id | escape }}" tabindex="-1">
   <div class="presentation-entry__body">
-    <h3>{{ presentation_record.title | escape }}</h3>
+    <h3{% if lang != 'en' %} lang="en" dir="ltr"{% endif %}>{{ presentation_record.title | escape }}</h3>
     <div class="presentation-entry__meta">
-    <span class="presentation-entry__date">{{ presentation_record.date_label | escape }}</span>
-    {% if presentation_record.location %}<span aria-hidden="true"> · </span><span>{{ presentation_record.location | escape }}</span>{% endif %}
-    {% if presentation_record.format or presentation_record.presentation_group == 'panels' or presentation_record.status %}
-    <span aria-hidden="true"> · </span><span class="presentation-entry__format">{% if presentation_record.status %}{{ presentation_record.status | escape }}{% elsif presentation_record.format %}{{ presentation_record.format | escape }}{% else %}{{ presentation_record.role | escape }}{% endif %}</span>
+    <span class="presentation-entry__date">{{ pr_date | escape }}</span>
+    {% if pr_location %}<span aria-hidden="true"> · </span><span>{{ pr_location | escape }}</span>{% endif %}
+    {% if pr_format or presentation_record.presentation_group == 'panels' or pr_status %}
+    <span aria-hidden="true"> · </span><span class="presentation-entry__format">{% if pr_status %}{{ pr_status | escape }}{% elsif pr_format %}{{ pr_format | escape }}{% else %}{{ pr_role | escape }}{% endif %}</span>
     {% endif %}
-    <span aria-hidden="true"> · </span><span>{{ presentation_record.organization | escape }}</span>
-    {% if presentation_record.distinction %}<span aria-hidden="true"> · </span><span class="presentation-entry__award">{{ presentation_record.distinction | escape }}</span>{% endif %}
+    <span aria-hidden="true"> · </span><span>{{ pr_org | escape }}</span>
+    {% if pr_distinction %}<span aria-hidden="true"> · </span><span class="presentation-entry__award">{{ pr_distinction | escape }}</span>{% endif %}
     </div>
-    {% if primary_resources != '' %}<ul class="presentation-entry__links" aria-label="Materials for {{ presentation_record.title | escape }}">{{ primary_resources }}</ul>{% endif %}
-    {% if presentation_record.summary or presentation_record.details or presentation_record.image or secondary_resources != '' or presentation_context != '' %}
+    {% if primary_resources != '' %}<ul class="presentation-entry__links" aria-label="{{ presentation_record.title | escape }}">{{ primary_resources }}</ul>{% endif %}
+    {% if pr_summary or pr_details or presentation_record.image or secondary_resources != '' or presentation_context != '' %}
     <details class="presentation-entry__details" name="presentation-details">
-      <summary>Details<span class="presentation-entry__sr-only"> &amp; context: {{ presentation_record.title | escape }}</span></summary>
+      <summary>{% if lang == 'qc' %}Détails{% elsif lang == 'tn' %}تفاصيل{% else %}Details{% endif %}<span class="presentation-entry__sr-only"> — {{ presentation_record.title | escape }}</span></summary>
       <div>
-        {% if presentation_record.summary %}<p class="presentation-entry__summary">{{ presentation_record.summary | escape }}</p>{% endif %}
-        {% if presentation_record.details %}<ul class="presentation-entry__notes">{% for detail in presentation_record.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if pr_summary %}<p class="presentation-entry__summary">{{ pr_summary | escape }}</p>{% endif %}
+        {% if pr_details %}<ul class="presentation-entry__notes">{% for detail in pr_details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
         {% if presentation_record.image %}
         <figure class="presentation-entry__figure">
           {% assign image_crop = presentation_record.image.crop %}
-          <a {% if image_crop %}class="presentation-entry__photo--cropped" style="--crop-ratio: {{ image_crop.width }} / {{ image_crop.height }}; --crop-width: {{ presentation_record.image.width | times: 100.0 | divided_by: image_crop.width }}%; --crop-x: -{{ image_crop.x | times: 100.0 | divided_by: image_crop.width }}%; --crop-y: -{{ image_crop.y | times: 100.0 | divided_by: image_crop.height }}%;" {% endif %}href="{{ presentation_record.image.src | relative_url }}" aria-label="View full image: {{ presentation_record.image.alt | escape }}"><img src="{{ presentation_record.image.src | relative_url }}" alt="{{ presentation_record.image.alt | escape }}" width="{{ presentation_record.image.width }}" height="{{ presentation_record.image.height }}" loading="lazy" decoding="async"></a>
-          <figcaption>{{ presentation_record.image.caption | escape }}</figcaption>
+          <a {% if image_crop %}class="presentation-entry__photo--cropped" style="--crop-ratio: {{ image_crop.width }} / {{ image_crop.height }}; --crop-width: {{ presentation_record.image.width | times: 100.0 | divided_by: image_crop.width }}%; --crop-x: -{{ image_crop.x | times: 100.0 | divided_by: image_crop.width }}%; --crop-y: -{{ image_crop.y | times: 100.0 | divided_by: image_crop.height }}%;" {% endif %}href="{{ presentation_record.image.src | relative_url }}" aria-label="{% if lang == 'qc' %}Agrandir l’image : {% else %}View full image: {% endif %}{{ presentation_record.image.alt | escape }}"><img src="{{ presentation_record.image.src | relative_url }}" alt="{{ presentation_record.image.alt | escape }}" width="{{ presentation_record.image.width }}" height="{{ presentation_record.image.height }}" loading="lazy" decoding="async"></a>
+          <figcaption>{{ pr_ov.image_caption | default: presentation_record.image.caption | escape }}</figcaption>
         </figure>
         {% endif %}
-        {% if secondary_resources != '' %}<ul class="presentation-entry__links" aria-label="Additional resources for {{ presentation_record.title | escape }}">{{ secondary_resources }}</ul>{% endif %}
+        {% if secondary_resources != '' %}<ul class="presentation-entry__links" aria-label="{{ presentation_record.title | escape }}">{{ secondary_resources }}</ul>{% endif %}
         {{ presentation_context }}
       </div>
     </details>

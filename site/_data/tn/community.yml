@@ -1,0 +1,280 @@
+aiai-talk-series:
+  title: "سلسلة لقاءات لاب AIAI"
+  role: "منظّم مشارك"
+  date_label: "أكتوبر 2026 – لتوّا"
+  location: "مونتريال، كندا وأونلاين"
+  summary: "ننظّم مع Hugo Berard، ضمن نشاطنا في لاب AIAI، سلسلة محاضرات هجينة في ميلا وأونلاين على الذكاء الاصطناعي متعدّد اللغات، قليل الموارد، والّي يخدم المجتمعات المحلّية."
+  details:
+    - "ننظّموها مع Hugo Berard في ميلا بمونتريال وأونلاين ضمن لاب AIAI التابع لمشروع Abundant Intelligences."
+    - "من بين المتدخّلين: David Adelani (AfriqueLLM، أكتوبر 2026) و Eva Portelance (تحيّزات واستراتيجيات التعلّم، نوفمبر 2026)، مع جلسات جاية على تقنيات اللغات قليلة الموارد ولغات الشعوب الأصلية."
+
+main-2026-africa-panel:
+  role: "رئيس مشارك ومسيّر"
+  date_label: "30 أكتوبر 2026"
+  location: "HEC مونتريال، مونتريال، كندا"
+  summary: "شاركت في رئاسة وتسيير panel في MAIN 2026 على البحث، التكوين، والتعاون في مجال الـ Neuro-AI في إفريقيا."
+  details:
+    - "رئاسة وتسيير مشترك مع كريم الجربي (النهار الثاني · من 08:30 لـ 09:15 بتوقيت شرق أمريكا)."
+    - "المتدخّلين: Alex Gideon، Anita Esi Eshun، Roy Eyono، Abdel Njupoun، Tom George، Oumayma Gharbi و Emily Coffey."
+  image_caption: "Panel Neuro-AI in Africa في MAIN 2026، HEC مونتريال."
+
+mila-student-outreach:
+  title: "توجيه الطلبة وتقييم ملفّات الترشّح في ميلا"
+  home_summary: "نقيّم ملفّات الترشّح ونجاوب على أسئلة الطلبة الّي يحبّوا يلتحقوا بـ ميلا في جلسات Q&A."
+  role: "متطوّع"
+  date_label: "2024 – لتوّا"
+  summary: "نقيّم ملفّات الترشّح لـ ميلا ونشارك في جلسات Q&A للطلبة الّي يحبّوا يلتحقوا بالمعهد."
+  details:
+    - "من 2024 لتوّا: تقييم ملفّات الترشّح لـ ميلا."
+    - "من 2026 لتوّا: المشاركة في جلسات Q&A للطلبة المهتمّين بالانضمام لـ ميلا."
+
+peer-review:
+  title: "Journal of Neural Engineering و COSYNE"
+  role: "مراجع علمي"
+  date_label: "متواصل"
+  summary: "مراجعة علمية (peer review) لمقالات مقدّمة لمجلّة Journal of Neural Engineering ولملخّصات مؤتمر COSYNE."
+
+mne-sprint:
+  title: "مؤتمر و sprint مطوّري MNE-Python"
+  role: "مشارك بدعوة"
+  date_label: "أوت 2026"
+  location: "مقرّ Meta، باريس، فرنسا"
+  summary: "شاركت في نقاشات المطوّرين وفي sprint تطوير مكتبة MNE-Python."
+
+main-2025-organizing:
+  role: "متطوّع"
+  date_label: "12–13 ديسمبر 2025"
+  location: "مونتريال، كندا"
+  summary: "تطوّعت في اللوجستيك على عين المكان ودعم تنظيم المؤتمر في HEC مونتريال."
+  highlight: "المتحدثين الرئيسيين كان منهم Andreas Tolias على brain foundation models وSueYeon Chung على هندسة التمثيلات، مع محاضرات لـ Siva Reddy وIda Momennejad وLune Bellec."
+
+against-military-ai:
+  title: "نادي القراءة Against Military AI"
+  home_summary: "شاركت في تنظيم نقاشات كلّ جمعتين على الاستعمالات العسكرية للذكاء الاصطناعي."
+  role: "منظّم مشارك"
+  date_label: "مارس 2024 – ديسمبر 2025"
+  location: "مونتريال، كندا"
+  summary: "شاركت في تنظيم جلسات قراءة ونقاش كلّ جمعتين في ميلا وأونلاين على الاستعمالات العسكرية للذكاء الاصطناعي، جمعت باحثين وضيوف مدعوّين."
+  details:
+    - "المواضيع شملت الأسلحة ذاتية التشغيل، المراقبة، حقوق الإنسان، الـ deepfakes، والمسؤولية السياسية متاع الباحثين."
+    - "قدّمت تلخيصات قراءة على الـ deepfakes في الحروب وعلى The myth of apolitical science، وتبعهم نقاش جماعي."
+
+military-ai-workshop:
+  title: "ورشة Harms and Risks of AI in the Military"
+  role: "منظّم مشارك"
+  date_label: "2–3 ديسمبر 2024"
+  location: "مونتريال، كندا"
+  summary: "شاركت في تنظيم ورشة على نهارين في ميلا جمعت باحثين في الذكاء الاصطناعي وخبراء في الحوكمة، نزع السلاح، والشؤون العسكرية باش نناقشوا مخاطر الذكاء الاصطناعي العسكري."
+  details:
+    - "المداخلات والنقاشات دارت حول الأسلحة ذاتية التشغيل، سباق التسلّح، القوانين التنظيمية، ومسؤولية الباحثين في الذكاء الاصطناعي."
+
+unique-committee:
+  title: "لجنة شؤون الطلبة متاع UNIQUE"
+  home_summary: "كنت همزة الوصل مع اللجنة العلمية وعاونت في تنظيم مؤتمرات، ملتقيات، ولقاءات بحثية."
+  role: "همزة الوصل مع اللجنة العلمية"
+  date_label: "سبتمبر 2022 – أوت 2024"
+  location: "مونتريال، كندا"
+  summary: "كنت همزة الوصل مع اللجنة العلمية وعاونت في تنظيم لقاءات لجنة الطلبة وفعاليات أخرى متاع UNIQUE، منها مؤتمرات، ملتقيات، وخلوات علمية."
+  details:
+    - "همزة الوصل مع اللجنة العلمية صلب لجنة شؤون الطلبة متاع UNIQUE في 2022–2023 و 2023–2024."
+    - "عاونت في تنظيم أنشطة لجنة الطلبة طيلة فترتي من سبتمبر 2022 لأوت 2024، إلى جانب فعاليات أخرى نظّمها مركز UNIQUE."
+
+main-2024-organizing:
+  role: "فريق اللوجستيك"
+  date_label: "22–24 أكتوبر 2024"
+  location: "مونتريال، كندا"
+  summary: "عاونت في تسيير المؤتمر ضمن فريق اللوجستيك الطلابي في جامعة مونتريال."
+  highlight: "في البرنامج: محاضرات رئيسية لـ Terrence Sejnowski وDoina Precup وEva Dyer وLuiz Pessoa وCarlos Ponce وLaura Driscoll، وزيد عليهم بانيل مع Yoshua Bengio وبول سيسك."
+
+uss-2024-organizing:
+  title: "الملتقى الطلابي متاع UNIQUE 2024"
+  role: "منظّم مشارك · همزة الوصل مع اللجنة العلمية"
+  date_label: "8–10 ماي 2024"
+  location: "مركز أبحاث الدماغ CERVO، مدينة كيبيك، كندا"
+  summary: "عاونت في تنظيم الملتقى الطلابي على ثلاثة أيّام في مركز أبحاث الدماغ CERVO."
+  highlight: "من بين الضيوف: Flavie Lavoie-Cardinal وPatrick Desrosiers وSébastien Tremblay وCatherine Duclos حول الذكاء الاصطناعي الخلوي، التعقيد، الطب، والوعي."
+
+unique-dei-panel:
+  role: "مسيّر النقاش"
+  date_label: "9 ماي 2024"
+  organization: "الملتقى الطلابي متاع UNIQUE"
+  location: "مدينة كيبيك، كندا"
+  details:
+    - "المتدخّلين: Lama Saouma، Nazanin Mohammadi، Colin Bredenberg و Dane Malenfant."
+
+unique-gathering-spring-2024:
+  title: "لقاء طلبة UNIQUE (ربيع 2024)"
+  role: "منظّم مشارك"
+  date_label: "28 مارس 2024"
+  location: "Agora متاع ميلا، مونتريال، كندا"
+  summary: "عاونت في تنظيم عشوية مداخلات طلابية وتعارف في ميلا."
+
+unique-celebration-2023:
+  title: "Celebrating Neuro-AI"
+  role: "متطوّع"
+  date_label: "29 نوفمبر 2023"
+  location: "Campus MIL، مونتريال، كندا"
+  summary: "تطوّعت في لقاء آخر العام الّي جمع مداخلات علمية، panel، وفرصة للتعارف."
+
+unique-fellows-2023:
+  title: "لقاء طلبة منحة UNIQUE 2023"
+  role: "منظّم مشارك"
+  date_label: "22 نوفمبر 2023"
+  location: "ميلا، مونتريال، كندا"
+  summary: "عاونت في تنظيم لقاء للطلبة المنتفعين بمنح UNIQUE باش يشاركوا أبحاثهم."
+
+unique-retreat-2023-organizing:
+  title: "الملتقى العلمي السنوي متاع UNIQUE 2023"
+  role: "منظّم مشارك"
+  date_label: "20–21 أكتوبر 2023"
+  location: "Mont-Tremblant، كندا"
+  summary: "عاونت في تنظيم الملتقى العلمي الّي جمع باحثي وطلبة UNIQUE."
+
+cuttingeeg:
+  title: "CuttingEEG Montreal Garden"
+  role: "عضو في اللجنة المنظّمة"
+  date_label: "أكتوبر 2023"
+  location: "مونتريال، كندا"
+  summary: "عاونت في تنظيم تظاهرة في مونتريال على ثلاثة أيّام في CRIUGM للباحثين في الـ EEG والـ MEG."
+  highlight: "محاضرات Catherine Duclos وHelen J. Huang وSuzanne Dikker افتتحت الحصص حول brain criticality، الـ EEG المحمول (Portiloop وGoofi-pipe)، والـ hyperscanning (HyPyP)."
+  image_caption: "اللجنة المنظّمة لـ CuttingEEG Montreal Garden."
+
+neuroai-hacknight-2023:
+  title: "NeuroAI Creative Hacknight"
+  role: "دعم في التنظيم"
+  date_label: "23 جويلية 2023"
+  location: "مونتريال، كندا"
+  summary: "عاونت في تنظيم سهرة جمعت تجارب على إشارات الدماغ، الذكاء الاصطناعي التوليدي، وفنّ مباشر."
+
+uss-2023-organizing:
+  title: "الملتقى الطلابي متاع UNIQUE 2023"
+  role: "منظّم مشارك · همزة الوصل مع اللجنة العلمية"
+  date_label: "5–6 جوان 2023"
+  location: "مونتريال، كندا"
+  summary: "عاونت في تنظيم الملتقى الّي دام نهارين تحت عنوان «From Brains to Machines and Back» في Campus MIL."
+  highlight: "شارك فيه Doina Precup وGuillaume Dumas وMarco Bonizzato وشهاب بختياري، مع ورشات على العلم المفتوح والكاريير بين الجامعة والصناعة."
+  image_caption: "الجلسة الافتتاحية في USS 2023."
+
+hbhl-unique-2023:
+  title: "لقاء HBHL–UNIQUE 2023"
+  role: "منظّم مشارك"
+  date_label: "27 أفريل 2023"
+  location: "CRIUGM، مونتريال، كندا"
+  summary: "عاونت في تنظيم هذا اللقاء المشترك بين HBHL و UNIQUE الّي جمع مداخلات علمية وتعارف."
+
+main-2022-organizing:
+  role: "متطوّع · فريق اللوجستيك"
+  date_label: "12–13 ديسمبر 2022"
+  location: "مونتريال، كندا"
+  summary: "تطوّعت في فريق اللوجستيك الطلابي وعاونت في التنظيم عبر لجنة شؤون الطلبة متاع UNIQUE."
+  highlight: "المتحدثين الرئيسيين كانو Ev Fedorenko وKafui Dzirasa وMichael Graziano، مع محاضرات لـ Yoshua Bengio وAnne Churchland وClaudia Clopath وBertrand Thirion."
+
+main-careers-panel:
+  role: "مسيّر النقاش"
+  date_label: "12 ديسمبر 2022"
+  location: "مونتريال، كندا"
+  summary: "حضّرت وسيّرت panel باش نعاونوا الطلبة يكتشفوا المسارات المهنية في علوم الأعصاب والذكاء الاصطناعي."
+  details:
+    - "المتدخّلين: شهاب بختياري (جامعة مونتريال و ميلا)، Julie Boyle (CNeuromod، CRIUGM)، Angela Tam (Perceiv AI)، و Flavie Lavoie-Cardinal (Université Laval)."
+  image_caption: "Panel Career Perspectives in Neuro-AI، MAIN 2022."
+
+ieee-supcom:
+  title: "فرع IEEE سوبكوم الطلابي"
+  home_summary: "قدت مبادرات طلابية ورافقت المكاتب التنفيذية الّي جات من بعد."
+  role: "عضو، رئيس، و mentor"
+  date_label: "سبتمبر 2018 – ديسمبر 2023"
+  location: "أريانة، تونس"
+  details:
+    - "رئيس، جوان 2019 – ماي 2020: سيّرت اجتماعات المكتب والجلسات العامّة، الفعاليات، الورشات، ومشاريع الطلبة. الفرع ربح جائزتين دوليّتين من IEEE في هالفترة."
+    - "Mentor، جوان 2020 – ديسمبر 2023: رافقت ونصحت المكاتب التنفيذية الّي جات من بعد في التخطيط الاستراتيجي والمشاريع."
+    - "عضو، سبتمبر 2018 – ماي 2019: عاونت في برشا أنشطة، منهم IEEEXtreme و Coding 101."
+
+supcom-council:
+  title: "المجلس العلمي لـ سوبكوم"
+  role: "ممثّل الطلبة"
+  date_label: "مارس 2019 – فيفري 2020"
+  location: "أريانة، تونس"
+  summary: "مثّلت الطلبة ووصّلت أولويّاتهم ومقترحاتهم لإدارة المدرسة العليا للمواصلات بتونس."
+
+entrepreneurship-summit:
+  title: "Tunisia Entrepreneurship Summit (FinTech)"
+  role: "مسؤول التظاهرة وسفير IEEE Region 8 Entrepreneurship"
+  date_label: "نوفمبر 2020"
+  location: "أونلاين · تونس"
+  summary: "نظّمت برنامج ريادة أعمال على شهر كامل مع فروع IEEE في سوبكوم، الـ FST، والـ ENSTAB، باش نعاونوا الفرق يطوّروا أفكار FinTech عبر ورشات تقنية، تكوين في الـ soft skills، ومرافقة."
+  details:
+    - "تسمّيت سفير لمبادرة IEEE Region 8 Entrepreneurship نهار 13 سبتمبر 2020."
+    - "البرنامج وفى بمسابقة pitch أونلاين نهار 28 نوفمبر 2020، بعد أسابيع من المرافقة."
+    - "IEEE Region 8 كرّمت القمّة كواحدة من أحسن فعاليات مبادرة ريادة الأعمال في 2020 وذكرت سفراءها في إعلان نهار 27 فيفري 2021."
+
+smart-green-island-2020:
+  title: "Smart Green Island Makeathon"
+  role: "مشارك"
+  date_label: "4–7 مارس 2020"
+  location: "غران كناريا، إسبانيا"
+  summary: "شاركت في الـ makeathon الدولي بدعم سفر من ITQ GmbH، بعد دوري كمنظّم رئيسي في Smart Green Tunisia. التظاهرة دامت أربعة أيّام وجمعت طلبة وشركاء صناعيّين باش يبنوا نماذج أوّلية شغّالة لتقنيات ذكية ومستدامة."
+  image_caption: "Smart Green Island Makeathon، غران كناريا، مارس 2020. الصورة منشورة من طرف ITQ GmbH."
+
+umojahack:
+  title: "UmojaHack Africa · سوبكوم"
+  role: "منظّم · رئيس IEEE سوبكوم"
+  date_label: "21 مارس 2020"
+  location: "أونلاين · سوبكوم، تونس"
+  summary: "عاونت في تنظيم مشاركة سوبكوم في الـ hackathon الجامعي أونلاين للذكاء الاصطناعي متاع Zindi، مع IEEE سوبكوم و Alliance4AI سوبكوم، باش نربطوا الطلبة بتحدّيات machine learning جنب فرق جامعية من كامل إفريقيا."
+
+iot-meets-ai:
+  title: "IoT meets AI"
+  role: "منظّم · رئيس IEEE سوبكوم"
+  date_label: "28 فيفري – 1 مارس 2020"
+  location: "سوبكوم · أريانة، تونس"
+  summary: "عاونت في تنظيم مدرسة شتوية دولية و hackathon يجمعوا بين إنترنت الأشياء والذكاء الاصطناعي، مع حصص أكاديمية وصناعية، ورشات تطبيقية، ومشاريع فرق."
+
+hack-for-earth:
+  title: "Hack for Earth"
+  role: "مسؤول التظاهرة"
+  date_label: "30 نوفمبر 2019"
+  location: "أريانة، تونس"
+  summary: "Hackathon متاع نهار واحد مع Zindi، مركّز على حلول تكنولوجية للتحدّيات البيئية."
+
+smart-green-tunisia:
+  title: "Smart Green Tunisia Makeathon"
+  role: "منظّم رئيسي"
+  date_label: "21–24 سبتمبر 2019"
+  location: "تونس العاصمة، تونس"
+  summary: "عاونت في تنظيم أوّل دورة من Smart Green Tunisia Makeathon على هامش قمّة Afric’Up. التظاهرة جمعت 120 مشارك من 10 بلدان باش يبنوا ويقدّموا نماذج أوّلية لتحدّيات في الاستدامة، الروبوتيك، الـ IoT، وتقنيات أخرى."
+  image_caption: "صورة جماعية في Smart Green Tunisia Makeathon مع المنتخب التونسي لكرة القدم، سبتمبر 2019. الصورة منشورة من طرف ITQ GmbH."
+
+rightscon:
+  title: "RightsCon Tunis"
+  role: "متطوّع"
+  date_label: "11–14 جوان 2019"
+  location: "تونس العاصمة، تونس"
+  summary: "عاونت في اللوجستيك وتنسيق استقبال المشاركين في المؤتمر الدولي لحقوق الإنسان في العصر الرقمي."
+
+indabax:
+  title: "Deep Learning IndabaX Tunisia"
+  role: "عضو في اللجنة المنظّمة"
+  date_label: "13 أفريل 2019"
+  location: "أريانة، تونس"
+  summary: "عاونت في تنظيم أوّل دورة محلّية من Deep Learning IndabaX في تونس، بمداخلات بحثية في الذكاء الاصطناعي وورشات تقنية."
+
+hult-prize-supcom:
+  title: "Hult Prize في سوبكوم"
+  role: "متسابق"
+  date_label: "دورة 2019"
+  location: "أريانة، تونس"
+  summary: "شاركت في المرحلة الجامعية متاع مسابقة ريادة الأعمال الاجتماعية Hult Prize في سوبكوم."
+
+pacte:
+  title: "مشروع PACTE"
+  role: "منظّم"
+  date_label: "فيفري 2019"
+  location: "الكاف، تونس"
+  summary: "مبادرة توعية بسرطان الثدي موجّهة للنساء في المناطق الريفية بجهة الكاف."
+
+coding-101:
+  title: "Coding 101"
+  role: "متطوّع"
+  date_label: "17، 18 و 24 نوفمبر 2018"
+  location: "أريانة، تونس"
+  summary: "ورشات تمهيدية في البرمجة في مدارس محلّية مع IEEE سوبكوم، مع تركيز خاصّ على تشجيع البنات في مجالات الـ STEM."

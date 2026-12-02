@@ -1,7 +1,8 @@
+{% assign lang = page.lang | default: 'en' %}
 <dialog class="research-figure-dialog" id="research-figure-dialog" aria-labelledby="research-figure-dialog-title">
   <div class="research-figure-dialog__bar">
-    <h2 id="research-figure-dialog-title">Figure preview</h2>
-    <button type="button" class="research-figure-dialog__close" data-close-research-figure autofocus>Close <span aria-hidden="true">×</span></button>
+    <h2 id="research-figure-dialog-title">{% if lang == 'qc' %}Aperçu de la figure{% elsif lang == 'tn' %}معاينة الشكل{% else %}Figure preview{% endif %}</h2>
+    <button type="button" class="research-figure-dialog__close" data-close-research-figure autofocus>{% if lang == 'qc' %}Fermer{% elsif lang == 'tn' %}سكّر{% else %}Close{% endif %} <span aria-hidden="true">×</span></button>
   </div>
   <div class="research-figure-dialog__body" data-research-figure-body></div>
 </dialog>

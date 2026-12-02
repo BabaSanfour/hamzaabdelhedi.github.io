@@ -1,0 +1,150 @@
+---
+title: Smart Green Makeathons
+lang: tn
+layout: default
+nav_parent: /community/
+base_route: /community/smart-green-makeathons/
+permalink: /tn/community/smart-green-makeathons/
+description: من مشاركتي في تنظيم Smart Green Tunisia في سبتمبر 2019 حتى مشاركتي في Smart Green Island Makeathon في غران كناريا في مارس 2020، بدعم من ITQ GmbH.
+image: /images/smart-green/tunisia-2019.jpg
+image_alt: تصويرة جماعية قدّام نزل لايكو في تونس مع المشاركين ومنظّمي Smart Green Tunisia Makeathon، بجنب ملاعبية المنتخب التونسي لكرة القدم بالماريو الأحمر.
+---
+{% assign tunisia = site.data.community | where: 'id', 'smart-green-tunisia' | first %}
+{% assign island = site.data.community | where: 'id', 'smart-green-island-2020' | first %}
+{% assign grant = site.data.recognition | where: 'id', 'green-island-travel' | first %}
+{% assign tunisia_report = tunisia.links | where: 'label', 'ITQ overview' | first %}
+{% assign island_report = island.links | where: 'label', 'ITQ report' | first %}
+{% assign interview = tunisia.links | where: 'label', 'Interview with INSAT Press' | first %}
+{% assign tunisia_making_photos = site.data.smart_green_photos | where: 'section', 'tunisia-making' %}
+{% assign tunisia_personal_photos = site.data.smart_green_photos | where: 'section', 'tunisia-personal' %}
+{% assign island_photos = site.data.smart_green_photos | where: 'section', 'gran-canaria' %}
+{% assign island_group_photo = island_photos[0] %}
+{% assign island_stage_photo = island_photos[1] %}
+
+<article class="activity-page smart-green-page">
+  <a class="smart-green-page__back" href="{{ '/tn/community/#smart-green-tunisia' | relative_url }}"><span aria-hidden="true">→</span> رجوع للمجتمع</a>
+
+  <header class="smart-green-page__opening">
+    <div class="smart-green-page__intro">
+      <p class="smart-green-page__stamp"><span class="smart-green-page__dot" aria-hidden="true"></span>2019–2020 · تونس وغران كناريا</p>
+      <h1>Smart Green Makeathons</h1>
+      <p class="smart-green-page__meta">منظّم رئيسي مشارك (تونس) · مشارك (غران كناريا)</p>
+      <p>عاونت في تنظيم أول Smart Green Tunisia Makeathon في سبتمبر 2019 مع ITQ GmbH وTPM والفريق المحلي، وين لمّينا 120 مشارك من 10 بلدان حول بروتوتايبات للتنمية المستدامة.</p>
+      <p>وبعد التجربة التنظيمية هاذي، شاركت في النسخة الخامسة من Smart Green Island Makeathon في غران كناريا في مارس 2020 كمشارك، بدعم سفر من ITQ GmbH.</p>
+      <nav class="smart-green-page__jump" aria-label="في الصفحة هاذي">
+        <a href="#tunisia">تونس (2019) <span aria-hidden="true">↓</span></a>
+        <a href="#making">كيفاش كانت الأربعة أيام <span aria-hidden="true">↓</span></a>
+        <a href="#gran-canaria">غران كناريا (2020) <span aria-hidden="true">↓</span></a>
+        <a href="#reflection">كي نرجع نتفكّر <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include smart-green-photo.html photo=island_group_photo lead=true place='غران كناريا · مارس 2020' caption='النسخة الخامسة من Smart Green Island' %}
+  </header>
+
+  <section class="smart-green-page__section" id="tunisia" aria-labelledby="tunisia-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="tunisia-title">Smart Green Tunisia Makeathon</h2>
+      <p>منظّم رئيسي مشارك · 21–24 سبتمبر 2019 · نزل لايكو، تونس (على هامش Afric’Up)</p>
+    </header>
+    <div class="smart-green-page__copy">
+      <p>في أربعة أيام، 120 مشارك جاو من 10 بلدان (منهم 80 طالب) طوّرو 11 مشروع في الروبوتيك، الـ IoT، الفلاحة، التنقّل والطاقة المستدامة. مع ITQ GmbH وTPM واللجنة المحلية، جمعنا كفاءات متنوّعة باش نحوّلو أفكار لبروتوتايبات هاردوير وسوفتوير تخدم بالصح.</p>
+      <ul class="smart-green-page__resources" aria-label="روابط مايكاثون تونس">
+        <li><a href="{{ tunisia_report.url }}">اقرا تقرير ITQ على دورة تونس <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://events.vtools.ieee.org/m/204482">بطاقة الإيفنت في IEEE <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <figure class="smart-green-page__photo smart-green-page__panorama">
+      <a href="{{ tunisia.image.src | relative_url }}" aria-label="كبّر التصويرة: تصويرة جماعية لـ Smart Green Tunisia Makeathon مع المنتخب التونسي لكرة القدم في نزل لايكو."><img src="{{ tunisia.image.src | relative_url }}" width="{{ tunisia.image.width }}" height="{{ tunisia.image.height }}" alt="تصويرة جماعية قدّام نزل لايكو في تونس مع المشاركين ومنظّمي Smart Green Tunisia Makeathon، بجنب ملاعبية المنتخب التونسي لكرة القدم بالماريو الأحمر." loading="lazy" decoding="async"></a>
+      <figcaption><span class="smart-green-page__photo-stamp">تونس · سبتمبر 2019</span><span class="smart-green-page__photo-caption">المشاركين وفريق Smart Green Tunisia مع المنتخب التونسي لكرة القدم، اللي كان نازل في نفس النزل</span></figcaption>
+    </figure>
+    <div class="smart-green-page__gallery" aria-label="في كواليس مايكاثون تونس">
+      {% for photo in tunisia_personal_photos %}
+        {% case photo.src %}
+          {% when '/images/smart-green/tunisia-camera-portrait.jpg' %}{% assign sg_caption = 'بالكاميرا متاعي في Smart Green Tunisia' %}
+          {% when '/images/smart-green/tunisia-between-sessions.jpg' %}{% assign sg_caption = 'مع Amina Ben Salem بين حصتين' %}
+          {% when '/images/smart-green/tunisia-personal-group.jpg' %}{% assign sg_caption = 'فريق التنظيم في نزل لايكو، تونس' %}
+          {% else %}{% assign sg_caption = photo.caption %}
+        {% endcase %}
+        {% include smart-green-photo.html photo=photo caption=sg_caption %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="making" aria-labelledby="making-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="making-title">من تحدّي لبروتوتايب يخدم</h2>
+      <p>كيفاش نظّمنا الأربعة أيام في دورة تونس على ثلاثة مراحل: نختارو، نبنيو ونقدّمو.</p>
+    </header>
+    <ol class="smart-green-page__steps" role="list">
+      <li><h3>اختيار التحدّي</h3><p>كنّا نعرّفو بمحاور المشاريع في التنمية المستدامة، ومن بعد كل فريق يختار المشكلة اللي يحب يخدم عليها.</p></li>
+      <li><h3>أربعة أيام متاع بناء</h3><p>فريق التنظيم يوفّر القطع والـ hardware والمعدّات اللازمة باش المشاركين يصمّمو ويجرّبو أنظمة حقيقية مع بعضهم.</p></li>
+      <li><h3>عرض البروتوتايب</h3><p>الفرق تقدّم حلولها قدّام لجنة تحكيم وتعمل ديمو حيّة للبروتوتايب قدّام مؤسّسين، مستثمرين وشركاء من الصناعة.</p></li>
+    </ol>
+    <div class="smart-green-page__gallery" aria-label="البروتوتايبينغ في تونس">
+      {% for photo in tunisia_making_photos %}
+        {% case photo.src %}
+          {% when '/images/smart-green/tunisia-prototype-team.jpg' %}{% assign sg_caption = 'فريق يقدّم البروتوتايب متاعو في تونس' %}
+          {% when '/images/smart-green/tunisia-robot-prototype.jpg' %}{% assign sg_caption = 'هاردوير وسوفتوير ملمومين في بروتوتايب على عجالي' %}
+          {% when '/images/smart-green/tunisia-project-display.jpg' %}{% assign sg_caption = 'عرض مشروع بعد أربعة أيام متاع بروتوتايبينغ' %}
+          {% else %}{% assign sg_caption = photo.caption %}
+        {% endcase %}
+        {% include smart-green-photo.html photo=photo caption=sg_caption %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="gran-canaria" aria-labelledby="island-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="island-title">Smart Green Island في غران كناريا</h2>
+      <p>مشارك · 4–7 مارس 2020 · النسخة الخامسة، غران كناريا، إسبانيا</p>
+    </header>
+    <div class="smart-green-page__edition">
+      <div class="smart-green-page__copy">
+        <p>النسخة الخامسة من Smart Green Island Makeathon لمّت 255 مشارك، منهم 175 طالب جاو من 35 جامعة و20 دولة، وبناو 18 مشروع في أربعة أيام.</p>
+        <p><a href="https://www.itq.de/en/2020/02/20/innovative-minds-secure-the-future-of-the-company/">التحدّيات الصناعية</a> كانت تمسّ كشف البلاستيك، فرز الفضلات، كشف حرائق الغابات والفلاحة العمودية، بجنب محاور مفتوحة وين الفرق قدّمت أفكارها الخاصة قدّام لجنة تحكيم والجمهور.</p>
+        <ul class="smart-green-page__resources" aria-label="روابط مايكاثون غران كناريا">
+          <li><a href="{{ island_report.url }}">اقرا تقرير ITQ لسنة 2020 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.itq.de/wp-content/uploads/2020/03/SMART_GREEN_ISLAND_MAKEATHON_2020_Summary.pdf">ملخّص الإيفنت (PDF) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <aside class="smart-green-page__support" aria-label="منحة السفر">
+          <p><strong>منحة سفر من {{ grant.organization }} · {{ grant.amount }}.</strong> المنحة هاذي غطّات مشاركتي في غران كناريا بعد خدمتي في التنظيم في تونس.</p>
+          <a href="{{ '/tn/awards/#green-island-travel' | relative_url }}">شوف منحة السفر <span aria-hidden="true">←</span></a>
+        </aside>
+      </div>
+      {% include smart-green-photo.html photo=island_stage_photo place='غران كناريا · مارس 2020' caption='على المسرح في Smart Green Island' %}
+    </div>
+    <div class="smart-green-page__gallery" aria-label="تصاور غران كناريا">
+      {% for photo in island_photos offset:2 %}
+        {% case photo.src %}
+          {% when '/images/smart-green/gran-canaria-four-person-group.jpg' %}{% assign sg_caption = 'مع Anis ومشاركين من تونس قدّام بانير غران كناريا' %}
+          {% when '/images/smart-green/gran-canaria-pair.jpg' %}{% assign sg_caption = 'مع Anis قدّام بانير Smart Green Island' %}
+          {% when '/images/smart-green/gran-canaria-informal-group.jpg' %}{% assign sg_caption = 'بين حصتين في غران كناريا' %}
+          {% else %}{% assign sg_caption = photo.caption %}
+        {% endcase %}
+        {% include smart-green-photo.html photo=photo caption=sg_caption %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="smart-green-page__section" id="reflection" aria-labelledby="reflection-title">
+    <header class="smart-green-page__section-head">
+      <h2 id="reflection-title">كي نرجع نتفكّر</h2>
+    </header>
+    <div class="smart-green-page__reflection">
+      <p>إنّي نظّمت في تونس ومن بعد شاركت في النسخة الدولية في غران كناريا خلّاني نعيش الجهتين متاع ماراثون هاردوير وسوفتوير: تنسيق المهام والمعدّات والوقت تحت الضغط، والبناء كتف بكتف مع زملاء يكملو بعضهم.</p>
+      <ul class="smart-green-page__resources" aria-label="روابط مربوطة">
+        <li><a href="{{ interview.url }}">اقرا حواري مع INSAT Press <span aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/tn/community/ieee-supcom/' | relative_url }}">الفرع الطلابي IEEE سوبكوم <span aria-hidden="true">←</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="smart-green-page__footer">
+    <p>تصاور دورة تونس نشرتها <a href="{{ tunisia_report.url }}">ITQ GmbH</a>؛ والتصاور الشخصية من مجموعتي متاع مايكاثون تونس. وتصاور غران كناريا نشرتها <a href="https://www.facebook.com/SGTMakeathon/posts/pfbid0wGxqo27Gjs8myrcFWyQSB5TvEEgkpyecmy2wDSVVgG9mKDLciqpdL6dN9Z4imWAMl">Smart Green Tunisia</a>.</p>
+    <ul class="smart-green-page__resources" aria-label="كمّل تصفّح">
+      <li><a href="{{ '/tn/community/#smart-green-tunisia' | relative_url }}"><span aria-hidden="true">→</span> المجتمع والعمل التطوعي</a></li>
+      <li><a href="{{ '/tn/community/indabax-tunisia/' | relative_url }}">IndabaX Tunisia <span aria-hidden="true">←</span></a></li>
+      <li><a href="{{ '/tn/community/technology-entrepreneurship/' | relative_url }}">IoT، ذكاء اصطناعي إفريقي وFinTech <span aria-hidden="true">←</span></a></li>
+    </ul>
+  </footer>
+</article>

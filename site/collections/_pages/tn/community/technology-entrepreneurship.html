@@ -1,0 +1,178 @@
+---
+title: التكنولوجيا وريادة الأعمال
+lang: tn
+layout: default
+nav_parent: /community/
+base_route: /community/technology-entrepreneurship/
+permalink: /tn/community/technology-entrepreneurship/
+description: 'تنظيم IoT meets AI وUmojaHack في SUP’COM وTunisia Entrepreneurship Summit: أنظمة IoT، تحدّيات ذكاء اصطناعي بين الجامعات ومشاريع FinTech.'
+image: /images/technology-events/iot-meets-ai-auditorium.jpg
+image_alt: مشاركين في القاعة الكبرى خلال IoT meets AI في SUP’COM في 2020.
+---
+{% assign umoja = site.data.community | where: 'id', 'umojahack' | first %}
+{% assign iot = site.data.community | where: 'id', 'iot-meets-ai' | first %}
+{% assign summit = site.data.community | where: 'id', 'entrepreneurship-summit' | first %}
+{% assign recognition = site.data.recognition | where: 'id', 'ieee-ambassador' | first %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign interview = ieee.links | where: 'label', 'Interview with INSAT Press' | first %}
+{% assign umoja_record = umoja.links | where: 'label', 'IEEE event record' | first %}
+{% assign umoja_announcement = umoja.links | where: 'label', 'Branch announcement' | first %}
+{% assign iot_record = iot.links | where: 'label', 'IEEE event record' | first %}
+{% assign iot_album = iot.links | where: 'label', 'Event retrospective' | first %}
+{% assign iot_album_two = iot.links | where: 'label', 'Photo album · Part II' | first %}
+{% assign summit_record = summit.links | where: 'label', 'IEEE event record' | first %}
+{% assign summit_program = summit.links | where: 'label', 'Event & program' | first %}
+{% assign iot_lead_photo = site.data.iot_photos | where: 'lead', true | first %}
+{% assign iot_gallery_photos = site.data.iot_photos | where_exp: 'item', 'item.lead != true' %}
+
+<article class="activity-page technology-events-page">
+  <a class="technology-events-page__back" href="{{ '/tn/community/#outreach' | relative_url }}"><span aria-hidden="true">→</span> رجوع للمجتمع</a>
+
+  <header class="technology-events-page__opening">
+    <div class="technology-events-page__intro">
+      <p class="technology-events-page__stamp"><span class="technology-events-page__dot" aria-hidden="true"></span>تونس · 2020</p>
+      <h1>التكنولوجيا وريادة الأعمال</h1>
+      <p class="technology-events-page__meta">الفرع الطلابي IEEE سوبكوم وIEEE Region 8 · فيفري–نوفمبر 2020</p>
+      <p>ثلاثة إيفنتات عاونت في تنظيمهم مع IEEE في 2020: الجمع بين الـ IoT والذكاء الاصطناعي في سوبكوم، ربط الطلبة بهاكاثون إفريقي في علم البيانات، ومرافقة فرق في تطوير أفكارهم في الـ FinTech.</p>
+      <p>الثلاثة مواعيد هاذم جمعو بين مدرسة شتوية دولية حضورية وزوج برامج أونلاين مخدومين مع فروع طلابية شريكة ومنظّمين من أنحاء تونس الكلّ.</p>
+      <nav class="technology-events-page__jump" aria-label="في الصفحة هاذي">
+        <a href="#iot-meets-ai">IoT meets AI <span aria-hidden="true">↓</span></a>
+        <a href="#umojahack">UmojaHack Africa <span aria-hidden="true">↓</span></a>
+        <a href="#entrepreneurship-summit">Tunisia Entrepreneurship Summit <span aria-hidden="true">↓</span></a>
+        <a href="#reflection">كي نرجع نتفكّر <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    <figure class="technology-events-page__photo">
+      <a href="{{ iot_lead_photo.src | relative_url }}" aria-label="كبّر التصويرة: حصة في القاعة الكبرى في سوبكوم"><img src="{{ iot_lead_photo.src | relative_url }}" width="{{ iot_lead_photo.width }}" height="{{ iot_lead_photo.height }}" alt="حصة من IoT meets AI في القاعة الكبرى والمشاركين قاعدين على الكراسي الحمر." loading="eager" fetchpriority="high" decoding="async"></a>
+      <figcaption><span class="technology-events-page__photo-stamp">سوبكوم · فيفري–مارس 2020</span><span class="technology-events-page__photo-caption">حصة في القاعة الكبرى في سوبكوم</span></figcaption>
+    </figure>
+  </header>
+
+  <section class="technology-events-page__section" id="iot-meets-ai" aria-labelledby="iot-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="iot-title">IoT meets AI</h2>
+      <p>منظّم · رئيس IEEE سوبكوم · 28 فيفري–1 مارس 2020 · سوبكوم، أريانة، تونس</p>
+    </header>
+    <div class="technology-events-page__split">
+      <div class="technology-events-page__copy">
+        <p>خلال عهدتي كرئيس لـ IEEE سوبكوم، عاونت في تنظيم IoT meets AI، مدرسة شتوية دولية مع هاكاثون. الفكرة بدات من نقاشات مع أساتذة على الجسور بين الـ IoT والذكاء الاصطناعي.</p>
+        <p>المدرسة لمّت محاضرين من الجامعة ومن الصناعة في محاضرات، توتوريالات وورشات تطبيقية. الفرق طبّقت ديريكت الطرق اللي شافوها في الحصص باش يبنيو حلول تجمع بين الأجهزة المتّصلة والداتا، قبل ما يقدّمو مشاريعهم في آخر الإيفنت.</p>
+        <ul class="technology-events-page__resources" aria-label="روابط IoT meets AI">
+          <li><a href="{{ iot_record.url }}">شوف برنامج المدرسة <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ iot_album.url }}">ألبوم التصاور · الجزء الأول <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ iot_album_two.url }}">ألبوم التصاور · الجزء الثاني <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <aside class="technology-events-page__program" aria-labelledby="iot-program-title">
+        <h3 id="iot-program-title">من الكابتورات لمشاريع الفرق</h3>
+        <dl>
+          <div><dt>الربط</dt><dd>دمج الأجهزة، التوافقية وتنسيق أنظمة الـ IoT.</dd></div>
+          <div><dt>التعلّم</dt><dd>تحليل البيانات والـ machine learning، مع تقنيات الويب الدلالي.</dd></div>
+          <div><dt>البناء والعرض</dt><dd>مشاريع في فرق صغيرة بمرافقة متدخّلين من الجامعة والصناعة.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="technology-events-page__gallery" aria-label="تصاور IoT meets AI">
+      {% for photo in iot_gallery_photos %}
+        {% case photo.src %}
+          {% when '/images/technology-events/iot-meets-ai-personal.jpg' %}
+            {% assign iot_cap = 'بين حصتين في IoT meets AI' %}
+            {% assign iot_alt = 'حمزة لابس تريكو غامق وباج أزرق، يتصوّر مع مشارك آخر في IoT meets AI.' %}
+          {% when '/images/technology-events/iot-meets-ai-presentation.jpg' %}
+            {% assign iot_cap = 'عرض جماعي تحت بانير IoT meets AI' %}
+            {% assign iot_alt = 'خمسة أشخاص يتصوّرو تحت بانير IoT meets AI ومعاهم كأس في الوسط.' %}
+          {% when '/images/technology-events/iot-meets-ai-part-two-01.jpg' %}
+            {% assign iot_cap = 'بلورة الأفكار خلال الهاكاثون' %}
+            {% assign iot_alt = 'مشاركين على طاولة بحواسيب وقطع إلكترونية تحت بانير IoT meets AI.' %}
+          {% when '/images/technology-events/iot-meets-ai-part-two-02.jpg' %}
+            {% assign iot_cap = 'نقاشات حول مشاريع الفرق في قاعة الورشة' %}
+            {% assign iot_alt = 'زوار ملمومين بجنب مشاركين قاعدين يخدمو على الحواسيب في قاعة ورشة IoT meets AI.' %}
+          {% else %}
+            {% assign iot_cap = photo.caption %}
+            {% assign iot_alt = photo.alt %}
+        {% endcase %}
+      <figure class="technology-events-page__photo">
+        <a href="{{ photo.src | relative_url }}" aria-label="كبّر التصويرة: {{ iot_cap | escape }}"><img src="{{ photo.src | relative_url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ iot_alt | escape }}" loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-caption">{{ iot_cap }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="technology-events-page__section" id="umojahack" aria-labelledby="umoja-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="umoja-title">UmojaHack Africa · سوبكوم</h2>
+      <p>منظّم · رئيس IEEE سوبكوم · 21 مارس 2020 · أونلاين · سوبكوم، تونس</p>
+    </header>
+    <div class="technology-events-page__split technology-events-page__split--poster">
+      <div class="technology-events-page__copy">
+        <p>كرئيس لـ IEEE سوبكوم، عاونت في تنظيم مشاركة سوبكوم في UmojaHack Africa، الهاكاثون الإفريقي بين الجامعات في الذكاء الاصطناعي أونلاين على Zindi. فرعنا الطلابي تعاون مع Alliance4AI سوبكوم باش ننسّقو الإيفنت لطلبة الكومبوس.</p>
+        <p>في فرق فيها حتى أربعة أعضاء، الطلبة دخلو في تحدّيات machine learning على Zindi مع جامعات من أنحاء إفريقيا الكلّ. البرنامج كان فيه ثلاثة مستويات، منهم مسار للمبتدئين اللي ديجا عندهم شوية خبرة بـ Python ولّا R.</p>
+        <p>تنسيق الجزء المحلي متاعنا خلّى طلبة سوبكوم يدخلو ديريكت في مسابقة على مستوى القارة كاملة، كلّها أونلاين.</p>
+        <ul class="technology-events-page__resources" aria-label="روابط UmojaHack">
+          <li><a href="{{ umoja_record.url }}">شوف بطاقة الإيفنت في IEEE <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ umoja_announcement.url }}">اقرا إعلان الفرع <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="technology-events-page__photo">
+        <a href="{{ '/images/technology-events/umojahack-2020.jpg' | relative_url }}" aria-label="شوف البرنامج الكامل لـ UmojaHack 2020"><img src="{{ '/images/technology-events/umojahack-2020.jpg' | relative_url }}" width="600" height="900" alt="برنامج UmojaHack: استقبال أونلاين الصباح، تحدّيات الفرق في النهار، ومن بعد النتائج المحلية والدولية في العشية." loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">أونلاين · 21 مارس 2020</span><span class="technology-events-page__photo-caption">البرنامج المعلن للهاكاثون أونلاين</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="technology-events-page__section" id="entrepreneurship-summit" aria-labelledby="summit-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="summit-title">Tunisia Entrepreneurship Summit (FinTech)</h2>
+      <p>مسؤول إيفنت وسفير ريادة الأعمال في IEEE Region 8 · نوفمبر 2020 · أونلاين · تونس</p>
+    </header>
+    <div class="technology-events-page__split technology-events-page__split--artwork">
+      <div class="technology-events-page__copy">
+        <p>كمسؤول إيفنت وسفير ريادة الأعمال في IEEE Region 8، عاونت في تنظيم دورة الـ FinTech مع الفروع الطلابية لـ IEEE في سوبكوم وFST وENSTAB.</p>
+        <p>على مدى شهر كامل، البرنامج عطى للفرق الفرصة باش ينضّجو أفكارهم في التكنولوجيا المالية عبر ورشات تقنية، تكوينات في المهارات الحياتية (soft skills) وmentoring. وتختم كل شي بمسابقة pitch أونلاين نهار <strong>28 نوفمبر 2020</strong>، وين الفرق دافعت على مشاريعها قدّام لجنة تحكيم.</p>
+        <ul class="technology-events-page__resources" aria-label="روابط Tunisia Entrepreneurship Summit">
+          <li><a href="{{ summit_program.url }}">شوف الإيفنت والبرنامج <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ summit_record.url }}">بطاقة الإيفنت في IEEE <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="technology-events-page__photo technology-events-page__photo--framed">
+        <a href="{{ '/images/technology-events/fintech-summit.png' | relative_url }}" aria-label="شوف الأفيش الكامل لـ Tunisia Entrepreneurship Summit"><img src="{{ '/images/technology-events/fintech-summit.png' | relative_url }}" width="806" height="422" alt="إعلان دورة FinTech من Tunisia Entrepreneurship Summit، مع لوغوات الفروع الطلابية IEEE ENSTAB وFST وسوبكوم." loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">أونلاين · نوفمبر 2020</span><span class="technology-events-page__photo-caption">إعلان دورة FinTech</span></figcaption>
+      </figure>
+    </div>
+    <aside class="technology-events-page__recognition" aria-labelledby="summit-recognition-title">
+      <div class="technology-events-page__recognition-copy">
+        <h3 id="summit-recognition-title">تكريم لدورة 2020</h3>
+        <p>نهار 27 فيفري 2021، IEEE Region 8 اختارت القمة من بين أحسن إيفنتات Entrepreneurship Initiative لسنة 2020 وكرّمت سفراءها، وكنت من بينهم.</p>
+        <a href="{{ '/tn/awards/#ieee-ambassador' | relative_url }}">شوف تكريم السفير <span aria-hidden="true">←</span></a>
+      </div>
+      <figure class="technology-events-page__photo">
+        <a href="{{ recognition.image.src | relative_url }}" aria-label="شوف الـ visual الكامل لتكريم IEEE اللي يذكر حمزة"><img src="{{ recognition.image.src | relative_url }}" width="{{ recognition.image.width }}" height="{{ recognition.image.height }}" alt="بطاقة تكريم من IEEE Region 8 تذكر حمزة عبد الهادي من بين سفراء أحسن إيفنتات ريادة الأعمال لسنة 2020." loading="lazy" decoding="async"></a>
+        <figcaption><span class="technology-events-page__photo-stamp">IEEE Region 8 · فيفري 2021</span><span class="technology-events-page__photo-caption">بطاقة تكريم السفراء</span></figcaption>
+      </figure>
+    </aside>
+  </section>
+
+  <section class="technology-events-page__section" id="reflection" aria-labelledby="reflection-title">
+    <header class="technology-events-page__section-head">
+      <h2 id="reflection-title">كي نرجع نتفكّر</h2>
+    </header>
+    <div class="technology-events-page__reflection">
+      <p>في فرق التنظيم هاذي، تنسيق الـ sponsoring والميديا واللوجستيك علّمني كيفاش نقسّم المسؤوليات، نعوّل على نقاط القوة متاع صحابي في الفريق، ونهزّ برامج مشتركة بين الفروع من التحضير حتى لنهار الإيفنت.</p>
+      <ul class="technology-events-page__resources" aria-label="روابط مربوطة">
+        <li><a href="{{ interview.url }}">اقرا حواري مع INSAT Press <span aria-hidden="true">↗</span></a></li>
+        <li><a href="{{ '/tn/community/ieee-supcom/' | relative_url }}">الفرع الطلابي IEEE سوبكوم <span aria-hidden="true">←</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="technology-events-page__footer">
+    <p id="hack-for-earth">Hack for Earth عندو صفحتو وحدو: <a href="{{ '/tn/community/hack-for-earth/' | relative_url }}">اكتشف الهاكاثون البيئي وتفرّج في التصاور</a>.</p>
+    <p>المصادر: <a href="{{ iot_album.url }}">IoT meets AI · الجزء الأول</a> و<a href="{{ iot_album_two.url }}">الجزء الثاني</a> (الفرع الطلابي IEEE سوبكوم)؛ برنامج UmojaHack من <a href="{{ umoja_announcement.url }}">إعلان الفرع</a>؛ وvisual القمة من <a href="{{ summit_record.url }}">بطاقة الإيفنت في IEEE</a>.</p>
+    <ul class="technology-events-page__resources" aria-label="كمّل تصفّح">
+      <li><a href="{{ '/tn/community/#outreach' | relative_url }}"><span aria-hidden="true">→</span> المجتمع والعمل التطوعي</a></li>
+      <li><a href="{{ '/tn/community/smart-green-makeathons/' | relative_url }}">Smart Green Makeathons <span aria-hidden="true">←</span></a></li>
+      <li><a href="{{ '/tn/community/ieee-supcom/' | relative_url }}">الفرع الطلابي IEEE سوبكوم <span aria-hidden="true">←</span></a></li>
+    </ul>
+  </footer>
+</article>

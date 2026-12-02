@@ -1,0 +1,34 @@
+phd-graduate-research-assistant:
+  title: "Auxiliaire de recherche"
+  institution_name: "CoCoLab et Mila, Institut québécois d'intelligence artificielle"
+  summary: "Recherche au doctorat (depuis 2024; direction : Pr Karim Jerbi et Pr Paul Cisek) et à la maîtrise (2022-2024) en neurosciences computationnelles et en IA."
+
+saint-justine-research-collaborator:
+  title: "Collaborateur de recherche"
+  summary: "Développement du pipeline d'analyse EEG pédiatrique pour des études sur le TDAH et l'épilepsie avec le Dr Alexander G. Weil et le Dr Aristides Hadjinicolaou."
+
+abundant-intelligences-research-contributor:
+  title: "Membre du laboratoire d'IA / Collaborateur de recherche"
+  summary: "Soutien à la recherche et aux ateliers en IA dirigés par des Autochtones; à temps partiel depuis mars 2026."
+
+msc-graduate-research-assistant:
+  title: "Étudiant-chercheur affilié (maîtrise)"
+  summary: "Codirigé par le Pr Shahab Bakhtiari dans le cadre de ma maîtrise sur la familiarité des visages en MEG et dans les réseaux de neurones artificiels."
+
+engineering-graduation-intern:
+  title: "Stagiaire de recherche (projet de fin d'études)"
+  institution_name: "UNIQUE et CoCoLab · À distance (Montréal)"
+  date_label: "Avr.–oct. 2021"
+  summary: "Étude des représentations neuronales humaines et artificielles de la reconnaissance faciale par MEG et réseaux de neurones convolutifs."
+
+sfm-ml-intern:
+  title: "Stagiaire en apprentissage automatique"
+  institution_name: "SFM Technologies · Tunis, Tunisie"
+  date_label: "Juill.–août 2020"
+  summary: "Méthodes d’apprentissage automatique pour l'identification d'appareils à partir de signaux électriques (changements d'état, harmoniques et signatures d'appareils)."
+
+hexastack-nlp-intern:
+  title: "Stagiaire en traitement automatique du langage"
+  institution_name: "HEXASTACK · Ariana, Tunisie"
+  date_label: "Juill.–août 2019"
+  summary: "Méthodes de traitement automatique de l'arabe tunisien : détection d'intention, extraction de mots-clés et d'entités nommées (NER), et segmentation de phrases."

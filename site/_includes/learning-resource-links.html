@@ -1,3 +1,5 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign material_parts = include.resource.source | split: ':' -%}
 {%- assign material_id = material_parts[1] -%}
 {%- if material_parts[0] == 'publication' -%}
@@ -14,7 +16,10 @@
     {% assign source_link = material_source.links | where: 'label', material_link.key | first %}
     {% assign material_url = source_link.url %}
   {% endif %}
-  {% if material_url %}<a href="{{ material_url | relative_url }}">{% if forloop.first and include.primary_label %}{{ include.primary_label | escape }}{% else %}{{ material_link.label | escape }}{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+  {% assign ml_lbl = material_link.label %}
+  {% if forloop.first and include.primary_label %}{% assign ml_lbl = include.primary_label %}{% endif %}
+  {% assign ml_lbl = t.link_labels[ml_lbl] | default: ml_lbl %}
+  {% if material_url %}{% capture ml_url %}{% include localize-url.html url=material_url lang=lang %}{% endcapture %}{% assign ml_url = ml_url | strip %}<a href="{{ ml_url | relative_url }}">{{ ml_lbl | escape }} <span aria-hidden="true">{% if ml_url contains '://' %}↗{% else %}→{% endif %}</span></a>{% endif %}
   {% if include.primary_only %}{% break %}{% endif %}
 {% endfor %}
 

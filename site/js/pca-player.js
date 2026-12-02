@@ -24,23 +24,36 @@
         dots[k].setAttribute('cx', xy[0]);
         dots[k].setAttribute('cy', xy[1]);
       });
+      var docLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+      var isFr = docLang.startsWith('fr');
+      var isAr = docLang.startsWith('ar');
       var ms = data.ms[index];
-      var label = ms < 0 ? -ms + ' ms before image onset' : ms === 0 ? 'Image onset' : ms + ' ms after image onset';
+      var label = isAr
+        ? (ms < 0 ? -ms + ' ms قبل ظهور التصويرة' : ms === 0 ? 'لحظة ظهور التصويرة' : ms + ' ms بعد ظهور التصويرة')
+        : isFr
+          ? (ms < 0 ? -ms + ' ms avant l’image' : ms === 0 ? 'Apparition de l’image' : ms + ' ms après l’image')
+          : (ms < 0 ? -ms + ' ms before image onset' : ms === 0 ? 'Image onset' : ms + ' ms after image onset');
       output.textContent = label;
       slider.value = index;
       slider.setAttribute('aria-valuetext', label);
     }
     function stop() {
+      var docLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+      var isFr = docLang.startsWith('fr');
+      var isAr = docLang.startsWith('ar');
       if (frame !== null) cancelAnimationFrame(frame);
       frame = null;
-      button.textContent = 'Play';
-      button.setAttribute('aria-label', 'Play the trajectory animation');
+      button.textContent = isAr ? 'شغّل' : isFr ? 'Lire' : 'Play';
+      button.setAttribute('aria-label', isAr ? 'شغّل حركة المسارات' : isFr ? 'Lancer l’animation des trajectoires' : 'Play the trajectory animation');
     }
     function play() {
+      var docLang = ((document.documentElement && document.documentElement.lang) || '').toLowerCase();
+      var isFr = docLang.startsWith('fr');
+      var isAr = docLang.startsWith('ar');
       if (index === last) show(0);
       var start = performance.now() - index / last * duration;
-      button.textContent = 'Pause';
-      button.setAttribute('aria-label', 'Pause the trajectory animation');
+      button.textContent = isAr ? 'وقّف' : 'Pause';
+      button.setAttribute('aria-label', isAr ? 'وقّف الحركة' : isFr ? 'Mettre l’animation en pause' : 'Pause the trajectory animation');
       function step(now) {
         show(Math.min(last, Math.round((now - start) / duration * last)));
         if (index < last) frame = requestAnimationFrame(step);

@@ -1,0 +1,21 @@
+unique-fellows-2026-award:
+  label: "جائزة"
+  title: "جائزة أحسن تقديم"
+  meta: "لقاء حاملي منح UNIQUE · نوفمبر 2026"
+  summary: "تحصّلت عليها على تقديم متاع خمسة دقايق حول متابعة قرارات الإنسان في المخ قبل وبعد لحظة القرار باستعمال MEG."
+
+face-familiarity-preprint:
+  label: "مقال"
+
+media:
+  label: "حوار"
+  title: "خمسة دقايق مع حمزة عبد الهادي: إدخال أدوات ذكاء اصطناعي جديدة لعلوم الأعصاب"
+  meta: "Abundant Intelligences · جانفي 2026"
+  summary: "نحكي فيه على مساري في Neuro-AI، بحثي في الـ EEG الطبي، وخدمتي مع Abundant Intelligences."
+
+brainhack-2026:
+  label: "تدريس"
+  meta: "Brainhack Montréal · أكتوبر 2026"
+
+mne-denoise:
+  label: "لوجيسيال"

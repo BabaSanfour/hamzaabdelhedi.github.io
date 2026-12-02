@@ -1,9 +1,12 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 <section class="section home-section software-section" aria-labelledby="software-section-title">
   <div class="container">
     <div class="section__info">
       <div class="section__head">
-        <h2 class="section__title section-title--marked" id="software-section-title"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='software' %}</span><span>{{ include.title | default: "Open-source software" }}</span></h2>
-        <a class="section__link" href="{{ '/software/' | relative_url }}">View all software <span aria-hidden="true">→</span></a>
+        <h2 class="section__title section-title--marked" id="software-section-title"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='software' %}</span><span>{{ include.title | default: t.home.software_title }}</span></h2>
+        <a class="section__link" href="{{ lp | append: '/software/' | relative_url }}">{{ t.home.software_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
       {% if include.description_html %}
       <div class="section__description">{{ include.description_html }}</div>
@@ -14,11 +17,11 @@
       {% if include.compact and include.selected_ids %}
         {% for software_id in include.selected_ids limit:3 %}
           {% assign software = site.data.software | where: "id", software_id | first %}
-          {% if software %}{% bookshop software-card software=software compact=true %}{% endif %}
+          {% if software %}{% bookshop software-card software=software compact=true lang=lang %}{% endif %}
         {% endfor %}
       {% else %}
         {% for software in site.data.software %}
-          {% bookshop software-card software=software %}
+          {% bookshop software-card software=software lang=lang %}
         {% endfor %}
       {% endif %}
     </div>

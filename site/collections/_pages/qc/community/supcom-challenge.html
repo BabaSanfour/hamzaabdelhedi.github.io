@@ -1,0 +1,82 @@
+---
+title: AGRISITTER · Challenge Projets d’Entreprendre de SUP’COM
+lang: qc
+layout: default
+nav_parent: /awards/
+base_route: /awards/supcom-challenge/
+permalink: /qc/awards/supcom-challenge/
+description: AGRISITTER, notre projet classé troisième au Challenge Projets d’Entreprendre 2020 de SUP’COM, pour surveiller des entrepôts agricoles grâce à des capteurs connectés et une application mobile.
+---
+
+{% assign award = site.data.recognition | where: 'id', 'supcom-challenge' | first %}
+<article class="activity-page challenge-story">
+  <a class="challenge-story__back" href="{{ '/qc/awards/#supcom-challenge' | relative_url }}"><span aria-hidden="true">←</span> Prix et bourses</a>
+  <header class="challenge-story__header">
+    <p class="challenge-story__stamp"><span class="challenge-story__dot" aria-hidden="true"></span>SUP’COM Entrepreneurial Challenge · 2020</p>
+    <h1>AGRISITTER</h1>
+    <p class="challenge-story__lead">Aider les propriétaires d’entrepôts à garder un œil sur leurs récoltes, peu importe où ils se trouvent.</p>
+  </header>
+
+  <div class="challenge-story__recognition">
+    <span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span>
+    <div><strong>Troisième prix · 13e édition</strong><p>18 juillet 2020 · 2 500 TND au total · Équipe 19</p><p>Prix de 2 000 TND + soutien additionnel de 500 TND de la STB</p></div>
+  </div>
+
+  <div class="challenge-story__opening">
+    <section class="challenge-story__brief" aria-labelledby="challenge-brief">
+      <h2 id="challenge-brief">Le défi</h2>
+      <p>Le <a href="https://www.supcom.tn/pages/challenges">Challenge Projets d’Entreprendre de SUP’COM</a> réunit des étudiant·es en génie et en gestion pour un exercice d’entrepreneuriat intégré à la deuxième année du programme. Les équipes ont sept jours pour cerner un problème concret, imaginer une solution technique et monter un vrai projet d’entreprise autour.</p>
+      <p>Il faut définir la clientèle, la livraison du produit, le modèle d’affaires, l’organisation de l’entreprise et sa viabilité financière, puis défendre le tout devant un jury. AGRISITTER, c’est la proposition que notre équipe a bâtie pour l’édition 2020.</p>
+      <p class="challenge-story__edition">L’édition 2020 a rassemblé <strong>200 étudiant·es réparti·es en 30 équipes</strong>, accompagné·es par des conférences, des ateliers et les conseils d’expert·es et de professeur·es. <a href="https://www.facebook.com/MinistereTCTD/posts/pfbid033f5HnAj7sdPvKCg964HChXJ6FuKBGabksG5RB8jzUUfMgTQ4aMimq88yNG2JzhJAl">Lire le compte rendu du ministère <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="challenge-story__solution" aria-labelledby="challenge-idea">
+      <h2 id="challenge-idea">Notre solution</h2>
+      <p>Notre présentation commence avec Si Chrif, un propriétaire d’entrepôt qui passe son temps sur la route pour aller vérifier ses tomates. La moindre variation dans les conditions d’entreposage peut gâcher une récolte, et faire le trajet sans arrêt gruge énormément de temps.</p>
+      <p>Notre idée consistait à jumeler un boîtier de capteurs à une application mobile, pour offrir aux propriétaires une vue à distance sur leur stock et des alertes rapides dès que les conditions risquent de compromettre les produits.</p>
+      <figure class="challenge-story__video">
+        <iframe src="https://www.youtube-nocookie.com/embed/xbOTGRUi02s" title="AGRISITTER : notre présentation au challenge SUP’COM 2020" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <figcaption><span>Notre pitch original · 5 min 39 s<br>C’est moi qui faisais la voix de Si Chrif dans la présentation.</span><a href="https://www.youtube.com/watch?v=xbOTGRUi02s">Regarder sur YouTube <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="challenge-story__approach" aria-labelledby="challenge-approach">
+    <h2 id="challenge-approach">Comment fonctionnait la solution</h2>
+    <ol role="list">
+      <li><span class="challenge-story__step" aria-hidden="true">01</span><div><h3>Surveiller l’entrepôt</h3><p>Un boîtier de capteurs mesurait la température, l’humidité, les niveaux d’oxygène et de dioxyde de carbone ainsi que la luminosité, tout en suivant le temps passé en entreposage.</p></div></li>
+      <li><span class="challenge-story__step" aria-hidden="true">02</span><div><h3>Suivre les conditions à distance</h3><p>L’application mobile regroupait ces mesures en temps réel pour permettre aux propriétaires de suivre leur stock sans multiplier les allers-retours à l’entrepôt.</p></div></li>
+      <li><span class="challenge-story__step" aria-hidden="true">03</span><div><h3>Savoir quand intervenir</h3><p>Des notifications signalaient tout changement susceptible d’abîmer la marchandise, donnant le temps d’agir avant que les pertes ne s’accumulent.</p></div></li>
+    </ol>
+  </section>
+
+  <div class="challenge-story__context">
+    <section class="challenge-story__team" aria-labelledby="challenge-team">
+      <h2 id="challenge-team">Un projet d’équipe</h2>
+      <p>J’ai fait équipe avec Oumayma Bou Achra, Basma Maalej, Chayma Jlayel, Abderrahmane Ben Hassine et Yosr Guebsi. Ensemble, on a présenté AGRISITTER sous les couleurs de l’équipe 19 et remporté le troisième prix de la 13e édition.</p>
+      <figure class="challenge-story__photo">
+        <a href="{{ '/images/agrisitter/team-award.jpg' | relative_url }}" aria-label="Ouvrir la photo complète de l’équipe"><img src="{{ '/images/agrisitter/team-award.jpg' | relative_url }}" width="800" height="600" alt="Les six membres de l’équipe AGRISITTER tenant leur chèque du troisième prix au challenge SUP’COM 2020." loading="lazy"></a>
+        <figcaption>Notre équipe à la cérémonie de remise des prix</figcaption>
+      </figure>
+    </section>
+    <aside class="challenge-story__ceremony" aria-labelledby="challenge-ceremony">
+      <h2 id="challenge-ceremony">La remise des prix</h2>
+      <p>La cérémonie de clôture a eu lieu au technopôle Elgazala le 18 juillet 2020. Mohamed Fadhel Kraiem, alors ministre des Technologies de la communication et de la Transformation digitale, a remis les prix aux trois équipes lauréates.</p>
+      <figure class="challenge-story__photo">
+        <a href="{{ '/images/agrisitter/minister-award.jpg' | relative_url }}" aria-label="Ouvrir la photo complète de la remise du prix"><img src="{{ '/images/agrisitter/minister-award.jpg' | relative_url }}" width="1920" height="1280" alt="L’équipe AGRISITTER aux côtés du ministre et des organisateur·rices, tenant le chèque du troisième prix." loading="lazy"></a>
+        <figcaption>Remise du troisième prix au technopôle Elgazala</figcaption>
+      </figure>
+    </aside>
+  </div>
+  <figure class="challenge-story__photo challenge-story__group-photo">
+    <a href="{{ '/images/agrisitter/ceremony-group.jpg' | relative_url }}" aria-label="Ouvrir la photo de groupe complète de la cérémonie"><img src="{{ '/images/agrisitter/ceremony-group.jpg' | relative_url }}" width="1372" height="640" alt="Les trois équipes gagnantes, le ministre et les organisateur·rices réuni·es à la cérémonie de clôture du challenge SUP’COM." loading="lazy"></a>
+    <figcaption>Équipes lauréates, ministre et organisateur·rices à la cérémonie de clôture · 18 juillet 2020</figcaption>
+  </figure>
+  <footer class="challenge-story__closing">
+    <p class="challenge-story__credits">Sources des photos : <a href="https://www.linkedin.com/posts/oumayma-bou-achra-360329168_the-3rd-prize-winners-of-supcom-entrepreneurial-activity-6690954173346783232-S7SX">publication d’équipe d’Oumayma Bou Achra</a> · <a href="https://www.facebook.com/photo/?fbid=3591512137542829&amp;set=pcb.3591517234208986">remise des prix par le ministère</a> · <a href="https://www.facebook.com/photo?fbid=3591509320876444&amp;set=pcb.3591517234208986">photo de groupe de la cérémonie de clôture du ministère</a>.</p>
+    <nav class="challenge-story__footer" aria-label="Continuer après AGRISITTER">
+      <a class="challenge-story__return" href="{{ '/qc/awards/#supcom-challenge' | relative_url }}"><span aria-hidden="true">←</span> Retour aux prix et bourses</a>
+      <a class="challenge-story__studies" href="{{ '/qc/about/#engineering-diploma-telecommunication' | relative_url }}"><span class="challenge-story__study-context">Une étape de mon parcours à SUP’COM</span><span class="challenge-story__study-action">Voir mes études d’ingénieur <span aria-hidden="true">→</span></span></a>
+    </nav>
+  </footer>
+</article>

@@ -1,0 +1,280 @@
+aiai-talk-series:
+  title: "Série de séminaires du laboratoire AIAI"
+  role: "Coorganisateur"
+  date_label: "Depuis octobre 2026"
+  location: "Montréal, Canada et en ligne"
+  summary: "Coorganisation avec Hugo Berard, dans le cadre de nos activités au laboratoire AIAI, d’une série de conférences hybrides à Mila et en ligne sur l’IA multilingue, à faibles ressources et ancrée dans les communautés."
+  details:
+    - "Coorganisée avec Hugo Berard à Mila (Montréal) et en ligne, au sein du laboratoire AIAI d’Abundant Intelligences."
+    - "Parmi les conférenciers et conférencières : David Adelani (AfriqueLLM, octobre 2026) et Eva Portelance (biais et stratégies d’apprentissage, novembre 2026), avec d’autres séances à venir sur les technologies langagières autochtones et à faibles ressources."
+
+main-2026-africa-panel:
+  role: "Coprésidence et animation"
+  date_label: "30 octobre 2026"
+  location: "HEC Montréal, Montréal, Canada"
+  summary: "Coprésidence et animation d’un panel à MAIN 2026 sur la recherche, la formation et les collaborations en neuro-IA en Afrique."
+  details:
+    - "Coprésidé et animé avec Karim Jerbi (Jour 2 · 8 h 30 à 9 h 15 HE)."
+    - "Panélistes : Alex Gideon, Anita Esi Eshun, Roy Eyono, Abdel Njupoun, Tom George, Oumayma Gharbi et Emily Coffey."
+  image_caption: "Panel Neuro-AI in Africa à MAIN 2026, HEC Montréal."
+
+mila-student-outreach:
+  title: "Accueil étudiant et évaluation de dossiers à Mila"
+  home_summary: "Évaluation de candidatures et séances de questions-réponses pour les futurs étudiants et étudiantes."
+  role: "Bénévole"
+  date_label: "Depuis 2024"
+  summary: "Évaluation de dossiers de candidature pour Mila et participation aux séances de questions-réponses destinées aux futurs étudiants et étudiantes."
+  details:
+    - "Depuis 2024 : évaluation de candidatures soumises à Mila."
+    - "Depuis 2026 : participation aux séances de questions-réponses pour les personnes souhaitant rejoindre Mila."
+
+peer-review:
+  title: "Journal of Neural Engineering et COSYNE"
+  role: "Évaluateur"
+  date_label: "En cours"
+  summary: "Évaluation par les pairs de manuscrits soumis au Journal of Neural Engineering et de résumés pour COSYNE."
+
+mne-sprint:
+  title: "Conférence et sprint des mainteneurs de MNE-Python"
+  role: "Participant invité"
+  date_label: "août 2026"
+  location: "Bureaux de Meta, Paris, France"
+  summary: "Participation aux discussions entre mainteneurs et au sprint de développement de MNE-Python."
+
+main-2025-organizing:
+  role: "Bénévole"
+  date_label: "12–13 décembre 2025"
+  location: "Montréal, Canada"
+  summary: "Bénévolat pour la logistique sur place et le soutien au déroulement de la conférence à HEC Montréal."
+  highlight: "Les conférences plénières ont réuni Andreas Tolias sur les modèles de fondation cérébraux et SueYeon Chung sur la géométrie des représentations, avec des présentations de Siva Reddy, Ida Momennejad et Lune Bellec."
+
+against-military-ai:
+  title: "Club de lecture Against Military AI"
+  home_summary: "Coorganisation de discussions aux deux semaines sur les usages militaires de l’IA."
+  role: "Coorganisateur"
+  date_label: "mars 2024 – décembre 2025"
+  location: "Montréal, Canada"
+  summary: "Coorganisation de séances de lecture et de discussion aux deux semaines, à Mila et en ligne, sur les usages militaires de l’IA, réunissant chercheurs, chercheuses et personnes invitées."
+  details:
+    - "Thèmes abordés : armes autonomes, surveillance, droits humains, hypertrucages (deepfakes) et responsabilité politique en recherche."
+    - "Présentation de synthèses de lecture sur les deepfakes en contexte de guerre et sur The myth of apolitical science, suivies de discussions en groupe."
+
+military-ai-workshop:
+  title: "Atelier Harms and Risks of AI in the Military"
+  role: "Coorganisateur"
+  date_label: "2–3 décembre 2024"
+  location: "Montréal, Canada"
+  summary: "Coorganisation d’un atelier de deux jours à Mila réunissant des chercheurs en IA et des spécialistes en gouvernance, en désarmement et en affaires militaires pour examiner les risques de l’IA militaire."
+  details:
+    - "Les présentations et panels portaient sur les armes autonomes, la course aux armements, la réglementation et la responsabilité des chercheurs en IA."
+
+unique-committee:
+  title: "Comité des affaires étudiantes de UNIQUE"
+  home_summary: "Liaison avec le comité scientifique et participation à l’organisation de conférences, de symposiums et de rencontres de recherche."
+  role: "Liaison avec le comité scientifique"
+  date_label: "septembre 2022 – août 2024"
+  location: "Montréal, Canada"
+  summary: "Rôle de liaison avec le comité scientifique et participation à l’organisation des rencontres du comité étudiant et d’autres événements de UNIQUE, dont des conférences, des symposiums et des retraites scientifiques."
+  details:
+    - "Liaison avec le comité scientifique au sein du Comité des affaires étudiantes de UNIQUE en 2022–2023 et 2023–2024."
+    - "Participation à l’organisation des activités du comité étudiant de septembre 2022 à août 2024, ainsi qu’à plusieurs événements portés par le centre UNIQUE."
+
+main-2024-organizing:
+  role: "Équipe logistique"
+  date_label: "22–24 octobre 2024"
+  location: "Montréal, Canada"
+  summary: "Contribution au bon déroulement de la conférence au sein de l’équipe étudiante de logistique à l’Université de Montréal."
+  highlight: "Au programme : des conférences plénières de Terrence Sejnowski, Doina Precup, Eva Dyer, Luiz Pessoa, Carlos Ponce et Laura Driscoll, ainsi qu’un panel avec Yoshua Bengio et Paul Cisek."
+
+uss-2024-organizing:
+  title: "Symposium étudiant de UNIQUE 2024"
+  role: "Coorganisateur · Liaison avec le comité scientifique"
+  date_label: "8–10 mai 2024"
+  location: "Centre de recherche CERVO, Québec, Canada"
+  summary: "Coorganisation du symposium étudiant de trois jours au Centre de recherche CERVO."
+  highlight: "Parmi les conférencier·es : Flavie Lavoie-Cardinal, Patrick Desrosiers, Sébastien Tremblay et Catherine Duclos, autour de l’IA cellulaire, de la complexité, de la médecine et de la conscience."
+
+unique-dei-panel:
+  role: "Animation"
+  date_label: "9 mai 2024"
+  organization: "Symposium étudiant de UNIQUE"
+  location: "Québec, Canada"
+  details:
+    - "Panélistes : Lama Saouma, Nazanin Mohammadi, Colin Bredenberg et Dane Malenfant."
+
+unique-gathering-spring-2024:
+  title: "Rencontre étudiante de UNIQUE (printemps 2024)"
+  role: "Coorganisateur"
+  date_label: "28 mars 2024"
+  location: "Agora de Mila, Montréal, Canada"
+  summary: "Coorganisation d’un après-midi de présentations étudiantes et de réseautage à Mila."
+
+unique-celebration-2023:
+  title: "Celebrating Neuro-AI"
+  role: "Bénévole"
+  date_label: "29 novembre 2023"
+  location: "Campus MIL, Montréal, Canada"
+  summary: "Bénévolat lors de la rencontre de fin d’année réunissant présentations, panel et réseautage."
+
+unique-fellows-2023:
+  title: "Rencontre des boursiers de UNIQUE 2023"
+  role: "Coorganisateur"
+  date_label: "22 novembre 2023"
+  location: "Mila, Montréal, Canada"
+  summary: "Coorganisation d’une rencontre permettant aux boursiers et boursières de UNIQUE de présenter leurs travaux."
+
+unique-retreat-2023-organizing:
+  title: "Retraite scientifique de UNIQUE 2023"
+  role: "Coorganisateur"
+  date_label: "20–21 octobre 2023"
+  location: "Mont-Tremblant, Canada"
+  summary: "Coorganisation de la retraite scientifique réunissant les chercheurs, chercheuses et membres étudiants de UNIQUE."
+
+cuttingeeg:
+  title: "CuttingEEG Montreal Garden"
+  role: "Membre du comité organisateur"
+  date_label: "octobre 2023"
+  location: "Montréal, Canada"
+  summary: "Coorganisation d’une rencontre montréalaise de trois jours au CRIUGM pour la communauté de recherche en EEG et en MEG."
+  highlight: "Des conférences plénières de Catherine Duclos, Helen J. Huang et Suzanne Dikker ont ouvert les séances sur la criticité cérébrale, l’EEG mobile (Portiloop, Goofi-pipe) et l’hyperscanning (HyPyP)."
+  image_caption: "Comité organisateur de CuttingEEG Montreal Garden."
+
+neuroai-hacknight-2023:
+  title: "NeuroAI Creative Hacknight"
+  role: "Soutien à l’organisation"
+  date_label: "23 juillet 2023"
+  location: "Montréal, Canada"
+  summary: "Soutien à l’organisation d’une soirée mêlant signaux cérébraux, IA générative et création artistique en direct."
+
+uss-2023-organizing:
+  title: "Symposium étudiant de UNIQUE 2023"
+  role: "Coorganisateur · Liaison avec le comité scientifique"
+  date_label: "5–6 juin 2023"
+  location: "Montréal, Canada"
+  summary: "Coorganisation du symposium de deux jours « From Brains to Machines and Back » au Campus MIL."
+  highlight: "Parmi les invité·es : Doina Precup, Guillaume Dumas, Marco Bonizzato et Shahab Bakhtiari, avec des ateliers sur la science ouverte et les carrières entre milieu universitaire et industrie."
+  image_caption: "Séance d’ouverture à USS 2023."
+
+hbhl-unique-2023:
+  title: "Rencontre HBHL–UNIQUE 2023"
+  role: "Coorganisateur"
+  date_label: "27 avril 2023"
+  location: "CRIUGM, Montréal, Canada"
+  summary: "Coorganisation de cette rencontre conjointe HBHL et UNIQUE consacrée aux présentations scientifiques et au réseautage."
+
+main-2022-organizing:
+  role: "Bénévole · Équipe logistique"
+  date_label: "12–13 décembre 2022"
+  location: "Montréal, Canada"
+  summary: "Bénévolat au sein de l’équipe étudiante de logistique et appui à l’organisation via le Comité des affaires étudiantes de UNIQUE."
+  highlight: "Les conférences plénières ont mis en vedette Ev Fedorenko, Kafui Dzirasa et Michael Graziano, aux côtés de Yoshua Bengio, Anne Churchland, Claudia Clopath et Bertrand Thirion."
+
+main-careers-panel:
+  role: "Animation"
+  date_label: "12 décembre 2022"
+  location: "Montréal, Canada"
+  summary: "Préparation et animation d’un panel aidant les étudiants et étudiantes à explorer différents parcours professionnels en neurosciences et en IA."
+  details:
+    - "Panélistes : Shahab Bakhtiari (Université de Montréal et Mila), Julie Boyle (CNeuromod, CRIUGM), Angela Tam (Perceiv AI) et Flavie Lavoie-Cardinal (Université Laval)."
+  image_caption: "Panel Career Perspectives in Neuro-AI, MAIN 2022."
+
+ieee-supcom:
+  title: "Branche étudiante IEEE SUP’COM"
+  home_summary: "Direction d’initiatives étudiantes et mentorat des comités exécutifs suivants."
+  role: "Membre, président et mentor"
+  date_label: "septembre 2018 – décembre 2023"
+  location: "Ariana, Tunisie"
+  details:
+    - "Président, juin 2019 à mai 2020 : animation des réunions du comité et des assemblées générales, et coordination des événements, ateliers et projets étudiants. La branche a remporté deux prix internationaux IEEE durant ce mandat."
+    - "Mentor, juin 2020 à décembre 2023 : accompagnement des comités exécutifs suivants pour la planification stratégique et les projets."
+    - "Membre, septembre 2018 à mai 2019 : soutien à diverses activités, dont IEEEXtreme et Coding 101."
+
+supcom-council:
+  title: "Conseil scientifique de SUP’COM"
+  role: "Représentant étudiant"
+  date_label: "mars 2019 – février 2020"
+  location: "Ariana, Tunisie"
+  summary: "Représentation des étudiants et étudiantes auprès de la direction de l’École supérieure des communications de Tunis, et relais de leurs priorités et propositions."
+
+entrepreneurship-summit:
+  title: "Tunisia Entrepreneurship Summit (FinTech)"
+  role: "Responsable d’événement et ambassadeur IEEE Region 8 Entrepreneurship"
+  date_label: "novembre 2020"
+  location: "En ligne · Tunisie"
+  summary: "Organisation d’un programme entrepreneurial d’un mois avec les branches étudiantes IEEE de SUP’COM, de la FST et de l’ENSTAB, accompagnant les équipes dans le développement de projets en technologies financières grâce à des ateliers techniques, des formations en compétences transversales et du mentorat."
+  details:
+    - "Nommé ambassadeur de l’IEEE Region 8 Entrepreneurship Initiative le 13 septembre 2020."
+    - "Le programme s’est conclu par un concours de pitch en ligne le 28 novembre 2020, après plusieurs semaines de mentorat."
+    - "L’IEEE Region 8 a reconnu le sommet parmi ses meilleurs événements Entrepreneurship Initiative de 2020 et a souligné ses ambassadeurs dans une annonce du 27 février 2021."
+
+smart-green-island-2020:
+  title: "Smart Green Island Makeathon"
+  role: "Participant"
+  date_label: "4–7 mars 2020"
+  location: "Grande Canarie, Espagne"
+  summary: "Participation au makeathon international avec le soutien au déplacement d’ITQ GmbH, dans la foulée de mon rôle d’organisateur principal à Smart Green Tunisia. L’événement de quatre jours réunissait des étudiants et des partenaires industriels pour bâtir des prototypes fonctionnels en technologies intelligentes et durables."
+  image_caption: "Smart Green Island Makeathon, Grande Canarie, mars 2020. Photo publiée par ITQ GmbH."
+
+umojahack:
+  title: "UmojaHack Africa · SUP’COM"
+  role: "Organisateur · Président IEEE SUP’COM"
+  date_label: "21 mars 2020"
+  location: "En ligne · SUP’COM, Tunisie"
+  summary: "Contribution à l’organisation de la participation de SUP’COM au hackathon interuniversitaire d’IA en ligne de Zindi, avec IEEE SUP’COM et Alliance4AI SUP’COM, afin de mobiliser les étudiants autour de défis en apprentissage automatique aux côtés d’équipes universitaires de toute l’Afrique."
+
+iot-meets-ai:
+  title: "IoT meets AI"
+  role: "Organisateur · Président IEEE SUP’COM"
+  date_label: "28 février – 1er mars 2020"
+  location: "SUP’COM · Ariana, Tunisie"
+  summary: "Contribution à l’organisation d’une école d’hiver internationale et d’un hackathon réunissant objets connectés et intelligence artificielle, avec conférences universitaires et industrielles, ateliers pratiques et projets d’équipe."
+
+hack-for-earth:
+  title: "Hack for Earth"
+  role: "Responsable d’événement"
+  date_label: "30 novembre 2019"
+  location: "Ariana, Tunisie"
+  summary: "Hackathon d’une journée organisé avec Zindi autour de solutions technologiques aux enjeux environnementaux."
+
+smart-green-tunisia:
+  title: "Smart Green Tunisia Makeathon"
+  role: "Organisateur principal"
+  date_label: "21–24 septembre 2019"
+  location: "Tunis, Tunisie"
+  summary: "Coorganisation du premier Smart Green Tunisia Makeathon, tenu en marge du sommet Afric’Up. L’événement a rassemblé 120 participants et participantes venus de 10 pays pour concevoir et présenter des prototypes autour de la durabilité, de la robotique, de l’IoT et d’autres technologies."
+  image_caption: "Photo de groupe du Smart Green Tunisia Makeathon avec l’équipe nationale tunisienne de football, septembre 2019. Photo publiée par ITQ GmbH."
+
+rightscon:
+  title: "RightsCon Tunis"
+  role: "Bénévole"
+  date_label: "11–14 juin 2019"
+  location: "Tunis, Tunisie"
+  summary: "Soutien logistique et accueil des participants et participantes lors de cette conférence internationale sur les droits humains à l’ère numérique."
+
+indabax:
+  title: "Deep Learning IndabaX Tunisia"
+  role: "Membre du comité organisateur"
+  date_label: "13 avril 2019"
+  location: "Ariana, Tunisie"
+  summary: "Contribution à l’organisation de la première édition locale de Deep Learning IndabaX en Tunisie, avec des conférences de recherche en IA et des ateliers techniques."
+
+hult-prize-supcom:
+  title: "Hult Prize à SUP’COM"
+  role: "Participant"
+  date_label: "Édition 2019"
+  location: "Ariana, Tunisie"
+  summary: "Participation à la finale campus du concours d’entrepreneuriat social Hult Prize à SUP’COM."
+
+pacte:
+  title: "Projet PACTE"
+  role: "Organisateur"
+  date_label: "février 2019"
+  location: "Le Kef, Tunisie"
+  summary: "Initiative de sensibilisation au cancer du sein auprès des femmes vivant en milieu rural dans la région du Kef."
+
+coding-101:
+  title: "Coding 101"
+  role: "Bénévole"
+  date_label: "17, 18 et 24 novembre 2018"
+  location: "Ariana, Tunisie"
+  summary: "Ateliers d’initiation à la programmation dans des écoles locales avec IEEE SUP’COM, avec un accent particulier sur les filles en STIM."

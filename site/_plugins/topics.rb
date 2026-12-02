@@ -14,7 +14,7 @@ Jekyll::Hooks.register :site, :post_read do |site|
       registry.enrich(value, path)
     end
   end
-  site.data.each { |name, value| visit.call(value, "_data/#{name}") unless name == 'topics' }
+  site.data.each { |name, value| visit.call(value, "_data/#{name}") unless %w[topics i18n qc tn].include?(name) }
   publication_ids = site.collections.fetch('publications').docs.flat_map { |doc| doc.data.dig('taxonomy', 'keywords', 'ids') || [] }
   site.data['publication_topic_options'] = registry.options(publication_ids)
   news_ids = site.data.fetch('updates').flat_map do |news|

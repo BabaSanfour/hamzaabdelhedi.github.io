@@ -1,3 +1,5 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign lp = '' %}{% if lang != 'en' %}{% assign lp = '/' | append: lang %}{% endif %}
 {% assign connected_pres = '|' %}
 {% assign connected_mentoring = '|' %}
 {% assign connected_teaching = '|' %}
@@ -32,10 +34,13 @@
 {% for rec in site.data.presentations %}
   {% assign token = '|' | append: rec.id | append: '|' %}
   {% if connected_pres contains token %}
-  {% assign venue = rec.home_organization | default: rec.organization %}
+  {% assign ov = site.data[lang].presentations[rec.id] %}
+  {% assign venue = ov.home_organization | default: ov.organization | default: rec.home_organization | default: rec.organization %}
+  {% assign d_lbl = ov.date_label | default: rec.date_label %}
+  {% assign dist = ov.distinction | default: rec.distinction %}
   <li>
-    <a href="{{ '/presentations/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
-    <p class="research-activity__meta">{{ venue | escape }}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}{% if rec.distinction %} · <strong class="research-activity__badge">{{ rec.distinction | escape }}</strong>{% endif %}</p>
+    <a href="{{ lp | append: '/presentations/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">{{ venue | escape }}{% if d_lbl %} · {{ d_lbl | escape }}{% endif %}{% if dist %} · <strong class="research-activity__badge">{{ dist | escape }}</strong>{% endif %}</p>
   </li>
   {% endif %}
 {% endfor %}
@@ -46,19 +51,22 @@
 {% for rec in site.data.mentoring %}
   {% assign token = '|' | append: rec.id | append: '|' %}
   {% if connected_mentoring contains token %}
-  {% assign role_text = rec.stage_label | default: rec.role %}
+  {% assign ov = site.data[lang].mentoring[rec.id] %}
+  {% assign role_text = ov.stage_label | default: rec.stage_label | default: rec.role %}
+  {% assign d_lbl = ov.date_label | default: rec.date_label %}
   <li>
-    <a href="{{ '/teaching/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
-    <p class="research-activity__meta">Mentoring{% if role_text %} · {{ role_text | escape }}{% endif %}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}</p>
+    <a href="{{ lp | append: '/teaching/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">{% if lang == 'qc' %}Mentorat{% elsif lang == 'tn' %}تأطير{% else %}Mentoring{% endif %}{% if role_text %} · {{ role_text | escape }}{% endif %}{% if d_lbl %} · {{ d_lbl | escape }}{% endif %}</p>
   </li>
   {% endif %}
 {% endfor %}
 {% for rec in site.data.teaching %}
   {% assign token = '|' | append: rec.id | append: '|' %}
   {% if connected_teaching contains token %}
+  {% assign ov = site.data[lang].teaching[rec.id] %}
   <li>
-    <a href="{{ '/teaching/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
-    <p class="research-activity__meta">Workshop{% if rec.organization %} · {{ rec.organization | escape }}{% endif %}{% if rec.date_label %} · {{ rec.date_label | escape }}{% endif %}</p>
+    <a href="{{ lp | append: '/teaching/#' | append: rec.id | relative_url }}">{{ ov.title | default: rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    <p class="research-activity__meta">{% if lang == 'qc' %}Atelier{% elsif lang == 'tn' %}ورشة{% else %}Workshop{% endif %}{% if rec.organization %} · {{ rec.organization | escape }}{% endif %}{% assign d_lbl = ov.date_label | default: rec.date_label %}{% if d_lbl %} · {{ d_lbl | escape }}{% endif %}</p>
   </li>
   {% endif %}
 {% endfor %}
@@ -69,8 +77,9 @@
 {% for rec in site.data.recognition %}
   {% assign token = '|' | append: rec.id | append: '|' %}
   {% if connected_awards contains token %}
+  {% assign ov = site.data[lang].recognition[rec.id] %}
   <li>
-    <a href="{{ '/awards/#' | append: rec.id | relative_url }}">{{ rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>{% if rec.year %}<span class="research-activity__year">{{ rec.year }}</span>{% endif %}
+    <a href="{{ lp | append: '/awards/#' | append: rec.id | relative_url }}">{{ ov.title | default: rec.title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>{% if rec.year %}<span class="research-activity__year">{{ rec.year }}</span>{% endif %}
   </li>
   {% endif %}
 {% endfor %}
@@ -81,10 +90,27 @@
 {% for rec in site.data.updates %}
   {% assign token = '|' | append: rec.id | append: '|' %}
   {% if connected_updates contains token %}
-  {% assign u_title = rec.home_title | default: rec.title %}
+  {% assign ov = site.data[lang].updates[rec.id] %}
+  {% assign u_title = ov.home_title | default: ov.title | default: rec.home_title | default: rec.title %}
   <li>
-    <a href="{{ '/updates/#' | append: rec.id | relative_url }}">{{ u_title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
-    {% if rec.date %}<p class="research-activity__meta">{% if rec.date_precision == 'year' %}{{ rec.date | date: '%Y' }}{% else %}{{ rec.date | date: '%b %Y' }}{% endif %}</p>{% endif %}
+    <a href="{{ lp | append: '/updates/#' | append: rec.id | relative_url }}">{{ u_title | escape }}<span class="research-arrow" aria-hidden="true">&nbsp;→</span></a>
+    {% if rec.date %}
+      {% assign u_yr = rec.date | date: '%Y' %}
+      {% if rec.date_precision == 'year' %}
+        {% assign u_date_fmt = u_yr %}
+      {% elsif lang == 'qc' %}
+        {% assign u_m = rec.date | date: '%-m' | plus: 0 | minus: 1 %}
+        {% assign u_ms = 'janv.,févr.,mars,avr.,mai,juin,juill.,août,sept.,oct.,nov.,déc.' | split: ',' %}
+        {% assign u_date_fmt = u_ms[u_m] | append: ' ' | append: u_yr %}
+      {% elsif lang == 'tn' %}
+        {% assign u_m = rec.date | date: '%-m' | plus: 0 | minus: 1 %}
+        {% assign u_ms = 'جانفي,فيفري,مارس,أفريل,ماي,جوان,جويلية,أوت,سبتمبر,أكتوبر,نوفمبر,ديسمبر' | split: ',' %}
+        {% assign u_date_fmt = u_ms[u_m] | append: ' ' | append: u_yr %}
+      {% else %}
+        {% assign u_date_fmt = rec.date | date: '%b %Y' %}
+      {% endif %}
+      <p class="research-activity__meta">{{ u_date_fmt }}</p>
+    {% endif %}
   </li>
   {% endif %}
 {% endfor %}
@@ -97,32 +123,32 @@
 {% if pres_items != '' or has_other %}
 <section class="research-resources research-activity" aria-labelledby="research-activity">
   <div class="research-resources__heading">
-    <h2 id="research-activity" tabindex="-1">Related activity</h2>
-    <p>Talks, posters, mentoring, funding, and updates linked to this work.</p>
+    <h2 id="research-activity" tabindex="-1">{% if lang == 'qc' %}Activités liées{% elsif lang == 'tn' %}أنشطة مربوطة{% else %}Related activity{% endif %}</h2>
+    <p>{% if lang == 'qc' %}Présentations, mentorat, bourses et nouvelles en lien avec ce projet.{% elsif lang == 'tn' %}محاضرات، تأطير، منح وأخبار مربوطة بالمشروع هذا.{% else %}Talks, posters, mentoring, funding, and updates linked to this work.{% endif %}</p>
   </div>
 
   {% if pres_items != '' and has_other %}
   <div class="research-activity__split">
     <div class="research-activity__group">
-      <h3>Talks &amp; posters</h3>
+      <h3>{% if lang == 'qc' %}Présentations et affiches{% elsif lang == 'tn' %}محاضرات وبوسترات{% else %}Talks &amp; posters{% endif %}</h3>
       <ul class="research-activity__list">{{ pres_items }}</ul>
     </div>
     <div class="research-activity__stack">
       {% if mentor_items != '' %}
       <div class="research-activity__group">
-        <h3>Mentoring &amp; teaching</h3>
+        <h3>{% if lang == 'qc' %}Mentorat et enseignement{% elsif lang == 'tn' %}تأطير وتدريس{% else %}Mentoring &amp; teaching{% endif %}</h3>
         <ul class="research-activity__list">{{ mentor_items }}</ul>
       </div>
       {% endif %}
       {% if award_items != '' %}
       <div class="research-activity__group">
-        <h3>Awards &amp; funding</h3>
+        <h3>{% if lang == 'qc' %}Prix et bourses{% elsif lang == 'tn' %}جوائز ومنح{% else %}Awards &amp; funding{% endif %}</h3>
         <ul class="research-activity__chips">{{ award_items }}</ul>
       </div>
       {% endif %}
       {% if update_items != '' %}
       <div class="research-activity__group">
-        <h3>Updates</h3>
+        <h3>{% if lang == 'qc' %}Nouvelles{% elsif lang == 'tn' %}أخبار{% else %}Updates{% endif %}</h3>
         <ul class="research-activity__list">{{ update_items }}</ul>
       </div>
       {% endif %}
@@ -132,25 +158,25 @@
   <div class="research-activity__columns">
     {% if pres_items != '' %}
     <div class="research-activity__group">
-      <h3>Talks &amp; posters</h3>
+      <h3>{% if lang == 'qc' %}Présentations et affiches{% elsif lang == 'tn' %}محاضرات وبوسترات{% else %}Talks &amp; posters{% endif %}</h3>
       <ul class="research-activity__list">{{ pres_items }}</ul>
     </div>
     {% endif %}
     {% if mentor_items != '' %}
     <div class="research-activity__group">
-      <h3>Mentoring &amp; teaching</h3>
+      <h3>{% if lang == 'qc' %}Mentorat et enseignement{% elsif lang == 'tn' %}تأطير وتدريس{% else %}Mentoring &amp; teaching{% endif %}</h3>
       <ul class="research-activity__list">{{ mentor_items }}</ul>
     </div>
     {% endif %}
     {% if award_items != '' %}
     <div class="research-activity__group">
-      <h3>Awards &amp; funding</h3>
+      <h3>{% if lang == 'qc' %}Prix et bourses{% elsif lang == 'tn' %}جوائز ومنح{% else %}Awards &amp; funding{% endif %}</h3>
       <ul class="research-activity__chips">{{ award_items }}</ul>
     </div>
     {% endif %}
     {% if update_items != '' %}
     <div class="research-activity__group">
-      <h3>Updates</h3>
+      <h3>{% if lang == 'qc' %}Nouvelles{% elsif lang == 'tn' %}أخبار{% else %}Updates{% endif %}</h3>
       <ul class="research-activity__list">{{ update_items }}</ul>
     </div>
     {% endif %}

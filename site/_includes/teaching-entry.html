@@ -1,23 +1,37 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign teaching_entry = include.record %}
+{% assign te_ov = site.data[lang].teaching[teaching_entry.id] %}
+{% assign te_role = te_ov.role | default: teaching_entry.role %}
+{% assign te_date = te_ov.date_label | default: teaching_entry.date_label %}
+{% assign te_title = te_ov.course_title | default: te_ov.title | default: teaching_entry.course_title | default: teaching_entry.title %}
+{% assign te_org = te_ov.organization | default: teaching_entry.organization %}
+{% assign te_loc = te_ov.location | default: teaching_entry.location %}
+{% assign te_summary = te_ov.home_summary | default: te_ov.summary | default: teaching_entry.home_summary | default: teaching_entry.summary %}
+{% assign te_status = te_ov.status_note | default: teaching_entry.status_note %}
+{% assign te_details = te_ov.details | default: teaching_entry.details %}
 <li class="teaching-entry{% if teaching_entry.visual.src %} teaching-entry--illustrated{% endif %}" id="{{ teaching_entry.id | escape }}">
   <div class="teaching-entry__content">
     <div class="teaching-entry__meta">
       {% if teaching_entry.course_code %}<span class="teaching-entry__code">{{ teaching_entry.course_code | escape }}</span>{% endif %}
-      <span>{{ teaching_entry.role | escape }}</span><span>{{ teaching_entry.date_label | escape }}</span>
+      <span>{{ te_role | escape }}</span><span>{{ te_date | escape }}</span>
     </div>
-    <h4>{{ teaching_entry.course_title | default: teaching_entry.title | escape }}</h4>
-    {% unless include.hide_organization %}<p class="teaching-entry__context">{{ teaching_entry.organization | escape }}{% if teaching_entry.location %} · {{ teaching_entry.location | escape }}{% endif %}</p>{% endunless %}
-    {% if teaching_entry.summary %}<p>{{ teaching_entry.home_summary | default: teaching_entry.summary | escape }}</p>{% endif %}
-    {% if teaching_entry.status_note %}<p class="teaching-entry__status">{{ teaching_entry.status_note | escape }}</p>{% endif %}
-    {% if teaching_entry.details %}<details class="teaching-entry__sessions"><summary>Sessions &amp; locations</summary><ul>{% for detail in teaching_entry.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul></details>{% endif %}
+    <h4>{{ te_title | escape }}</h4>
+    {% unless include.hide_organization %}<p class="teaching-entry__context">{{ te_org | escape }}{% if te_loc %} · {{ te_loc | escape }}{% endif %}</p>{% endunless %}
+    {% if te_summary %}<p>{{ te_summary | escape }}</p>{% endif %}
+    {% if te_status %}<p class="teaching-entry__status">{{ te_status | escape }}</p>{% endif %}
+    {% if te_details %}<details class="teaching-entry__sessions"><summary>{% if lang == 'qc' %}Séances et lieux{% elsif lang == 'tn' %}الحصص والأماكن{% else %}Sessions &amp; locations{% endif %}</summary><ul>{% for detail in te_details %}<li>{{ detail | escape }}</li>{% endfor %}</ul></details>{% endif %}
     <div class="teaching-entry__links">
       {% for learning_resource in site.data.learning_resources %}
         {% if learning_resource.teaching_ids contains teaching_entry.id %}
-          <a class="teaching-entry__resource" href="#{{ learning_resource.id }}">View materials <span aria-hidden="true">↑</span></a>
+          <a class="teaching-entry__resource" href="#{{ learning_resource.id }}">{% if lang == 'qc' %}Voir le matériel{% elsif lang == 'tn' %}شوف المواد{% else %}View materials{% endif %} <span aria-hidden="true">↑</span></a>
         {% endif %}
       {% endfor %}
       {% for link in teaching_entry.links %}
-        {% if link.kind == 'context' %}<a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+        {% assign tl_raw = link.short_label | default: link.label %}
+        {% assign tl_lbl = t.link_labels[tl_raw] | default: tl_raw %}
+        {% capture tl_url %}{% include localize-url.html url=link.url lang=lang %}{% endcapture %}{% assign tl_url = tl_url | strip %}
+        {% if link.kind == 'context' %}<a href="{{ tl_url | relative_url }}">{{ tl_lbl | escape }} <span aria-hidden="true">{% if tl_url contains '://' %}↗{% else %}→{% endif %}</span></a>{% endif %}
       {% endfor %}
     </div>
   </div>

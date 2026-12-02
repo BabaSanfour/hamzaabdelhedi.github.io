@@ -1,20 +1,23 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 <section class="section home-section research-section" aria-labelledby="research-section-title">
   <div class="container">
     <div class="section__info">
       <div class="section__head">
-        <h2 class="section__title section-title--marked" id="research-section-title"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span><span>{{ include.title | default: "Research directions" }}</span></h2>
-        <a class="section__link" href="{{ '/research/' | relative_url }}">Explore my research <span aria-hidden="true">→</span></a>
+        <h2 class="section__title section-title--marked" id="research-section-title"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='research' %}</span><span>{{ include.title | default: t.home.research_title }}</span></h2>
+        <a class="section__link" href="{{ lp | append: '/research/' | relative_url }}">{{ t.home.research_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
       {% if include.description_html and include.description_html != empty %}
       <div class="section__description">{{ include.description_html }}</div>
       {% else %}
-      <p class="section__description">{{ site.data.research.home_introduction }}</p>
+      <p class="section__description">{{ t.home.research_intro | default: site.data.research.home_introduction }}</p>
       {% endif %}
     </div>
 
     <div class="research-section__grid">
       {% for direction in site.data.research.directions %}
-        {% bookshop research-direction direction=direction %}
+        {% bookshop research-direction direction=direction lang=lang %}
       {% endfor %}
     </div>
   </div>

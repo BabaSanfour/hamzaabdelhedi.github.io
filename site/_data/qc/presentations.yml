@@ -1,0 +1,154 @@
+unique-fellows-2026:
+  format: "Présentation de 5 minutes"
+  date_label: "25 novembre 2026"
+  organization: "Rencontre des boursiers de UNIQUE"
+  home_organization: "Rencontre des boursiers de UNIQUE"
+  location: "Montréal, Canada"
+  distinction: "Prix de la meilleure présentation"
+  summary: "Présentation de résultats MEG sur l’ensemble du cerveau montrant que l’activité bêta suit la décision en formation avant l’engagement moteur, puis cesse de réagir aux nouveaux indices par la suite, tandis que l’activité alpha visuelle continue de suivre les jetons qui arrivent."
+  details:
+    - "Auteurs : Hamza Abdelhedi, Thomas Thiery, Pierre Rainville, Paul Cisek et Karim Jerbi."
+    - "Financé par une bourse d’excellence de UNIQUE."
+  image_caption: "Certificat du Prix de la meilleure présentation, Rencontre des boursiers de UNIQUE, 25 novembre 2026."
+
+mne-denoise-talk:
+  date_label: "août 2026"
+  organization: "Conférence et sprint des mainteneurs de MNE-Python"
+  home_organization: "Sprint MNE-Python"
+  location: "Bureaux de Meta, Paris, France"
+  image_caption: "Conférence et sprint des mainteneurs de MNE-Python, Paris, août 2026."
+
+acnei-2026:
+  format: "Cours invité"
+  date_label: "19 mai 2026"
+  organization: "École d’introduction en neurosciences computationnelles de l’ACNEI"
+  image_caption: "Cours invité à l’ACNEI, 19 mai 2026."
+
+amai-apolitical-science:
+  format: "Présentation en club de lecture"
+  role: "Présentation du texte"
+  date_label: "1er novembre 2024"
+  organization: "Club de lecture Against Military AI, Mila"
+  home_organization: "Against Military AI · Mila"
+  location: "Montréal, Canada"
+  summary: "Discussion autour de la neutralité scientifique, du financement et de la diplomatie pendant la guerre froide, ainsi que de la responsabilité politique en recherche, à partir de The myth of apolitical science et de Freedom’s Laboratory d’Audra Wolfe."
+
+amai-deepfakes:
+  format: "Présentation en club de lecture"
+  role: "Présentation du texte"
+  date_label: "3 mai 2024"
+  organization: "Club de lecture Against Military AI, Mila"
+  location: "Montréal, Canada"
+  summary: "Synthèse de lecture sur le clonage vocal, les images et vidéos synthétiques en contexte de conflit, et la façon dont la désinformation fragilise la confiance envers les reportages authentiques, avec des exemples tirés du Soudan, de Gaza et de l’Ukraine."
+
+circa-2024:
+  format: "Présentation éclair"
+  date_label: "1er mai 2024"
+  organization: "Après-midi scientifique du CIRCA"
+  location: "Montréal, Canada"
+  details:
+    - "Présentations éclair étudiantes, de 15 h 50 à 16 h 45."
+  image_caption: "Diapositive titre de ma présentation au CIRCA, 1er mai 2024."
+
+unique-fellows-2023:
+  date_label: "22 novembre 2023"
+  organization: "Rencontre des boursiers de UNIQUE"
+  location: "Mila, Montréal, Canada"
+  image_caption: "Présentation de recherche lors de la rencontre des boursiers de UNIQUE, 22 novembre 2023."
+
+scaling-2023:
+  date_label: "4 novembre 2023"
+  organization: "5e atelier CERC AAI · AI @ Scale: Capabilities & Alignment"
+  location: "Mont-Tremblant, Canada"
+  details:
+    - "Présenté avec Jordan O’Byrne."
+  image_caption: "Diapositive titre de notre présentation Brain Similarity Scaling."
+
+unique-retreat-2023:
+  format: "Présentation invitée"
+  date_label: "20 octobre 2023"
+  organization: "Retraite scientifique de UNIQUE"
+  location: "Mont-Tremblant, Canada"
+  summary: "Présentation des résultats de ma maîtrise sur la reconnaissance faciale dans le cerveau humain et dans les réseaux de neurones artificiels."
+  image_caption: "Présentation invitée, 20 octobre 2023."
+
+main-2026:
+  date_label: "29 octobre 2026"
+  location: "HEC Montréal, Montréal, Canada"
+  details:
+    - "Séance d’affiches no 1 · Jour 1 · Affiche 1D."
+    - "Auteurs : Hamza Abdelhedi, Thomas Thiery, Pierre Rainville, Paul Cisek et Karim Jerbi."
+
+naisys-2024:
+  date_label: "29 septembre 2024"
+  location: "Cold Spring Harbor, États-Unis"
+  details:
+    - "Séance d’affiches I · Dimanche, de 14 h à 16 h 30."
+    - "Affiche 36 · Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi."
+  image_caption: "Séance d’affiches à NAISys 2024, Cold Spring Harbor."
+
+ccn-2024:
+  date_label: "6 août 2024"
+  location: "Boston, États-Unis"
+  details:
+    - "Affiche A131 · Séance A · de 16 h 15 à 18 h 15."
+
+cns-2024:
+  date_label: "16 avril 2024"
+  location: "Toronto, Canada"
+  details:
+    - "Auteurs : Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi."
+    - "Affiche F155 · Séance F · de 8 h à 10 h · programme officiel, page 137."
+
+cosyne-2024:
+  date_label: "1er mars 2024"
+  location: "Lisbonne, Portugal"
+  details:
+    - "Auteurs : Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi."
+    - "Affiche 2-050 · Séance 2 · programme officiel, page 167."
+  image_caption: "Séance d’affiches à COSYNE 2024, Lisbonne."
+
+neuroai-2023:
+  date_label: "11 octobre 2023"
+  organization: "Atelier NeuroAI in Montreal"
+  location: "Mila, Montréal, Canada"
+  details:
+    - "Auteurs : Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi."
+    - "Séance d’affiches · de 16 h 30 à 18 h 30."
+  image_caption: "NeuroAI 2023, Mila."
+
+ohbm-2023:
+  date_label: "25–26 juillet 2023"
+  location: "Montréal, Canada"
+  details:
+    - "Auteurs : Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi."
+    - "Affiche 2669 · 29e congrès annuel."
+    - "Présence prévue devant l’affiche les deux jours, de 12 h 45 à 14 h 45."
+  image_caption: "Séance d’affiches à OHBM 2023, Montréal."
+
+main-2022:
+  date_label: "12–13 décembre 2022"
+  location: "Montréal, Canada"
+  distinction: "Prix de la meilleure affiche"
+  details:
+    - "Auteurs : Hamza Abdelhedi, Shahab Bakhtiari et Karim Jerbi · CoCoLab, Université de Montréal."
+    - "Résumé 43 dans le livret officiel de MAIN 2022."
+    - "Séances d’affiches tenues lors des deux journées de la conférence."
+    - "Aussi présenté sous forme de présentation éclair de trois minutes le 13 décembre 2022."
+  image_caption: "Remise des prix à MAIN 2022, Montréal."
+
+ccn-2022:
+  date_label: "25 août 2022"
+  location: "San Francisco, États-Unis"
+  details:
+    - "Auteurs : Hamza Abdelhedi et Karim Jerbi · Université de Montréal."
+    - "Affiche P-1.4 · Séance Posters 1."
+  image_caption: "Séance d’affiches à CCN 2022, San Francisco."
+
+uss-2022:
+  date_label: "9 juin 2022"
+  organization: "Symposium étudiant de UNIQUE (USS)"
+  location: "Montréal, Canada"
+  details:
+    - "Auteurs : Hamza Abdelhedi et Karim Jerbi · CoCoLab, Université de Montréal."
+  image_caption: "Séance d’affiches à USS 2022."

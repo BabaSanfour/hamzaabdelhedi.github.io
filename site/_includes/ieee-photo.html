@@ -1,5 +1,8 @@
+{% assign lang = page.lang | default: 'en' %}
 {% assign ieee_photo = site.data.ieee_photos | where: 'id', include.id | first %}
-{% if ieee_photo %}<figure class="ieee-page__photo">
-  <a href="{{ ieee_photo.src | relative_url }}" aria-label="View full image: {{ ieee_photo.caption | escape }}"><img src="{{ ieee_photo.src | relative_url }}" width="{{ ieee_photo.width }}" height="{{ ieee_photo.height }}" alt="{{ ieee_photo.alt | escape }}" {% if include.lead %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></a>
-  <figcaption>{% if include.stamp %}<span class="ieee-page__photo-stamp">{{ include.stamp }}</span>{% endif %}<span class="ieee-page__photo-caption">{{ ieee_photo.caption }}</span></figcaption>
+{% if ieee_photo %}
+{% assign ph_caption = site.data[lang].photos[ieee_photo.id] | default: ieee_photo.caption %}
+<figure class="ieee-page__photo">
+  <a href="{{ ieee_photo.src | relative_url }}" aria-label="{{ ph_caption | escape }}"><img src="{{ ieee_photo.src | relative_url }}" width="{{ ieee_photo.width }}" height="{{ ieee_photo.height }}" alt="{{ ieee_photo.alt | escape }}" {% if include.lead %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></a>
+  <figcaption>{% if include.stamp %}<span class="ieee-page__photo-stamp">{{ include.stamp }}</span>{% endif %}<span class="ieee-page__photo-caption">{{ ph_caption }}</span></figcaption>
 </figure>{% endif %}

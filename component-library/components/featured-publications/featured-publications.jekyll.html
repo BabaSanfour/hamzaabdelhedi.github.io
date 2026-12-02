@@ -1,3 +1,6 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% assign selected_publications = site.publications | where: "featured", true | sort: "id" | sort: "title" | sort: "date" | sort: "year" | reverse %}
 {% if include.selected_ids and include.selected_ids.size > 0 %}
   {% assign selected_publications = "" | split: "" %}
@@ -12,9 +15,10 @@
   <div class="container">
     <div class="section__info">
       <div class="section__head">
-        <h2 class="section__title section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='publication' %}</span><span>{{ include.title | default: "Selected publications" }}</span></h2>
-        {% assign publications_url = include.link_url | default: "/publications/" %}
-        <a href="{{ publications_url | relative_url }}" class="section__link">View all publications <span aria-hidden="true">→</span></a>
+        <h2 class="section__title section-title--marked"><span class="section-marker section-marker--navy" aria-hidden="true">{% bookshop_include visual-icon name='publication' %}</span><span>{{ include.title | default: t.home.publications_title }}</span></h2>
+        {% assign publications_url = include.link_url | default: '/publications/' %}
+        {% unless publications_url contains '/qc/' or publications_url contains '/tn/' %}{% assign publications_url = lp | append: publications_url %}{% endunless %}
+        <a href="{{ publications_url | relative_url }}" class="section__link">{{ t.home.publications_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
       {% if include.description_html %}
       <div class="section__description">{{ include.description_html }}</div>

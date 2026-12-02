@@ -1,18 +1,35 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 <div class="about-card__top">
   <figure class="about-card__portrait">
     <img src="{{ profile_image | relative_url }}" alt="{{ profile.portrait_alt | default: profile.name | escape }}" width="1280" height="1285" decoding="async">
   </figure>
   <dl class="about-card__facts">
-    <div><dt>Role</dt><dd>PhD candidate</dd></div>
-    <div><dt>Based in</dt><dd>{{ location_city }}, QC</dd></div>
-    <div><dt>From</dt><dd>{{ profile.origin }}</dd></div>
-    <div><dt>Focus</dt><dd>M/EEG · Decision dynamics · Brains &amp; AI · Clinical neuroscience · Open tools</dd></div>
-    <div><dt>Pronouns</dt><dd><a href="{{ profile.pronouns_url }}">{{ profile.pronouns }}</a></dd></div>
+    <div><dt>{{ t.about.fact_role | escape }}</dt><dd>{{ t.about.fact_role_val | escape }}</dd></div>
+    <div><dt>{{ t.about.fact_based | escape }}</dt><dd>{% if lang == 'tn' %}مونتريال، كيبيك{% else %}{{ location_city }}, QC{% endif %}</dd></div>
+    <div><dt>{{ t.about.fact_from | escape }}</dt><dd>{{ t.about.fact_from_val | default: profile.origin | escape }}</dd></div>
+    <div><dt>{{ t.about.fact_focus | escape }}</dt><dd>{{ t.about.fact_focus_val | escape }}</dd></div>
+    <div><dt>{{ t.about.fact_pronouns | escape }}</dt><dd>{% if t.home.pronouns_url and t.home.pronouns_url != '' %}<a href="{{ t.home.pronouns_url | escape }}">{{ t.home.pronouns | escape }}</a>{% else %}{{ t.home.pronouns | default: profile.pronouns | escape }}{% endif %}</dd></div>
   </dl>
 </div>
 
+  {% if cv_built %}
+    {% assign cv_yr = cv_built | date: '%Y' %}
+    {% if lang == 'qc' %}
+      {% assign cv_m = cv_built | date: '%-m' | plus: 0 | minus: 1 %}
+      {% assign cv_ms = 'janv.,févr.,mars,avr.,mai,juin,juill.,août,sept.,oct.,nov.,déc.' | split: ',' %}
+      {% assign cv_built_fmt = cv_ms[cv_m] | append: ' ' | append: cv_yr %}
+    {% elsif lang == 'tn' %}
+      {% assign cv_m = cv_built | date: '%-m' | plus: 0 | minus: 1 %}
+      {% assign cv_ms = 'جانفي,فيفري,مارس,أفريل,ماي,جوان,جويلية,أوت,سبتمبر,أكتوبر,نوفمبر,ديسمبر' | split: ',' %}
+      {% assign cv_built_fmt = cv_ms[cv_m] | append: ' ' | append: cv_yr %}
+    {% else %}
+      {% assign cv_built_fmt = cv_built | date: '%b %Y' %}
+    {% endif %}
+  {% endif %}
   <div class="about-card__actions">
-    <a class="about-card__btn about-card__btn--primary" href="{{ site.data.links.cv_pdf | relative_url }}">Download CV (PDF){% if cv_built %} <span>· {{ cv_built | date: '%b %Y' }}</span>{% endif %}</a>
-    <a class="about-card__btn" href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a>
-    <a class="about-card__btn" href="#about-bio">Short bio <span aria-hidden="true">↓</span></a>
+    <a class="about-card__btn about-card__btn--primary" href="{{ site.data.links.cv_pdf | relative_url }}">{{ t.about.btn_cv | escape }}{% if cv_built %} <span>· {{ cv_built_fmt }}</span>{% endif %}</a>
+    <a class="about-card__btn" href="{{ lp | append: '/contact/' | relative_url }}">{{ t.about.btn_contact | escape }} <span aria-hidden="true">→</span></a>
+    <a class="about-card__btn" href="#about-bio">{{ t.about.btn_bio | escape }} <span aria-hidden="true">↓</span></a>
   </div>

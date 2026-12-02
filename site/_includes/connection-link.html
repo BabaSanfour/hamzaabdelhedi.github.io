@@ -1,18 +1,24 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign lp = t.prefix | default: '' -%}
 {%- assign ref_parts = include.ref | split: ':' -%}
 {%- assign ref_kind = ref_parts[0] -%}
 {%- assign ref_id = ref_parts[1] -%}
 {%- assign ref_record = nil -%}
+{%- assign ref_ov = nil -%}
 {%- assign ref_url = nil -%}
 {%- case ref_kind -%}
   {%- when 'research' -%}
     {%- assign ref_record = site.projects | where: 'slug', ref_id | first -%}
-    {%- assign ref_url = '/project/' | append: ref_id | append: '.html' -%}
+    {%- assign ref_ov = site.data[lang].projects[ref_id] -%}
+    {%- assign ref_url = lp | append: '/project/' | append: ref_id | append: '.html' -%}
   {%- when 'publication' -%}
     {%- assign ref_record = site.publications | where: 'slug', ref_id | first -%}
     {%- assign ref_url = ref_record | publication_read_url -%}
   {%- when 'update' -%}
     {%- assign ref_record = site.data.updates | where: 'id', ref_id | first -%}
-    {%- assign ref_url = '/updates/#' | append: ref_id -%}
+    {%- assign ref_ov = site.data[lang].updates[ref_id] -%}
+    {%- assign ref_url = lp | append: '/updates/#' | append: ref_id -%}
   {%- else -%}
     {%- assign ref_data = ref_kind -%}
     {%- assign ref_route = ref_kind -%}
@@ -20,32 +26,59 @@
     {%- if ref_kind == 'education' -%}{%- assign ref_route = 'about' -%}{%- endif -%}
     {%- if ref_kind == 'mentoring' -%}{%- assign ref_route = 'teaching' -%}{%- endif -%}
     {%- assign ref_record = site.data[ref_data] | where: 'id', ref_id | first -%}
-    {%- assign ref_url = '/' | append: ref_route | append: '/#' | append: ref_id -%}
+    {%- unless ref_kind == 'presentations' -%}{%- assign ref_ov = site.data[lang][ref_data][ref_id] -%}{%- endunless -%}
+    {%- assign ref_url = lp | append: '/' | append: ref_route | append: '/#' | append: ref_id -%}
 {%- endcase -%}
 {%- if ref_record -%}
-{%- if ref_kind == 'community' and ref_record.detail_url -%}{%- assign ref_url = ref_record.detail_url -%}{%- endif -%}
+{%- if ref_kind == 'community' and ref_record.detail_url -%}{%- assign ref_url = lp | append: ref_record.detail_url -%}{%- endif -%}
 {%- assign resolved_ref_url = ref_url | relative_url -%}
 {%- assign ref_url_token = '|' | append: resolved_ref_url | append: '|' -%}
 {%- unless include.exclude_urls contains ref_url_token -%}
 {%- assign ref_arrow = '→' -%}
 {%- if ref_url contains '://' -%}{%- assign ref_arrow = '↗' -%}{%- endif -%}
-{%- assign ref_title = ref_record.short_title | default: ref_record.title | default: ref_record.name | default: ref_record.degree -%}
+{%- assign ref_title = ref_ov.short_title | default: ref_ov.title | default: ref_ov.degree | default: ref_record.short_title | default: ref_record.title | default: ref_record.name | default: ref_record.degree -%}
+{%- assign raw_label = t.link_labels[include.label] | default: include.label -%}
 {% if include.action_only %}
-{%- assign action_label = include.label -%}
+{%- assign action_label = raw_label -%}
 {%- if include.award_action -%}
   {%- case ref_kind -%}
     {%- when 'education' -%}
-      {%- if ref_id == 'phd-biomedical-engineering' -%}{%- assign action_label = 'PhD studies' -%}{%- elsif ref_id == 'msc-artificial-intelligence' -%}{%- assign action_label = 'MSc studies' -%}{%- elsif ref_id == 'engineering-diploma-telecommunication' -%}{%- assign action_label = 'My studies' -%}{%- else -%}{%- assign action_label = 'Studies' -%}{%- endif -%}
+      {%- if lang == 'qc' -%}
+        {%- if ref_id == 'phd-biomedical-engineering' -%}{%- assign action_label = 'Doctorat' -%}{%- elsif ref_id == 'msc-artificial-intelligence' -%}{%- assign action_label = 'Maîtrise' -%}{%- elsif ref_id == 'engineering-diploma-telecommunication' -%}{%- assign action_label = 'Mes études' -%}{%- else -%}{%- assign action_label = 'Études' -%}{%- endif -%}
+      {%- elsif lang == 'tn' -%}
+        {%- if ref_id == 'phd-biomedical-engineering' -%}{%- assign action_label = 'الدكتوراه' -%}{%- elsif ref_id == 'msc-artificial-intelligence' -%}{%- assign action_label = 'الماجستير' -%}{%- elsif ref_id == 'engineering-diploma-telecommunication' -%}{%- assign action_label = 'قرايتي' -%}{%- else -%}{%- assign action_label = 'الدراسة' -%}{%- endif -%}
+      {%- else -%}
+        {%- if ref_id == 'phd-biomedical-engineering' -%}{%- assign action_label = 'PhD studies' -%}{%- elsif ref_id == 'msc-artificial-intelligence' -%}{%- assign action_label = 'MSc studies' -%}{%- elsif ref_id == 'engineering-diploma-telecommunication' -%}{%- assign action_label = 'My studies' -%}{%- else -%}{%- assign action_label = 'Studies' -%}{%- endif -%}
+      {%- endif -%}
     {%- when 'research' -%}
-      {%- if include.label == 'PhD project' -%}{%- assign action_label = 'PhD project' -%}{%- elsif include.label == 'MSc research' -%}{%- assign action_label = 'MSc project' -%}{%- else -%}{%- assign action_label = 'Project' -%}{%- endif -%}
+      {%- if lang == 'qc' -%}
+        {%- if include.label == 'PhD project' -%}{%- assign action_label = 'Projet de doctorat' -%}{%- elsif include.label == 'MSc research' -%}{%- assign action_label = 'Projet de maîtrise' -%}{%- else -%}{%- assign action_label = 'Projet' -%}{%- endif -%}
+      {%- elsif lang == 'tn' -%}
+        {%- if include.label == 'PhD project' -%}{%- assign action_label = 'مشروع الدكتوراه' -%}{%- elsif include.label == 'MSc research' -%}{%- assign action_label = 'مشروع الماجستير' -%}{%- else -%}{%- assign action_label = 'المشروع' -%}{%- endif -%}
+      {%- else -%}
+        {%- if include.label == 'PhD project' -%}{%- assign action_label = 'PhD project' -%}{%- elsif include.label == 'MSc research' -%}{%- assign action_label = 'MSc project' -%}{%- else -%}{%- assign action_label = 'Project' -%}{%- endif -%}
+      {%- endif -%}
     {%- when 'presentations' -%}
-      {%- if ref_id == 'cosyne-2024' -%}{%- assign action_label = 'Poster' -%}{%- elsif ref_id == 'main-2022' -%}{%- assign action_label = 'Poster details' -%}{%- endif -%}
-    {%- when 'community' -%}{%- if ref_id == 'entrepreneurship-summit' -%}{%- assign action_label = 'Summit' -%}{%- elsif ref_id == 'smart-green-island-2020' -%}{%- assign action_label = 'Gran Canaria' -%}{%- else -%}{%- assign action_label = 'View community work' -%}{%- endif -%}
+      {%- if lang == 'qc' -%}
+        {%- if ref_id == 'cosyne-2024' -%}{%- assign action_label = 'Affiche' -%}{%- elsif ref_id == 'main-2022' -%}{%- assign action_label = 'Détails de l’affiche' -%}{%- endif -%}
+      {%- elsif lang == 'tn' -%}
+        {%- if ref_id == 'cosyne-2024' -%}{%- assign action_label = 'بوستر' -%}{%- elsif ref_id == 'main-2022' -%}{%- assign action_label = 'تفاصيل البوستر' -%}{%- endif -%}
+      {%- else -%}
+        {%- if ref_id == 'cosyne-2024' -%}{%- assign action_label = 'Poster' -%}{%- elsif ref_id == 'main-2022' -%}{%- assign action_label = 'Poster details' -%}{%- endif -%}
+      {%- endif -%}
+    {%- when 'community' -%}
+      {%- if lang == 'qc' -%}
+        {%- if ref_id == 'entrepreneurship-summit' -%}{%- assign action_label = 'Sommet' -%}{%- elsif ref_id == 'smart-green-island-2020' -%}{%- assign action_label = 'Gran Canaria' -%}{%- else -%}{%- assign action_label = 'Voir l’implication' -%}{%- endif -%}
+      {%- elsif lang == 'tn' -%}
+        {%- if ref_id == 'entrepreneurship-summit' -%}{%- assign action_label = 'القمة' -%}{%- elsif ref_id == 'smart-green-island-2020' -%}{%- assign action_label = 'Gran Canaria' -%}{%- else -%}{%- assign action_label = 'شوف النشاط' -%}{%- endif -%}
+      {%- else -%}
+        {%- if ref_id == 'entrepreneurship-summit' -%}{%- assign action_label = 'Summit' -%}{%- elsif ref_id == 'smart-green-island-2020' -%}{%- assign action_label = 'Gran Canaria' -%}{%- else -%}{%- assign action_label = 'View community work' -%}{%- endif -%}
+      {%- endif -%}
   {%- endcase -%}
 {%- endif -%}
 <li{% if include.secondary %} class="award-entry__news"{% endif %}><a href="{{ resolved_ref_url }}" aria-label="{{ action_label | escape }}: {{ ref_title | escape }}">{{ action_label | escape }} <span aria-hidden="true">{{ ref_arrow }}</span></a></li>
 {% else %}
-<li><span class="connected-links__kind">{{ include.label | escape }}</span><a href="{{ resolved_ref_url }}"{% if ref_record.title_lang %} lang="{{ ref_record.title_lang | escape }}"{% endif %}>{{ ref_title | escape }} <span aria-hidden="true">{{ ref_arrow }}</span></a></li>
+<li><span class="connected-links__kind">{{ raw_label | escape }}</span><a href="{{ resolved_ref_url }}"{% if ref_record.title_lang %} lang="{{ ref_record.title_lang | escape }}"{% elsif lang != 'en' and (ref_kind == 'publication' or ref_kind == 'presentations') %} lang="en"{% if lang == 'tn' %} dir="ltr"{% endif %}{% endif %}>{{ ref_title | escape }} <span aria-hidden="true">{{ ref_arrow }}</span></a></li>
 {% endif %}
 {%- endunless -%}
 {%- endif -%}

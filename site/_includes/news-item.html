@@ -1,7 +1,14 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% assign news = include.item %}
+{% assign up_ov = site.data[lang].updates[news.id] %}
+{% assign news_title = up_ov.title | default: news.title %}
+{% assign news_desc = up_ov.description | default: news.description %}
 {% assign news_topics = news.taxonomy.tags.filter_ids | concat: news.taxonomy.category.filter_ids | uniq %}
 {% assign news_cat_id = news.taxonomy.category.ids | first %}
-{% assign news_cat_label = news.taxonomy.category.labels | first %}
+{% assign cat_pill_key = 'pill_' | append: news_cat_id %}
+{% assign news_cat_label = t.updates[cat_pill_key] | default: news.taxonomy.category.labels.first %}
 {% assign news_icon = 'news' %}
 {% case news_cat_id %}
   {% when 'teaching' %}{% assign news_icon = 'teaching' %}
@@ -23,7 +30,8 @@
 {% endif %}
 {% assign exclude_urls = '|' %}
 {% for resource in news_resources %}
-  {% assign resolved_resource_url = resource.url | relative_url %}
+  {% capture res_loc %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}
+  {% assign resolved_resource_url = res_loc | strip | relative_url %}
   {% assign exclude_urls = exclude_urls | append: resolved_resource_url | append: '|' %}
 {% endfor %}
 {% assign news_ref = 'update:' | append: news.id %}
@@ -41,22 +49,29 @@
   {% assign news_short_date = news.date | date: '%b' %}
   {% assign news_full_date = news.date | date: '%b %Y' %}
 {% endif %}
+{% if lang == 'qc' %}
+  {% assign news_short_date = news_short_date | replace: 'Jan', 'janv.' | replace: 'Feb', 'févr.' | replace: 'Mar', 'mars' | replace: 'Apr', 'avr.' | replace: 'May', 'mai' | replace: 'Jun', 'juin' | replace: 'Jul', 'juill.' | replace: 'Aug', 'août' | replace: 'Sep', 'sept.' | replace: 'Oct', 'oct.' | replace: 'Nov', 'nov.' | replace: 'Dec', 'déc.' %}
+  {% assign news_full_date = news_full_date | replace: 'Jan', 'janv.' | replace: 'Feb', 'févr.' | replace: 'Mar', 'mars' | replace: 'Apr', 'avr.' | replace: 'May', 'mai' | replace: 'Jun', 'juin' | replace: 'Jul', 'juill.' | replace: 'Aug', 'août' | replace: 'Sep', 'sept.' | replace: 'Oct', 'oct.' | replace: 'Nov', 'nov.' | replace: 'Dec', 'déc.' %}
+{% elsif lang == 'tn' %}
+  {% assign news_short_date = news_short_date | replace: 'Jan', 'جانفي' | replace: 'Feb', 'فيفري' | replace: 'Mar', 'مارس' | replace: 'Apr', 'أفريل' | replace: 'May', 'ماي' | replace: 'Jun', 'جوان' | replace: 'Jul', 'جويلية' | replace: 'Aug', 'أوت' | replace: 'Sep', 'سبتمبر' | replace: 'Oct', 'أكتوبر' | replace: 'Nov', 'نوفمبر' | replace: 'Dec', 'ديسمبر' %}
+  {% assign news_full_date = news_full_date | replace: 'Jan', 'جانفي' | replace: 'Feb', 'فيفري' | replace: 'Mar', 'مارس' | replace: 'Apr', 'أفريل' | replace: 'May', 'ماي' | replace: 'Jun', 'جوان' | replace: 'Jul', 'جويلية' | replace: 'Aug', 'أوت' | replace: 'Sep', 'سبتمبر' | replace: 'Oct', 'أكتوبر' | replace: 'Nov', 'نوفمبر' | replace: 'Dec', 'ديسمبر' %}
+{% endif %}
 <article class="news-item news-item--{{ news_cat_id | default: 'general' | escape }}" id="{{ news.id }}" data-news-item data-category="{{ news_cat_id | escape }}" data-categories="{{ news_topics | jsonify | escape }}" data-year="{{ news.date | date: '%Y' }}" data-topics="{{ news.taxonomy.tags.search | escape }} {{ news.taxonomy.category.search | escape }}">
   <div class="news-item__date-col">
-    <a class="news-item__permalink" href="{{ '/updates/#' | append: news.id | relative_url }}" aria-label="{{ news_full_date }}: {{ news.title | escape }}"><time datetime="{{ news_dt }}">{{ news_short_date }}</time></a>
+    <a class="news-item__permalink" href="{{ lp | append: '/updates/#' | append: news.id | relative_url }}" aria-label="{{ news_full_date }}: {{ news_title | escape }}"><time datetime="{{ news_dt }}">{{ news_short_date }}</time></a>
   </div>
   <span class="news-item__node" aria-hidden="true"></span>
   <div class="news-item__card">
     <div class="news-item__head">
-      <h3 class="news-item__title">{{ news.title | escape }}</h3>
-      <a class="news-item__category" href="{{ '/updates/' | relative_url }}?category={{ news_cat_id | url_encode }}">{% bookshop_include visual-icon name=news_icon %}<span>{{ news_cat_label | escape }}</span></a>
+      <h3 class="news-item__title">{{ news_title | escape }}</h3>
+      <a class="news-item__category" href="{{ lp | append: '/updates/' | relative_url }}?category={{ news_cat_id | url_encode }}">{% bookshop_include visual-icon name=news_icon %}<span>{{ news_cat_label | escape }}</span></a>
     </div>
-    <p class="news-item__summary">{{ news.description | escape }}</p>
+    <p class="news-item__summary">{{ news_desc | escape }}</p>
     {% if news_resources.size > 0 or news_connected != '' %}
     <div class="news-item__footer">
       {% if news_resources.size > 0 %}
-      <ul class="news-item__resources" aria-label="Resources for {{ news.title | escape }}">
-        {% for resource in news_resources %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}
+      <ul class="news-item__resources" aria-label="{{ news_title | escape }}">
+        {% for resource in news_resources %}{% assign nr_lbl = t.link_labels[resource.label] | default: resource.label %}{% capture nr_url %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}{% assign nr_url = nr_url | strip %}<li><a href="{{ nr_url | relative_url }}">{{ nr_lbl | escape }} <span aria-hidden="true">{% if nr_url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}
       </ul>
       {% endif %}
       {% if news_connected != '' %}

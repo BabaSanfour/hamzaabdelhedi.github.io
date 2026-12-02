@@ -1,0 +1,458 @@
+code: en
+html_lang: en
+og_locale: en_US
+dir: ltr
+prefix: ""
+label: EN
+name: English
+
+chrome:
+  skip_to_content: Skip to main content
+  home_aria: "Hamza Abdelhedi — Home"
+  header_subtitle: "Computational Neuroscience · M/EEG · AI"
+  utility_aria: Profiles and contact
+  primary_nav_aria: Primary navigation
+  open_menu: Open navigation menu
+  close_menu: Close navigation menu
+  menu_title: Menu
+  back_to_top: Back to top
+  theme_to_dark: Switch to dark mode
+  theme_to_light: Switch to light mode
+  theme_toggle_title: Toggle dark mode
+  lang_switcher_aria: Language
+  contact_label: Contact
+  cv_label: CV (PDF)
+  full_cv_label: Full CV (PDF)
+  footer_work: Work
+  footer_more: More
+  footer_social_aria: Social profiles
+  footer_built: Built with Jekyll and Bookshop.
+  explore_more: Explore more
+
+nav:
+  research: Research
+  publications: Publications
+  software: Software
+  teaching: Teaching
+  presentations: Talks
+  community: Community
+  awards: Awards
+  updates: News
+  about: About
+
+footer_nav:
+  research: Research
+  publications: Publications
+  software: Software
+  teaching: Teaching & mentoring
+  about: About
+  community: Community & service
+  presentations: Talks & posters
+  awards: Awards & scholarships
+  updates: News
+
+contact_banner:
+  heading: Let’s talk
+  cta: Get in touch
+  aria: Contact invitation
+  home_text: Have a question, an idea, or just want to say hello? Get in touch.
+  about_text: Interested in M/EEG methods, open-source neuroscience tools, or collaborating on research or workshops?
+  research_text: Interested in dynamic decision-making, clinical EEG, brain–AI comparisons, or open-source M/EEG tools?
+  software_text: Questions about M/EEG denoising, reproducible pipelines, or contributing to these tools?
+  teaching_text: Questions about the materials, teaching, or mentoring?
+  presentations_text: Questions about a presentation, or inviting a talk?
+  community_text: Organizing a workshop, conference, or outreach initiative, or have a question about any of these?
+
+home:
+  greeting: "Hi 👋, I’m Hamza"
+  pronouns: he/him
+  pronouns_url: https://pronouns.org/he-him
+  statement: I study how human brain activity drives dynamic decisions. I also study perception, clinical EEG, and representations in brains and AI.
+  degree_prefix: PhD candidate in Biomedical Engineering
+  faculty_label: Faculty of Medicine
+  affiliations_aria: Affiliations
+  p1_prefix: "In my PhD with "
+  p1_and: " and "
+  p1_mid: ", I focus on dynamic decision-making in human MEG and EEG. I also build the "
+  p1_clinical_link: analysis pipeline for collaborative pediatric EEG research
+  p1_at: " at "
+  p2_prefix: "I build and maintain open-source tools for analyzing brain signals, including "
+  p2_and: " and "
+  p2_mne_prefix: ", and contribute to packages across the "
+  p2_mne_link: MNE ecosystem
+  p2_share_prefix: ". I share practical methods through "
+  p2_teaching: teaching
+  p2_mentoring: research mentoring
+  p2_and_final: ", and "
+  p2_community: community organizing
+  p2_share_suffix: ", with a focus on open, accessible science."
+  p3_prefix: "At "
+  p3_mid: ", I support "
+  p3_ai_link: AI development for low-resource and Indigenous-language applications
+  p3_and: " and deliver "
+  p3_workshops_link: technical workshops
+  p4_origin_prefix: "Originally from "
+  p4_now_based: ", now based in "
+  p4_more_link: More about my path
+  research_title: Research directions
+  research_link: Explore my research
+  research_intro: My work connects questions about cognition and learning with methods for studying neural activity.
+  research_direction_cta: Explore this direction
+  publications_title: Selected publications
+  publications_link: View all publications
+  software_title: Open-source software
+  software_link: View all software
+  teaching_title: Teaching & mentoring
+  teaching_link: View courses & workshops
+  path_title: My path
+  path_link: View my journey
+  news_title: Latest news
+  news_link: Browse news archive
+  news_hint: Scroll for earlier updates
+  awards_title: Awards & scholarships
+  awards_link: View all awards
+  talks_title: Talks & posters
+  talks_link: View all presentations
+  community_title: Community & service
+  community_link: View community activities
+  visit_website: Visit website
+  format_poster: Poster
+  format_lecture: Lecture
+  format_reading: Reading recap
+  format_talk: Talk
+
+research:
+  eyebrow: "M/EEG · Computational neuroscience · AI"
+  title: Research
+  lead: I study how large-scale human brain dynamics support cognition over time, using magnetoencephalography and electroencephalography (M/EEG), computational models, and artificial intelligence (AI). In my PhD, I investigate how distributed brain activity combines a changing evidence signal with growing urgency as a decision unfolds. Across my broader research program, I also compare artificial neural networks with human perceptual responses, evaluate EEG foundation models on routine pediatric clinical recordings, and develop open-source analysis tools with collaborators.
+  jump_aria: Jump to section
+  methods_map_jump: Methods map
+  projects_jump: 5 projects
+  glance_aria: Research at a glance
+  glance_kicker: Current focus
+  core_questions: Core questions
+  projects_label: Projects
+  enlarge_figure: Enlarge figure
+  key_papers: Key papers
+  preprint_label: Preprint
+  map_title: Where the directions meet
+  map_key_aria: Map key
+  map_legend_project: Project
+  map_legend_method: Shared method
+  map_intro: Select a shared method or project to trace connections and filter the project list below. The overlapping regions group shared methods conceptually rather than showing measured similarities.
+  map_fallback: Neural dynamics, learned representations, and prediction & evaluation connect these five projects. Each project below links directly to its research directions.
+  map_reset: All connections
+  map_eyebrow: Conceptual map
+  map_all_title: One question, several ways in
+  map_all_p1: M/EEG and computational models connect the three directions through shared methods. Each region groups projects that share an analytical lens.
+  map_all_p2: For example, pediatric clinical EEG sits at the center because it combines neural dynamics, learned representations, and prediction & evaluation.
+  map_tip_prefix: "Click any node to filter, or press "
+  map_tip_suffix: " to reset."
+  map_shared_method: Shared method
+  map_connected_projects: Connected projects
+  map_project_prefix: "Project · "
+  map_methods_used: Methods used
+  map_read_prefix: "Read "
+  map_related_paper: related paper
+  map_related_papers: related papers
+  map_tools_used: Tools in this work
+  node_decisions: Decisions
+  node_perception: Perception
+  node_brain_states: Brain states
+  node_clinical_eeg: Clinical EEG
+  node_foundation_models: Brain-signal models
+  projects_title: Projects & collaborations
+  projects_intro: Five active and completed lines of work, showing the guiding question, my contribution, and the directions each study spans.
+  show_all_5: Show all 5
+  footer_publications: Browse full publication list
+  footer_software: Software & open-source contributions
+  footer_presentations: Talks & posters
+  footer_mentoring: Research mentoring
+  directions:
+    neural-dynamics:
+      title: Neural dynamics & cognition
+      short_title: Dynamics & cognition
+      home_summary: |-
+        I study the brain dynamics of decision-making and conscious experience.
+        I ask how they vary across brain states, disorders, and individuals.
+    brains-and-ai:
+      title: Representations in brains & AI
+      short_title: Brains & AI
+      home_summary: |-
+        I investigate how learning shapes representations in brains and AI.
+        I compare what neural networks learn with patterns of human brain activity.
+    meeg-methods:
+      title: Computational methods for M/EEG
+      short_title: M/EEG methods
+      home_summary: |-
+        I develop methods to extract and interpret information from M/EEG.
+        I test how they generalize across people, tasks, and recordings.
+
+publications:
+  title: Publications
+  lead: Peer-reviewed work, preprints, and academic contributions.
+  filters_aria: Publication filters
+  search_label: Search publications
+  search_placeholder: Search publications
+  type_label: Type
+  year_label: Year
+  keywords_label: Keywords
+  all_label: All
+  clear_types: Clear types
+  clear_years: Clear years
+  clear_keywords: Clear keywords
+  match_keywords: Match keywords
+  match_any: Any
+  match_all: All
+  keywords_hint: Broader topics include their subtopics.
+  reset: Reset
+  reset_aria: Reset all publication filters
+  newest_first: Newest first
+  no_results: No publications match your search and filters.
+  reset_filters: Reset filters
+  empty: No publications found yet.
+  type_journal: Journal articles
+  type_conference_proceedings: Conference proceedings
+  type_conference_paper: Conference papers
+  type_conference_abstract: Conference abstracts
+  type_preprint: Preprints
+  type_thesis: Theses
+  badge_journal: Journal article
+  badge_conference_proceedings: Conference proceedings
+  badge_conference_paper: Conference paper
+  badge_conference_abstract: Conference abstract
+  badge_preprint: Preprint
+  badge_thesis: Thesis
+  status_published: Published
+  status_accepted: Accepted
+  status_preprint: Preprint
+  status_under_review: Under review
+  status_submitted: Submitted
+  abstract_label: Abstract
+  read_paper: Read paper
+  code_label: Code
+  cite_label: Cite
+  tutorial_label: Tutorial
+  data_label: Data
+  project_label: Project
+  poster_label: Poster
+  all_authors: All authors
+  fewer_authors: Fewer authors
+  enlarge_figure: Enlarge figure
+
+software:
+  title: Software
+  lead: I build and maintain open-source tools for neuroscience, and contribute to the tools I use.
+  developed_title: Tools I developed
+  contributions_jump: Contributions
+  contributions_title: Other open-source contributions
+
+teaching:
+  title: Teaching & mentoring
+  lead_prefix: "I develop open tutorials, teach university courses and workshops, and mentor student research projects supervised by Prof. Karim Jerbi, including student-led work that resulted in a "
+  lead_paper_link: NeurIPS 2026 paper
+  lead_and: " and a "
+  lead_award_link: Best Poster Award
+  nav_aria: On this page
+  nav_resources: Learning resources
+  nav_courses: Courses & workshops
+  nav_mentoring: Research mentoring
+  resources_title: Learning resources
+  resources_lead: Slides, tutorials, and notebooks I’ve developed for teaching and exploring AI and neuroscience.
+  foundation_label: Core tools & workflows
+  pca_label: From signals to trajectories
+  pca_hint: Explore how the responses unfold over time, then work through the notebooks and interactive reports.
+  courses_title: Courses & workshops
+  courses_lead: In classrooms, summer schools, and hands-on sessions.
+  university_title: University courses
+  university_sub: Université de Montréal
+  summer_title: Summer schools
+  summer_sub: Lectures, coding, and project support
+  workshops_title: Workshops
+  workshops_sub: Focused introductions with room to experiment
+  mentoring_title: Research mentoring
+  mentoring_lead: I mentor students supervised by Prof. Karim Jerbi, supporting their research in AI and neuroscience.
+  mentoring_ongoing: Ongoing mentoring
+  mentoring_earlier: Earlier mentoring
+
+presentations:
+  title: Talks & posters
+  lead: Brain representations, open methods, and the responsibilities of AI research.
+  link_workshops: Hands-on workshops & teaching materials
+  link_bio: Short speaker bio
+  link_invite: Invite a talk
+  nav_aria: Presentation sections
+  section_talks: Talks
+  section_lectures: Lectures
+  section_posters: Posters
+  section_panels: Panels
+  section_other: Other
+  section_other_heading: Other presentations
+
+community:
+  title: Community & service
+  lead: Conferences, workshops, and outreach in Tunisia, Québec, and beyond.
+  chapters_aria: Chapters on this page
+  chapter_now: Teaching, open science & AI responsibility
+  chapter_now_stamp: 2024–present
+  chapter_research: Neuro-AI in Québec
+  chapter_research_stamp: 2022–2026
+  chapter_roots: Tech, AI & outreach in Tunisia
+  chapter_roots_stamp: 2018–2023
+  start_2018: Start in 2018
+  indigenous_title: Working with Indigenous communities
+  abundant_tag: Research & collaboration
+  abundant_p1: Through the AIAI Lab and Future Imaginaries workshops, I contribute my machine-learning and neuroscience background alongside artists, linguists, researchers, and Indigenous collaborators.
+  abundant_p2: In my interview with the project, I discuss my research path, teaching across disciplines, and supporting Indigenous-led approaches to AI.
+  abundant_role_link: My research role
+  abundant_interview_link: Read the interview
+  pathfinders_p: Alongside the program’s instructors and mentors, I teach programming and machine learning to First Nations, Inuit, and Métis participants through lectures, office hours, and hands-on AI projects.
+  pathfinders_materials: Teaching & materials
+  pathfinders_about: About the program
+  future_p: Co-led with Ceyda Yolgörmez (and joined by Hugo Berard for Tkaronto and Hawaiʻi), delivering introductory AI and language-modeling workshops with four Indigenous-led research hubs across Canada and Hawaiʻi.
+  future_materials: Workshop sessions & materials
+  scientific_title: Open science, outreach & AI responsibility
+  opensource_col: Open source, talks & student outreach
+  military_col: Questioning military AI
+  peer_review_title: Scientific peer review
+  unique_title: UNIQUE Student Affairs Committee
+  unique_p1: On the Student Affairs Committee of UNIQUE (Québec’s Neuro-AI research center), I served as liaison to the Scientific Committee and helped organize symposia, retreats, hacknights, and panels on careers, ethics, and inclusion.
+  unique_p2: I also helped organize the CuttingEEG Montreal Garden in October 2023, volunteered at the Montreal AI & Neuroscience (MAIN) conference in 2022, 2024, and 2025, and co-moderated the Neuro-AI in Africa panel at MAIN 2026.
+  unique_link: See Neuro-AI events & photos
+  neuroai_sub: Conferences, panels & student gatherings
+  conferences_col: Conferences
+  panels_col: Panels & community events
+  unique_gatherings_col: UNIQUE symposia, retreats & get-togethers
+  ieee_title: Rebuilding IEEE SUP’COM
+  ieee_p1: I joined the IEEE student branch at SUP’COM (Tunisia’s Higher School of Communication) as a student member, chaired it as we rebuilt it after years of inactivity, and stayed on to mentor the committees that followed.
+  ieee_p2: It was a team effort, encouraged and supported by former chair Amal Nammouchi and fellow members, and kept going by every committee since.
+  ieee_link: See IEEE SUP’COM events & photos
+  outreach_sub: Hackathons, makeathons & tech events
+  hack_p: A 12-hour Zindi machine-learning hackathon focused on sea-turtle conservation. Organizing the event brought students and mentors together around a real environmental problem rather than a standard classroom dataset.
+  hack_link: Hack for Earth details & photos
+  green_p: Co-organized Tunisia’s first Smart Green Makeathon alongside the Afric’Up startup summit, where 120 participants from 10 countries built working hardware and software prototypes.
+  green_cont_prefix: "Joined the "
+  green_cont_link: 5th Smart Green Island Makeathon as a participant
+  green_cont_suffix: ", with travel support from ITQ GmbH."
+  green_link: Smart Green details & photos
+  indabax_p: Helped organize Tunisia’s first Deep Learning IndabaX at SUP’COM, a full day of AI talks, research posters, and hands-on workshops for more than 300 participants.
+  indabax_link: IndabaX details & photos
+  tech_title: IoT, African AI & FinTech
+  tech_p: A winter school, an inter-university Zindi challenge, and a month-long entrepreneurship program organized with IEEE SUP’COM and partner student branches.
+  tech_link: See the three events & photos
+  civic_sub: Civic outreach, representation & volunteering
+  beyond_campus: Outreach beyond campus
+  representation_col: Student representation & forums
+
+awards:
+  title: Awards & scholarships
+  lead: Support and recognition for my studies, research, and community work.
+  filter_aria: Filter recognition by type
+  filter_all: All
+  filter_scholarships: Scholarships & fellowships
+  filter_distinctions: Awards & distinctions
+  filter_travel: Travel support
+
+updates:
+  title: News & updates
+  lead: Research milestones, papers, talks, workshops, software, and community moments.
+  search_aria: Find updates
+  search_label: Search news
+  search_placeholder: Search updates, papers, venues, or keywords…
+  year_label: Filter by year
+  all_years: All years
+  categories_label: Categories
+  updates_word: updates
+  update_word: update
+  clear_label: Clear
+  filtered_by_topic: "Filtered by topic: "
+  clear_topic: Clear topic
+  pills_aria: Quick category filter
+  archive_aria: News archive results
+  pagination_aria: News archive pages
+  empty: No updates match your search. Try another category or clear the filters.
+  pill_all: All
+  pill_research: Research
+  pill_awards: Awards
+  pill_talks: Talks
+  pill_teaching: Teaching
+  pill_software: Software
+  pill_community: Community
+  pill_milestones: Milestones
+
+about:
+  eyebrow_tunisia: Tunisia
+  title_prefix: "About "
+  lead: I came to computational neuroscience through mathematics, physics, and telecommunications engineering in Tunisia, before moving to Montréal for graduate studies.
+  p1: In Sfax, I spent four years at Farhat Hached Pioneer High School (Lycée Pilote) and two years in mathematics and physics preparatory classes at IPEIS, before studying telecommunications engineering at SUP’COM in Ariana, where I focused on signal processing, imaging, and machine learning.
+  p2: In 2021, I completed my engineering graduation project remotely with Prof. Karim Jerbi’s lab at Université de Montréal during the COVID-19 pandemic, comparing how human MEG activity and artificial neural networks represent faces over time. I then moved to Montréal for an MSc in AI at CoCoLab, SNAILab, and Mila, and continued into a PhD in Biomedical Engineering.
+  p3: In my PhD, I study how changing sensory evidence leads to decisions in human MEG and EEG using neural dynamics and computational models. In collaborative work at CHU Sainte-Justine, I also analyze pediatric EEG in ADHD and epilepsy, comparing interpretable electrophysiological features with EEG foundation-model representations.
+  practice_title: Open science, teaching & community
+  opensource_title: Open-source neuroscience & reproducibility
+  opensource_p_prefix: "I build tools that other labs can inspect, adapt, and reuse. I develop "
+  opensource_p_and: " and contribute to "
+  opensource_p_suffix: ", sharing analysis code and notebooks publicly wherever possible."
+  opensource_action: Explore software & contributions
+  teaching_title: Teaching & mentoring
+  teaching_p_prefix: "As a teaching assistant, I teach cognitive neuroscience and EEG analysis at Université de Montréal, and mentor student research projects supervised by Prof. Karim Jerbi that have led to student-led publications and poster awards. Alongside fellow instructors and mentors, I teach programming and machine learning through "
+  teaching_p_and: " and co-lead "
+  teaching_p_suffix: "."
+  teaching_action: Teaching, mentoring & materials
+  community_title: Community organizing & service
+  community_p1_prefix: "I helped rebuild the "
+  community_p1_mid: " with fellow members in Tunisia, then helped organize Québec Neuro-AI events through the "
+  community_p1_suffix: ". I also contribute to Indigenous-led AI research with Abundant Intelligences."
+  community_p2_prefix: "My service includes "
+  community_p2_link: peer review
+  community_p2_suffix: " for the <em>Journal of Neural Engineering</em> and COSYNE, and application reviews and prospective-student Q&amp;A sessions at Mila."
+  community_action: Community activities & service
+  societal_title: Societal impacts of AI
+  societal_p_prefix: "At Mila, I previously co-organized the "
+  societal_p_and: " and a "
+  societal_p_workshop: workshop on the harms and risks of AI in the military
+  societal_p_suffix: ", examining the socio-environmental and governance risks of AI systems."
+  fact_role: Role
+  fact_role_val: PhD candidate
+  fact_based: Based in
+  fact_from: From
+  fact_from_val: Sfax, Tunisia
+  fact_focus: Focus
+  fact_focus_val: "M/EEG · Decision dynamics · Brains & AI · Clinical neuroscience · Open tools"
+  fact_pronouns: Pronouns
+  btn_cv: Download CV (PDF)
+  btn_contact: Get in touch
+  btn_bio: Short bio
+  roles_title: Research roles & collaborations
+  more_roles: More roles & internships
+  show_less: Show less
+  education_title: Education & diplomas
+  more_education: More education
+  coursework_title: Coursework & study projects
+  coursework_meta: "· 13 repos"
+  coursework_intro: Study implementations and exploratory code from coursework and training (separate from maintained tools and teaching resources).
+  hide_coursework: Hide coursework
+  bio_title: "Short bio · for talks & events"
+  bio_copy: Copy bio
+  bio_text_prefix: "Hamza Abdelhedi is a PhD candidate in Biomedical Engineering at Université de Montréal, conducting research at the Computational &amp; Cognitive Neuroscience Lab (CoCoLab) and Mila – Quebec AI Institute under the supervision of Prof. Karim Jerbi and Prof. Paul Cisek. He holds an engineering diploma in telecommunications from SUP’COM in Tunisia and an MSc in Computer Science (AI) from Université de Montréal. His research combines human M/EEG, neural dynamics, and computational modeling to study dynamic decision-making. In collaboration with clinicians at CHU Sainte-Justine, he also analyzes pediatric clinical EEG in ADHD and epilepsy using electrophysiological features and EEG foundation models. He contributes to open-source neuroscience through several tools, including the "
+  bio_text_suffix: " ecosystem. He also serves as a teaching assistant in cognitive neuroscience, teaches machine-learning workshops in outreach programs, and collaborates on Indigenous-led AI research with Abundant Intelligences."
+  land_title: Land acknowledgment
+  land_text: Tiohtià:ke / Montréal is on unceded Indigenous lands. I recognize the Kanien’kehá:ka Nation as the custodians of the lands and waters on which I live and work. During the years I have lived in Montréal, I have come to embrace it as my home and am learning about the rich history of the land and the peoples who have lived here for thousands of years. I extend my deep gratitude to them, celebrate the beauty and diversity of this land, and reaffirm my commitment to truth and reconciliation.
+  land_link: Working with Indigenous communities
+  interviews_title: Interviews & conversations
+  interview1_desc: On moving from engineering into neuroscience, clinical EEG, and building open-source M/EEG tools.
+  interview2_title: Interview on student leadership & Smart Green Tunisia
+  interview2_desc: An earlier conversation about chairing IEEE SUP’COM and co-organizing technical events in Tunisia.
+  failures_title: Rejections & setbacks
+  failures_p1: Academic websites usually list only accepted papers, grants, and finished projects. Rejected applications, revised papers, and plans that did not work out are just as much a part of research.
+  failures_p2: I plan to add specific notes and lessons here over time.
+
+contact:
+  title: Let’s talk
+  lead: Questions about neuroscience, artificial intelligence, open science, or academic life in Canada? An idea to share, or just a hello? I’d be glad to hear from you.
+  write_title: Write to me
+  copy_email: Copy email
+  based_prefix: "Based in "
+  territorial_link: Territorial acknowledgment
+  elsewhere_title: Find me elsewhere
+  support_title: Finding your way in academia
+  support_p: I’ve benefited from the support of many people. If you’re a student or navigating academia, you’re welcome to reach out. I try to share what I’ve learned, especially with people minoritized in Neuro-AI.

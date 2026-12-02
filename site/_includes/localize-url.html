@@ -1,0 +1,16 @@
+{%- assign u = include.url | default: '' -%}
+{%- assign l = include.lang | default: page.lang | default: 'en' -%}
+{%- assign p = '' -%}{%- if l != 'en' -%}{%- assign p = '/' | append: l -%}{%- endif -%}
+{%- assign first_char = u | slice: 0, 1 -%}
+{%- if p != '' and first_char == '/' -%}
+  {%- assign seg = u | split: '/' -%}
+  {%- assign root_seg = seg[1] | split: '#' | first | split: '?' | first -%}
+  {%- assign localized_roots = 'research|publications|software|teaching|presentations|community|awards|updates|about|contact|project' | split: '|' -%}
+  {%- if u == '/' or localized_roots contains root_seg -%}
+    {{- p | append: u -}}
+  {%- else -%}
+    {{- u -}}
+  {%- endif -%}
+{%- else -%}
+  {{- u -}}
+{%- endif -%}

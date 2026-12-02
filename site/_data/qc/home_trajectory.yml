@@ -1,0 +1,26 @@
+saint-justine:
+  label: "CHU Sainte-Justine"
+  records:
+    saint-justine-research-collaborator: "Collaborateur de recherche"
+
+abundant-intelligences:
+  label: "Abundant Intelligences"
+  records:
+    abundant-intelligences-research-contributor: "Collaborateur de recherche"
+
+udem:
+  label: "Université de Montréal"
+  records:
+    phd-biomedical-engineering: "Doctorat · Génie biomédical"
+    msc-artificial-intelligence: "Maîtrise · Informatique / IA"
+
+mila:
+  label: "CoCoLab · Mila"
+  summary: "Auxiliaire de recherche"
+  records:
+    phd-graduate-research-assistant: "Auxiliaire de recherche"
+
+supcom:
+  label: "SUP’COM, Tunisie"
+  records:
+    engineering-diploma-telecommunication: "Diplôme d'ingénieur en télécommunications"

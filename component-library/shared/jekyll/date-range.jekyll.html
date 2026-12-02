@@ -1,3 +1,4 @@
+{%- assign lang = include.lang | default: page.lang | default: 'en' -%}
 {%- assign record = include.record -%}
 {%- assign start_label = record.start_year -%}
 {%- if record.start_date -%}
@@ -10,7 +11,7 @@
 {%- endif -%}
 {%- assign end_label = nil -%}
 {%- if record.current -%}
-  {%- assign end_label = "Present" -%}
+  {%- if lang == 'qc' -%}{%- assign end_label = "aujourd’hui" -%}{%- elsif lang == 'tn' -%}{%- assign end_label = "لتوّا" -%}{%- else -%}{%- assign end_label = "Present" -%}{%- endif -%}
 {%- elsif record.end_date -%}
   {%- assign end_date_value = record.end_date | append: "" -%}
   {%- assign end_date_parts = end_date_value | split: "-" -%}
@@ -21,4 +22,15 @@
 {%- elsif record.end_year -%}
   {%- assign end_label = record.end_year -%}
 {%- endif -%}
-{{- start_label -}}{% if end_label %}–{{ end_label }}{% endif -%}
+{%- if lang == 'qc' -%}
+  {%- assign start_label = start_label | replace: 'Jan ', 'janv. ' | replace: 'Feb ', 'févr. ' | replace: 'Mar ', 'mars ' | replace: 'Apr ', 'avr. ' | replace: 'May ', 'mai ' | replace: 'Jun ', 'juin ' | replace: 'Jul ', 'juill. ' | replace: 'Aug ', 'août ' | replace: 'Sep ', 'sept. ' | replace: 'Oct ', 'oct. ' | replace: 'Nov ', 'nov. ' | replace: 'Dec ', 'déc. ' -%}
+  {%- if end_label -%}{%- assign end_label = end_label | replace: 'Jan ', 'janv. ' | replace: 'Feb ', 'févr. ' | replace: 'Mar ', 'mars ' | replace: 'Apr ', 'avr. ' | replace: 'May ', 'mai ' | replace: 'Jun ', 'juin ' | replace: 'Jul ', 'juill. ' | replace: 'Aug ', 'août ' | replace: 'Sep ', 'sept. ' | replace: 'Oct ', 'oct. ' | replace: 'Nov ', 'nov. ' | replace: 'Dec ', 'déc. ' -%}{%- endif -%}
+{%- elsif lang == 'tn' -%}
+  {%- assign start_label = start_label | replace: 'Jan ', 'جانفي ' | replace: 'Feb ', 'فيفري ' | replace: 'Mar ', 'مارس ' | replace: 'Apr ', 'أفريل ' | replace: 'May ', 'ماي ' | replace: 'Jun ', 'جوان ' | replace: 'Jul ', 'جويلية ' | replace: 'Aug ', 'أوت ' | replace: 'Sep ', 'سبتمبر ' | replace: 'Oct ', 'أكتوبر ' | replace: 'Nov ', 'نوفمبر ' | replace: 'Dec ', 'ديسمبر ' -%}
+  {%- if end_label -%}{%- assign end_label = end_label | replace: 'Jan ', 'جانفي ' | replace: 'Feb ', 'فيفري ' | replace: 'Mar ', 'مارس ' | replace: 'Apr ', 'أفريل ' | replace: 'May ', 'ماي ' | replace: 'Jun ', 'جوان ' | replace: 'Jul ', 'جويلية ' | replace: 'Aug ', 'أوت ' | replace: 'Sep ', 'سبتمبر ' | replace: 'Oct ', 'أكتوبر ' | replace: 'Nov ', 'نوفمبر ' | replace: 'Dec ', 'ديسمبر ' -%}{%- endif -%}
+{%- endif -%}
+{%- if lang == 'tn' -%}
+  {%- if record.current -%}من {{ start_label }} لتوّا{%- elsif end_label -%}<bdi dir="ltr">{{ start_label }}–{{ end_label }}</bdi>{%- else -%}{{ start_label }}{%- endif -%}
+{%- else -%}
+  {{- start_label -}}{% if end_label %}–{{ end_label }}{% endif -%}
+{%- endif -%}

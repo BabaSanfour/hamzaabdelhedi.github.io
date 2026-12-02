@@ -1,8 +1,10 @@
+{% assign lang = page.lang | default: 'en' %}
 {% assign photo = include.photo %}
+{% assign ph_caption = site.data[lang].photos[photo.file] | default: photo.caption %}
 {% assign photo_url = '/images/indabax-2019/' | append: photo.file %}
 <figure class="indabax-page__photo">
-  <a href="{{ photo_url | relative_url }}" aria-label="View full photograph: {{ photo.caption | escape }}">
+  <a href="{{ photo_url | relative_url }}" aria-label="{{ ph_caption | escape }}">
     <img src="{{ photo_url | relative_url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
   </a>
-  <figcaption>{% if include.place %}<span class="indabax-page__photo-stamp">{{ include.place | escape }}</span>{% endif %}<span class="indabax-page__photo-caption">{{ photo.caption | escape }}</span></figcaption>
+  <figcaption>{% if include.place %}<span class="indabax-page__photo-stamp">{{ include.place | escape }}</span>{% endif %}<span class="indabax-page__photo-caption">{{ ph_caption | escape }}</span></figcaption>
 </figure>

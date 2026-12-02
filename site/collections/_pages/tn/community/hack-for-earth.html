@@ -1,0 +1,100 @@
+---
+title: Hack for Earth
+lang: tn
+layout: default
+nav_parent: /community/
+base_route: /community/hack-for-earth/
+permalink: /tn/community/hack-for-earth/
+description: تنظيم Hack for Earth في SUP’COM في نوفمبر 2019، هاكاثون متاع 12 ساعة في machine learning للبيئة على منصة Zindi.
+image: /images/hack-for-earth/closing-group.jpg
+image_alt: المشاركين ملمومين في اختتام Hack for Earth في SUP’COM في نوفمبر 2019.
+---
+{% assign earth = site.data.community | where: 'id', 'hack-for-earth' | first %}
+{% assign earth_record = earth.links | where: 'label', 'IEEE event record' | first %}
+{% assign earth_album = earth.links | where: 'label', 'Event retrospective' | first %}
+{% assign earth_lead = site.data.hack_for_earth_photos | first %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign interview = ieee.links | where: 'label', 'Interview with INSAT Press' | first %}
+
+<article class="activity-page hack-for-earth">
+  <a class="hack-for-earth__back" href="{{ '/tn/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">→</span> رجوع للمجتمع</a>
+
+  <header class="hack-for-earth__opening">
+    <div class="hack-for-earth__intro">
+      <p class="hack-for-earth__stamp"><span class="hack-for-earth__dot" aria-hidden="true"></span>30 نوفمبر 2019 · أريانة، تونس</p>
+      <h1>Hack for Earth</h1>
+      <p class="hack-for-earth__meta">مسؤول على الإيفنت · الفرع الطلابي IEEE سوبكوم</p>
+      <p>نظّمت Hack for Earth، هاكاثون متاع 12 ساعة في الـ machine learning البيئي في سوبكوم، ولمّينا فيه IEEE سوبكوم، سفراء Zindi في تونس ومجتمع Edgeryders.</p>
+      <p>المشاركين خدمو مع mentors على تحدّي Zindi لحماية السلاحف البحرية، وحطّو علم البيانات في خدمة قضية بيئية حقيقية في جو متاع خدمة جماعية.</p>
+      <nav class="hack-for-earth__jump" aria-label="في الصفحة هاذي">
+        <a href="#hack-for-earth">التحدّي <span aria-hidden="true">↓</span></a>
+        <a href="#looking-back">كي نرجع نتفكّر <span aria-hidden="true">↓</span></a>
+        <a href="#photos">تصاور الإيفنت <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include hack-for-earth-photo.html photo=earth_lead lead=true place='أريانة · نوفمبر 2019' caption='المشاركين في اختتام Hack for Earth' %}
+  </header>
+
+  <section class="hack-for-earth__section" id="hack-for-earth" aria-labelledby="earth-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-title">التحدّي</h2>
+    </header>
+    <div class="hack-for-earth__challenge">
+      <div class="hack-for-earth__copy">
+        <p>التحدّي اللي كان على Zindi يعتمد على معطيات تعشيش السلاحف البحرية باش يتنبّأ بوقتاش يرجعو يبيضو على الشطّ ويعاون جهود الحماية. في بلاصة ما نخدمو على داتا متاع قراية بركة، طلبة ومهنيين تعاونو على مشكلة بيئية حقيقية، ومرافقينهم mentors في علم البيانات.</p>
+        <p>دوري كان تنظيم الإيفنت وتنسيق اللوجستيك الكلّ باش نلمّو المنظّمين والـ mentors والفرق في نفس القاعة؛ أمّا النمذجة والتأطير التقني فكانو ثمرة مجهود الناس الكلّ.</p>
+        <ul class="hack-for-earth__resources" aria-label="أرشيف Hack for Earth">
+          <li><a href="{{ earth_record.url }}">بطاقة الإيفنت في IEEE <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ earth_album.url }}">ألبوم التصاور <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="hack-for-earth__photo">
+        <a href="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" aria-label="كبّر الأفيش: الإعلان الرسمي لـ Hack for Earth لتحدّي AI متاع 12 ساعة في سوبكوم نهار 30 نوفمبر 2019."><img src="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" width="960" height="505" alt="الأفيش الرسمي لـ Hack for Earth يعلن على تحدّي 12 ساعة ذكاء اصطناعي للبيئة في سوبكوم نهار 30 نوفمبر، مع لوغوات Edgeryders وZindi وIEEE سوبكوم والبنك الدولي وOCI Lab." loading="lazy" decoding="async"></a>
+        <figcaption><span class="hack-for-earth__photo-stamp">الأفيش الرسمي</span><span class="hack-for-earth__photo-caption">تحدّي 12 ساعة في الـ AI البيئي في سوبكوم</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="looking-back" aria-labelledby="earth-reflection-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-reflection-title">كي نرجع نتفكّر</h2>
+    </header>
+    <div class="hack-for-earth__reflection">
+      <p>إنّو نحطّو الـ machine learning التطبيقي وقضية بيئية في نفس القاعة ورّاني قدّاش الخدمة التقنية تولّي أحلى وأكثر حماس وقت نتعلّمو مع بعضنا على مشكل حقيقي من الواقع. الطريقة هاذي في التنظيم حول أسئلة ملموسة بقات حاضرة بعد في ورشات الـ AI الجماعية وفي تأطيري للطلبة.</p>
+      <ul class="hack-for-earth__resources" aria-label="روابط مربوطة">
+        <li><a href="{{ '/tn/research/' | relative_url }}">شوف بحثي <span aria-hidden="true">←</span></a></li>
+        <li><a href="{{ interview.url }}">اقرا حواري مع INSAT Press <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="photos" aria-labelledby="photos-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="photos-title">تصاور الإيفنت</h2>
+      <p>لحظات من الجلسة الافتتاحية، طاولات الخدمة وتوزيع الجوائز في سوبكوم.</p>
+    </header>
+    <div class="hack-for-earth__gallery">
+      {% for photo in site.data.hack_for_earth_photos offset:1 %}
+        {% case photo.id %}
+          {% when 'africa-has-data' %}{% assign photo_caption = 'الجلسة الافتتاحية: «Africa has data»' %}
+          {% when 'working-session' %}{% assign photo_caption = 'الفرق قاعدة تخدم على تحدّي Zindi' %}
+          {% when 'team-discussion' %}{% assign photo_caption = 'نقاشات حول طرق النمذجة' %}
+          {% when 'challenge-room' %}{% assign photo_caption = 'قاعة الخدمة خلال الـ 12 ساعة متاع الهاكاثون' %}
+          {% when 'event-group' %}{% assign photo_caption = 'الـ mentors بين بانيرات Zindi وHack for Earth' %}
+          {% when 'prize-presentation' %}{% assign photo_caption = 'تسليم الجائزة الأولى لـ Aziz Belkhir' %}
+          {% else %}{% assign photo_caption = photo.caption %}
+        {% endcase %}
+        {% include hack-for-earth-photo.html photo=photo caption=photo_caption %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer class="hack-for-earth__footer">
+    <p>التصاور نشرها <a href="{{ earth_album.url }}">الفرع الطلابي IEEE سوبكوم</a>. والأفيش الأصلي منشور في <a href="{{ earth_record.url }}">بطاقة الإيفنت في IEEE</a>.</p>
+    <ul class="hack-for-earth__resources" aria-label="كمّل تصفّح">
+      <li><a href="{{ '/tn/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">→</span> المجتمع والعمل التطوعي</a></li>
+      <li><a href="{{ '/tn/community/ieee-supcom/' | relative_url }}">الفرع الطلابي IEEE سوبكوم <span aria-hidden="true">←</span></a></li>
+      <li><a href="{{ '/tn/community/technology-entrepreneurship/' | relative_url }}">IoT، ذكاء اصطناعي إفريقي وFinTech <span aria-hidden="true">←</span></a></li>
+    </ul>
+  </footer>
+</article>

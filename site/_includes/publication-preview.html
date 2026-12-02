@@ -1,7 +1,8 @@
+{% assign lang = page.lang | default: 'en' %}
 <dialog class="publication-preview" id="publication-figure-preview" aria-labelledby="publication-preview-heading">
   <div class="publication-preview__bar">
-    <h2 id="publication-preview-heading">Figure preview</h2>
-    <button type="button" class="publication-preview__close" data-close-publication-preview autofocus>Close <span aria-hidden="true">×</span></button>
+    <h2 id="publication-preview-heading">{% if lang == 'qc' %}Aperçu de la figure{% elsif lang == 'tn' %}معاينة الشكل{% else %}Figure preview{% endif %}</h2>
+    <button type="button" class="publication-preview__close" data-close-publication-preview autofocus>{% if lang == 'qc' %}Fermer{% elsif lang == 'tn' %}سكّر{% else %}Close{% endif %} <span aria-hidden="true">×</span></button>
   </div>
   <div class="publication-preview__content" data-publication-preview-content></div>
 </dialog>

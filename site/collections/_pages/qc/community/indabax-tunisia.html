@@ -1,0 +1,142 @@
+---
+title: Deep Learning IndabaX Tunisia
+lang: qc
+layout: default
+nav_parent: /community/
+base_route: /community/indabax-tunisia/
+permalink: /qc/community/indabax-tunisia/
+description: Co-organisation du premier Deep Learning IndabaX en Tunisie à SUP’COM en avril 2019, réunissant plus de 300 participant·es pour des conférences, affiches et ateliers en IA.
+image: /images/indabax-2019/event-portrait.jpg
+image_alt: Hamza portant son t-shirt et son badge d’organisateur d’IndabaX Tunisia 2019 à SUP’COM.
+---
+
+{% assign event = site.data.community | where: 'id', 'indabax' | first %}
+{% assign report = event.links | where: 'label', '2019 organizer report' | first %}
+{% assign recap = event.links | where: 'label', 'My recap' | first %}
+<article class="activity-page indabax-page">
+  <a class="indabax-page__back" href="{{ '/qc/community/#indabax' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a>
+
+  <header class="indabax-page__opening">
+    <div class="indabax-page__intro">
+      <p class="indabax-page__stamp"><span class="indabax-page__dot" aria-hidden="true"></span>13 avril 2019 · Ariana, Tunisie</p>
+      <h1>Deep Learning IndabaX Tunisia</h1>
+      <p class="indabax-page__meta">Membre du comité organisateur · IEEE SUP’COM et InstaDeep</p>
+      <p>Membre du comité principal d’organisation du premier Deep Learning IndabaX en Tunisie, j’ai travaillé avec IEEE SUP’COM pour accueillir l’événement sur notre campus aux côtés d’InstaDeep et de toute l’équipe.</p>
+      <p>Plus de 300 étudiant·es, chercheur·es, ingénieur·es et professionnel·les de l’industrie se sont réuni·es pour une journée complète de conférences de recherche, de discussions autour d’affiches et d’ateliers pratiques en apprentissage automatique.</p>
+      <nav class="indabax-page__jump" aria-label="Sur cette page">
+        <a href="#program">Programme <span aria-hidden="true">↓</span></a>
+        <a href="#through-the-day">Au fil de la journée <span aria-hidden="true">↓</span></a>
+        <a href="#team">L’équipe d’organisation <span aria-hidden="true">↓</span></a>
+        <a href="#beyond">Après 2019 <span aria-hidden="true">↓</span></a>
+        <a href="#preparation">Préparation <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    <figure class="indabax-page__photo">
+      <a href="{{ '/images/indabax-2019/event-portrait.jpg' | relative_url }}" aria-label="Voir la photo en grand : Hamza à IndabaX Tunisia 2019 à SUP’COM.">
+        <img src="{{ '/images/indabax-2019/event-portrait.jpg' | relative_url }}" width="1944" height="1296" alt="Hamza portant son t-shirt et son badge d’organisateur d’IndabaX Tunisia 2019 à SUP’COM." fetchpriority="high" decoding="async">
+      </a>
+      <figcaption><span class="indabax-page__photo-stamp">Ariana · avr. 2019</span><span class="indabax-page__photo-caption">Comité organisateur à SUP’COM</span></figcaption>
+    </figure>
+  </header>
+
+  <section class="indabax-page__section" id="program" aria-labelledby="indabax-program">
+    <header class="indabax-page__section-head">
+      <h2 id="indabax-program">Des conférences de recherche aux ateliers pratiques</h2>
+    </header>
+    <div class="indabax-page__program">
+      <div>
+        <dl class="indabax-page__sessions">
+          <div><dt>Matin · Conférences et échanges</dt><dd>Des intervenant·es d’InstaDeep, de DeepMind et du milieu universitaire ont abordé l’IA en Afrique, ses applications en langage et en santé, l’apprentissage par renforcement et les modèles neuronaux de séquences.</dd></div>
+          <div><dt>Après-midi · Ateliers pratiques</dt><dd>Quatre ateliers concrets ont porté sur la segmentation d’images pour la conduite autonome, l’apprentissage par renforcement profond, les réseaux de neurones convolutifs et les outils de calcul IA de NVIDIA.</dd></div>
+        </dl>
+        <ul class="indabax-page__resources" aria-label="Rapports sur le programme">
+          <li><a href="{{ report.url }}">Lire le compte rendu des organisateur·rices (2019) <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="indabax-page__photo">
+        <a href="{{ '/images/indabax-2019/panel-discussion.jpg' | relative_url }}" aria-label="Voir la photo en grand : panélistes sur scène à IndabaX Tunisia 2019.">
+          <img src="{{ '/images/indabax-2019/panel-discussion.jpg' | relative_url }}" width="1260" height="636" alt="Panélistes prenant la parole sur scène devant l’arrière-plan de Deep Learning IndabaX Tunisia 2019." loading="lazy" decoding="async">
+        </a>
+        <figcaption><span class="indabax-page__photo-stamp">Table ronde</span><span class="indabax-page__photo-caption">Conférencier·es sur scène lors de la première édition</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="indabax-page__section" id="through-the-day" aria-labelledby="indabax-day">
+    <header class="indabax-page__section-head">
+      <h2 id="indabax-day">Au fil de la journée</h2>
+      <p>De la table d’accueil aux conférences en auditorium, en passant par les échanges devant les affiches et les ateliers pratiques.</p>
+    </header>
+    <div class="indabax-page__gallery indabax-page__gallery--day">
+      {% for photo in site.data.indabax_photos.day %}{% include indabax-photo.html photo=photo %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="indabax-page__section" id="team" aria-labelledby="indabax-team">
+    <header class="indabax-page__section-head">
+      <h2 id="indabax-team">L’équipe d’organisation</h2>
+    </header>
+    <div class="indabax-page__team-lead">
+      <div class="indabax-page__copy">
+        <p>Monter le tout premier IndabaX en Tunisie a demandé une vraie complicité entre étudiant·es organisateur·rices, conférencier·es, bénévoles et partenaires. Dès le départ, l’objectif était clair : renforcer la communauté tunisienne en apprentissage automatique et tisser des liens avec le grand écosystème africain de l’IA.</p>
+        <p>Un merci tout particulier à InstaDeep, notamment aux cofondateurs Karim Beguir (PDG) et Zohra Slim (CWO) ainsi qu’à Sabrine Ben Ali, d’avoir fait confiance à notre équipe étudiante et d’avoir rendu cette première édition possible.</p>
+        <ul class="indabax-page__resources" aria-label="Retour sur l’événement">
+          <li><a href="{{ recap.url }}">Lire mon retour sur l’édition 2019 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="indabax-page__photo">
+        <a href="{{ '/images/indabax-2019/team-celebration.jpg' | relative_url }}" aria-label="Voir la photo en grand : l’équipe d’organisation et de logistique d’IndabaX Tunisia dans le hall de SUP’COM.">
+          <img src="{{ '/images/indabax-2019/team-celebration.jpg' | relative_url }}" width="1944" height="1296" alt="L’équipe d’organisation et de logistique d’IndabaX Tunisia, souriante et en t-shirt rouge, saluant la caméra dans le hall de SUP’COM." loading="lazy" decoding="async">
+        </a>
+        <figcaption><span class="indabax-page__photo-stamp">Ariana · avr. 2019</span><span class="indabax-page__photo-caption">L’équipe d’organisation et de logistique à SUP’COM</span></figcaption>
+      </figure>
+    </div>
+    <div class="indabax-page__gallery indabax-page__gallery--team">
+      {% for photo in site.data.indabax_photos.team %}{% include indabax-photo.html photo=photo %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="indabax-page__section" id="beyond" aria-labelledby="indabax-context">
+    <header class="indabax-page__section-head">
+      <h2 id="indabax-context">Après la première édition</h2>
+    </header>
+    <div class="indabax-page__context">
+      <div>
+        <h3>Une tradition qui perdure à SUP’COM</h3>
+        <p>IndabaX Tunisia s’est poursuivi grâce aux équipes suivantes d’IEEE SUP’COM, continuant de rassembler étudiant·es, chercheur·es et praticien·nes autour de l’IA. La <a href="https://indabaxtunisia.com/2024/">cinquième édition (mai 2024)</a> et la <a href="https://indabaxtunisia.com/2025/">sixième (mai 2025)</a> ont proposé deux jours de conférences, d’ateliers, d’affiches de recherche et de hackathons, et le <a href="https://indabaxtunisia.com/2026/">programme de la septième édition</a> (26 septembre 2026) a pris le relais sur le campus.</p>
+        <ul class="indabax-page__resources" aria-label="Liens d’IndabaX Tunisia">
+          <li><a href="https://indabaxtunisia.com/">Visiter IndabaX Tunisia <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Accueillir Deep Learning Indaba en 2022</h3>
+        <p>Les événements IndabaX relient les communautés locales au grand mouvement Deep Learning Indaba. Du <a href="https://deeplearningindaba.com/2022/">21 au 26 août 2022, SUP’COM a accueilli le grand Deep Learning Indaba</a> à Tunis sous le thème <em>Masirouna</em> (« Notre destin »), réunissant environ 400 chercheur·es, développeur·euses, universitaires et fondateur·rices de partout en Afrique pour des conférences, du mentorat et des ateliers, sur le même campus où notre toute première édition locale avait commencé.</p>
+        <ul class="indabax-page__resources" aria-label="Liens de Deep Learning Indaba 2022">
+          <li><a href="https://instadeep.com/2022/08/africas-ai-community-gathers-in-tunis-for-deep-learning-indaba/">Lire le bilan de l’édition 2022 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="indabax-page__section" id="preparation" aria-labelledby="indabax-preparation">
+    <header class="indabax-page__section-head">
+      <h2 id="indabax-preparation">Avant l’ouverture des portes</h2>
+      <p>Des mois de préparation menés par le comité organisateur, consignés dans les comptes rendus de réunions 2019 d’IEEE SUP’COM.</p>
+    </header>
+    <ol class="indabax-page__milestones" aria-label="Préparation du comité organisateur en 2019">
+      <li><a href="https://events.vtools.ieee.org/m/202437">6 février <span aria-hidden="true">↗</span></a><span>Première réunion du comité principal</span></li>
+      <li><a href="https://events.vtools.ieee.org/m/202441">20 février <span aria-hidden="true">↗</span></a><span>Deuxième réunion du comité</span></li>
+      <li><a href="https://events.vtools.ieee.org/m/202444">6 mars <span aria-hidden="true">↗</span></a><span>Troisième réunion du comité</span></li>
+      <li><a href="https://events.vtools.ieee.org/m/202446">10 avril <span aria-hidden="true">↗</span></a><span>Dernière réunion du comité</span></li>
+    </ol>
+  </section>
+
+  <footer class="indabax-page__footer">
+    <p>Photos de l’événement : <a href="https://www.facebook.com/media/set/?vanity=IEEE.SupCom.SB&amp;set=a.2287991024592894">album photo d’IEEE SUP’COM</a> et <a href="{{ report.url }}">couverture 2019 d’InstaDeep</a>.</p>
+    <ul class="indabax-page__resources" aria-label="Continuer la visite">
+      <li><a href="{{ '/qc/community/#indabax' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a></li>
+      <li><a href="{{ '/qc/community/ieee-supcom/' | relative_url }}">Branche étudiante IEEE SUP’COM <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/qc/community/smart-green-makeathons/' | relative_url }}">Smart Green Makeathons <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

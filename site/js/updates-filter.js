@@ -76,10 +76,13 @@
         if (activeTopicClear) activeTopicClear.setAttribute('aria-label', `Clear topic filter: ${label}`);
       }
     }
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
     if (catsLabel) {
       catsLabel.textContent = selectedCategory === 'all' || isNonPillTopic
-        ? 'Categories'
-        : `Category: ${formatCategoryLabel(selectedCategory)}`;
+        ? (isAr ? 'الفئات' : isFr ? 'Catégories' : 'Categories')
+        : (isAr ? `الفئة: ${formatCategoryLabel(selectedCategory)}` : isFr ? `Catégorie : ${formatCategoryLabel(selectedCategory)}` : `Category: ${formatCategoryLabel(selectedCategory)}`);
     }
     if (catsToggle && catsToggle.classList) {
       catsToggle.classList.toggle('is-filtered', selectedCategory !== 'all' && !isNonPillTopic);
@@ -115,9 +118,12 @@
       return btn;
     };
 
-    controls.appendChild(makeBtn('← Prev', {
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
+    controls.appendChild(makeBtn(isAr ? '→ السابق' : isFr ? '← Préc.' : '← Prev', {
       disabled: showAll || currentPage <= 1,
-      ariaLabel: 'Previous page',
+      ariaLabel: isAr ? 'الصفحة اللي قبلها' : isFr ? 'Page précédente' : 'Previous page',
       className: 'news-pagination__btn news-pagination__nav',
       onClick: () => { showAll = false; currentPage = Math.max(1, currentPage - 1); render(true, true, true); }
     }));
@@ -125,22 +131,22 @@
     for (let p = 1; p <= totalPages; p += 1) {
       controls.appendChild(makeBtn(String(p), {
         active: !showAll && p === currentPage,
-        ariaLabel: `Page ${p}`,
+        ariaLabel: isAr ? `صفحة ${p}` : `Page ${p}`,
         className: 'news-pagination__btn news-pagination__num',
         onClick: () => { showAll = false; currentPage = p; render(true, true, true); }
       }));
     }
 
-    controls.appendChild(makeBtn('Next →', {
+    controls.appendChild(makeBtn(isAr ? 'التالي ←' : isFr ? 'Suiv. →' : 'Next →', {
       disabled: showAll || currentPage >= totalPages,
-      ariaLabel: 'Next page',
+      ariaLabel: isAr ? 'الصفحة اللي بعدها' : isFr ? 'Page suivante' : 'Next page',
       className: 'news-pagination__btn news-pagination__nav',
       onClick: () => { showAll = false; currentPage = Math.min(totalPages, currentPage + 1); render(true, true, true); }
     }));
 
     pagination.appendChild(controls);
 
-    pagination.appendChild(makeBtn(showAll ? `Show ${pageSize} per page` : `Show all (${totalMatching})`, {
+    pagination.appendChild(makeBtn(showAll ? (isAr ? `ورّيني ${pageSize} في الصفحة` : isFr ? `Afficher ${pageSize} par page` : `Show ${pageSize} per page`) : (isAr ? `الكل (${totalMatching})` : isFr ? `Tout afficher (${totalMatching})` : `Show all (${totalMatching})`), {
       className: 'news-pagination__toggle',
       onClick: () => {
         showAll = !showAll;
@@ -207,6 +213,9 @@
 
     items.forEach(item => { item.hidden = !pageSet.has(item); });
 
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
     groups.forEach(group => {
       const groupItems = Array.from(group.querySelectorAll('[data-news-item]'));
       const visibleCount = groupItems.filter(item => !item.hidden).length;
@@ -215,18 +224,26 @@
       const yearCount = group.querySelector ? group.querySelector('[data-news-year-count]') : null;
       if (yearCount) {
         yearCount.textContent = visibleCount < totalYearMatches
-          ? `${visibleCount} of ${totalYearMatches}`
-          : `${visibleCount} update${visibleCount === 1 ? '' : 's'}`;
+          ? (isAr ? `${visibleCount} من ${totalYearMatches}` : isFr ? `${visibleCount} sur ${totalYearMatches}` : `${visibleCount} of ${totalYearMatches}`)
+          : (isAr ? `${visibleCount} أخبار` : isFr ? `${visibleCount} nouvelle${visibleCount === 1 ? '' : 's'}` : `${visibleCount} update${visibleCount === 1 ? '' : 's'}`);
       }
     });
     const hasFilters = Boolean(words.length || selectedCategory !== 'all' || year.value !== 'all');
     if (resetBtn && resetBtn.classList) resetBtn.classList.toggle('is-active', hasFilters);
     if (isPaginated) {
-      results.textContent = `${startIndex + 1}–${endIndex} of ${totalMatching} update${totalMatching === 1 ? '' : 's'}`;
-      if (archiveResults) archiveResults.setAttribute('aria-label', `News updates, page ${currentPage} of ${totalPages} (${startIndex + 1} to ${endIndex} of ${totalMatching})`);
+      results.textContent = isAr
+        ? `${startIndex + 1}–${endIndex} من ${totalMatching} خبر`
+        : isFr
+          ? `${startIndex + 1}–${endIndex} sur ${totalMatching} nouvelle${totalMatching === 1 ? '' : 's'}`
+          : `${startIndex + 1}–${endIndex} of ${totalMatching} update${totalMatching === 1 ? '' : 's'}`;
+      if (archiveResults) archiveResults.setAttribute('aria-label', isAr ? `الأخبار، صفحة ${currentPage} من ${totalPages}` : isFr ? `Nouvelles, page ${currentPage} sur ${totalPages}` : `News updates, page ${currentPage} of ${totalPages} (${startIndex + 1} to ${endIndex} of ${totalMatching})`);
     } else {
-      results.textContent = `${totalMatching} update${totalMatching === 1 ? '' : 's'}${hasFilters ? ' found' : ''}`;
-      if (archiveResults) archiveResults.setAttribute('aria-label', `News updates (${totalMatching} shown)`);
+      results.textContent = isAr
+        ? `${totalMatching} خبر`
+        : isFr
+          ? `${totalMatching} nouvelle${totalMatching === 1 ? '' : 's'}${hasFilters ? ' trouvée' + (totalMatching === 1 ? '' : 's') : ''}`
+          : `${totalMatching} update${totalMatching === 1 ? '' : 's'}${hasFilters ? ' found' : ''}`;
+      if (archiveResults) archiveResults.setAttribute('aria-label', isAr ? `الأخبار (${totalMatching})` : isFr ? `Nouvelles (${totalMatching} affichées)` : `News updates (${totalMatching} shown)`);
     }
     empty.hidden = totalMatching !== 0;
     syncPills(baseItems);

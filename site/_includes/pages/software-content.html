@@ -1,0 +1,36 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<div class="activity-page software-page">
+  <header class="software-page__intro">
+    <h1 class="page-title--marked section-title--marked"><span class="section-marker" aria-hidden="true">{% bookshop_include visual-icon name='software' %}</span><span>{{ t.software.title | escape }}</span></h1>
+    <p>{{ t.software.lead }}</p>
+  </header>
+
+  <section class="software-page__section" aria-labelledby="maintained-tools">
+    <div class="software-page__section-heading">
+      <h2 id="maintained-tools" tabindex="-1">{{ t.software.developed_title | escape }}</h2>
+      <a class="software-page__contributions-link" href="#software-contributions">{{ t.software.contributions_jump | escape }} <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="software-collection">
+      <div class="software-collection__highlights">
+        {% assign coco = site.data.software | where: 'id', 'coco-pipe' | first %}
+        {% assign denoise = site.data.software | where: 'id', 'mne-denoise' | first %}
+        {% include software-entry.html software=coco %}
+        {% include software-entry.html software=denoise %}
+      </div>
+      {% assign coordinates = site.data.software | where: 'id', 'coord2region' | first %}
+      {% include software-entry.html software=coordinates compact=true %}
+    </div>
+  </section>
+
+  <section class="software-page__section" aria-labelledby="software-contributions">
+    <h2 id="software-contributions" tabindex="-1">{{ t.software.contributions_title | escape }}</h2>
+    <div class="software-page__contributions">
+      {% for software in site.data.software %}
+        {% if software.group == 'contributed' %}{% include software-contribution.html software=software %}{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include contact-invitation.html variant="compact" text=t.contact_banner.software_text %}
+</div>

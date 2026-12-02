@@ -1,8 +1,22 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign publication = include.project %}
+{% assign pub_ov = site.data[lang].publications[publication.slug] %}
+{% assign topic_ov = site.data[lang].topics.terms %}
 {% assign card_type = publication.type | downcase %}
 {% assign card_status = publication.status | downcase %}
 {% assign card_title = publication.title | escape %}
+{% assign pub_title_lang = publication.title_lang | default: 'en' %}
 {% assign publication_url = publication | publication_read_url %}
+{% assign status_display = publication.status | replace: '-', ' ' | capitalize %}
+{% case card_status %}
+  {% when 'published' %}{% assign status_display = t.publications.status_published | default: 'Published' %}
+  {% when 'accepted' %}{% assign status_display = t.publications.status_accepted | default: 'Accepted' %}
+  {% when 'preprint' %}{% assign status_display = t.publications.status_preprint | default: 'Preprint' %}
+  {% when 'under-review' %}{% assign status_display = t.publications.status_under_review | default: 'Under review' %}
+  {% when 'submitted' %}{% assign status_display = t.publications.status_submitted | default: 'Submitted' %}
+{% endcase %}
+{% assign enlarge_lbl = t.publications.enlarge_figure | default: 'Enlarge figure' %}
 
 {% if include.compact %}
 <article class="c-publication-preview{% if include.show_figure and publication.figure.src and publication.figure.src != empty %} c-publication-preview--with-figure{% endif %}">
@@ -10,7 +24,7 @@
   {% if include.show_figure and publication.figure.src and publication.figure.src != empty %}
   {% assign figure = publication.figure %}
   <figure class="c-publication-preview__figure">
-    <a class="c-publication-preview__image-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
+    <a class="c-publication-preview__image-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="{{ enlarge_lbl | escape }}: {{ publication.title | escape }}">
       <img src="{{ figure.src | relative_url | escape }}"
         {% if figure.sources %}srcset="{% for source in figure.sources %}{{ source.src | relative_url | escape }} {{ source.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 360px) 64px, (max-width: 576px) 80px, 112px"{% endif %}
         width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" loading="lazy" decoding="async">
@@ -18,19 +32,25 @@
   </figure>
   {% endif %}
   <div class="c-publication-preview__body">
-  <p class="c-publication-preview__meta">{{ publication.year | escape }}{% if publication.venue %} · {{ publication.venue | escape }}{% endif %}{% if publication.status and publication.status != 'published' %} · {{ publication.status | replace: '-', ' ' | capitalize }}{% endif %}</p>
-  <h3 class="c-publication-preview__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}><a href="{{ publication_url | relative_url | escape }}" title="{{ publication.title | escape }}">{{ publication.title | escape }}</a></h3>
-  {% if publication.home_summary %}<p class="c-publication-preview__takeaway">{{ publication.home_summary | escape }}</p>{% endif %}
+  <p class="c-publication-preview__meta">{{ publication.year | escape }}{% if publication.venue %} · {{ publication.venue | escape }}{% endif %}{% if publication.status and publication.status != 'published' %} · {{ status_display | escape }}{% endif %}</p>
+  <h3 class="c-publication-preview__title"{% if lang != 'en' or publication.title_lang %} lang="{{ pub_title_lang | escape }}"{% if lang == 'tn' %} dir="ltr"{% endif %}{% endif %}><a href="{{ publication_url | relative_url | escape }}" title="{{ publication.title | escape }}">{{ publication.title | escape }}</a></h3>
+  {% assign preview_takeaway = pub_ov.home_summary | default: publication.home_summary %}
+  {% if preview_takeaway %}<p class="c-publication-preview__takeaway">{{ preview_takeaway | escape }}</p>{% endif %}
   {% if publication.keywords.size > 0 %}
-  <ul class="c-publication-preview__keywords" aria-label="Publication keywords">
-    {% for topic in publication.taxonomy.keywords.terms limit: 5 %}<li>{% if topic.short_label %}<abbr title="{{ topic.label | escape }}">{{ topic.short_label | escape }}</abbr>{% else %}{{ topic.label | escape }}{% endif %}</li>{% endfor %}
+  <ul class="c-publication-preview__keywords" aria-label="{{ t.publications.keywords_label | default: 'Publication keywords' | escape }}">
+    {% for topic in publication.taxonomy.keywords.terms limit: 5 %}
+    {% assign t_ov = topic_ov[topic.id] %}
+    {% assign t_lbl = t_ov.label | default: topic.label %}
+    {% assign t_short = t_ov.short_label | default: topic.short_label %}
+    <li>{% if t_short %}<abbr title="{{ t_lbl | escape }}">{{ t_short | escape }}</abbr>{% else %}{{ t_lbl | escape }}{% endif %}</li>
+    {% endfor %}
   </ul>
   {% endif %}
   {% if publication.authors %}
   {% assign authors = publication.authors | split: ', ' %}
   {% assign author_limit = authors.size %}
   {% if authors.size > 3 %}{% assign author_limit = 2 %}{% endif %}
-  <p class="c-publication-preview__authors">{% for author in authors limit: author_limit %}{% if author == 'Hamza Abdelhedi' %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if authors.size > 3 %} et al.{% endif %}</p>
+  <p class="c-publication-preview__authors"{% if lang == 'tn' %} dir="ltr"{% endif %}>{% for author in authors limit: author_limit %}{% if author == 'Hamza Abdelhedi' %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if authors.size > 3 %} et al.{% endif %}</p>
   {% endif %}
   </div>
   </div>
@@ -45,7 +65,7 @@
 
     {% if include.layout == 'list' and include.show_figure and publication.figure.src and publication.figure.src != empty %}
     {% assign figure = publication.figure %}
-    <a class="c-publication-card__figure-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
+    <a class="c-publication-card__figure-link" href="{{ publication.figure.full_src | default: publication.figure.src | relative_url | escape }}" data-publication-figure="{{ publication.slug | escape }}" aria-label="{{ enlarge_lbl | escape }}: {{ publication.title | escape }}">
       <img src="{{ figure.preview_src | default: figure.src | relative_url | escape }}"
         {% unless figure.preview_src %}{% if figure.sources %}srcset="{% for source in figure.sources %}{{ source.src | relative_url | escape }} {{ source.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 360px) 64px, (max-width: 576px) 80px, 96px"{% endif %}{% endunless %}
         width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}" loading="lazy" decoding="async">
@@ -59,7 +79,7 @@
 
     <div class="c-publication-card__body">
       <div class="c-publication-card__top">
-        <h3 class="c-publication-card__title"{% if publication.title_lang %} lang="{{ publication.title_lang | escape }}"{% endif %}>
+        <h3 class="c-publication-card__title"{% if lang != 'en' or publication.title_lang %} lang="{{ pub_title_lang | escape }}"{% if lang == 'tn' %} dir="ltr"{% endif %}{% endif %}>
           {% unless include.layout == 'list' %}<i class="ion ion-md-journal c-publication-card__title-icon" aria-hidden="true"></i>{% endunless %}
           {% if publication_url %}
           <a href="{{ publication_url | relative_url | escape }}">{{ publication.title | escape }}</a>
@@ -73,25 +93,25 @@
         {% if include.layout == 'list' and authors.size > 6 %}
         <details class="c-publication-card__author-disclosure">
           <summary>
-            <span class="c-publication-card__authors c-publication-card__authors--preview">
+            <span class="c-publication-card__authors c-publication-card__authors--preview"{% if lang == 'tn' %} dir="ltr"{% endif %}>
               {%- assign previous_author_index = -1 -%}
               {%- for author in authors -%}
                 {%- if forloop.index <= 2 or author == 'Hamza Abdelhedi' or forloop.last -%}
                   {%- assign omitted_authors = forloop.index0 | minus: previous_author_index | minus: 1 -%}
                   {%- unless forloop.first -%}
-                    {%- if omitted_authors > 0 -%}, <span aria-hidden="true">…</span><span class="screen-reader-text">{{ omitted_authors }} {% if omitted_authors == 1 %}author{% else %}authors{% endif %} omitted</span>, {% else %}, {% endif -%}
+                    {%- if omitted_authors > 0 -%}, <span aria-hidden="true">…</span><span class="screen-reader-text">{{ omitted_authors }} {% if lang == 'qc' %}{% if omitted_authors == 1 %}auteur omis{% else %}auteurs omis{% endif %}{% elsif lang == 'tn' %}مؤلفين آخرين{% else %}{% if omitted_authors == 1 %}author{% else %}authors{% endif %} omitted{% endif %}</span>, {% else %}, {% endif -%}
                   {%- endunless -%}
                   {%- if author == 'Hamza Abdelhedi' -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
                   {%- assign previous_author_index = forloop.index0 -%}
                 {%- endif -%}
               {%- endfor -%}
             </span>
-            <span class="c-publication-card__author-toggle"><span class="c-publication-card__author-expand">All authors ({{ authors.size }})</span><span class="c-publication-card__author-collapse">Fewer authors</span><span class="screen-reader-text"> for {{ publication.title | escape }}</span></span>
+            <span class="c-publication-card__author-toggle"><span class="c-publication-card__author-expand">{{ t.publications.all_authors | default: 'All authors' }} ({{ authors.size }})</span><span class="c-publication-card__author-collapse">{{ t.publications.fewer_authors | default: 'Fewer authors' }}</span><span class="screen-reader-text"> — {{ publication.title | escape }}</span></span>
           </summary>
-          <p class="c-publication-card__authors">{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
+          <p class="c-publication-card__authors"{% if lang == 'tn' %} dir="ltr"{% endif %}>{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
         </details>
         {% else %}
-        <p class="c-publication-card__authors">{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
+        <p class="c-publication-card__authors"{% if lang == 'tn' %} dir="ltr"{% endif %}>{{ publication.authors | escape | replace: 'Hamza Abdelhedi', '<strong>Hamza Abdelhedi</strong>' }}</p>
         {% endif %}
         {% endif %}
 
@@ -100,34 +120,40 @@
         <p class="c-publication-card__venue">
           {% if publication.venue %}<span>{{ publication.venue | escape }}</span>{% endif %}
           {% if publication.venue and publication.year %}<span aria-hidden="true"> · </span>{% endif %}
-          {% if include.layout == 'list' and publication.date_precision != 'year' and publication.date %}<time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%B %Y' }}</time>{% elsif publication.year %}<span>{{ publication.year | escape }}</span>{% endif %}
+          {% if include.layout == 'list' and publication.date_precision != 'year' and publication.date %}
+            {% assign pub_yr = publication.date | date: '%Y' %}
+            {% assign pub_m_idx = publication.date | date: '%-m' | plus: 0 | minus: 1 %}
+            {% if lang == 'qc' %}
+              {% assign pub_ms = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ',' %}
+              {% assign pub_date_str = pub_ms[pub_m_idx] | append: ' ' | append: pub_yr %}
+            {% elsif lang == 'tn' %}
+              {% assign pub_ms = 'جانفي,فيفري,مارس,أفريل,ماي,جوان,جويلية,أوت,سبتمبر,أكتوبر,نوفمبر,ديسمبر' | split: ',' %}
+              {% assign pub_date_str = pub_ms[pub_m_idx] | append: ' ' | append: pub_yr %}
+            {% else %}
+              {% assign pub_date_str = publication.date | date: '%B %Y' %}
+            {% endif %}
+            <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ pub_date_str }}</time>
+          {% elsif publication.year %}<span>{{ publication.year | escape }}</span>{% endif %}
         </p>
         {% endif %}
 
-        <div class="c-publication-card__labels" aria-label="Publication type and status">
+        <div class="c-publication-card__labels" aria-label="{{ t.publications.type_label | escape }}">
           {% if card_type %}
           <span class="c-publication-card__badge c-publication-card__badge--type c-publication-card__badge--{{ card_type | replace: ' ', '-' | escape }}">
             {% case card_type %}
-            {% when 'journal' %}Journal article
-            {% when 'conference-proceedings' %}Conference proceedings
-            {% when 'conference-paper' %}Conference paper
-            {% when 'conference-abstract' %}Conference abstract
-            {% when 'preprint' %}Preprint
-            {% when 'thesis' %}Thesis
+            {% when 'journal' %}{{ t.publications.badge_journal | default: 'Journal article' }}
+            {% when 'conference-proceedings' %}{{ t.publications.badge_conference_proceedings | default: 'Conference proceedings' }}
+            {% when 'conference-paper' %}{{ t.publications.badge_conference_paper | default: 'Conference paper' }}
+            {% when 'conference-abstract' %}{{ t.publications.badge_conference_abstract | default: 'Conference abstract' }}
+            {% when 'preprint' %}{{ t.publications.badge_preprint | default: 'Preprint' }}
+            {% when 'thesis' %}{{ t.publications.badge_thesis | default: 'Thesis' }}
             {% else %}{{ publication.type | escape }}
             {% endcase %}
           </span>
           {% endif %}
           {% if card_status and card_status != card_type %}
           <span class="c-publication-card__badge c-publication-card__badge--status">
-            {% case card_status %}
-            {% when 'published' %}Published
-            {% when 'accepted' %}Accepted
-            {% when 'preprint' %}Preprint
-            {% when 'under-review' %}Under review
-            {% when 'submitted' %}Submitted
-            {% else %}{{ publication.status | escape }}
-            {% endcase %}
+            {{ status_display | escape }}
           </span>
           {% endif %}
         </div>
@@ -135,15 +161,15 @@
         </div>
 
         {% if publication.summary %}
-        <p class="c-publication-card__summary">{{ publication.summary | strip_html | strip_newlines | escape | truncate: 180 }}</p>
+        <p class="c-publication-card__summary"{% if lang != 'en' %} lang="en" dir="ltr"{% endif %}>{{ publication.summary | strip_html | strip_newlines | escape | truncate: 180 }}</p>
         {% endif %}
       </div>
 
       <div class="c-publication-card__footer">
       {% if publication.abstract and include.layout != 'vertical' %}
       <details class="c-publication-card__abstract">
-        <summary>Abstract</summary>
-        <p>{{ publication.abstract | escape | newline_to_br }}</p>
+        <summary>{{ t.publications.abstract_label | default: 'Abstract' }}</summary>
+        <p{% if lang != 'en' %} lang="{{ pub_title_lang | escape }}"{% if lang == 'tn' %} dir="ltr"{% endif %}{% endif %}>{{ publication.abstract | escape | newline_to_br }}</p>
       </details>
       {% endif %}
 
@@ -152,8 +178,8 @@
         {% if publication.bibtex %}
         <div class="c-publication-card__citation-feedback">
           <span data-citation-status role="status" aria-live="polite"></span>
-          <textarea data-citation-fallback hidden readonly rows="5"
-            aria-label="Citation for {{ card_title }}"></textarea>
+          <textarea data-citation-fallback hidden readonly rows="5" lang="en" dir="ltr"
+            aria-label="{% if lang == 'qc' %}Citation pour {% elsif lang == 'tn' %}استشهاد لـ {% else %}Citation for {% endif %}{{ card_title }}"></textarea>
         </div>
         {% endif %}
       </div>
@@ -164,6 +190,6 @@
 
 {% if include.show_figure and publication.figure.src and publication.figure.src != empty %}
 <template id="publication-figure-template-{{ publication.slug | escape }}">
-  {% include publication-figure.html figure=publication.figure %}
+  {% include publication-figure.html figure=publication.figure lang=lang %}
 </template>
 {% endif %}

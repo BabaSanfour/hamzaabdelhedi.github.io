@@ -1,21 +1,32 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 {% assign community_entry = site.data.community | where: 'id', include.id | first %}
+{% assign cm_ov = site.data[lang].community[community_entry.id] %}
+{% assign cm_title = cm_ov.title | default: community_entry.title %}
+{% assign cm_role = cm_ov.role | default: community_entry.role %}
+{% assign cm_date = cm_ov.date_label | default: community_entry.date_label %}
+{% assign cm_location = cm_ov.location | default: community_entry.location %}
+{% assign cm_summary = cm_ov.summary | default: community_entry.summary %}
+{% assign cm_details = cm_ov.details | default: community_entry.details %}
 {% assign community_heading = include.heading | default: 'h3' %}
 {% assign community_destination = community_entry.detail_url %}
-{% if community_entry.presentation_group == 'panels' %}{% assign community_destination = '/presentations/#' | append: community_entry.id %}{% endif %}
+{% if community_destination and lang != 'en' %}{% assign community_destination = lp | append: community_destination %}{% endif %}
+{% if community_entry.presentation_group == 'panels' %}{% assign community_destination = lp | append: '/presentations/#' | append: community_entry.id %}{% endif %}
 <li class="community-entry" id="{{ community_entry.id }}">
-  <{{ community_heading }}>{% if community_destination %}<a href="{{ community_destination | relative_url }}">{{ community_entry.title | escape }} <span aria-hidden="true">→</span></a>{% else %}{{ community_entry.title | escape }}{% endif %}</{{ community_heading }}>
-  <p class="community-page__meta">{{ community_entry.role | escape }} · {{ community_entry.date_label | escape }}{% unless include.compact %}{% if community_entry.location %} · {{ community_entry.location | escape }}{% elsif community_entry.organization %} · {{ community_entry.organization | escape }}{% endif %}{% endunless %}</p>
+  <{{ community_heading }}>{% if community_destination %}<a href="{{ community_destination | relative_url }}">{{ cm_title | escape }} <span aria-hidden="true">→</span></a>{% else %}{{ cm_title | escape }}{% endif %}</{{ community_heading }}>
+  <p class="community-page__meta">{{ cm_role | escape }} · {{ cm_date | escape }}{% unless include.compact %}{% if cm_location %} · {{ cm_location | escape }}{% elsif community_entry.organization %} · {{ community_entry.organization | escape }}{% endif %}{% endunless %}</p>
   {% unless include.compact %}
-    {% if community_entry.summary %}<p>{{ community_entry.summary | escape }}</p>{% endif %}
+    {% if cm_summary %}<p>{{ cm_summary | escape }}</p>{% endif %}
     {% assign community_ref = 'community:' | append: community_entry.id %}
     {% capture community_connections %}{% include connected-content.html ref=community_ref compact=true %}{% endcapture %}
     {% assign community_connections = community_connections | strip %}
-    {% if community_entry.links.size > 0 or community_entry.details.size > 0 or community_connections != '' %}
+    {% if community_entry.links.size > 0 or cm_details.size > 0 or community_connections != '' %}
     <details class="community-entry__details">
-      <summary>Details &amp; resources<span class="screen-reader-text"> for {{ community_entry.title | escape }}</span></summary>
+      <summary>{% if lang == 'qc' %}Détails et ressources{% elsif lang == 'tn' %}تفاصيل وروابط{% else %}Details &amp; resources{% endif %}<span class="screen-reader-text"> — {{ cm_title | escape }}</span></summary>
       <div>
-        {% if community_entry.details %}<ul>{% for detail in community_entry.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
-        {% if community_entry.links %}<ul class="community-entry__links">{% for resource in community_entry.links %}<li><a href="{{ resource.url | relative_url }}">{{ resource.label | escape }} <span aria-hidden="true">{% if resource.url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}</ul>{% endif %}
+        {% if cm_details %}<ul>{% for detail in cm_details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>{% endif %}
+        {% if community_entry.links %}<ul class="community-entry__links">{% for resource in community_entry.links %}{% assign cl_lbl = t.link_labels[resource.label] | default: resource.label %}{% capture cl_url %}{% include localize-url.html url=resource.url lang=lang %}{% endcapture %}{% assign cl_url = cl_url | strip %}<li><a href="{{ cl_url | relative_url }}">{{ cl_lbl | escape }} <span aria-hidden="true">{% if cl_url contains '://' %}↗{% else %}→{% endif %}</span></a></li>{% endfor %}</ul>{% endif %}
         {{ community_connections }}
       </div>
     </details>

@@ -1,0 +1,105 @@
+mne-denoise:
+  task: "Nettoyer les signaux"
+  role: "Cocréateur et mainteneur principal"
+  catalog_status: "Pré-1.0"
+  status: "En développement actif"
+  one_liner: "Suppression d'artéfacts et débruitage de signaux EEG et MEG, avec intégration NumPy et MNE-Python."
+  catalog_purpose: "Retirer les artéfacts et le bruit des enregistrements EEG et MEG grâce à des méthodes de débruitage complémentaires."
+  audience: "Pour les chercheurs et chercheuses qui nettoient des enregistrements cérébraux et ont besoin de méthodes de débruitage complémentaires dans leurs pipelines Python."
+  start_label: "Démarrer"
+  capabilities_label: "cibles et méthodes de débruitage"
+  capabilities:
+    - label: "Artéfacts transitoires de forte amplitude"
+      method_examples: "ASR"
+    - label: "Bruit propre aux capteurs"
+      method_examples: "SNS · SOUND"
+    - label: "Interférence du réseau électrique"
+      method_examples: "Interpolation spectrale · ZapLine"
+    - label: "Composantes structurées"
+      method_examples: "DSS · SSA"
+    - label: "Nettoyage par CCA et canaux de référence"
+      method_examples: "BSS-CCA · iCanClean"
+    - label: "Artéfacts musculaires évoqués par TMS"
+      method_examples: "SSP-SIR"
+
+coco-pipe:
+  task: "Comparer les modèles"
+  role: "Créateur et mainteneur"
+  catalog_status: "Pré-1.0"
+  one_liner: "Transforme les signaux cérébraux en résultats interprétables grâce à des analyses reproductibles, des comparaisons de modèles et des rapports automatisés."
+  catalog_purpose: "Analyse reproductible de signaux EEG et MEG couvrant l'extraction de caractéristiques, la dynamique neuronale et les modèles prédictifs."
+  audience: "Pour les chercheurs et chercheuses qui combinent extraction de caractéristiques, réduction de dimensionnalité, analyse d'espaces d'états, apprentissage automatique et modèles de fondation."
+  start_label: "Démarrer"
+  capabilities:
+    - label: "Extraction de caractéristiques"
+      method_examples: "Spectrales · paramétriques · complexité"
+    - label: "Réduction de dimensionnalité"
+      method_examples: "PCA · UMAP · PHATE · PaCMAP"
+    - label: "Analyse d'espaces d'états"
+      method_examples: "Plans de trajectoire et cinématique"
+    - label: "Apprentissage automatique"
+      method_examples: "Sélection de variables · réglage d'hyperparamètres"
+    - label: "Modèles de fondation"
+      method_examples: "Embeddings · ajustement fin · LoRA"
+    - label: "Visualisation et rapports"
+      method_examples: "Matplotlib · rapports HTML interactifs"
+
+coord2region:
+  task: "Interpréter des coordonnées"
+  role: "Créateur et mainteneur"
+  catalog_status: "Pré-1.0"
+  one_liner: "Relie les coordonnées cérébrales et les régions d'atlas aux étiquettes anatomiques et aux études de neuro-imagerie associées."
+  catalog_purpose: "Associer des coordonnées cérébrales aux régions anatomiques et aux études connexes."
+  audience: "Pour les chercheurs et chercheuses en neuro-imagerie qui interprètent des coordonnées ou des régions cérébrales, en Python ou en ligne de commande, pour la consultation d'atlas et la recherche documentaire."
+  start_label: "Exemple d'atlas"
+
+mne-python:
+  role: "Contributeur"
+  catalog_status: "Versions stables"
+  one_liner: "Outils Python pour explorer, visualiser et analyser des données neurophysiologiques humaines."
+  catalog_purpose: "Explorer, prétraiter et analyser des enregistrements EEG, MEG et d'autres signaux neurophysiologiques humains en Python."
+  audience: "Pour les chercheurs et chercheuses qui analysent des données EEG, MEG et des signaux connexes, du prétraitement jusqu'à l'estimation de sources. Mes contributions portent sur le traitement d'estimations de sources, l'estimation de covariance et divers correctifs."
+  contribution: "Traitement d'estimations de sources, estimation de covariance, correctifs de nommage BIDS, annotation d'artéfacts musculaires et corrections de bogues dans MNE-Python."
+
+braindecode:
+  role: "Contributeur"
+  one_liner: "Boîte à outils d'apprentissage profond pour l'EEG, la MEG et l'ECoG, incluant des modèles de fondation cérébraux."
+  contribution: "Correctifs intégrés et prise en charge de l'extraction de caractéristiques pour les modèles de fondation LUNA et BIOT, ainsi que des pull requests ouvertes pour ST-EEGFormer et le dropout d'attention."
+
+jamica:
+  role: "Contributeur"
+  catalog_status: "Pré-1.0"
+  one_liner: "Analyse en composantes indépendantes à mélange adaptatif (AMICA) en Python avec JAX, intégrée à MNE-Python."
+  catalog_purpose: "Séparer les sources d'enregistrements EEG avec l'analyse en composantes indépendantes à mélange adaptatif (AMICA), implémentée en JAX avec intégration MNE-Python."
+  audience: "Pour les chercheurs et chercheuses qui utilisent l'analyse en composantes indépendantes pour séparer les sources dans des signaux cérébraux, particulièrement en EEG."
+  contribution: "Tests multiplateformes, correctifs de compatibilité, empaquetage et documentation pour la première version."
+
+mne-bids-pipeline:
+  role: "Contributeur"
+  one_liner: "Traitement reproductible d'enregistrements M/EEG organisés selon la norme BIDS."
+  contribution: "Intégration de l'implémentation ZapLine de MNE-Denoise dans le flux de suppression du bruit de ligne du pipeline."
+
+mne-bids:
+  role: "Contributeur et réviseur occasionnel"
+  one_liner: "Lecture et écriture de données M/EEG selon le standard Brain Imaging Data Structure (BIDS)."
+  contribution: "Contributions intégrées pour l'analyse de la table des participants, l'écriture atomique de fichiers annexes, la lecture de fichiers FIF époqués et le parcours unique des chemins, en plus de révisions occasionnelles de pull requests."
+
+autoreject:
+  role: "Contributeur"
+  one_liner: "Rejet automatisé d'artéfacts pour les enregistrements M/EEG."
+  contribution: "Optimisation intégrée du calcul de perte consensuelle pour les époques conservées dans autoreject."
+
+cluv:
+  role: "Contributeur"
+  one_liner: "Gestion d'environnements Python et soumission de tâches sur des grappes de calcul."
+  contribution: "Correction de l'analyse de l'état des tableaux de tâches Slurm après soumission, avec tests de régression."
+
+scikit-learn:
+  role: "Pull request ouverte"
+  one_liner: "Bibliothèque d’apprentissage automatique en Python."
+  contribution: "Pull request ouverte corrigeant le routage des métadonnées dans les fonctions d'évaluation (scorers)."
+
+nilearn:
+  role: "Pull request ouverte"
+  one_liner: "Apprentissage statistique pour la neuro-imagerie en Python."
+  contribution: "Pull request ouverte réusinant les résultats GLM pour réduire l'empreinte mémoire."

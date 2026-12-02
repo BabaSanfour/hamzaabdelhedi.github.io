@@ -1,0 +1,27 @@
+"Machine learning from scratch":
+  group: "Apprentissage automatique à partir de zéro"
+  note: "Implémentations de modèles classiques, d'optimiseurs et de méthodes d'évaluation."
+
+"Vision & self-supervised learning":
+  group: "Vision par ordinateur et apprentissage autosupervisé"
+  note: "Architectures de vision sur CIFAR-10 et apprentissage autosupervisé de représentations."
+
+"Text classification & language models":
+  group: "Classification de texte et modèles de langue"
+  note: "Comparaison de modèles sur des corpus de critiques de films et d'avis Amazon."
+
+"Generative models":
+  group: "Modèles génératifs"
+  note: "Modélisation par variables latentes gaussiennes et modèles de diffusion par débruitage."
+
+"Hopfield networks & associative memory":
+  group: "Réseaux de Hopfield et mémoire associative"
+  note: "Réseaux de Hopfield classiques et modernes, rappel en présence de bruit et capacité (travail approfondi issu de l'école Imbizo)."
+
+"Algorithms & data structures":
+  group: "Algorithmes et structures de données"
+  note: "Graphes, PageRank, opérations matricielles, tri et structures de données fondamentales."
+
+"Applied machine-learning projects":
+  group: "Projets appliqués en apprentissage automatique"
+  note: "Premiers pipelines de classification et de régression réalisés au premier cycle sur des jeux de données publics."

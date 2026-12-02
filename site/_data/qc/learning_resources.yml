@@ -1,0 +1,35 @@
+pca-trajectories:
+  title: "PCA et trajectoires neuronales"
+  summary: "Suivre l’activité EEG et MEG dans un espace d’états de faible dimension, avec des notebooks sur les trajectoires neuronales, les projections non linéaires et le décodage."
+
+cocolab-crash-course:
+  title: "Cours accéléré du CoCoLab"
+  summary: "Introduction modulaire à la programmation, au M/EEG, à l’apprentissage automatique et à l’estimation de sources pour les nouveaux membres du labo, incluant les bonnes pratiques pour les ressources de calcul d’Alliance Canada."
+
+meeg-foundation-models:
+  title: "Modèles de fondation pour le M/EEG"
+  summary: "Comparer le décodage EEG classique et les modèles de fondation préentraînés sur des données d’imagerie motrice, y compris le fine-tuning."
+
+rsa-meg:
+  title: "Analyse de similarité représentationnelle (RSA)"
+  summary: "Explorer des données MEG et du code d’analyse pour comparer des représentations à l’aide de la RSA."
+
+pathfinders-starter-kit:
+  title: "Programmation et apprentissage automatique"
+  summary: "Apprendre la programmation, l’apprentissage supervisé, l’évaluation de modèles et la conception de systèmes d’IA grâce aux diapos de cours et à une trousse de départ pratique."
+  link_label: "Trousse de départ"
+
+future-imaginaries-notebooks:
+  title: "IA et modèles de langage"
+  summary: "Comprendre comment les systèmes d’IA apprennent et comment fonctionnent les modèles de langage, avec des diapos et des notebooks sur les transformers, la recherche d’information, l’évaluation et l’adaptation."
+  link_label: "Notebooks"
+
+psy2007-materials:
+  title: "Python et analyse EEG"
+  summary: "Notebooks guidés sur Python et MNE, suivis du prétraitement EEG, de l’extraction de caractéristiques et du décodage."
+  link_label: "PSY2007D"
+
+psy2008-practicals:
+  title: "Travaux pratiques en neurosciences cognitives"
+  summary: "Quatre travaux pratiques portant sur les données M/EEG, le prétraitement, les oscillations et potentiels évoqués, ainsi que la classification."
+  link_label: "PSY2008"

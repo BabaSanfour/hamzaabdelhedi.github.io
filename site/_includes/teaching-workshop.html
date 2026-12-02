@@ -1,42 +1,56 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign workshop = include.record %}
+{% assign wk_ov = site.data[lang].teaching[workshop.id] %}
+{% assign wk_role = wk_ov.role | default: workshop.role %}
+{% assign wk_date = wk_ov.date_label | default: workshop.date_label %}
+{% assign wk_org = wk_ov.home_organization | default: wk_ov.organization | default: workshop.home_organization | default: workshop.organization %}
+{% assign wk_loc = wk_ov.location | default: workshop.location %}
+{% assign wk_status = wk_ov.status_note | default: workshop.status_note %}
+{% assign wk_title = wk_ov.short_title | default: wk_ov.title | default: workshop.short_title | default: workshop.title %}
+{% assign wk_summary = wk_ov.teaching_summary | default: wk_ov.summary | default: workshop.teaching_summary | default: workshop.summary %}
+{% assign wk_details = wk_ov.details | default: workshop.details %}
 <li class="teaching-entry teaching-workshop" id="{{ workshop.id | escape }}">
   <div class="teaching-entry__meta">
-    <span>{{ workshop.role | escape }}</span>
-    <span>{{ workshop.date_label | escape }}</span>
-    <span>{{ workshop.home_organization | default: workshop.organization | escape }}{% if workshop.location %} · {{ workshop.location | escape }}{% endif %}</span>
-    {% if workshop.status_note %}<span class="teaching-workshop__status">{{ workshop.status_note | escape }}</span>{% endif %}
+    <span>{{ wk_role | escape }}</span>
+    <span>{{ wk_date | escape }}</span>
+    <span>{{ wk_org | escape }}{% if wk_loc %} · {{ wk_loc | escape }}{% endif %}</span>
+    {% if wk_status %}<span class="teaching-workshop__status">{{ wk_status | escape }}</span>{% endif %}
   </div>
   <div class="teaching-workshop__heading">
-    <h4>{{ workshop.short_title | default: workshop.title | escape }}</h4>
+    <h4>{{ wk_title | escape }}</h4>
     <div class="teaching-entry__links">
       {% for resource in site.data.learning_resources %}
         {% if resource.teaching_ids contains workshop.id %}
-        <a href="#{{ resource.id }}">View materials <span aria-hidden="true">↑</span></a>
+        <a href="#{{ resource.id }}">{% if lang == 'qc' %}Voir le matériel{% elsif lang == 'tn' %}شوف المواد{% else %}View materials{% endif %} <span aria-hidden="true">↑</span></a>
         {% endif %}
       {% endfor %}
       {% for link in workshop.links %}
-        {% if link.kind == 'context' %}<a href="{{ link.url | relative_url }}">{{ link.short_label | default: link.label | escape }} <span aria-hidden="true">{% if link.url contains '://' %}↗{% else %}→{% endif %}</span></a>{% endif %}
+        {% assign wl_raw = link.short_label | default: link.label %}
+        {% assign wl_lbl = t.link_labels[wl_raw] | default: wl_raw %}
+        {% capture wl_url %}{% include localize-url.html url=link.url lang=lang %}{% endcapture %}{% assign wl_url = wl_url | strip %}
+        {% if link.kind == 'context' %}<a href="{{ wl_url | relative_url }}">{{ wl_lbl | escape }} <span aria-hidden="true">{% if wl_url contains '://' %}↗{% else %}→{% endif %}</span></a>{% endif %}
       {% endfor %}
       {% if workshop.photo.src %}
       <details class="teaching-workshop__photo-details" name="teaching-photos">
-        <summary aria-label="Photo: {{ workshop.title | escape }}">Photo</summary>
+        <summary aria-label="Photo : {{ wk_title | escape }}">Photo</summary>
         <div>
           <figure class="teaching-workshop__photo">
-            <a href="{{ workshop.photo.src | relative_url }}" aria-label="View full image: {{ workshop.photo.alt | escape }}">
+            <a href="{{ workshop.photo.src | relative_url }}" aria-label="{% if lang == 'qc' %}Agrandir l’image : {% else %}View full image: {% endif %}{{ workshop.photo.alt | escape }}">
               <img src="{{ workshop.photo.src | relative_url }}" width="{{ workshop.photo.width }}" height="{{ workshop.photo.height }}" alt="{{ workshop.photo.alt | escape }}" loading="lazy" decoding="async">
             </a>
-            {% if workshop.photo.caption %}<figcaption>{{ workshop.photo.caption | escape }}</figcaption>{% endif %}
+            {% if workshop.photo.caption %}<figcaption>{{ wk_ov.photo_caption | default: workshop.photo.caption | escape }}</figcaption>{% endif %}
           </figure>
         </div>
       </details>
       {% endif %}
     </div>
   </div>
-  <p>{{ workshop.teaching_summary | default: workshop.summary | escape }}</p>
-  {% if workshop.details %}
+  <p>{{ wk_summary | escape }}</p>
+  {% if wk_details %}
   <details class="teaching-entry__sessions">
-    <summary>Sessions &amp; locations</summary>
-    <ul>{% for detail in workshop.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>
+    <summary>{% if lang == 'qc' %}Séances et lieux{% elsif lang == 'tn' %}الحصص والأماكن{% else %}Sessions &amp; locations{% endif %}</summary>
+    <ul>{% for detail in wk_details %}<li>{{ detail | escape }}</li>{% endfor %}</ul>
   </details>
   {% endif %}
 </li>

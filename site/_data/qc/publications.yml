@@ -1,0 +1,14 @@
+fer-neural-alignment-neurips-2026:
+  home_summary: "Le préentraînement générique et la vidéo améliorent l’alignement avec l’EEG ; l’affinage sur les visages ou les émotions n’apporte pas de gain constant."
+
+face-familiarity-preprint:
+  home_summary: "Les réseaux entraînés sur des visages ou des tâches visuelles générales s’alignent avec différentes étapes du traitement des visages familiers."
+
+signals-to-trajectories:
+  home_summary: "Un guide pratique pour suivre l’activité M/EEG sous forme de trajectoires de faible dimension, accompagné d’un tutoriel EEG."
+
+meg-ann-review:
+  home_summary: "Une revue de 119 études utilisant les réseaux de neurones pour le décodage MEG, la comparaison cerveau–modèle et l’analyse de signaux."
+
+meg-foundation-roadmap:
+  home_summary: "Des pistes vers des modèles de fondation MEG réutilisables, du préentraînement et du transfert EEG à l’évaluation entre personnes et tâches."

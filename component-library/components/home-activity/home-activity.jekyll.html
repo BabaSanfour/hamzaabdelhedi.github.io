@@ -1,17 +1,20 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+{% assign lp = t.prefix | default: '' %}
 <section class="section home-activity updates-trajectory">
   <div class="container">
     <div class="home-activity__grid">
       <section class="home-activity__panel home-activity__path" aria-labelledby="home-path">
         <header class="home-activity__header">
-          <h2 id="home-path"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span>My path</h2>
+          <h2 id="home-path"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='path' %}</span>{{ t.home.path_title | escape }}</h2>
         </header>
-        {% bookshop_include grouped-trajectory %}
-        <p class="home-activity__footer"><a href="{{ '/about/#about-trajectory' | relative_url }}">View my journey <span aria-hidden="true">→</span></a></p>
+        {% bookshop_include grouped-trajectory lang=lang %}
+        <p class="home-activity__footer"><a href="{{ lp | append: '/about/#about-trajectory' | relative_url }}">{{ t.home.path_link | escape }} <span aria-hidden="true">→</span></a></p>
       </section>
 
       <section class="home-activity__panel home-activity__news" aria-labelledby="latest-news">
         <header class="home-activity__header">
-          <h2 id="latest-news"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='news' %}</span>Latest news</h2>
+          <h2 id="latest-news"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='news' %}</span>{{ t.home.news_title | escape }}</h2>
         </header>
         <div class="home-activity__scroll" role="region" aria-labelledby="latest-news" aria-describedby="home-news-hint" tabindex="0">
           <div class="home-news">
@@ -22,32 +25,35 @@
           </div>
         </div>
         <div class="home-activity__footer home-activity__news-footer">
-          <a href="{{ '/updates/' | relative_url }}">Browse news archive <span aria-hidden="true">→</span></a>
-          <span id="home-news-hint">Scroll for earlier updates</span>
+          <a href="{{ lp | append: '/updates/' | relative_url }}">{{ t.home.news_link | escape }} <span aria-hidden="true">→</span></a>
+          <span id="home-news-hint">{{ t.home.news_hint | escape }}</span>
         </div>
       </section>
 
       <section class="home-activity__panel home-activity__awards" aria-labelledby="home-awards">
         <header class="home-activity__header">
-          <h2 id="home-awards"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span>Awards &amp; scholarships</h2>
+          <h2 id="home-awards"><span class="home-activity__mark" aria-hidden="true">{% bookshop_include visual-icon name='award' %}</span>{{ t.home.awards_title | escape }}</h2>
         </header>
         <ul class="home-activity__recognition">
           {% assign featured_awards = site.data.recognition | where: 'featured', true %}
           {% for award in featured_awards %}
-          {% assign award_home_title = award.home_title | default: award.title %}
+          {% assign aw_ov = site.data[lang].recognition[award.id] %}
+          {% assign award_home_title = aw_ov.home_title | default: aw_ov.title | default: award.home_title | default: award.title %}
+          {% assign award_org = aw_ov.organization | default: award.organization %}
+          {% assign award_support = aw_ov.home_support | default: award.home_support %}
           <li>
-            <a class="home-activity__award-link" href="{{ '/awards/#' | append: award.id | relative_url }}">
+            <a class="home-activity__award-link" href="{{ lp | append: '/awards/#' | append: award.id | relative_url }}">
               <div class="home-activity__award-meta">
-                <span class="home-activity__award-date">{{ award.home_date_label | default: award.date_label | escape }}</span>
+                <span class="home-activity__award-date">{{ aw_ov.home_date_label | default: aw_ov.date_label | default: award.home_date_label | default: award.date_label | escape }}</span>
                 <span class="home-activity__award-arrow" aria-hidden="true">→</span>
               </div>
               <h3>{{ award_home_title | escape }}</h3>
-              {% if award.home_support %}<p>{{ award.home_support | escape }}</p>{% else %}{% unless award_home_title contains award.organization %}<p>{{ award.organization | escape }}</p>{% endunless %}{% endif %}
+              {% if award_support %}<p>{{ award_support | escape }}</p>{% else %}{% unless award_home_title contains award_org %}<p>{{ award_org | escape }}</p>{% endunless %}{% endif %}
             </a>
           </li>
           {% endfor %}
         </ul>
-        <p class="home-activity__footer"><a href="{{ '/awards/' | relative_url }}">View all awards <span aria-hidden="true">→</span></a></p>
+        <p class="home-activity__footer"><a href="{{ lp | append: '/awards/' | relative_url }}">{{ t.home.awards_link | escape }} <span aria-hidden="true">→</span></a></p>
       </section>
     </div>
   </div>

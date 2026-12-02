@@ -1,0 +1,101 @@
+---
+title: Hack for Earth
+lang: qc
+layout: default
+nav_parent: /community/
+base_route: /community/hack-for-earth/
+permalink: /qc/community/hack-for-earth/
+description: Organisation de Hack for Earth à SUP’COM en novembre 2019, un hackathon de 12 heures en apprentissage automatique environnemental hébergé sur Zindi.
+image: /images/hack-for-earth/closing-group.jpg
+image_alt: Participant·es réuni·es à la clôture de Hack for Earth à SUP’COM en novembre 2019.
+---
+
+{% assign earth = site.data.community | where: 'id', 'hack-for-earth' | first %}
+{% assign earth_record = earth.links | where: 'label', 'IEEE event record' | first %}
+{% assign earth_album = earth.links | where: 'label', 'Event retrospective' | first %}
+{% assign earth_lead = site.data.hack_for_earth_photos | first %}
+{% assign ieee = site.data.community | where: 'id', 'ieee-supcom' | first %}
+{% assign interview = ieee.links | where: 'label', 'Interview with INSAT Press' | first %}
+
+<article class="activity-page hack-for-earth">
+  <a class="hack-for-earth__back" href="{{ '/qc/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a>
+
+  <header class="hack-for-earth__opening">
+    <div class="hack-for-earth__intro">
+      <p class="hack-for-earth__stamp"><span class="hack-for-earth__dot" aria-hidden="true"></span>30 novembre 2019 · Ariana, Tunisie</p>
+      <h1>Hack for Earth</h1>
+      <p class="hack-for-earth__meta">Responsable de l’événement · Branche étudiante IEEE SUP’COM</p>
+      <p>J’ai organisé Hack for Earth, un hackathon de 12 heures en apprentissage automatique environnemental à SUP’COM, en réunissant IEEE SUP’COM, les ambassadeur·rices Zindi à Tunis et la communauté Edgeryders.</p>
+      <p>Les participant·es ont travaillé avec des mentors sur un défi Zindi consacré à la protection des tortues marines, en mettant la science des données au service d’un vrai enjeu écologique grâce à un effort collectif.</p>
+      <nav class="hack-for-earth__jump" aria-label="Sur cette page">
+        <a href="#hack-for-earth">Le défi <span aria-hidden="true">↓</span></a>
+        <a href="#looking-back">Avec le recul <span aria-hidden="true">↓</span></a>
+        <a href="#photos">Photos de l’événement <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+    {% include hack-for-earth-photo.html photo=earth_lead lead=true place='Ariana · nov. 2019' caption='Participant·es à la clôture de Hack for Earth' %}
+  </header>
+
+  <section class="hack-for-earth__section" id="hack-for-earth" aria-labelledby="earth-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-title">Le défi</h2>
+    </header>
+    <div class="hack-for-earth__challenge">
+      <div class="hack-for-earth__copy">
+        <p>Hébergé sur Zindi, le défi reposait sur des données de nidification des tortues marines afin de prédire le moment où elles reviennent pondre sur la plage et ainsi soutenir les efforts de conservation. Plutôt que de travailler sur un jeu de données scolaire, des étudiant·es et des professionnel·les ont collaboré sur un problème écologique concret, accompagnés par des mentors en science des données.</p>
+        <p>Mon rôle consistait à organiser l’événement et à coordonner toute la logistique pour réunir organisateur·rices, mentors et équipes dans la même salle ; la modélisation et l’accompagnement technique étaient le fruit du travail de tout le monde.</p>
+        <ul class="hack-for-earth__resources" aria-label="Archives de Hack for Earth">
+          <li><a href="{{ earth_record.url }}">Fiche IEEE de l’événement <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ earth_album.url }}">Album photo <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="hack-for-earth__photo">
+        <a href="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" aria-label="Voir l’affiche en grand : bannière officielle de Hack for Earth annonçant le défi d’IA de 12 heures à SUP’COM le 30 novembre 2019."><img src="{{ '/images/technology-events/hack-for-earth.jpg' | relative_url }}" width="960" height="505" alt="Affiche officielle de Hack for Earth annonçant un défi de 12 heures d’intelligence artificielle pour la planète à SUP’COM le 30 novembre, avec les logos d’Edgeryders, Zindi, IEEE SUP’COM, du Groupe de la Banque mondiale et d’OCI Lab." loading="lazy" decoding="async"></a>
+        <figcaption><span class="hack-for-earth__photo-stamp">Affiche officielle</span><span class="hack-for-earth__photo-caption">Défi de 12 heures en IA environnementale à SUP’COM</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="looking-back" aria-labelledby="earth-reflection-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="earth-reflection-title">Avec le recul</h2>
+    </header>
+    <div class="hack-for-earth__reflection">
+      <p>Mettre l’apprentissage automatique appliqué et un enjeu environnemental dans la même pièce m’a montré à quel point le travail technique devient plus mobilisant quand on apprend ensemble autour d’un vrai problème de terrain. Cette façon d’organiser autour de questions concrètes a ensuite teinté mes ateliers collaboratifs en IA et mon mentorat étudiant.</p>
+      <ul class="hack-for-earth__resources" aria-label="Liens associés">
+        <li><a href="{{ '/qc/research/' | relative_url }}">Voir ma recherche <span aria-hidden="true">→</span></a></li>
+        <li><a href="{{ interview.url }}">Lire mon entrevue avec INSAT Press <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hack-for-earth__section" id="photos" aria-labelledby="photos-title">
+    <header class="hack-for-earth__section-head">
+      <h2 id="photos-title">Photos de l’événement</h2>
+      <p>Quelques moments de la séance d’ouverture, des tables de travail et de la remise des prix à SUP’COM.</p>
+    </header>
+    <div class="hack-for-earth__gallery">
+      {% for photo in site.data.hack_for_earth_photos offset:1 %}
+        {% case photo.id %}
+          {% when 'africa-has-data' %}{% assign photo_caption = 'Séance d’ouverture : « Africa has data »' %}
+          {% when 'working-session' %}{% assign photo_caption = 'Les équipes à l’œuvre sur le défi Zindi' %}
+          {% when 'team-discussion' %}{% assign photo_caption = 'Échanges autour des approches de modélisation' %}
+          {% when 'challenge-room' %}{% assign photo_caption = 'Salle de travail pendant les 12 heures du hackathon' %}
+          {% when 'event-group' %}{% assign photo_caption = 'Les mentors entre les bannières Zindi et Hack for Earth' %}
+          {% when 'prize-presentation' %}{% assign photo_caption = 'Remise du premier prix à Aziz Belkhir' %}
+          {% else %}{% assign photo_caption = photo.caption %}
+        {% endcase %}
+        {% include hack-for-earth-photo.html photo=photo caption=photo_caption %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer class="hack-for-earth__footer">
+    <p>Photos publiées par la <a href="{{ earth_album.url }}">branche étudiante IEEE SUP’COM</a>. Affiche originale publiée dans la <a href="{{ earth_record.url }}">fiche IEEE de l’événement</a>.</p>
+    <ul class="hack-for-earth__resources" aria-label="Continuer la visite">
+      <li><a href="{{ '/qc/community/#hack-for-earth' | relative_url }}"><span aria-hidden="true">←</span> Communauté et implication</a></li>
+      <li><a href="{{ '/qc/community/ieee-supcom/' | relative_url }}">Branche étudiante IEEE SUP’COM <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/qc/community/technology-entrepreneurship/' | relative_url }}">IoT, IA africaine et FinTech <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </footer>
+</article>

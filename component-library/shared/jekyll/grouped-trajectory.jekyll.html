@@ -1,6 +1,10 @@
+{% assign lang = include.lang | default: page.lang | default: 'en' %}
 {% assign journey_records = site.data.education | concat: site.data.experience %}
 <ol class="compact-path compact-path--grouped">
   {% for group in site.data.home_trajectory %}
+  {% assign grp_ov = site.data[lang].home_trajectory[group.institution_id] %}
+  {% assign grp_label = grp_ov.label | default: group.label %}
+  {% assign grp_summary = grp_ov.summary | default: group.summary %}
   {% assign organization = site.affiliations | where: "organization_id", group.institution_id | first %}
   {% assign group_logo = organization.image %}
   {% if group.institution_id == 'abundant-intelligences' %}
@@ -12,30 +16,33 @@
       <summary class="compact-path__trigger">
         <span class="compact-path__logo-frame{% if group.institution_id == 'udem' or group.institution_id == 'mila' or group.institution_id == 'saint-justine' %} compact-path__logo-frame--dark{% endif %}">{% if group_logo %}<img class="compact-path__logo" src="{{ group_logo | relative_url }}" alt="" width="44" height="44" loading="lazy" decoding="async">{% endif %}</span>
         <span class="compact-path__info">
-          <span class="compact-path__group-name">{{ group.label | escape }}</span>
-          {% if group.summary %}<span class="compact-path__title">{{ group.summary | escape }}</span>{% endif %}
+          <span class="compact-path__group-name">{{ grp_label | escape }}</span>
+          {% if grp_summary %}<span class="compact-path__title">{{ grp_summary | escape }}</span>{% endif %}
           {% for selection in group.records %}
             {% assign record = journey_records | where: "id", selection.id | first %}
+            {% assign rec_ov = site.data[lang].experience[selection.id] | default: site.data[lang].education[selection.id] %}
+            {% assign sel_label = grp_ov.records[selection.id] | default: rec_ov.short_label | default: selection.short_label | default: rec_ov.title | default: rec_ov.degree | default: record.title | default: record.degree %}
             {% if record %}
             <span class="compact-path__role" data-record-id="{{ record.id | escape }}">
-              <span class="compact-path__date">{{ record.start_year }}–{% if record.current %}Present{% else %}{{ record.end_year }}{% endif %}</span>
-              {% unless group.summary %}<span class="compact-path__title">{{ selection.short_label | default: record.title | default: record.degree | escape }}</span>{% endunless %}
+              <span class="compact-path__date">{% if lang == 'tn' %}{% if record.current %}من {{ record.start_year }} لتوّا{% else %}<span dir="ltr">{{ record.start_year }}–{{ record.end_year }}</span>{% endif %}{% else %}{{ record.start_year }}–{% if record.current %}{% if lang == 'qc' %}aujourd’hui{% else %}Present{% endif %}{% else %}{{ record.end_year }}{% endif %}{% endif %}</span>
+              {% unless grp_summary %}<span class="compact-path__title">{{ sel_label | escape }}</span>{% endunless %}
             </span>
             {% endif %}
           {% endfor %}
         </span>
       </summary>
       <div class="compact-path__detail">
-        <p class="compact-path__detail-title">{{ group.label | escape }}</p>
+        <p class="compact-path__detail-title">{{ grp_label | escape }}</p>
         {% for selection in group.records %}
           {% assign record = journey_records | where: "id", selection.id | first %}
+          {% assign rec_ov = site.data[lang].experience[selection.id] | default: site.data[lang].education[selection.id] %}
           {% assign record_organization = site.affiliations | where: "organization_id", record.institution_id | first %}
           {% if record %}
           <div class="compact-path__detail-role">
-            <p class="compact-path__date">{% bookshop_include date-range record=record %}</p>
-            <p class="compact-path__detail-role-title">{{ record.title | default: record.degree | escape }}</p>
-            <p class="compact-path__institution">{{ record_organization.name | escape }}</p>
-            <p>{{ record.summary | escape }}</p>
+            <p class="compact-path__date">{% bookshop_include date-range record=record lang=lang %}</p>
+            <p class="compact-path__detail-role-title">{{ rec_ov.title | default: rec_ov.degree | default: record.title | default: record.degree | escape }}</p>
+            <p class="compact-path__institution">{{ rec_ov.institution_name | default: record_organization.name | escape }}</p>
+            <p>{{ rec_ov.summary | default: record.summary | escape }}</p>
           </div>
           {% endif %}
         {% endfor %}

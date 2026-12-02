@@ -76,19 +76,23 @@ document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
       card.hidden = !relatedProjects.some((button) => button.dataset.project === card.dataset.researchProject);
     });
 
+    const docLang = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFr = /^fr\b/i.test(docLang);
+    const isAr = /^ar\b/i.test(docLang);
+    const allLabel = isAr ? 'الكلّ' : isFr ? 'Tous les liens' : 'All connections';
     const label = all
-      ? 'All connections'
+      ? allLabel
       : project
         ? project.textContent.trim().replace(/\s+/g, ' ')
-        : method?.textContent.trim().replace(/\s+/g, ' ') || 'All connections';
+        : method?.textContent.trim().replace(/\s+/g, ' ') || allLabel;
     if (count) {
       count.textContent = all
-        ? `Showing all ${cards.length} projects`
-        : `${label}: ${relatedProjects.length} of ${cards.length} projects`;
+        ? (isAr ? `معروضين الكلّ (${cards.length} مشاريع)` : isFr ? `Affichage des ${cards.length} projets` : `Showing all ${cards.length} projects`)
+        : (isAr ? `${label}: ${relatedProjects.length} من ${cards.length} مشاريع` : isFr ? `${label} : ${relatedProjects.length} sur ${cards.length} projets` : `${label}: ${relatedProjects.length} of ${cards.length} projects`);
     }
     if (filterNote && filterLabel) {
       filterNote.hidden = all;
-      filterLabel.textContent = all ? '' : `Filtered by ${label} (${relatedProjects.length} of ${cards.length})`;
+      filterLabel.textContent = all ? '' : (isAr ? `مفلتَر حسب ${label} (${relatedProjects.length} من ${cards.length})` : isFr ? `Filtré par ${label} (${relatedProjects.length} sur ${cards.length})` : `Filtered by ${label} (${relatedProjects.length} of ${cards.length})`);
     }
 
     connections = [];
@@ -183,8 +187,11 @@ document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
     event.preventDefault();
     opener = trigger;
 
+    const docLangDlg = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) || '';
+    const isFrDlg = /^fr\b/i.test(docLangDlg);
+    const isArDlg = /^ar\b/i.test(docLangDlg);
     if (titleEl) {
-      titleEl.textContent = trigger.dataset.figureTitle || 'Figure preview';
+      titleEl.textContent = trigger.dataset.figureTitle || (isArDlg ? 'معاينة الشكل' : isFrDlg ? 'Aperçu de la figure' : 'Figure preview');
     }
 
     const figure = document.createElement('figure');
@@ -193,7 +200,7 @@ document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
     const imgLink = document.createElement('a');
     imgLink.className = 'research-figure-dialog__image-link';
     imgLink.href = fullSrc;
-    imgLink.setAttribute('aria-label', 'Open full-size image in a standalone view');
+    imgLink.setAttribute('aria-label', isArDlg ? 'حلّ التصويرة بالحجم الكامل في صفحة وحدها' : isFrDlg ? 'Ouvrir l’image en grand dans une vue autonome' : 'Open full-size image in a standalone view');
 
     const img = document.createElement('img');
     img.src = fullSrc;
@@ -228,7 +235,7 @@ document.querySelectorAll('[data-research-explorer]').forEach((explorer) => {
     const fullLink = document.createElement('a');
     fullLink.className = 'research-figure-dialog__full';
     fullLink.href = fullSrc;
-    fullLink.textContent = 'Open full-size image\u00A0↗';
+    fullLink.textContent = isArDlg ? 'حلّ التصويرة بالحجم الكامل\u00A0↗' : isFrDlg ? 'Ouvrir l’image en grand\u00A0↗' : 'Open full-size image\u00A0↗';
     meta.append(fullLink);
 
     figcaption.append(meta);

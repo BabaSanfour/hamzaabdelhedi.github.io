@@ -1,0 +1,417 @@
+unique-fellows-2026:
+  title: "Prix de la meilleure présentation au UNIQUE Fellows Get-Together"
+  home_title: "Prix de la meilleure présentation · UNIQUE Fellows Get-Together"
+  description: "J'ai reçu le prix de la meilleure présentation (200 $ CA) pour mon exposé de cinq minutes en MEG sur le suivi des décisions humaines dans le cerveau, avant et après l'engagement décisionnel."
+
+future-imaginaries-hawaii-2026:
+  title: "Atelier d'introduction à l'IA avec le Ka Hawaiʻi Pae ʻĀina Pod"
+  home_title: "Atelier d'introduction à l'IA à Hawaiʻi (Future Imaginaries)"
+  description: "Atelier coanimé avec Ceyda Yolgörmez et Hugo Berard pour le Ka Hawaiʻi Pae ʻĀina Pod, portant sur les applications de l'IA, la conception de systèmes, les modèles de fondation et l'alignement."
+
+phd-candidate-2026:
+  title: "Passage au statut de candidat au doctorat en génie biomédical"
+  home_title: "Candidat au doctorat en génie biomédical"
+  description: "J'ai passé mon examen de synthèse oral en génie biomédical à l'Université de Montréal."
+
+neurips-2026-fer-alignment:
+  title: "Article accepté à NeurIPS 2026 avec Maryem Benslimane"
+  home_title: "Article à NeurIPS 2026 avec Maryem Benslimane"
+  description: "Notre étude « Training Vision Models to Recognize Faces and Emotions Does Not Consistently Improve Neural Alignment », menée par ma mentorée Maryem Benslimane, a été acceptée au programme principal (Main Track)."
+
+main-2026:
+  title: "Animation du panel Neuro-AI in Africa et affiche à MAIN 2026"
+  home_title: "Panel et affiche à MAIN 2026"
+  description: "J'ai coanimé le panel « Neuro-AI in Africa: Challenges and Opportunities » avec Karim Jerbi et présenté mon affiche en MEG sur les trajectoires neuronales de la prise de décision."
+
+aiai-talk-series-2026:
+  title: "Lancement de la série de conférences de l'AIAI Lab à Mila"
+  home_title: "Lancement des conférences de l'AIAI Lab à Mila"
+  description: "Série coorganisée avec Hugo Berard dans le cadre de nos fonctions à l'AIAI Lab à Mila et en ligne, inaugurée par David Adelani sur AfriqueLLM et les modèles de langue africains."
+
+brainhack-2026:
+  title: "Atelier sur les modèles de fondation M/EEG à Brainhack Montréal"
+  home_title: "Atelier modèles de fondation M/EEG à Brainhack Montréal"
+  description: "J'ai animé un atelier pratique comparant le décodage EEG classique aux modèles de fondation préentraînés, figés ou affinés, sur des données d'imagerie motrice."
+
+signals-to-trajectories-2026:
+  title: "Prépublication sur les trajectoires neuronales de faible dimension en EEG et MEG"
+  home_title: "Prépublication · From Signals to Trajectories"
+  description: "Mise en ligne de « From Signals to Trajectories », une introduction en dix étapes à l'ACP accompagnée d'un tutoriel EEG interactif pour étudier la dynamique des populations neuronales en électrophysiologie humaine."
+
+intrinsic-neural-oscillations-2026:
+  title: "Article dans iScience sur les oscillations MEG au repos et l'apprentissage verbal"
+  home_title: "Article dans iScience sur la MEG au repos et l'apprentissage verbal"
+  description: "Publication de notre étude montrant que les oscillations neuronales au repos prédisent les différences individuelles en apprentissage verbal et en stratégies d'encodage sémantique."
+
+mila-student-qa-2026:
+  title: "Séance de questions-réponses pour les futurs étudiants de Mila"
+  description: "J'ai répondu aux questions des candidats sur les admissions aux cycles supérieurs, la vie de recherche et le parcours à Mila lors de la séance d'information d'automne."
+
+face-familiarity-2026:
+  title: "Prépublication en premier auteur sur la familiarité des visages dans le cerveau et les réseaux neuronaux"
+  description: "Prépublication sur bioRxiv montrant comment des régimes d'entraînement visuels généraux ou spécialisés pour les visages s'alignent sur différentes étapes temporelles du traitement de la familiarité faciale en MEG."
+
+meg-foundation-roadmap-2026:
+  title: "Prépublication · A Roadmap for MEG Foundation Models"
+  description: "Coauteur d'une feuille de route sur arXiv comparant le préentraînement natif en MEG, le transfert depuis l'EEG, l'apprentissage multimodal et les priorités d'évaluation pour des modèles de fondation MEG réutilisables."
+
+pnpl-competition-2026:
+  title: "Prépublication · The 2026 PNPL Competition on LibriBrain100"
+  description: "Coauteur de l'article de la compétition sur arXiv présentant des bancs d'essai de classification de mots et de généralisation intersujets sur l'ensemble de données MEG LibriBrain100."
+
+psy2008-2026:
+  title: "Auxiliaire d'enseignement pour PSY2008 · Automne 2026"
+  description: "Appui au cours Méthodes en neurosciences cognitives I à l'Université de Montréal : séances de révision, réponses aux questions et correction des travaux."
+
+psy2007-2026:
+  title: "Auxiliaire d'enseignement pour PSY2007D · Automne 2026"
+  description: "Enseignement de la programmation Python et de l'analyse computationnelle de l'EEG dans le cadre du laboratoire sur la connectivité et les oscillations cérébrales à l'Université de Montréal."
+
+mne-sprint-2026:
+  title: "Présentation de MNE-Denoise au sprint MNE-Python à Paris"
+  home_title: "Présentation de MNE-Denoise au sprint MNE-Python"
+  description: "J'ai présenté les méthodes de débruitage de MNE-Denoise et participé à une semaine de sprint de développement avec les mainteneurs de MNE dans les bureaux de Meta à Paris."
+
+future-imaginaries-tkaronto-2026:
+  title: "Atelier d'introduction à l'IA avec le Tkaronto Pod"
+  description: "Atelier coanimé avec Ceyda Yolgörmez et Hugo Berard à l'Université OCAD, initiant les participants aux concepts de l'IA par des activités pratiques sur les réseaux convolutifs et les modèles de langue."
+
+pathfinders-2026:
+  title: "Instructeur à Indigenous Pathfinders in AI · Été 2026"
+  description: "J'ai enseigné la programmation, l'apprentissage supervisé, l'évaluation de modèles et la conception de systèmes d'IA au programme d'été de Mila destiné aux participants des Premières Nations, inuits et métis."
+
+acnei-2026:
+  title: "Conférence invitée à l'école d'introduction de l'ACNEI"
+  description: "J'ai donné une conférence sur les systèmes neuronaux artificiels et biologiques pour l'African Computational Neuroscience Education Initiative (ACNEI)."
+
+syrine-uss-2026-award:
+  title: "Ma mentorée Syrine Mattousi remporte un prix de la meilleure affiche à l'USS 2026"
+  home_title: "Syrine Mattousi remporte un prix de la meilleure affiche à l'USS 2026"
+  description: "Ma mentorée Syrine Mattousi a reçu un prix Millénium Québecor de la meilleure affiche au UNIQUE Student Symposium 2026 pour son évaluation comparative de méthodes d'apprentissage automatique sur l'EEG de l'épilepsie pédiatrique."
+
+future-imaginaries-haudenosaunee-2026:
+  title: "Atelier sur les modèles de langue avec le Haudenosaunee Pod"
+  description: "Atelier coanimé avec Ceyda Yolgörmez à l'Université Western, combinant les bases de la modélisation du langage et une séance de travail technique sur les grands modèles de langue."
+
+future-imaginaries-niitsitapi-2026:
+  title: "Atelier d'introduction à l'IA avec le Niitsitapi Pod"
+  description: "Atelier coanimé avec Ceyda Yolgörmez à l'Université de Lethbridge, lançant la série d'ateliers Future Imaginaries 2026 avec des activités pratiques en IA."
+
+abundant-intelligences-lab-2026:
+  title: "Arrivée à temps partiel à l'Abundant Intelligences AI Lab"
+  description: "J'ai commencé un poste à temps partiel à l'Abundant Intelligences AI Lab comme collaborateur de recherche et animateur d'ateliers."
+
+imbizo-2026:
+  title: "Participation au Simons Computational Neuroscience Imbizo"
+  home_title: "Simons Computational Neuroscience Imbizo"
+  description: "Trois semaines de cours, de tutoriels et de recherche en neurosciences computationnelles au Cap, grâce à une exemption complète des frais et à des bourses de voyage."
+
+abundant-intelligences-interview-2026:
+  title: "Entrevue avec Abundant Intelligences"
+  description: "Entretien dans la série « Five Minutes With Hamza Abdelhedi » d'Abundant Intelligences sur mon parcours en Neuro-IA, mes recherches sur l'EEG clinique et les outils libres."
+
+pnpl-reflections-2026:
+  title: "Article rétrospectif sur la compétition PNPL 2025 de BCI vocale"
+  description: "Coauteur d'un bilan publié dans Proceedings of Machine Learning Research (PMLR) sur l'évaluation de la détection de parole et du décodage de phonèmes en MEG non invasive."
+
+coord2region-2025:
+  title: "Lancement du paquet Python Coord2Region et prépublication"
+  description: "Publication de Coord2Region, un outil Python libre et une interface en ligne de commande reliant des coordonnées cérébrales 3D à des étiquettes anatomiques multi-atlas et à la littérature en neuroimagerie."
+
+main-2025:
+  title: "Bénévolat à MAIN 2025"
+  home_title: "Bénévolat à MAIN 2025"
+  description: "Appui à la logistique sur place et à la coordination des séances pour l'édition 2025 de la conférence Montreal AI & Neuroscience."
+
+abundant-agm-2025:
+  title: "Abundant Intelligences · Troisième assemblée générale annuelle (AGM3)"
+  home_title: "Assemblée générale annuelle d'Abundant Intelligences"
+  description: "Participation à la troisième assemblée générale annuelle d'Abundant Intelligences aux côtés des pôles de recherche en IA dirigés par des Autochtones et de leurs collaborateurs."
+
+aict-brain-changes-2025:
+  title: "Prépublication sur la complexité EEG durant la transe cognitive auto-induite"
+  description: "Coauteur d'une prépublication sur arXiv examinant l'activité apériodique, la complexité de Lempel-Ziv et les dynamiques entropiques de l'EEG dans des états non ordinaires de conscience."
+
+ta-2025:
+  title: "Auxiliaire d'enseignement pour PSY2007D · Automne 2025"
+  description: "Animation des travaux pratiques en Python et en analyse computationnelle de l'EEG pour le laboratoire d'automne sur la connectivité et les oscillations cérébrales à l'Université de Montréal."
+
+psy2008-2025:
+  title: "Auxiliaire d'enseignement pour PSY2008 · Automne 2025"
+  description: "Appui au cours Méthodes en neurosciences cognitives I à l'Université de Montréal (séances de révision et correction des travaux)."
+
+msc-graduation:
+  title: "Collation des grades de ma maîtrise en informatique (IA)"
+  description: "J'ai participé à la cérémonie de collation des grades à l'Université de Montréal pour ma maîtrise en informatique (intelligence artificielle)."
+
+meg-ann-review-2025:
+  title: "Article de revue sur les réseaux neuronaux en MEG dans Journal of Neural Engineering"
+  description: "Publication d'une revue systématique de 119 études appliquant les réseaux neuronaux artificiels au décodage MEG, à l'alignement cerveau-modèle et à l'analyse du signal."
+
+pnpl-competition-2025:
+  title: "Coauteur de l'article de la compétition PNPL 2025 sur LibriBrain"
+  description: "Présentation du banc d'essai de NeurIPS 2025 pour la détection de la parole et la classification de phonèmes, bâti sur plus de 50 heures d'enregistrements MEG intrasujets."
+
+pathfinders-2025:
+  title: "Instructeur à Indigenous Pathfinders in AI · Été 2025"
+  description: "J'ai enseigné les bases de l'IA et accompagné les projets des participants au programme d'été de Mila destiné aux apprenants autochtones."
+
+predicting-cognitive-decline-2025:
+  title: "Prépublication sur la prédiction du déclin cognitif dans les synucléinopathies prodromales"
+  description: "Coauteur d'une prépublication sur Research Square évaluant des marqueurs cliniques et des modèles d'apprentissage automatique pour prédire l'évolution cognitive dans les synucléinopathies prodromales."
+
+unique-phd:
+  title: "Bourse d'excellence au doctorat du Centre UNIQUE"
+  description: "Bourse doctorale d'un an (15 000 $ CA) du Centre UNIQUE pour mes recherches sur la dynamique temporelle de la prise de décision dans le cerveau et en IA."
+
+sainte-justine:
+  title: "Début d'une collaboration en EEG clinique au CHU Sainte-Justine"
+  description: "J'ai rejoint le CHU Sainte-Justine comme collaborateur de recherche pour étudier les signaux EEG pédiatriques et l'apprentissage automatique dans le TDAH et l'épilepsie."
+
+msc-thesis-2025:
+  title: "Publication de mon mémoire de maîtrise sur la reconnaissance faciale en IA et chez l'humain"
+  description: "Dépôt sur Papyrus (Université de Montréal) de mon mémoire de maîtrise comparant les réseaux neuronaux artificiels aux représentations cérébrales humaines en MEG lors de la reconnaissance des visages."
+
+military-ai-workshop-2024:
+  title: "Coorganisation de l'atelier Harms and Risks of AI in the Military"
+  description: "Coorganisation d'un atelier de deux jours à Mila réunissant chercheurs en IA et spécialistes en gouvernance, désarmement et affaires militaires."
+
+abundant-agm-2024:
+  title: "Abundant Intelligences · Assemblée générale annuelle à Aotearoa"
+  description: "Participation à la deuxième assemblée générale annuelle d'Abundant Intelligences à Aotearoa (Nouvelle-Zélande), avec des rencontres de collaborateurs et une visite au musée Te Papa à Wellington."
+
+amai-talk:
+  title: "Synthèse de lecture · Le mythe de la science apolitique"
+  description: "Présentation d'une synthèse de lecture au groupe Against Military AI de Mila sur le financement de la guerre froide, la neutralité scientifique et l'ouvrage Freedom's Laboratory d'Audra Wolfe."
+
+main-2024:
+  title: "Atelier d'analyse de similarité représentationnelle à MAIN Educational"
+  description: "Animation d'un atelier pratique d'introduction aux représentations neuronales et à l'analyse de similarité représentationnelle (RSA) en MEG lors de MAIN 2024 à Montréal."
+
+naisys-2024:
+  title: "Affiche sur la dynamique de reconnaissance faciale à NAISys 2024"
+  description: "Présentation de mes travaux de maîtrise au Cold Spring Harbor Laboratory (du 29 septembre au 2 octobre), ma première conférence en personne aux États-Unis après avoir manqué trois déplacements en raison de délais de visa."
+
+medicine-merit:
+  title: "Bourse de mérite en recherche en IA de la Faculté de médecine"
+  description: "Financement doctoral de trois ans (25 000 $ CA/an, à compter du 1er septembre 2024) octroyé par le Fonds de recherche en IA de l'Université de Montréal."
+
+phd-start:
+  title: "Début de mon doctorat en génie biomédical à l'Université de Montréal"
+  description: "Début de mes études doctorales en génie biomédical sous la direction du Pr Karim Jerbi au CoCoLab et à Mila, sur la manière dont le cerveau suit l'évolution des indices lors d'une prise de décision."
+
+psy2007-2024:
+  title: "Auxiliaire d'enseignement pour PSY2007D · Automne 2024"
+  description: "Conception et animation de travaux pratiques en Python et en analyse computationnelle de l'EEG pour le laboratoire sur la connectivité et les oscillations cérébrales à l'Université de Montréal."
+
+psy2008-2024:
+  title: "Auxiliaire d'enseignement pour PSY2008 · Automne 2024"
+  description: "Poursuite de mon rôle d'auxiliaire d'enseignement pour Méthodes en neurosciences cognitives I à l'Université de Montréal (séances de révision et correction des travaux)."
+
+ccn-2024:
+  title: "Article et affiche sur la dynamique de reconnaissance faciale à CCN 2024"
+  description: "Article de conférence et affiche acceptés à la Conference on Cognitive Computational Neuroscience (Boston), combinant MEG dans l'espace des sources et réseaux neuronaux."
+
+arabs-neuroscience-2024:
+  title: "Auxiliaire d'enseignement à l'école d'été Arabs in Neuroscience"
+  description: "Soutien aux séances de programmation en mathématiques et statistiques, et mentorat d'un projet d'apprentissage automatique de deux jours sur le décodage en IRMf."
+
+pathfinders-2024:
+  title: "Premier été avec Indigenous Pathfinders in AI · Été 2024"
+  description: "Accompagnement pour les exercices de programmation, les heures de disponibilité et les projets pratiques en IA lors de mon premier été au programme Indigenous Pathfinders in AI de Mila."
+
+uss-2024:
+  title: "Coorganisation de l'USS 2024 et coanimation du panel Éthique et ÉDI"
+  description: "Coorganisation du UNIQUE Student Symposium 2024 et coanimation du panel « Ethics and EDI in Neuro-AI » avec le comité des affaires étudiantes de UNIQUE."
+
+amai-group:
+  title: "Synthèse de lecture · Les hypertrucages en contexte de guerre"
+  description: "Présentation d'une synthèse de lecture au groupe Against Military AI de Mila sur le clonage vocal, les médias synthétiques et la confiance dans l'information au Soudan, à Gaza et en Ukraine."
+
+circa-2024:
+  title: "Présentation éclair à l'Après-midi scientifique du CIRCA"
+  description: "Présentation éclair à Montréal sur la dynamique temporelle de la reconnaissance des visages en MEG et dans les réseaux neuronaux artificiels."
+
+rbiq-cns-2024:
+  title: "Bourse de voyage du RBIQ et affiche à CNS 2024"
+  description: "Présentation de mon affiche de maîtrise sur la reconnaissance faciale au congrès annuel de la Cognitive Neuroscience Society à Toronto (du 13 au 16 avril), avec le soutien d'une bourse de voyage de 500 $ CA du RBIQ."
+
+esp-merit-2024:
+  title: "Bourse de mérite à la maîtrise des ESP"
+  description: "Bourse de 3 000 $ CA des Études supérieures et postdoctorales de l'Université de Montréal pour soutenir la dernière étape de ma maîtrise."
+
+against-military-ai-2024:
+  title: "Lancement de la coorganisation du groupe de lecture Against Military AI"
+  description: "Coorganisation de rencontres aux deux semaines à Mila et en ligne sur les armes autonomes, la surveillance, la gouvernance et la responsabilité des chercheurs (mars 2024 à décembre 2025)."
+
+cosyne-2024:
+  title: "Affiche sur les représentations faciales à COSYNE 2024"
+  description: "Présentation de mes recherches de maîtrise en MEG et réseaux convolutifs sur la reconnaissance faciale à Lisbonne (du 29 février au 5 mars), grâce aux bourses de voyage de COSYNE et du Centre UNIQUE."
+
+unique-gathering:
+  title: "Présentation de recherche et organisation au UNIQUE Fellows Get-Together"
+  description: "J'ai présenté mes travaux de maîtrise sur la reconnaissance faciale et contribué à l'organisation de la rencontre annuelle des boursiers UNIQUE à Mila."
+
+scaling-2023:
+  title: "Exposé sur Brain Similarity Scaling au 5e atelier CERC AAI"
+  description: "Présentation de « Brain Similarity Scaling » avec Jordan O'Byrne à Mont-Tremblant, explorant l'effet de la mise à l'échelle des réseaux profonds sur leur alignement avec l'activité cérébrale humaine."
+
+unique-retreat:
+  title: "Première conférence invitée à la retraite scientifique de UNIQUE"
+  description: "J'ai donné ma première conférence scientifique invitée sur la reconnaissance faciale dans le cerveau et les réseaux neuronaux lors de la retraite annuelle du Centre UNIQUE à Mont-Tremblant."
+
+cuttingeeg-2023:
+  title: "Coorganisation du CuttingEEG Montreal Garden"
+  description: "Participation à l'organisation du pôle montréalais de CuttingGardens 2023, rassemblant des chercheurs en EEG et MEG autour des méthodes ouvertes en électrophysiologie."
+
+neuroai-2023:
+  title: "Affiche au troisième atelier NeuroAI in Montreal"
+  description: "Présentation de mes recherches de maîtrise sur les représentations faciales en MEG humaine et dans les réseaux convolutifs, à l'atelier organisé par UNIQUE, le CRM et l'IN-BIC à Mila."
+
+circa-2023:
+  title: "Bourse d'excellence à la maîtrise du CIRCA"
+  description: "L'un des trois lauréats à la maîtrise (8 000 $ CA) pour mes recherches interdisciplinaires sur la reconnaissance faciale dans le cerveau et les réseaux neuronaux."
+
+psy2008-2023:
+  title: "Auxiliaire d'enseignement pour PSY2008 · Automne 2023"
+  description: "Début comme auxiliaire d'enseignement pour le cours Méthodes en neurosciences cognitives I à l'Université de Montréal, avec l'animation de séances de révision et de périodes de questions."
+
+data-imbalance-2023:
+  title: "Article dans NeuroImage sur le déséquilibre des classes en décodage cérébral"
+  description: "Coauteur de « Class imbalance should not throw you off balance », évaluant les stratégies de rééquilibrage, les classificateurs et les métriques de performance pour le décodage neuronal sur données déséquilibrées."
+
+cerebrum-msc-2023:
+  title: "Bourse à la maîtrise de CerebrUM"
+  description: "Obtention de la bourse CerebrUM de 5 000 $ CA pour appuyer mes travaux de maîtrise comparant les enregistrements MEG aux réseaux neuronaux convolutifs."
+
+ohbm-2023:
+  title: "Affiche au congrès annuel OHBM 2023"
+  description: "Présentation de mes recherches en MEG et réseaux convolutifs sur la reconnaissance faciale (affiche 2669) pendant deux jours au 29e congrès annuel de l'OHBM à Montréal."
+
+neuroai-hacknight-2023:
+  title: "Coorganisation de la NeuroAI Creative Hacknight à Mila"
+  description: "Coorganisation d'une soirée de prototypage créatif en marge d'OHBM 2023, réunissant des chercheurs en neurosciences et en IA à Mila."
+
+unique-msc-2023:
+  title: "Bourse d'excellence à la maîtrise du Centre UNIQUE"
+  description: "L'un des cinq lauréats à la maîtrise (10 000 $ CA) du concours 2023-2024 du Centre UNIQUE pour mes travaux sur la reconnaissance faciale en MEG et réseaux convolutifs."
+
+uss-2023:
+  title: "Coorganisation du UNIQUE Student Symposium 2023 (USS)"
+  description: "Coorganisation du symposium étudiant de deux jours en Neuro-IA à Mila avec le comité des affaires étudiantes de UNIQUE."
+
+diro-scholarship-2023:
+  title: "Bourse pour étudiants internationaux du DIRO"
+  description: "Bourse de 3 000 $ CA du Département d'informatique et de recherche opérationnelle (DIRO) pour mes études de maîtrise à l'Université de Montréal."
+
+main-poster-2022:
+  title: "Prix de la meilleure affiche à MAIN 2022"
+  description: "Prix de la meilleure affiche (200 $ CA) à Montreal AI & Neuroscience pour ma comparaison spectro-temporelle des représentations faciales en MEG et réseaux convolutifs, également présentée en exposé éclair."
+
+main-2022-community:
+  title: "Bénévolat à MAIN 2022 et animation du panel sur les carrières"
+  description: "Bénévolat à la logistique étudiante de la conférence Montreal AI & Neuroscience 2022 et animation du panel « Career Perspectives in Neuro-AI »."
+
+msc-start-2022:
+  title: "Début de ma maîtrise en IA à l'Université de Montréal et entrée au comité étudiant de UNIQUE"
+  description: "Début de ma maîtrise en informatique (IA) au CoCoLab et à Mila sous la direction de Karim Jerbi et Shahab Bakhtiari, et arrivée au comité des affaires étudiantes de UNIQUE."
+
+ccn-2022:
+  title: "Article et affiche sur les représentations faciales à CCN 2022"
+  description: "Article de conférence et affiche acceptés à CCN 2022 (San Francisco), comparant les réponses MEG aux modèles FaceNet, ResNet50 et CORnet-S."
+
+uss-2022:
+  title: "Affiche au UNIQUE Student Symposium 2022"
+  description: "Présentation des premiers résultats reliant les représentations en MEG humaine et dans les réseaux convolutifs lors de la reconnaissance faciale, à mon premier UNIQUE Student Symposium à Montréal."
+
+tsyp-2021:
+  title: "Représentation d'IEEE SUP’COM au congrès TSYP 2021"
+  description: "Participation au Tunisian Students and Young Professionals Congress à Hammamet (du 20 au 22 décembre) et coprésentation de la candidature de notre branche pour accueillir l'édition suivante."
+
+engineering-graduation-2021:
+  title: "Diplôme d'ingénieur en télécommunications à SUP’COM"
+  description: "Soutenance de mon projet de fin d'études en Neuro-IA réalisé au laboratoire de Karim Jerbi à l'Université de Montréal, avec l'encadrement académique d'Amel Ben Azza à SUP’COM."
+
+ieee-ambassador-2021:
+  title: "Distinction de la région 8 d'IEEE pour le Tunisia Entrepreneurship Summit"
+  description: "Reconnu parmi les ambassadeurs de l'entrepreneuriat de la région 8 d'IEEE pour avoir dirigé le programme FinTech d'un mois en 2020 auprès de trois branches étudiantes tunisiennes."
+
+insat-press-interview-2021:
+  title: "Entrevue sur le leadership étudiant et Smart Green Tunisia"
+  description: "Entretien avec Data Overflow et INSAT Press sur ma présidence de la branche étudiante IEEE SUP’COM et la coorganisation du Smart Green Tunisia Makeathon."
+
+mitacs-globalink-2021:
+  title: "Bourse de recherche Mitacs Globalink"
+  description: "Bourse de 6 000 $ CA pour appuyer mon stage de recherche de premier cycle à Montréal, comparant les représentations faciales dans le cerveau humain et les réseaux neuronaux artificiels."
+
+entrepreneurship-summit-2020:
+  title: "Direction du Tunisia Entrepreneurship Summit (FinTech)"
+  description: "Direction d'un programme en ligne d'un mois en entrepreneuriat FinTech avec les branches étudiantes IEEE de SUP’COM, de la FST et de l'ENSTAB, couronné par les présentations finales le 28 novembre."
+
+ieee-day-2020:
+  title: "Intervention à l'IEEE Day · SUP’COM"
+  description: "Retour sur l'apport de l'engagement au sein de la branche étudiante dans mon parcours d'ingénieur lors d'une discussion en ligne pour l'IEEE Day avec Aymen Tmar et Soufien Kammoun."
+
+supcom-challenge-2020:
+  title: "Troisième prix pour AGRISITTER au SUP’COM Challenge"
+  description: "Troisième place parmi 30 équipes avec AGRISITTER, un projet de boîtier à capteurs connectés et d'application mobile pour protéger les récoltes entreposées (soutien total de 2 500 TND)."
+
+ieee-chair-term-2020:
+  title: "Fin de mandat comme président de la branche étudiante IEEE SUP’COM"
+  description: "Conclusion d'une année à la tête de la branche étudiante, marquée par des ateliers techniques, des événements nationaux et le lancement de quatre nouvelles unités."
+
+umojahack-2020:
+  title: "Coorganisation d'UmojaHack Africa à SUP’COM"
+  description: "Coordination de la participation locale de SUP’COM au hackathon panafricain d'apprentissage automatique de Zindi réunissant des universités à travers l'Afrique."
+
+smart-green-island-2020:
+  title: "Bourse de voyage ITQ pour le Smart Green Island Makeathon"
+  description: "Participation au makeathon international à Grande Canarie (du 4 au 7 mars) avec une bourse de voyage de 500 € d'ITQ GmbH à la suite de mon rôle d'organisateur à Smart Green Tunisia."
+
+iot-meets-ai-2020:
+  title: "Coorganisation d'IoT meets AI à SUP’COM"
+  description: "Coorganisation d'une conférence nationale, d'ateliers techniques et d'une fin de semaine de prototypage matériel et IA à SUP’COM (du 28 février au 1er mars)."
+
+hack-for-earth-2019:
+  title: "Organisation de Hack for Earth à SUP’COM"
+  description: "Organisation d'un hackathon environnemental de 24 heures réunissant des étudiants en génie pour prototyper des projets de développement durable à SUP’COM."
+
+smart-green-tunisia-2019:
+  title: "Coorganisation du Smart Green Tunisia Makeathon"
+  description: "Membre du comité organisateur principal de ce makeathon international de quatre jours en IoT et développement durable à Tunis avec ITQ GmbH (du 21 au 24 septembre)."
+
+rightscon-2019:
+  title: "Bénévolat à RightsCon Tunis"
+  description: "Appui à la logistique et aux séances des participants à RightsCon Tunis (du 11 au 14 juin), le sommet mondial sur les droits humains à l'ère numérique."
+
+ieee-chair-start-2019:
+  title: "Élection à la présidence de la branche étudiante IEEE SUP’COM"
+  description: "Prise de fonction comme président de la branche étudiante IEEE SUP’COM pour 2019-2020, avec la coordination d'événements, d'ateliers techniques et de quatre nouvelles unités."
+
+indabax-2019:
+  title: "Coorganisation du premier Deep Learning IndabaX Tunisia"
+  description: "Participation à l'organisation de l'édition inaugurale d'IndabaX Tunisia à SUP’COM, réunissant conférences en apprentissage automatique, ateliers pratiques et affiches de recherche."
+
+supcom-council-2019:
+  title: "Élection au Conseil scientifique de SUP’COM"
+  description: "Mandat d'un an (mars 2019 à février 2020) comme représentant étudiant au conseil académique de SUP’COM."
+
+hult-prize-supcom-2019:
+  title: "Participation à la compétition Hult Prize sur le campus de SUP’COM"
+  description: "Participation à l'édition 2019 du concours d'entrepreneuriat social Hult Prize à SUP’COM, avec la conception et la présentation d'un projet à impact social."
+
+tsyp-2018:
+  title: "Participation au congrès TSYP 2018 avec IEEE SUP’COM"
+  description: "Participation au Tunisian Students and Young Professionals Congress à Hammamet (du 16 au 18 décembre) pour des ateliers en science des données et en cybersécurité."
+
+coding-101-2018:
+  title: "Bénévolat pour Coding 101 · Scratch pour des élèves"
+  description: "Accompagnement d'élèves dans la création de jeux sur Scratch au fil de trois séances (17, 18 et 24 novembre) avec IEEE SUP’COM, avec une attention particulière portée à l'encouragement des filles en STIM."
+
+supcom-merit-2018:
+  title: "Bourse nationale de mérite pour mes études d'ingénieur à SUP’COM"
+  description: "Bourse de mérite du ministère tunisien jusqu'en octobre 2021 (120 TND/mois en 1re année, 160 TND/mois en 2e et 3e années) obtenue grâce à mon classement au concours national d'entrée."
+
+supcom-start-2018:
+  title: "Début de mes études d'ingénieur en télécommunications à SUP’COM"
+  description: "Début de mon cursus d'ingénieur à l'École supérieure des communications de Tunis (SUP’COM, Université de Carthage) et entrée à la branche étudiante IEEE SUP’COM."

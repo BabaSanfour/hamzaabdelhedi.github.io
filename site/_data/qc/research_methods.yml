@@ -1,0 +1,11 @@
+dynamics:
+  name: "Dynamique neuronale"
+  description: "Rythmes cérébraux, complexité du signal, couplage entre régions et trajectoires de faible dimension relient la prise de décision dynamique aux différences individuelles, aux états de conscience et à l’EEG clinique pédiatrique."
+
+representations:
+  name: "Représentations apprises"
+  description: "Les représentations apprises par les modèles font le pont entre la perception visuelle chez l’humain et dans les réseaux artificiels, les modèles de fondation M/EEG et l’adaptation à des données cliniques."
+
+prediction:
+  name: "Prédiction et évaluation"
+  description: "Décodage résolu dans le temps, comparaison de modèles comportementaux, validation croisée par patient et métriques adaptées au déséquilibre des classes permettent de vérifier quels signaux se généralisent au-delà d’un seul échantillon."

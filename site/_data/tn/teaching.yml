@@ -1,0 +1,84 @@
+brainhack-2026:
+  title: "الـ Foundation models للـ M/EEG: من الـ decoding الكلاسيكي للتمثيلات الـ pretrained"
+  short_title: "Foundation models للـ M/EEG"
+  role: "منشّط ورشة"
+  date_label: "2 أكتوبر 2026"
+  organization: "Brainhack Montréal، خريف 2026"
+  home_organization: "Brainhack Montréal"
+  location: "Thomson House، مونتريال"
+  summary: "مقارنة تطبيقية بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained على نفس معطيات التخيّل الحركي، من التمثيلات المجمّدة (frozen) حتى للـ fine-tuning."
+  teaching_summary: "نشّطت ورشة تطبيقية تقارن بين الـ EEG decoding الكلاسيكي والـ foundation models الـ pretrained والمعدّلة بالـ fine-tuning."
+  spotlight_summary: "قرّيت الـ EEG decoding الكلاسيكي جنباً لجنب مع الـ foundation models، سواء بتمثيلات مجمّدة ولا بالـ fine-tuning."
+  home_summary: "مقارنة تطبيقية بين الـ EEG decoding الكلاسيكي والـ foundation models، من التمثيلات الـ pretrained حتى للـ fine-tuning."
+
+cocolab-crash-course:
+  title: "دورة CoCoLab السريعة (Crash Course)"
+  role: "مصمّم الدورة"
+  summary: "مقدّمة تطبيقية لأعضاء اللابو الجدد، تغطّي Git، Python، MNE-Python، machine learning وتقدير المصادر العصبية، مع أحسن الممارسات لاستعمال موارد الحوسبة متاع Alliance Canada."
+
+pathfinders:
+  title: "Indigenous Pathfinders in AI"
+  role: "مساعد تدريس ومكوّن"
+  date_label: "صيف 2024–2026"
+  organization: "ميلا، معهد كيبيك للذكاء الاصطناعي"
+  home_organization: "ميلا"
+  location: "مونتريال، كندا"
+  home_summary: "نقرّي البرمجة والـ machine learning لمشاركين من الأمم الأولى، الإينويت والميتيس عن طريق دروس ومشاريع ذكاء اصطناعي تطبيقية."
+  summary: "صمّمت وقدّمت حصص حول البرمجة في عصر الذكاء الاصطناعي، التعلّم الموجّه (supervised learning)، تقييم النماذج وتصميم أنظمة الذكاء الاصطناعي. عملت زادة ساعات مكتبية وعاونت المشاركين في التمارين والمشاريع متاعهم."
+
+future-imaginaries:
+  title: "سلسلة ورشات Future Imaginaries"
+  role: "منشّط ورشات"
+  date_label: "2026"
+  location: "الولايات المتّحدة وكندا"
+  summary: "ورشات تمهيدية في الذكاء الاصطناعي ونماذج اللغة نشّطتها مع Ceyda Yolgörmez في أقطاب بحثية تقودها مجتمعات السكان الأصليين ضمن Abundant Intelligences، في كندا وهاواي."
+  teaching_summary: "طوّرت ونشّطت مع Ceyda Yolgörmez (ومع Hugo Berard في Tkaronto وهاواي) ورشات تطبيقية في الذكاء الاصطناعي ونماذج اللغة في أربعة أقطاب بحثية تقودها مجتمعات السكان الأصليين ضمن Abundant Intelligences."
+  details:
+    - "قطب Niitsitapi، جامعة Lethbridge (مارس): مقدّمة للذكاء الاصطناعي مع أنشطة تطبيقية، بالتشارك مع Ceyda Yolgörmez."
+    - "قطب Haudenosaunee، جامعة Western (أفريل): مفاهيم نمذجة اللغة وحصّة تقنية تطبيقية على الـ LLMs، بالتشارك مع Ceyda Yolgörmez."
+    - "قطب Tkaronto، جامعة OCAD (جوان): مقدّمة للذكاء الاصطناعي وأنشطة تطبيقية بالـ CNNs والـ LLMs، بالتشارك مع Ceyda Yolgörmez و Hugo Berard."
+    - "قطب Ka Hawaiʻi Pae ʻĀina (20 نوفمبر): مقدّمة للذكاء الاصطناعي، تصميم أنظمة الذكاء الاصطناعي، الـ foundation models، الـ alignment وأنشطة تطبيقية، بالتشارك مع Ceyda Yolgörmez و Hugo Berard."
+
+main-rsa:
+  title: "تحليل تشابه التمثيلات (RSA) مع الـ MEG"
+  role: "مكوّن في ورشة تطبيقية"
+  date_label: "أكتوبر 2024"
+  organization: "الحصص التعليمية متاع MAIN"
+  location: "مونتريال، كندا"
+  summary: "مقدّمة تطبيقية للتمثيلات وتحليل تشابه التمثيلات (RSA)، بالخدمة المباشرة على معطيات MEG وكود التحليل."
+  teaching_summary: "قدّمت تحليل تشابه التمثيلات (RSA) عن طريق ورشة تطبيقية موجّهة على معطيات MEG."
+  visual_caption: "تدريس تحليل تشابه التمثيلات (RSA) في MAIN Educational، مونتريال، أكتوبر 2024."
+
+coding-101:
+  title: "Coding 101: Scratch لتلامذة المدارس"
+  role: "متطوّع"
+  date_label: "17، 18 و24 نوفمبر 2018"
+  organization: "فرع طلبة IEEE سوبكوم"
+  location: "أريانة، تونس"
+  summary: "عاونت التلامذة يتعلّموا Scratch، مع تركيز خاص على تشجيع البنات على مجالات العلوم والتكنولوجيا (STEM)."
+  photo_caption: "Coding 101 · نوفمبر 2018"
+
+arabs-neuroscience:
+  title: "المدرسة الصيفية في علوم الأعصاب الحاسوبية"
+  role: "مساعد تدريس"
+  date_label: "صيف 2024"
+  location: "أونلاين"
+  summary: "واكبت حصص البرمجة التطبيقية في الاحتمالات، التحليل الرياضي، الجبر الخطي والإحصاء، وأطّرت مشروع متاع يومين يطبّق الـ machine learning في الـ fMRI decoding."
+
+psy2008:
+  title: "PSY2008: مناهج في علوم الأعصاب المعرفية I"
+  course_title: "مناهج في علوم الأعصاب المعرفية I"
+  role: "مساعد تدريس"
+  date_label: "خريف 2023–2026"
+  organization: "قسم علم النفس، جامعة مونتريال"
+  location: "مونتريال، كندا"
+  summary: "نشّطت حصص الأسئلة والأجوبة والمراجعة، عاونت الطلبة طول أنشطة المادة وصلّحت الأشغال المطلوبة."
+
+psy2007:
+  title: "PSY2007D: مخبر الترابط والذبذبات الدماغية"
+  course_title: "مخبر الترابط والذبذبات الدماغية"
+  role: "مساعد تدريس"
+  date_label: "خريف 2024–2026"
+  organization: "قسم علم النفس، جامعة مونتريال"
+  location: "مونتريال، كندا"
+  summary: "قرّيت البرمجة بـ Python والتحليل الحاسوبي للـ EEG. صمّمت حصص تطبيقية تبدأ من المعالجة الأوّلية وتنظيف الإشارة حتى لتحاليل الـ machine learning على المعطيات اللي تجمعت في القسم."

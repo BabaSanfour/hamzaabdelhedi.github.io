@@ -1,26 +1,28 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
 {% assign profile = site.data.profile %}
 {% assign links = site.data.links %}
 
 <div class="container profile-page contact-page">
   <header class="profile-page__page-heading">
-    <h1>Let’s talk</h1>
-    <p class="profile-page__lead">Questions about neuroscience, artificial intelligence, open science, or academic life in Canada? An idea to share, or just a hello? I’d be glad to hear from you.</p>
+    <h1>{{ t.contact.title | escape }}</h1>
+    <p class="profile-page__lead">{{ t.contact.lead }}</p>
   </header>
 
   <div class="contact-page__details">
     {% if links.email %}
     <section class="contact-page__primary" aria-labelledby="contact-email">
-      <h2 id="contact-email">Write to me</h2>
+      <h2 id="contact-email">{{ t.contact.write_title | escape }}</h2>
       <p><a class="contact-page__email" href="mailto:{{ links.email | escape }}">{{ links.email | escape }}</a></p>
       <div class="contact-page__copy-row">
-        <button class="contact-page__copy" type="button" data-copy-email="{{ links.email | escape }}" hidden>Copy email</button>
+        <button class="contact-page__copy" type="button" data-copy-email="{{ links.email | escape }}" hidden>{{ t.contact.copy_email | escape }}</button>
         <span class="contact-page__copy-status" role="status" aria-live="polite"></span>
       </div>
-      <p class="contact-page__location">Based in {{ profile.location | escape }}.<br><a href="https://www.concordia.ca/indigenous/resources/territorial-acknowledgement.html">Territorial acknowledgment <span aria-hidden="true">↗</span></a></p>
+      <p class="contact-page__location">{{ t.contact.based_prefix }}{{ t.contact.location_val | default: profile.location | escape }}.<br><a href="https://www.concordia.ca/indigenous/resources/territorial-acknowledgement.html">{{ t.contact.territorial_link | escape }} <span aria-hidden="true">↗</span></a></p>
     </section>
     {% endif %}
     <section aria-labelledby="contact-profiles">
-      <h2 id="contact-profiles">Find me elsewhere</h2>
+      <h2 id="contact-profiles">{{ t.contact.elsewhere_title | escape }}</h2>
       <ul class="contact-page__links">
         {% for social in links.social %}
         {% assign social_url = links[social.key] %}
@@ -32,7 +34,7 @@
   </div>
 
   <section class="contact-page__support" aria-labelledby="contact-support">
-    <h2 id="contact-support">Finding your way in academia</h2>
-    <p>I’ve benefited from the support of many people. If you’re a student or navigating academia, you’re welcome to reach out. I try to share what I’ve learned, especially with people minoritized in Neuro-AI.</p>
+    <h2 id="contact-support">{{ t.contact.support_title | escape }}</h2>
+    <p>{{ t.contact.support_p }}</p>
   </section>
 </div>

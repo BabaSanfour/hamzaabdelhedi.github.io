@@ -1,27 +1,34 @@
+{% assign lang = page.lang | default: 'en' %}
 {% assign tool = include.software %}
+{% assign sw_ov = site.data[lang].software[tool.id] %}
+{% assign tool_role = sw_ov.role | default: tool.role %}
+{% assign tool_status = sw_ov.catalog_status | default: tool.catalog_status %}
+{% assign tool_purpose = sw_ov.catalog_purpose | default: tool.catalog_purpose %}
+{% assign tool_start_label = sw_ov.start_label | default: tool.start_label %}
+{% assign tool_caps = sw_ov.capabilities | default: tool.capabilities %}
 {% assign tool_publication = nil %}
 {% if tool.publication_id %}{% assign tool_publication = site.publications | where: 'slug', tool.publication_id | first %}{% endif %}
 <article class="software-entry software-entry--{{ tool.id | escape }}{% if include.compact %} software-entry--compact{% endif %}" id="{{ tool.id | escape }}" tabindex="-1" aria-labelledby="{{ tool.id | escape }}-title">
   <header class="software-entry__identity">
     <h3 id="{{ tool.id | escape }}-title"><a href="{{ tool.docs | escape }}">{{ tool.name | escape }}</a></h3>
-    {% if tool.role or tool.catalog_status %}
-    <p class="software-entry__meta">{% if tool.role %}{{ tool.role | escape }}{% endif %}{% if tool.role and tool.catalog_status %} <span aria-hidden="true">·</span> {% endif %}{% if tool.catalog_status %}{{ tool.catalog_status | escape }}{% endif %}</p>
+    {% if tool_role or tool_status %}
+    <p class="software-entry__meta">{% if tool_role %}{{ tool_role | escape }}{% endif %}{% if tool_role and tool_status %} <span aria-hidden="true">·</span> {% endif %}{% if tool_status %}{{ tool_status | escape }}{% endif %}</p>
     {% endif %}
   </header>
   <div class="software-entry__body">
-  <p class="software-entry__purpose">{{ tool.catalog_purpose | escape }}</p>
+  <p class="software-entry__purpose">{{ tool_purpose | escape }}</p>
   <div class="software-entry__resources">
-  <ul class="software-entry__actions" role="list" aria-label="{{ tool.name | escape }} resources">
-    <li><a href="{{ tool.docs | escape }}" aria-label="Documentation for {{ tool.name | escape }}">Documentation <span aria-hidden="true">↗</span></a></li>
-    <li><a href="{{ tool.repo | escape }}" aria-label="Code for {{ tool.name | escape }}">Code</a></li>
-    {% if tool.start_url %}<li><a href="{{ tool.start_url | escape }}" aria-label="{{ tool.start_label | escape }} — {{ tool.name | escape }}">{{ tool.start_label | escape }}</a></li>{% endif %}
-    {% if tool_publication %}<li><a href="{{ tool_publication | publication_read_url | relative_url | escape }}" aria-label="Read paper about {{ tool.name | escape }}">Read paper</a></li>{% endif %}
+  <ul class="software-entry__actions" role="list" aria-label="{{ tool.name | escape }}">
+    <li><a href="{{ tool.docs | escape }}" aria-label="{% if lang == 'tn' %}التوثيق — {% else %}Documentation — {% endif %}{{ tool.name | escape }}">{% if lang == 'tn' %}التوثيق{% else %}Documentation{% endif %} <span aria-hidden="true">↗</span></a></li>
+    <li><a href="{{ tool.repo | escape }}" aria-label="{% if lang == 'tn' %}الكود — {% else %}Code — {% endif %}{{ tool.name | escape }}">{% if lang == 'tn' %}الكود{% else %}Code{% endif %}</a></li>
+    {% if tool.start_url %}<li><a href="{{ tool.start_url | escape }}" aria-label="{{ tool_start_label | escape }} — {{ tool.name | escape }}">{{ tool_start_label | escape }}</a></li>{% endif %}
+    {% if tool_publication %}<li><a href="{{ tool_publication | publication_read_url | relative_url | escape }}" aria-label="{% if lang == 'qc' %}Lire l’article sur {% elsif lang == 'tn' %}اقرا المقال على {% else %}Read paper about {% endif %}{{ tool.name | escape }}">{% if lang == 'qc' %}Lire l’article{% elsif lang == 'tn' %}اقرا المقال{% else %}Read paper{% endif %}</a></li>{% endif %}
   </ul>
   {% include software-context.html software=tool %}
   </div>
-  {% if tool.capabilities %}
+  {% if tool_caps %}
   <ul class="software-capabilities" role="list" aria-label="{{ tool.name | escape }} {{ tool.capabilities_label | default: 'capabilities' | escape }}">
-    {% for capability in tool.capabilities %}
+    {% for capability in tool_caps %}
     <li>{{ capability.label | default: capability | escape }}{% if capability.method_examples %}<span class="software-capabilities__methods">{{ capability.method_examples | escape }}</span>{% endif %}</li>
     {% endfor %}
   </ul>

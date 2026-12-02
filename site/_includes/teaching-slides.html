@@ -1,10 +1,11 @@
+{% assign lang = page.lang | default: 'en' %}
 {% assign slide_links = include.record.links | where: 'kind', 'slides' %}
 {% if slide_links.size == 1 %}
   {% assign single_slide = slide_links | first %}
-  <a href="{{ single_slide.url | relative_url }}" aria-label="{{ single_slide.label | escape }}">Slides (PDF) <span aria-hidden="true">↗</span></a>
+  <a href="{{ single_slide.url | relative_url }}" aria-label="{{ single_slide.label | escape }}">{% if lang == 'qc' %}Diapos (PDF){% elsif lang == 'tn' %}سلايدات (PDF){% else %}Slides (PDF){% endif %} <span aria-hidden="true">↗</span></a>
 {% elsif slide_links.size > 1 %}
   <details class="teaching-slides">
-    <summary aria-label="Slides ({{ slide_links.size }} files)">Slides ({{ slide_links.size }})</summary>
+    <summary aria-label="{% if lang == 'qc' %}Diapos ({{ slide_links.size }} fichiers){% elsif lang == 'tn' %}سلايدات ({{ slide_links.size }} ملفات){% else %}Slides ({{ slide_links.size }} files){% endif %}">{% if lang == 'qc' %}Diapos{% elsif lang == 'tn' %}سلايدات{% else %}Slides{% endif %} ({{ slide_links.size }})</summary>
     <ul>{% for slide in slide_links %}<li><a href="{{ slide.url | relative_url }}">{{ slide.slide_title | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
   </details>
 {% endif %}

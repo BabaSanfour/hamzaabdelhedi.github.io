@@ -1,0 +1,9 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] | default: site.data.i18n.en %}
+<div class="container updates-page">
+  <header class="news-heading">
+    <h1 class="page-title--marked section-title--marked"><span class="section-marker section-marker--ochre" aria-hidden="true">{% bookshop_include visual-icon name='news' %}</span><span>{{ t.updates.title | escape }}</span></h1>
+    <p>{{ t.updates.lead }}</p>
+  </header>
+  {% bookshop posts-list show_posts=true lang=lang %}
+</div>

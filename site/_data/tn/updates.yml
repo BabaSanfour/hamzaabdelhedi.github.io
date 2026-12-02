@@ -1,0 +1,417 @@
+unique-fellows-2026:
+  title: "جائزة أحسن محاضرة في UNIQUE Fellows Get-Together"
+  home_title: "جائزة أحسن محاضرة · UNIQUE Fellows Get-Together"
+  description: "ربحت جائزة أحسن محاضرة (200 دولار كندي) على مداخلتي متاع خمسة دقايق بالـ MEG حول كيفاش المخ يتابع القرارات البشرية قبل وبعد ما نحسمو في الاختيار."
+
+future-imaginaries-hawaii-2026:
+  title: "ورشة تمهيدية في الذكاء الاصطناعي مع Ka Hawaiʻi Pae ʻĀina Pod"
+  home_title: "ورشة ذكاء اصطناعي في هاواي (Future Imaginaries)"
+  description: "نشّطت الورشة مع Ceyda Yolgörmez وHugo Berard لصالح Ka Hawaiʻi Pae ʻĀina Pod، وحكينا فيها على تطبيقات الذكاء الاصطناعي، تصميم الأنظمة، الـ foundation models، والـ alignment."
+
+phd-candidate-2026:
+  title: "عدّيت لمرحلة الترشّح للدكتوراه في الهندسة الطبية الحيوية"
+  home_title: "مترشّح للدكتوراه في الهندسة الطبية الحيوية"
+  description: "نجحت في الامتحان الشفوي الشامل (examen de synthèse) في الهندسة الطبية الحيوية في جامعة مونتريال."
+
+neurips-2026-fer-alignment:
+  title: "مقالنا تقبل في NeurIPS 2026 مع مريم بن سليمان"
+  home_title: "مقال في NeurIPS 2026 مع مريم بن سليمان"
+  description: "دراستنا «Training Vision Models to Recognize Faces and Emotions Does Not Consistently Improve Neural Alignment»، اللي قادتها الطالبة اللي نأطّرها مريم بن سليمان، تقبلت في الـ Main Track."
+
+main-2026:
+  title: "تسيير بانيل Neuro-AI in Africa وتقديم بوستر في MAIN 2026"
+  home_title: "بانيل وبوستر في MAIN 2026"
+  description: "سيّرت بانيل «Neuro-AI in Africa: Challenges and Opportunities» مع كريم الجربي، وقدّمت البوستر متاعي في الـ MEG حول المسارات العصبية في أخذ القرار."
+
+aiai-talk-series-2026:
+  title: "إطلاق سلسلة محاضرات AIAI Lab في ميلا"
+  home_title: "إطلاق سلسلة محاضرات AIAI Lab في ميلا"
+  description: "سلسلة محاضرات نظّمتها مع Hugo Berard في إطار خدمتنا في AIAI Lab في ميلا وعن بعد، وافتتحناها مع David Adelani على AfriqueLLM ونماذج اللغات الإفريقية."
+
+brainhack-2026:
+  title: "ورشة حول foundation models للـ M/EEG في Brainhack Montréal"
+  home_title: "ورشة foundation models للـ M/EEG في Brainhack Montréal"
+  description: "قرّيت ورشة تطبيقية قارنّا فيها بين فك تشفير الـ EEG الكلاسيكي وبين foundation models مدرّبة مسبقاً، سواء مجمّدة ولّا معمول لها fine-tuning، على بيانات التخيّل الحركي."
+
+signals-to-trajectories-2026:
+  title: "نسخة أولية حول المسارات العصبية منخفضة الأبعاد في EEG وMEG"
+  home_title: "نسخة أولية · From Signals to Trajectories"
+  description: "بارطاجينا «From Signals to Trajectories»، دليل عملي للـ PCA في عشرة مراحل مع توتوريال EEG تفاعلي باش نفهمو ديناميكية المجموعات العصبية في الإلكتروفيزيولوجيا البشرية."
+
+intrinsic-neural-oscillations-2026:
+  title: "مقال في iScience حول ذبذبات MEG في حالة الراحة والتعلّم اللفظي"
+  home_title: "مقال في iScience حول MEG في الراحة والتعلّم اللفظي"
+  description: "نشرنا دراستنا اللي تبيّن كيفاش الذبذبات العصبية في حالة الراحة تنجّم تتوقّع الفروق الفردية في التعلّم اللفظي واستراتيجيات الترميز الدلالي."
+
+mila-student-qa-2026:
+  title: "جلسة أسئلة وأجوبة للطلبة الجدد في ميلا"
+  description: "جاوبت على أسئلة الطلبة المترشّحين حول القبول في الدراسات العليا، حياة البحث، وكيفاش تتأقلم في ميلا خلال جلسة التوجيه متاع الخريف."
+
+face-familiarity-2026:
+  title: "نسخة أولية كمؤلّف أوّل حول مألوفية الوجوه في المخ والشبكات العصبية"
+  description: "حطّينا نسخة أولية على bioRxiv تبيّن كيفاش أنظمة التدريب البصري المختصّة في الوجوه والأنظمة الأوسع تتطابق مع مراحل زمنية مختلفة من معالجة مألوفية الوجوه في الـ MEG."
+
+meg-foundation-roadmap-2026:
+  title: "نسخة أولية · A Roadmap for MEG Foundation Models"
+  description: "ساهمت في كتابة خارطة طريق على arXiv تقارن بين التدريب المسبق الأصلي على MEG، النقل من EEG، التعلّم متعدد الوسائط، وأولويات التقييم لبناء MEG foundation models قابلة لإعادة الاستعمال."
+
+pnpl-competition-2026:
+  title: "نسخة أولية · The 2026 PNPL Competition on LibriBrain100"
+  description: "ساهمت في كتابة مقال المسابقة اللي يقدّم معايير تقييم (benchmarks) لتصنيف الكلمات والتعميم بين الأشخاص على مجموعة بيانات MEG متاع LibriBrain100."
+
+psy2008-2026:
+  title: "مساعد تدريس (TA) لمادة PSY2008 · خريف 2026"
+  description: "مرافقة مادة مناهج علوم الأعصاب الإدراكية 1 في جامعة مونتريال بحصص مراجعة، إجابة على أسئلة الطلبة، وتصحيح التمارين."
+
+psy2007-2026:
+  title: "مساعد تدريس (TA) لمادة PSY2007D · خريف 2026"
+  description: "تدريس برمجة Python والتحليل الحسابي للـ EEG في مخبر الترابط والذبذبات الدماغية في جامعة مونتريال."
+
+mne-sprint-2026:
+  title: "قدّمت MNE-Denoise في سبرينت مطوّري MNE-Python في باريس"
+  home_title: "تقديم MNE-Denoise في سبرينت MNE-Python"
+  description: "قدّمت طرق تنظيف الإشارة في MNE-Denoise وساهمت مع مطوّري MNE في سبرينت تطوير متاع جمعة كاملة في مكاتب Meta Paris."
+
+future-imaginaries-tkaronto-2026:
+  title: "ورشة تمهيدية في الذكاء الاصطناعي مع Tkaronto Pod"
+  description: "نشّطت الورشة مع Ceyda Yolgörmez وHugo Berard في OCAD University، وقدّمنا فيها مفاهيم الذكاء الاصطناعي بأنشطة تطبيقية على الشبكات التلافيفية (CNN) ونماذج اللغة."
+
+pathfinders-2026:
+  title: "مدرّس في Indigenous Pathfinders in AI · صيف 2026"
+  description: "قرّيت البرمجة، التعلّم الخاضع للإشراف، تقييم النماذج، وتصميم أنظمة الذكاء الاصطناعي في برنامج ميلا الصيفي للمشاركين من الأمم الأولى والإنويت والميتيس."
+
+acnei-2026:
+  title: "محاضرة بدعوة في المدرسة التمهيدية لـ ACNEI"
+  description: "قدّمت محاضرة على الأنظمة العصبية الاصطناعية والبيولوجية في إطار المبادرة الإفريقية لتعليم علوم الأعصاب الحسابية (ACNEI)."
+
+syrine-uss-2026-award:
+  title: "الطالبة اللي نأطّرها Syrine Mattousi ربحت جائزة أحسن بوستر في USS 2026"
+  home_title: "Syrine Mattousi تربح جائزة أحسن بوستر في USS 2026"
+  description: "الطالبة اللي نأطّرها Syrine Mattousi خذات جائزة Millénium Québecor لأحسن بوستر في UNIQUE Student Symposium 2026 على مقارنتها لطرق الـ machine learning في تحليل EEG صرع الأطفال."
+
+future-imaginaries-haudenosaunee-2026:
+  title: "ورشة حول نماذج اللغة مع Haudenosaunee Pod"
+  description: "نشّطت الورشة مع Ceyda Yolgörmez في Western University، جمعنا فيها بين مبادئ نمذجة اللغة وحصّة خدمة تقنية على نماذج اللغة الكبيرة."
+
+future-imaginaries-niitsitapi-2026:
+  title: "ورشة تمهيدية في الذكاء الاصطناعي مع Niitsitapi Pod"
+  description: "نشّطت الورشة مع Ceyda Yolgörmez في University of Lethbridge، وافتتحنا بيها سلسلة ورشات Future Imaginaries 2026 بأنشطة تطبيقية في الذكاء الاصطناعي."
+
+abundant-intelligences-lab-2026:
+  title: "التحقت بـ Abundant Intelligences AI Lab بدوام جزئي"
+  description: "بديت خدمة بدوام جزئي مع Abundant Intelligences AI Lab كمساهم في البحث ومنشّط ورشات."
+
+imbizo-2026:
+  title: "شاركت في Simons Computational Neuroscience Imbizo"
+  home_title: "المشاركة في Simons Computational Neuroscience Imbizo"
+  description: "كمّلت ثلاثة جمعات متاع دروس، توتوريالات، وبحث في علوم الأعصاب الحسابية في كيب تاون، بدعم من إعفاء كامل من المعاليم ومنح سفر."
+
+abundant-intelligences-interview-2026:
+  title: "حوار مميّز مع Abundant Intelligences"
+  description: "حكيّت مع Abundant Intelligences في سلسلة «Five Minutes With Hamza Abdelhedi» على مساري في الـ Neuro-AI، بحثي في الـ EEG الطبي، وأدوات الـ open-source."
+
+pnpl-reflections-2026:
+  title: "مقال تقييمي حول مسابقة PNPL 2025 لواجهات الدماغ والكلام"
+  description: "ساهمت في كتابة مقال في Proceedings of Machine Learning Research (PMLR) حول الدروس المستخلصة من تقييم كشف الكلام وفك تشفير الفونيمات بالـ MEG غير الجراحي."
+
+coord2region-2025:
+  title: "إطلاق باكاج Python متاع Coord2Region ونسختو الأولية"
+  description: "نشرنا Coord2Region، أداة Python open-source وواجهة سطر أوامر تربط الإحداثيات الدماغية ثلاثية الأبعاد بتسميات تشريحية من عدة أطالس وبالأدبيات العلمية في تصوير المخ."
+
+main-2025:
+  title: "تطوّعت في MAIN 2025"
+  home_title: "التطوّع في MAIN 2025"
+  description: "عاونت في التنظيم اللوجستي وتنسيق الجلسات في نسخة 2025 من مؤتمر Montreal AI & Neuroscience."
+
+abundant-agm-2025:
+  title: "Abundant Intelligences · الجلسة العامة السنوية الثالثة (AGM3)"
+  home_title: "الجلسة العامة السنوية لـ Abundant Intelligences"
+  description: "شاركت في الجلسة العامة السنوية الثالثة لـ Abundant Intelligences بحضور أقطاب البحث في الذكاء الاصطناعي اللي تقودها مجتمعات السكان الأصليين وشركائهم."
+
+aict-brain-changes-2025:
+  title: "نسخة أولية حول تعقيد إشارات EEG أثناء الـ auto-induced cognitive trance"
+  description: "ساهمت في دراسة على arXiv تبحث في النشاط غير الدوري، تعقيد Lempel-Ziv، وديناميكية الإنتروبيا في الـ EEG خلال حالات وعي غير عادية."
+
+ta-2025:
+  title: "مساعد تدريس (TA) لمادة PSY2007D · خريف 2025"
+  description: "قرّيت حصص تطبيقية في Python والتحليل الحسابي للـ EEG في مخبر الخريف متاع الترابط والذبذبات الدماغية في جامعة مونتريال."
+
+psy2008-2025:
+  title: "مساعد تدريس (TA) لمادة PSY2008 · خريف 2025"
+  description: "عاونت في مادة مناهج علوم الأعصاب الإدراكية 1 في جامعة مونتريال بحصص مراجعة وتصحيح التمارين."
+
+msc-graduation:
+  title: "حفل تخرّج الماجستير في الإعلامية (ذكاء اصطناعي)"
+  description: "حضرت حفل التخرّج في جامعة مونتريال بمناسبة تحصّلي على شهادة الماجستير في الإعلامية (ذكاء اصطناعي)."
+
+meg-ann-review-2025:
+  title: "مقال مراجعة حول الشبكات العصبية للـ MEG في Journal of Neural Engineering"
+  description: "نشرنا مراجعة منهجية لـ 119 دراسة تستعمل الشبكات العصبية الاصطناعية في فك تشفير الـ MEG، مطابقة المخ مع النماذج، وتحليل الإشارات."
+
+pnpl-competition-2025:
+  title: "مشاركة في تأليف مقال مسابقة PNPL 2025 على LibriBrain"
+  description: "قدّمنا معيار تقييم NeurIPS 2025 لكشف الكلام وتصنيف الفونيمات، مبني على أكثر من 50 ساعة من تسجيلات MEG داخل نفس الشخص."
+
+pathfinders-2025:
+  title: "مدرّس في Indigenous Pathfinders in AI · صيف 2025"
+  description: "قرّيت أساسيات الذكاء الاصطناعي وأطّرت مشاريع المشاركين في برنامج ميلا الصيفي للمتعلّمين من السكان الأصليين."
+
+predicting-cognitive-decline-2025:
+  title: "نسخة أولية حول توقّع التراجع الإدراكي في prodromal synucleinopathies"
+  description: "ساهمت في نسخة أولية على Research Square تقيّم المؤشرات السريرية ونماذج الـ machine learning لتوقّع التراجع الإدراكي في حالات prodromal synucleinopathies."
+
+unique-phd:
+  title: "منحة التميّز للدكتوراه من Centre UNIQUE"
+  description: "خذيت منحة دكتوراه لمدة عام (15,000 دولار كندي) من Centre UNIQUE لدعم بحثي حول الديناميكية الزمنية لأخذ القرار في المخ والذكاء الاصطناعي."
+
+sainte-justine:
+  title: "بداية تعاون في الـ EEG الطبي في مستشفى سانت جوستين الجامعي"
+  description: "التحقت كباحث متعاون في مستشفى سانت جوستين الجامعي لدراسة سينيالات EEG الأطفال وتطبيق طرق الـ machine learning في حالات TDAH والصرع."
+
+msc-thesis-2025:
+  title: "نشر رسالة الماجستير حول التعرّف على الوجوه في الذكاء الاصطناعي وعند الإنسان"
+  description: "أودعت رسالة الماجستير متاعي على Papyrus (جامعة مونتريال)، اللي تقارن بين الشبكات العصبية الاصطناعية والتمثيلات الدماغية بالـ MEG أثناء التعرّف على الوجوه."
+
+military-ai-workshop-2024:
+  title: "تنظيم مشترك لورشة Harms and Risks of AI in the Military"
+  description: "شاركت في تنظيم ورشة متاع يومين في ميلا جمعت باحثين في الذكاء الاصطناعي وخبراء في الحوكمة ونزع السلاح والشؤون العسكرية."
+
+abundant-agm-2024:
+  title: "Abundant Intelligences · الجلسة العامة السنوية في Aotearoa"
+  description: "شاركت في الجلسة العامة السنوية الثانية لـ Abundant Intelligences في Aotearoa (نيوزيلندا)، وتلاقيت مع شركاء البحث وزرت متحف Te Papa في ويلينغتون."
+
+amai-talk:
+  title: "ملخص قراءة · أسطورة العلم المحايد سياسياً"
+  description: "قدّمت ملخص قراءة في مجموعة Against Military AI Reading Group في ميلا حول تمويل الحرب الباردة، حياد العلم، وكتاب «Freedom’s Laboratory» متاع Audra Wolfe."
+
+main-2024:
+  title: "ورشة حول تحليل تشابه التمثيلات (RSA) في MAIN Educational"
+  description: "نشّطت توتوريال تطبيقي للتعريف بالتمثيلات العصبية وتحليل تشابه التمثيلات (RSA) في الـ MEG خلال MAIN 2024 في مونتريال."
+
+naisys-2024:
+  title: "بوستر حول ديناميكية التعرّف على الوجوه في NAISys 2024"
+  description: "قدّمت بحثي متاع الماجستير في Cold Spring Harbor Laboratory (من 29 سبتمبر لـ 2 أكتوبر)، وكان أوّل مؤتمر نحضرو حضورياً في أمريكا بعد ما فاتتني ثلاثة سفرات قبل بسبب تأخير الفيزا."
+
+medicine-merit:
+  title: "منحة التميّز للبحث في الذكاء الاصطناعي من كلية الطب"
+  description: "خذيت تمويل دكتوراه لثلاثة سنين (25,000 دولار كندي في العام، بداية من 1 سبتمبر 2024) من صندوق البحث في الذكاء الاصطناعي في جامعة مونتريال."
+
+phd-start:
+  title: "بديت الدكتوراه في الهندسة الطبية الحيوية في جامعة مونتريال"
+  description: "بديت دراستي في الدكتوراه في الهندسة الطبية الحيوية تحت إشراف البروفيسور كريم الجربي في CoCoLab وميلا، باش ندرس كيفاش المخ يتابع المعطيات اللي تتبدّل وقت أخذ القرار."
+
+psy2007-2024:
+  title: "مساعد تدريس (TA) لمادة PSY2007D · خريف 2024"
+  description: "صمّمت وقرّيت حصص تطبيقية في Python والتحليل الحسابي للـ EEG لمخبر الترابط والذبذبات الدماغية في جامعة مونتريال."
+
+psy2008-2024:
+  title: "مساعد تدريس (TA) لمادة PSY2008 · خريف 2024"
+  description: "واصلت كمساعد تدريس في مادة مناهج علوم الأعصاب الإدراكية 1 في جامعة مونتريال، ما بين حصص المراجعة وتصحيح التمارين."
+
+ccn-2024:
+  title: "مقال وبوستر حول ديناميكية التعرّف على الوجوه في CCN 2024"
+  description: "تقبل مقال المؤتمر والبوستر متاعي في Conference on Cognitive Computational Neuroscience في بوسطن، يجمع بين الـ MEG في فضاء المصادر والشبكات العصبية."
+
+arabs-neuroscience-2024:
+  title: "مساعد تدريس في المدرسة الصيفية لـ Arabs in Neuroscience"
+  description: "عاونت في حصص البرمجة في الرياضيات والإحصاء وأطّرت مشروع machine learning متاع يومين حول فك تشفير صور الـ fMRI."
+
+pathfinders-2024:
+  title: "التحقت بـ Indigenous Pathfinders in AI · صيف 2024"
+  description: "عاونت في تمارين البرمجة، ساعات الإرشاد، والمشاريع التطبيقية في الذكاء الاصطناعي في أوّل صيف ليّا مع برنامج Indigenous Pathfinders in AI متاع ميلا."
+
+uss-2024:
+  title: "تنظيم مشترك لـ USS 2024 وتسيير بانيل الأخلاقيات والـ EDI"
+  description: "شاركت في تنظيم UNIQUE Student Symposium 2024 وسيّرت بانيل «Ethics and EDI in Neuro-AI» مع لجنة شؤون الطلبة في UNIQUE."
+
+amai-group:
+  title: "ملخص قراءة · التزييف العميق (Deepfakes) في الحروب"
+  description: "قدّمت ملخص قراءة في مجموعة Against Military AI Reading Group في ميلا حول استنساخ الصوت، المحتوى المصطنع، والثقة في الأخبار في السودان وغزة وأوكرانيا."
+
+circa-2024:
+  title: "محاضرة قصيرة في Après-midi scientifique متاع CIRCA"
+  description: "قدّمت محاضرة سريعة في مونتريال حول الديناميكية الزمنية للتعرّف على الوجوه في الـ MEG والشبكات العصبية الاصطناعية."
+
+rbiq-cns-2024:
+  title: "منحة سفر من RBIQ وبوستر في CNS 2024"
+  description: "قدّمت البوستر متاعي متاع الماجستير حول التعرّف على الوجوه في المؤتمر السنوي لـ Cognitive Neuroscience Society في تورونتو (من 13 لـ 16 أفريل)، بدعم من منحة سفر بقيمة 500 دولار كندي من RBIQ."
+
+esp-merit-2024:
+  title: "منحة التميّز للماجستير من ESP"
+  description: "خذيت منحة 3,000 دولار كندي من Études supérieures et postdoctorales في جامعة مونتريال لدعم المرحلة الأخيرة من الماجستير."
+
+against-military-ai-2024:
+  title: "بداية تنظيم مجموعة قراءة Against Military AI"
+  description: "شاركت في تنظيم لقاءات كل جمعتين في ميلا وعن بعد حول الأسلحة المستقلة، المراقبة، الحوكمة، ومسؤولية الباحثين (من مارس 2024 لـ ديسمبر 2025)."
+
+cosyne-2024:
+  title: "بوستر حول تمثيلات الوجوه في COSYNE 2024"
+  description: "قدّمت بحثي متاع الماجستير حول التعرّف على الوجوه بالـ MEG والـ CNN في لشبونة (من 29 فيفري لـ 5 مارس)، بدعم من منح سفر من COSYNE وCentre UNIQUE."
+
+unique-gathering:
+  title: "محاضرة بحثية وتنظيم في UNIQUE Fellows Get-Together"
+  description: "قدّمت بحثي متاع الماجستير حول التعرّف على الوجوه وعاونت في تنظيم اللقاء السنوي لحاملي منح UNIQUE في ميلا."
+
+scaling-2023:
+  title: "محاضرة حول Brain Similarity Scaling في ورشة CERC AAI الخامسة"
+  description: "قدّمت «Brain Similarity Scaling» مع Jordan O’Byrne في Mont-Tremblant، وبحثنا فيها كيفاش تكبير الشبكات العصبية العميقة يأثّر على تطابقها مع نشاط مخ الإنسان."
+
+unique-retreat:
+  title: "أوّل محاضرة بدعوة في الخلوة العلمية لـ UNIQUE"
+  description: "قدّمت أوّل محاضرة علمية بدعوة حول التعرّف على الوجوه في المخ والشبكات العصبية في الخلوة السنوية لـ Centre UNIQUE في Mont-Tremblant."
+
+cuttingeeg-2023:
+  title: "تنظيم مشترك لـ CuttingEEG Montreal Garden"
+  description: "عاونت في تنظيم النسخة المحلية في مونتريال من CuttingGardens 2023، اللي جمعت باحثي الـ EEG والـ MEG حول الطرق المفتوحة في الإلكتروفيزيولوجيا."
+
+neuroai-2023:
+  title: "بوستر في النسخة الثالثة من ورشة NeuroAI in Montreal"
+  description: "قدّمت بحثي متاع الماجستير حول تمثيلات الوجوه في الـ MEG البشري والـ CNN في الورشة اللي نظّمها UNIQUE وCRM وIN-BIC في ميلا."
+
+circa-2023:
+  title: "منحة التميّز للماجستير من CIRCA"
+  description: "كنت واحد من ثلاثة فائزين بالمنحة في الماجستير (8,000 دولار كندي) لدعم بحثي متعدد الاختصاصات حول التعرّف على الوجوه في المخ والشبكات العصبية."
+
+psy2008-2023:
+  title: "مساعد تدريس (TA) لمادة PSY2008 · خريف 2023"
+  description: "بديت كمساعد تدريس في مادة مناهج علوم الأعصاب الإدراكية 1 في جامعة مونتريال، ننشّط حصص المراجعة ونجاوب على أسئلة الطلبة."
+
+data-imbalance-2023:
+  title: "مقال في NeuroImage حول عدم توازن الفئات في فك تشفير إشارات المخ"
+  description: "ساهمت في تأليف مقال «Class imbalance should not throw you off balance» اللي يقيّم استراتيجيات التوازن، المصنّفات، ومقاييس الأداء في فك التشفير العصبي مع بيانات غير متوازنة."
+
+cerebrum-msc-2023:
+  title: "منحة الماجستير من CerebrUM"
+  description: "تحصّلت على منحة CerebrUM بقيمة 5,000 دولار كندي لدعم خدمتي في الماجستير اللي تقارن بين تسجيلات MEG والشبكات العصبية التلافيفية."
+
+ohbm-2023:
+  title: "بوستر في المؤتمر السنوي OHBM 2023"
+  description: "قدّمت بحثي في الـ MEG والـ CNN حول التعرّف على الوجوه (البوستر 2669) على مدى يومين في المؤتمر السنوي 29 لـ OHBM في مونتريال."
+
+neuroai-hacknight-2023:
+  title: "تنظيم مشترك لـ NeuroAI Creative Hacknight في ميلا"
+  description: "شاركت في تنظيم سهرة هاكاثون موازية لـ OHBM 2023 جمعت باحثين في علوم الأعصاب والذكاء الاصطناعي في ميلا لبناء نماذج إبداعية سريعة."
+
+unique-msc-2023:
+  title: "منحة التميّز للماجستير من Centre UNIQUE"
+  description: "كنت واحد من خمسة فائزين في الماجستير (10,000 دولار كندي) في مسابقة Centre UNIQUE 2023-2024 على بحثي حول التعرّف على الوجوه بالـ MEG والـ CNN."
+
+uss-2023:
+  title: "تنظيم مشترك لـ UNIQUE Student Symposium 2023 (USS)"
+  description: "شاركت في تنظيم ندوة الطلبة متاع يومين في الـ Neuro-AI في ميلا مع لجنة شؤون الطلبة في UNIQUE."
+
+diro-scholarship-2023:
+  title: "منحة الطلبة الدوليين من DIRO"
+  description: "خذيت منحة 3,000 دولار كندي من قسم الإعلامية وبحوث العمليات (DIRO) لدراستي في الماجستير في جامعة مونتريال."
+
+main-poster-2022:
+  title: "جائزة أحسن بوستر في MAIN 2022"
+  description: "ربحت جائزة أحسن بوستر (200 دولار كندي) في Montreal AI & Neuroscience على مقارنتي الطيفية والزمنية لتمثيلات الوجوه بين الـ MEG والـ CNN، وقدّمتها زادة في محاضرة قصيرة."
+
+main-2022-community:
+  title: "التطوّع في MAIN 2022 وتسيير بانيل المسارات المهنية"
+  description: "تطوّعت في اللوجستيك الطلابي لمؤتمر Montreal AI & Neuroscience 2022 وسيّرت بانيل «Career Perspectives in Neuro-AI»."
+
+msc-start-2022:
+  title: "بديت الماجستير في الذكاء الاصطناعي في جامعة مونتريال والتحقت بـ UNIQUE SAC"
+  description: "بديت الماجستير في الإعلامية (ذكاء اصطناعي) في CoCoLab وميلا تحت إشراف كريم الجربي وشهاب بختياري، والتحقت بلجنة شؤون الطلبة في UNIQUE."
+
+ccn-2022:
+  title: "مقال وبوستر حول تمثيلات الوجوه في CCN 2022"
+  description: "تقبل مقال المؤتمر والبوستر متاعي في CCN 2022 (سان فرانسيسكو)، نقارن فيه استجابات الـ MEG مع نماذج FaceNet وResNet50 وCORnet-S."
+
+uss-2022:
+  title: "بوستر في UNIQUE Student Symposium 2022"
+  description: "بارطاجيت النتائج الأولية اللي تربط بين تمثيلات الـ MEG البشري والـ CNN في التعرّف على الوجوه في أوّل UNIQUE Student Symposium ليّا في مونتريال."
+
+tsyp-2021:
+  title: "تمثيل IEEE سوبكوم في مؤتمر TSYP 2021"
+  description: "شاركت في Tunisian Students and Young Professionals Congress في الحمّامات (من 20 لـ 22 ديسمبر) وقدّمت مع فريقي ملف ترشّح فرعنا لاستضافة النسخة الجاية."
+
+engineering-graduation-2021:
+  title: "تخرّجت مهندس اتصالات من سوبكوم"
+  description: "ناقشت مشروع التخرّج متاعي في الـ Neuro-AI اللي خدمتو مع لابو كريم الجربي في جامعة مونتريال وتحت التأطير الأكاديمي متاع Amel Ben Azza في سوبكوم."
+
+ieee-ambassador-2021:
+  title: "تكريم من IEEE Region 8 على Tunisia Entrepreneurship Summit"
+  description: "تم تكريمي بين سفراء ريادة الأعمال في IEEE Region 8 على إدارتي لبرنامج FinTech متاع شهر كامل في 2020 مع ثلاثة فروع طلابية تونسية."
+
+insat-press-interview-2021:
+  title: "حوار حول القيادة الطلابية وSmart Green Tunisia"
+  description: "حكيّت مع Data Overflow وINSAT Press على رئاستي لفرع الطلبة IEEE سوبكوم ومشاركتي في تنظيم Smart Green Tunisia Makeathon."
+
+mitacs-globalink-2021:
+  title: "منحة Mitacs Globalink للبحث"
+  description: "خذيت منحة 6,000 دولار كندي لدعم تربّص البحث الجامعي متاعي في مونتريال حول مقارنة تمثيلات الوجوه في مخ الإنسان والشبكات العصبية الاصطناعية."
+
+entrepreneurship-summit-2020:
+  title: "إدارة Tunisia Entrepreneurship Summit (FinTech)"
+  description: "أدرت برنامج ريادة أعمال في الـ FinTech عن بعد لمدة شهر مع الفروع الطلابية لـ IEEE في سوبكوم وFST وENSTAB، واختتمناه بالعروض النهائية نهار 28 نوفمبر."
+
+ieee-day-2020:
+  title: "مداخلة في IEEE Day · سوبكوم"
+  description: "بارطاجيت كيفاش العمل التطوّعي في الفرع الطلابي أثّر في قرايتي في الهندسة خلال لقاء عن بعد بمناسبة IEEE Day مع Aymen Tmar وSoufien Kammoun."
+
+supcom-challenge-2020:
+  title: "الجائزة الثالثة لمشروع AGRISITTER في سوبكوم Challenge"
+  description: "تحصّلنا على المركز الثالث من بين 30 فريق بمشروع AGRISITTER، وهو صندوق مستشعرات متّصل وتطبيق موبايل لحماية المحاصيل المخزّنة (دعم إجمالي بـ 2,500 دينار تونسي)."
+
+ieee-chair-term-2020:
+  title: "نهاية عهدتي كرئيس لفرع الطلبة IEEE سوبكوم"
+  description: "اختتمت عام كامل على رأس الفرع الطلابي، تعدّى بورشات تقنية، إيفنتات وطنية، وإطلاق أربعة وحدات جديدة في الفرع."
+
+umojahack-2020:
+  title: "تنظيم مشترك لـ UmojaHack Africa في سوبكوم"
+  description: "نسّقت المشاركة المحلية لـ سوبكوم في هاكاثون Zindi الإفريقي للـ machine learning اللي جمع جامعات من كامل القارة."
+
+smart-green-island-2020:
+  title: "منحة سفر من ITQ للمشاركة في Smart Green Island Makeathon"
+  description: "شاركت في المايكاثون الدولي في غران كناريا (من 4 لـ 7 مارس) بمنحة سفر قيمتها 500 أورو من ITQ GmbH بعد دوري في تنظيم Smart Green Tunisia."
+
+iot-meets-ai-2020:
+  title: "تنظيم مشترك لإيفنت IoT meets AI في سوبكوم"
+  description: "شاركت في تنظيم مؤتمر وطني، ورشات تقنية، وويكاند للـ prototyping بين الهاردوير والذكاء الاصطناعي في سوبكوم (28 فيفري و1 مارس)."
+
+hack-for-earth-2019:
+  title: "تنظيم Hack for Earth في سوبكوم"
+  description: "نظّمت هاكاثون بيئي متاع 24 ساعة جمع طلبة الهندسة في سوبكوم باش يبتكرو مشاريع عملية للاستدامة."
+
+smart-green-tunisia-2019:
+  title: "تنظيم مشترك لـ Smart Green Tunisia Makeathon"
+  description: "كنت عضو في اللجنة المنظّمة الأساسية لهذا المايكاثون الدولي متاع أربعة أيام في تونس حول إنترنت الأشياء والاستدامة بالشراكة مع ITQ GmbH (من 21 لـ 24 سبتمبر)."
+
+rightscon-2019:
+  title: "التطوّع في RightsCon Tunis"
+  description: "عاونت في اللوجستيك وجلسات المشاركين في RightsCon Tunis (من 11 لـ 14 جوان)، القمة العالمية لحقوق الإنسان في العصر الرقمي."
+
+ieee-chair-start-2019:
+  title: "انتخابي رئيساً لفرع الطلبة IEEE سوبكوم"
+  description: "تسلّمت رئاسة فرع الطلبة IEEE سوبكوم لسنة 2019-2020، ونسّقت الإيفنتات والورشات التقنية وإطلاق أربعة وحدات جديدة."
+
+indabax-2019:
+  title: "تنظيم مشترك لأوّل نسخة من Deep Learning IndabaX Tunisia"
+  description: "عاونت في تنظيم النسخة الافتتاحية لـ IndabaX Tunisia في سوبكوم، اللي جمعت محاضرات في الـ machine learning وورشات تطبيقية وبوسترات بحثية."
+
+supcom-council-2019:
+  title: "انتخابي في المجلس العلمي لـ سوبكوم"
+  description: "خدمت عهدة متاع عام (من مارس 2019 لـ فيفري 2020) كممثّل للطلبة في المجلس العلمي متاع سوبكوم."
+
+hult-prize-supcom-2019:
+  title: "المشاركة في مسابقة Hult Prize في سوبكوم"
+  description: "شاركت في نسخة 2019 من مسابقة ريادة الأعمال الاجتماعية Hult Prize في سوبكوم، وين طوّرنا وقدّمنا فكرة مشروع ذو أثر اجتماعي."
+
+tsyp-2018:
+  title: "المشاركة في مؤتمر TSYP 2018 مع IEEE سوبكوم"
+  description: "حضرت Tunisian Students and Young Professionals Congress في الحمّامات (من 16 لـ 18 ديسمبر) وشاركت في ورشات علوم البيانات والأمن السيبراني."
+
+coding-101-2018:
+  title: "التطوّع في Coding 101 · تعليم Scratch للتلامذة"
+  description: "عاونت تلامذة المدارس باش يصنعو ألعاب على Scratch على ثلاثة حصص (17 و18 و24 نوفمبر) مع IEEE سوبكوم، مع تركيز خاص على تشجيع البنات في مجالات العلوم والتكنولوجيا."
+
+supcom-merit-2018:
+  title: "المنحة الوطنية للتميّز لدراسة الهندسة في سوبكوم"
+  description: "خذيت منحة تميّز من الوزارة في تونس حتى أكتوبر 2021 (120 دينار في الشهر في العام الأوّل، و160 دينار في العام الثاني والثالث) بفضل ترتيبي في المناظرة الوطنية للدخول لمدارس المهندسين."
+
+supcom-start-2018:
+  title: "بديت دراسة هندسة الاتصالات في سوبكوم"
+  description: "بديت قرايتي في الهندسة في المدرسة العليا للمواصلات بتونس (سوبكوم، جامعة قرطاج) والتحقت بفرع الطلبة IEEE سوبكوم."

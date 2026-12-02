@@ -1,0 +1,202 @@
+// RTL & Tunisian Arabic (ar-TN) typography and layout support
+
+html[dir="rtl"] {
+  body {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.72;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0;
+  }
+
+  code, pre, .highlight, .contact-page__email, .footer__email, .c-hero__phonetic,
+  .about-card__year, .neuroai-community__stamp,
+  .home-activity__award-date, .research-activity__year {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  // Isolate inline links & mixed-script names inside Arabic prose so wrapping stays in order on narrow screens
+  .c-hero__byline a,
+  .c-hero__affiliations a,
+  .c-hero__description a,
+  .about-spread__prose a,
+  .about-practice__item a,
+  .research-project__content a,
+  .community-page p a,
+  .teaching-page p a,
+  .news-item__summary a {
+    unicode-bidi: isolate;
+  }
+
+  // Keep scientific SVG plots, PCA player, and monogram crisp in LTR coordinates
+  .logo__image,
+  .pca-player svg,
+  .research-map {
+    direction: ltr;
+  }
+
+  // Header brand divider & mobile close button
+  .c-header {
+    .logo__text {
+      padding-left: 0;
+      padding-right: 12px;
+
+      &::before {
+        left: auto;
+        right: 0;
+      }
+    }
+
+    .theme-toggle {
+      margin-right: 0;
+      margin-left: -6px;
+    }
+
+    .lang-switch {
+      direction: ltr;
+    }
+  }
+
+  blockquote {
+    border-left: 0;
+    border-right: 3px solid var(--color-primary);
+    padding-left: 0;
+    padding-right: 20px;
+  }
+
+  // Home My Path popover & timeline
+  .home-activity {
+    .compact-path__detail {
+      border-left-width: 1px;
+      border-left-color: var(--color-rule);
+      border-right: 3px solid var(--color-primary);
+    }
+  }
+
+  // Contact email accent border
+  .contact-page__primary {
+    border-left: 1px solid var(--color-rule);
+    border-right: 3px solid var(--color-primary);
+  }
+
+  // Research, About, Teaching & Community left accent bars mirrored to right in RTL
+  .about-practice h2,
+  .research-project__content h2,
+  .research-topic__heading,
+  .research-project__question-lead,
+  .research-project__contrib,
+  .research-resources__heading h2 {
+    border-left: 0;
+    border-right: 4px solid var(--color-primary);
+    padding-left: 0;
+    padding-right: 14px;
+  }
+
+  .research-topic--teal .research-topic__heading { border-right-color: var(--color-primary); }
+  .research-topic--navy .research-topic__heading { border-right-color: var(--color-secondary); }
+  .research-topic--ochre .research-topic__heading { border-right-color: var(--color-ochre-accent); }
+
+  .research-project__content ul {
+    padding-left: 0;
+    padding-right: 20px;
+  }
+
+  .research-dir-pill {
+    border-left-width: 1px;
+    border-left-color: var(--color-rule);
+    border-right-width: 3px;
+    &.research-dir-pill--teal { border-right-color: var(--color-primary); }
+    &.research-dir-pill--navy { border-right-color: var(--color-secondary); }
+    &.research-dir-pill--ochre { border-right-color: var(--color-ochre-accent); }
+  }
+
+  .about-page__interview,
+  .community-wash,
+  .learning-foundation,
+  .teaching-setting--university,
+  .teaching-setting--summer,
+  .teaching-workshops,
+  .hack-for-earth__reflection,
+  .indabax-page__milestones,
+  .indabax-page__context,
+  .technology-events-page__program,
+  .technology-events-page__recognition,
+  .technology-events-page__reflection {
+    border-left: 0;
+    border-right: 3px solid var(--color-primary);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+
+  .about-page__interview--compact,
+  .teaching-setting--university { border-right-color: var(--color-secondary); }
+  .learning-foundation,
+  .indabax-page__milestones,
+  .technology-events-page__recognition { border-right-color: var(--color-ochre-accent); }
+  .teaching-setting--summer,
+  .hack-for-earth__reflection { border-right-color: var(--color-warm-accent); }
+  .teaching-workshops { border-right-color: var(--color-accent); }
+
+  .community-continuation,
+  .community-entry__details > div,
+  .indabax-page__sessions > div {
+    border-left: 0;
+    border-right: 2px solid var(--color-accent);
+    padding-left: 0;
+    padding-right: 14px;
+  }
+  .community-entry__details > div { border-right-color: var(--color-rule); }
+
+  // Flip horizontal inline arrows inside RTL navigation/CTA links so "forward" points left
+  a > span[aria-hidden="true"]:last-child {
+    display: inline-block;
+  }
+  .c-hero__btn a > span[aria-hidden="true"],
+  .section__link > span[aria-hidden="true"],
+  .contact-invitation__action > span[aria-hidden="true"],
+  .research-card__link > span[aria-hidden="true"],
+  .research-arrow,
+  .home-activity__footer a > span[aria-hidden="true"],
+  .home-activity__award-arrow,
+  .home-engagement__footer a > span[aria-hidden="true"],
+  .activity-navigation a > span[aria-hidden="true"],
+  .presentations-page__teaching > span[aria-hidden="true"],
+  .teaching-feature__caption a > span[aria-hidden="true"],
+  .teaching-section h3 a > span[aria-hidden="true"],
+  .community-entry a > span[aria-hidden="true"],
+  .community-page__action > span[aria-hidden="true"],
+  .about-land a > span[aria-hidden="true"],
+  .about-spread__links a > span[aria-hidden="true"],
+  .about-practice__action > span[aria-hidden="true"],
+  .about-card__btn:not([href^="#"]) > span[aria-hidden="true"],
+  .research-dir-pill > span[aria-hidden="true"],
+  .award-entry__links a > span[aria-hidden="true"],
+  .news-item__resources a > span[aria-hidden="true"],
+  .connected-links a > span[aria-hidden="true"],
+  .neuroai-community__resources a > span[aria-hidden="true"],
+  .software-card__title a > span[aria-hidden="true"] {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+
+  // Publication titles/abstracts stay LTR when written in English (homepage takeaway is localized so stays RTL)
+  .c-publication-preview__title,
+  .c-publication-preview__authors,
+  .c-publication-card__title,
+  .c-publication-card__authors,
+  .c-publication-card__abstract p,
+  .presentation-entry h3,
+  .home-engagement__talks h3 {
+    direction: ltr;
+    text-align: right;
+    unicode-bidi: isolate;
+  }
+
+  // Keep back-to-top button on the left corner in RTL
+  .top {
+    right: auto;
+    left: 24px;
+  }
+}

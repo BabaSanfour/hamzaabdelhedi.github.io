@@ -1,0 +1,84 @@
+brainhack-2026:
+  title: "Modèles de fondation pour le M/EEG : du décodage classique aux représentations préentraînées"
+  short_title: "Modèles de fondation pour le M/EEG"
+  role: "Animateur d’atelier"
+  date_label: "2 octobre 2026"
+  organization: "Brainhack Montréal, automne 2026"
+  home_organization: "Brainhack Montréal"
+  location: "Thomson House, Montréal"
+  summary: "Comparaison pratique entre le décodage EEG classique et les modèles de fondation préentraînés sur les mêmes données d’imagerie motrice, des représentations figées jusqu’au fine-tuning."
+  teaching_summary: "Animation d’un atelier pratique comparant le décodage EEG classique aux modèles de fondation préentraînés et ajustés par fine-tuning."
+  spotlight_summary: "J’ai enseigné le décodage EEG classique en parallèle avec des modèles de fondation figés et ajustés par fine-tuning."
+  home_summary: "Comparaison pratique du décodage EEG classique et des modèles de fondation, des représentations préentraînées au fine-tuning."
+
+cocolab-crash-course:
+  title: "Cours accéléré du CoCoLab"
+  role: "Créateur du cours"
+  summary: "Introduction pratique pour les nouveaux membres du labo : Git, Python, MNE-Python, apprentissage automatique et estimation de sources, avec les bonnes pratiques pour utiliser les ressources de calcul d’Alliance Canada."
+
+pathfinders:
+  title: "Indigenous Pathfinders in AI"
+  role: "Auxiliaire d’enseignement et formateur"
+  date_label: "Étés 2024–2026"
+  organization: "Mila – Institut québécois d’intelligence artificielle"
+  home_organization: "Mila"
+  location: "Montréal, Canada"
+  home_summary: "J’enseigne la programmation et l’apprentissage automatique à des participant·es des Premières Nations, inuit et métis par des cours et des projets concrets en IA."
+  summary: "Conception et animation de séances sur la programmation à l’ère de l’IA, l’apprentissage supervisé, l’évaluation de modèles et la conception de systèmes d’IA. Périodes de disponibilité et accompagnement pour les exercices et les projets."
+
+future-imaginaries:
+  title: "Série d’ateliers Future Imaginaries"
+  role: "Animateur d’atelier"
+  date_label: "2026"
+  location: "États-Unis et Canada"
+  summary: "Ateliers d’introduction à l’IA et aux modèles de langage coanimés avec Ceyda Yolgörmez dans des pôles de recherche autochtones d’Abundant Intelligences, au Canada et à Hawaï."
+  teaching_summary: "Conception et coanimation d’ateliers pratiques sur l’IA et les modèles de langage avec Ceyda Yolgörmez (et Hugo Berard à Tkaronto et à Hawaï) dans quatre pôles de recherche autochtones d’Abundant Intelligences."
+  details:
+    - "Pôle Niitsitapi, Université de Lethbridge (mars) : introduction à l’IA avec activités pratiques, coanimée avec Ceyda Yolgörmez."
+    - "Pôle Haudenosaunee, Université Western (avril) : concepts de modélisation du langage et séance technique sur les LLM, coanimée avec Ceyda Yolgörmez."
+    - "Pôle Tkaronto, Université OCAD (juin) : introduction à l’IA et activités pratiques avec des CNN et des LLM, coanimée avec Ceyda Yolgörmez et Hugo Berard."
+    - "Pôle Ka Hawaiʻi Pae ʻĀina (20 novembre) : introduction à l’IA, conception de systèmes d’IA, modèles de fondation, alignement et activités pratiques, coanimée avec Ceyda Yolgörmez et Hugo Berard."
+
+main-rsa:
+  title: "Analyse de similarité représentationnelle (RSA) avec le MEG"
+  role: "Formateur d’atelier"
+  date_label: "Octobre 2024"
+  organization: "Séances éducatives MAIN"
+  location: "Montréal, Canada"
+  summary: "Introduction pratique aux représentations et à l’analyse de similarité représentationnelle (RSA), directement à partir de données MEG et de code d’analyse."
+  teaching_summary: "Introduction à l’analyse de similarité représentationnelle (RSA) dans le cadre d’un tutoriel guidé sur des données MEG."
+  visual_caption: "Atelier sur l’analyse de similarité représentationnelle à MAIN Educational, Montréal, octobre 2024."
+
+coding-101:
+  title: "Coding 101 : Scratch pour les élèves"
+  role: "Bénévole"
+  date_label: "17, 18 et 24 novembre 2018"
+  organization: "Branche étudiante IEEE SUP’COM"
+  location: "Ariana, Tunisie"
+  summary: "Initiation des élèves à Scratch, avec une attention particulière pour encourager les filles en STIM."
+  photo_caption: "Coding 101 · novembre 2018"
+
+arabs-neuroscience:
+  title: "École d’été en neurosciences computationnelles"
+  role: "Auxiliaire d’enseignement"
+  date_label: "Été 2024"
+  location: "En ligne"
+  summary: "Accompagnement aux tutoriels de programmation en probabilités, calcul différentiel et intégral, algèbre linéaire et statistiques, et mentorat d’un projet de deux jours en décodage IRMf par apprentissage automatique."
+
+psy2008:
+  title: "PSY2008 : Méthodes en neurosciences cognitives I"
+  course_title: "Méthodes en neurosciences cognitives I"
+  role: "Auxiliaire d’enseignement"
+  date_label: "Automnes 2023–2026"
+  organization: "Département de psychologie, Université de Montréal"
+  location: "Montréal, Canada"
+  summary: "Animation des séances de questions-réponses et de révision, accompagnement des étudiant·es tout au long des activités du cours et correction des travaux."
+
+psy2007:
+  title: "PSY2007D : Laboratoire de connectivité et d’oscillations cérébrales"
+  course_title: "Laboratoire de connectivité et d’oscillations cérébrales"
+  role: "Auxiliaire d’enseignement"
+  date_label: "Automnes 2024–2026"
+  organization: "Département de psychologie, Université de Montréal"
+  location: "Montréal, Canada"
+  summary: "Enseignement de la programmation Python et de l’analyse computationnelle de l’EEG. Conception de travaux pratiques allant du prétraitement et du nettoyage jusqu’aux analyses par apprentissage automatique sur les données recueillies en classe."

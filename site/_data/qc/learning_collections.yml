@@ -1,0 +1,20 @@
+meeg-foundation-models:
+  title: "Modèles de fondation pour le M/EEG"
+  summary: "Comparer le décodage EEG classique et les modèles de fondation préentraînés sur des données d’imagerie motrice, y compris le fine-tuning."
+
+psy2007-materials:
+  title: "Travaux pratiques Python et M/EEG"
+  summary: "Notebooks Python et M/EEG couvrant le prétraitement, les oscillations, les potentiels évoqués et le décodage."
+  note: "En français · Les TP de PSY2008 s’appuient sur du matériel antérieur du cours de Karim Jerbi."
+
+future-imaginaries-notebooks:
+  title: "IA et modèles de langage"
+  summary: "Notions d’IA, modèles de langage et adaptation de modèles."
+
+pathfinders-starter-kit:
+  title: "Programmation et apprentissage automatique"
+  summary: "Programmation, entraînement et évaluation de modèles, et conception en IA."
+
+rsa-meg:
+  title: "Analyse de similarité représentationnelle (RSA)"
+  summary: "Explorer des données MEG et du code d’analyse pour comparer des représentations à l’aide de la RSA."
